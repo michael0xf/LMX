@@ -1,6 +1,8 @@
 # Unified types, sequences, patterns, and callable adapters
 
-**Array assignment and declaration, 2 December 2026.** An Array declaration creates its own instance descriptor in `value`; there is no `uninit:Array`. `A := B` copies admitted elements into A's existing `storage`. It preserves A's descriptor, `parent`, TypeRef, `length`, storage address and reserve; it neither aliases B nor silently resizes A. Shape/admission checks and the required RHS snapshot precede stores. An explicit allowed resize of a dynamic Array is a separate operation. References are passed as pointers.
+How can the same method work with numbers, text and a sequence of references? First decide what counts as one element and how to reach the next. Then choose an operation on the sequence.
+
+An **Array** holds elements of a common type. Its descriptor records dimensions and points to storage. Assignment copies elements into that storage. Existing references continue to point to the same array.
 
 If every axis length is specified at creation, storage for the complete fixed extent is allocated immediately; the Array has no capacity and never changes size. A zero extent is still specified. Any unspecified axis makes the Array dynamic; its reserve is proportional to the explicitly specified axes under the allocation policy. Initializer length and `capacity == length` do not turn a dynamic Array into a fixed one. Creating an Array does not promise zero values for unspecified primitive elements.
 
@@ -9,12 +11,6 @@ Every Array TYPE occurrence, including the target type in `@[]T`, obtains the sh
 LMX Structures and groups are Arrays. The **lmx-link** type holds a reference to such an Array; a bare Structure mention in the graph is this reference. `@link` yields an ordinary pointer directly to the target Structure, with the same value address and no extra indirection. In an Expression, a data reference, including a computed one, is grouped within its own region under the common wrapper rule. `@link` explicitly passes the whole address; `[]lmx`, `[]@` and `[]int` retain their element layouts. [lmx-link](LMX_semantics.en.md#lmx-link).
 
 Typed pointers support their structural target's operations: field access, indexing, function calls and Array operations. Assignment has a separate pointer-place contract. A pointer-valued RHS retains its TYPE; a numeric RHS is an address candidate checked by the conversion table and `satisfies`. Zero passes that same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for @int rather than storing the number into the target int. Failed address admission does not permit another interpretation of the same write. An Array RHS through a pointer to Array copies into the existing target storage without replacing the descriptor. The RHS is obtained once. The lmx value follows common Expression grouping; `@link` explicitly supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
-
-The [naming review](NAMING_2026-11-22.md) records the current public words and their language analogues; the LMX contracts below remain authoritative.
-
-**Current documentation, 2 December 2026.** This chapter applies the three specifications shipped at the root of this same archive: [types](#types), [sequences](#sequences), and [text patterns](#patterns). The callable-adapter requirements are those already present in the uploaded [semantics, §37](LMX_semantics.en.md#adapter-behavior), including its A/B acceptance cases. No earlier archive is a source for this revision.
-
-The language contract below is normative for this documentation edition. LMX source implementations are supplied in [the core source directory](patterns/LMX_Fn_Receivers/README.md). Their integration with the actual kernel and execution of the acceptance fixtures remain to be performed. Source inspection and publication checks do not constitute runtime tests.
 
 <a id="types"></a>
 ## 1. Type expressions and declarations
@@ -44,10 +40,7 @@ complete structural/callable requirements. In []@ the element type @ is the void
 integer does not become a type or metadata address. Normalizing a model introduces
 no special C object layout or second graph.
 
-The [TypeRef ABI and migration](TYPE_REFERENCES.md#type-reference) supersede integer-code
-listings. Existing [reflection.lmx](patterns/LMX_Fn_Receivers/src/reflection.lmx), [operation_forms.lmx](patterns/LMX_Fn_Receivers/src/operation_forms.lmx) and int-record normalizer
-contracts in the source package still require the stated migration; their old
-fixtures are not validation of this documentation-only ABI. Production **NOT_RUN**.
+A [type reference](TYPE_REFERENCES.md#type-reference) points to an immutable Structure. Values of the same type share its `TypeRef`.
 
 | Written form | Meaning |
 | --- | --- |
@@ -111,8 +104,6 @@ construction. The indexed destination must already exist and admit the RHS.
 The same spelling of Struct in these independent examples does not introduce
 an implicit conversion between an existing value and a type description.
 
-Sized prefixes are a **DOC_SPEC_ADDITION_ONLY** in this package; production
-P0/translator/runtime acceptance is **NOT_RUN**.
 [Full TYPE forms](TYPE_DECLARATION_FORMS.md#sized-postfix).
 
 A reference to `Struct` is declared as `@Struct: p`. In TYPE a group after `@` is only the depth: `@(2)Struct` is `@@Struct`; a group is never a description of the base. In VALUE, `@Struct` obtains the address. `@D\field` takes the address of field `field` in `D`; bare `@(D\field)` now has ordinary compact-declaration reading, not an address exception.
@@ -217,8 +208,7 @@ the no-argument form keeps current DATA. There is no integer lookup, copied type
 object or secondary allocation. Descriptions expose full LEFT, storage rules,
 explicit dimensions and compatibility. `sys\capacity(obj)` applies to a dynamic Array and reads its optional reserve entry, falling back to length only for such a dynamic instance. A fixed Array has no capacity to query.
 Type descriptions have a finite bootstrapped meta-description, with ordinary graph
-cycles where needed. [TYPE descriptor](ARRAY_STORAGE.en.md#type-descriptor):
-**DOC_SPEC_ADDITION_ONLY**, production acceptance **NOT_RUN**.
+cycles where needed. [TYPE descriptor](ARRAY_STORAGE.en.md#type-descriptor).
 
 For otherwise unconstrained corresponding Array axes, the element relation remains:
 
@@ -347,7 +337,7 @@ The common depth transport accepts a signed integer and preserves absence. A cus
 
 The infix inputs are left/depth/right; prefix has depth/right and suffix left/depth, with one argument per side. Explicit depth=0 selects maximum traversal; positive d selects d outer logical axes and rejects d above the iterated Array rank. The selected base body runs on each cell without another automatic Map. Absent depth keeps the method's default: maximum for ordinary pointwise arithmetic, whole/default for the corresponding square method. No generic `.op` aliases remain. Shape comes from the complete TYPE/access description and dimensions uniquely derivable with length; multiple unknown extents are not guessed from initializer rows or nested objects. [Tensor contract](TENSOR_EXPRESSIONS.md), [depth](OPERATOR_DEPTH.en.md).
 
-Minimum [fuse](FUSION.en.md) admits supported Scalar/Map plans with a fresh result. Reductions, contractions and merged stores need separately declared support. Configuration, numerical policies and View contexts are ordinary Structures and method references; the system parent supplies an instance's access context without adding a required user field to every Array. Production support remains **NOT_RUN**.
+Minimum [fuse](FUSION.en.md) admits supported Scalar/Map plans with a fresh result. Reductions, contractions and merged stores need separately declared support. Configuration, numerical policies and View contexts are ordinary Structures and method references; the system parent supplies an instance's access context without adding a required user field to every Array.
 
 <a id="sequences"></a>
 ## 3. Universal sequence operations

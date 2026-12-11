@@ -1,8 +1,8 @@
 # Comparative examples of design pattern implementations in LMX
 
-131 implementation examples in Lingvamyxa (LMX) and other languages: 23 basic patterns and 108 examples in 11 topic groups. Links to each group’s comparison tables appear before its examples.
+A **design pattern** is a way to solve a problem that recurs in different programs. For example, how can one change reach several interested parties? In Observer the sender calls the subscribed methods. Each receiver decides how to respond.
 
-The tables compare the sizes of the listings shown; the corresponding documents explain the conditions of each comparison.
+Start with the problem and the result. Then compare where each language keeps the data and how control passes between participants. The tables compare the sizes of the listings shown. The 23 basic patterns are followed by 112 examples in 11 groups.
 
 ## Basic patterns
 
@@ -34,6 +34,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 01. UI and navigation
 
+When a user changes a value on screen, who updates the data and who refreshes the view? Follow one action through MVC, MVP and MVVM.
+
 [Comparison table](../docs/spec/patterns/01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.en.md)
 
 - [001. MVC (Model-View-Controller)](../docs/spec/patterns/01_ui_and_navigation/001_mvc_comparision.en.md)
@@ -45,6 +47,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [037. Application Controller](../docs/spec/patterns/01_ui_and_navigation/037_application_controller_comparision.en.md)
 
 ## 02. Architecture and boundaries
+
+Follow a request through the application. Which parts must change if you replace the data source or the user interface?
 
 [Comparison table](../docs/spec/patterns/02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.en.md)
 
@@ -62,6 +66,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [093. Pipe — implementation](../docs/spec/patterns/02_architecture_and_boundaries/093_pipe_implementation_comparision.en.md)
 
 ## 03. Domain and persistence
+
+An object and a database row can have different shapes. Find the conversion between them and the point at which changes reach storage.
 
 [Comparison table](../docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.en.md)
 
@@ -90,6 +96,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 04. Events and consistency
 
+What happens if an event arrives twice or a write completes before a message is sent? These examples coordinate changes across several places.
+
 [Comparison table](../docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.en.md)
 
 - [011. CQRS](../docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.en.md)
@@ -103,6 +111,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [086. Idempotent Consumer / Transactional Inbox](../docs/spec/patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.en.md)
 
 ## 05. Cloud and resilience
+
+A temporary failure may justify retrying a request. Compare it with overload, when another attempt only lengthens the queue.
 
 [Comparison table](../docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.en.md)
 
@@ -123,6 +133,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 06. Asynchrony and messages
 
+Submitting work and receiving its result happen at different times. Trace who holds the work, who performs it and how the result gets back.
+
 [Comparison table](../docs/spec/patterns/06_async_and_messages/LMX_Comparison_06_async_and_messages.en.md)
 
 - [058. Thread Pool](../docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.en.md)
@@ -136,8 +148,14 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [088. Structured Concurrency](../docs/spec/patterns/06_async_and_messages/088_structured_concurrency_comparision.en.md)
 - [089. Supervision Tree](../docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md)
 - [090. MapReduce](../docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.en.md)
+- [109. Request-Response / Ask](../docs/spec/patterns/06_async_and_messages/109_request_response_ask_comparision.en.md)
+- [110. Become / Selective Stash](../docs/spec/patterns/06_async_and_messages/110_become_selective_stash_comparision.en.md)
+- [111. Phased Message Lifecycle](../docs/spec/patterns/06_async_and_messages/111_phased_message_lifecycle_comparision.en.md)
+- [112. External Blocking Adapter](../docs/spec/patterns/06_async_and_messages/112_external_blocking_adapter_comparision.en.md)
 
 ## 07. State coordination
+
+Several participants want to update the same data. Compare when they must wait, when reading can continue and when each can keep a separate copy.
 
 [Comparison table](../docs/spec/patterns/07_state_coordination/LMX_Comparison_07_state_coordination.en.md)
 
@@ -149,6 +167,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [070. Monitor Object](../docs/spec/patterns/07_state_coordination/070_monitor_object_comparision.en.md)
 
 ## 08. Objects and composition
+
+Who creates an object and how does the caller get it? Compare receiving a ready object, looking it up by name and borrowing one from a pool.
 
 [Comparison table](../docs/spec/patterns/08_objects_and_composition/LMX_Comparison_08_objects_and_composition.en.md)
 
@@ -165,6 +185,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 09. Functional computation
 
+A method can be an argument or a result. Identify which arguments are known now and which must wait for the next call.
+
 [Comparison table](../docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.en.md)
 
 - [082. Monad](../docs/spec/patterns/09_functional_computation/082_monad_comparision.en.md)
@@ -178,6 +200,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 10. Algorithms
 
+Compare the algorithms one step at a time. What is known initially, what stays true after a step and when is the answer ready?
+
 [Comparison table](../docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.en.md)
 
 - [100. Lower bound / binary boundary search](../docs/spec/patterns/10_algorithms/100_lower_bound_comparision.en.md)
@@ -188,6 +212,8 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 - [105. Dijkstra / shortest weighted paths](../docs/spec/patterns/10_algorithms/105_dijkstra_comparision.en.md)
 
 ## 11. State and simulation patterns
+
+When should a change become visible? Compare preparing the next frame, deferring a calculation and advancing a model at fixed intervals.
 
 [Comparison table](../docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.en.md)
 

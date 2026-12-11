@@ -2,11 +2,37 @@
 
 Pinned source version: `0.6.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `ts_bspline_degree`
+
+Some curve formulas require the spline order. TinySpline can report the degree of the polynomials forming the curve.
+
+```lm2
+SplineOrder:
+    @math\spline\tinyspline\const_tsBSpline: spline
+    return: size_t
+    run:
+        size_t: degree math\spline\tinyspline\ts_bspline_degree(spline)
+        return: degree + 1
+```
+
+A cubic spline has degree 3. The order is one greater, giving 4.
+
+[`ts_bspline_degree`](#method-capi_b9568333041150bd)
+
+## Function examples
+
+[`ts_bspline_derive`](#worked-capi_cc7b674cff9a5f6d) · [`ts_bspline_eval`](#worked-capi_37afc99e7f92c7fc) · [`ts_bspline_num_knots`](#worked-capi_0e7bd610b395c7f5) · [`ts_bspline_order`](#worked-capi_69578d70d1f9f4d1)
+
+[`ts_deboornet_len_points`](#worked-capi_bd316808e8f29b56) · [`ts_deboornet_len_result`](#worked-capi_82f91564951781e9) · [`ts_knots_equal`](#worked-capi_469ec2746db6e862) · [`ts_vec_dot`](#worked-capi_ad6807bb3254aaed)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_aefed93ad97c6831"></a>
 ## `ts_arr_fill`
@@ -32,8 +58,6 @@ Fills the given array `arr` with `val.`
 ```lm2
 math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3457)
 
@@ -74,8 +98,6 @@ If memory allocation failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2630)
 
@@ -146,8 +168,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1419)
 
 Source: [tinyspline.h:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1817) · [tinyspline.h:1873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1873)
@@ -192,8 +212,6 @@ pre: `knots` and `lengths` have length `num.`
 ```lm2
 math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1691)
 
@@ -284,8 +302,6 @@ pre: `knots` and `frames` have `num` entries.
 math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1537)
 
 Source: [tinyspline.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1922) · [tinyspline.h:1998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1998)
@@ -324,8 +340,6 @@ If `index` is out of range.
 math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-220)
 
 Source: [tinyspline.h:827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L827) · [tinyspline.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L850)
@@ -363,8 +377,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-208)
 
 Source: [tinyspline.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L807) · [tinyspline.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L823)
@@ -396,8 +408,6 @@ Returns the pointer to the control point array of `spline.` Note that the return
 ```lm2
 math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-202)
 
@@ -439,8 +449,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-544)
 
 Source: [tinyspline.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1179) · [tinyspline.h:1198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1198)
@@ -472,8 +480,6 @@ Returns the degree of `spline.`
 ```lm2
 math\spline\tinyspline\ts_bspline_degree(input_spline)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165)
 
@@ -543,7 +549,24 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_cc7b674cff9a5f6d"></a>
+**LMX example · `ts_bspline_derive`**
+
+Collect the inputs of `ts_bspline_derive` in one method description.
+
+```lm2
+ReadTsBsplineDerive:
+    @math\spline\tinyspline\const_tsBSpline: spline
+    size_t: n
+    math\spline\tinyspline\tsReal: epsilon
+    @math\spline\tinyspline\tsBSpline: deriv
+    @math\spline\tinyspline\tsStatus: status
+    return: math\spline\tinyspline\tsError
+    run:
+        return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
+```
+
+Calling `run` yields a `tsError` value that another method of the same input type can receive.
 
 **C implementation:** [tinyspline.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1988)
 
@@ -577,8 +600,6 @@ Returns the dimensionality of `spline`, that is, the number of components of its
 math\spline\tinyspline\ts_bspline_dimension(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-177)
 
 Source: [tinyspline.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L742) · [tinyspline.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L753)
@@ -610,8 +631,6 @@ Returns the domain of `spline.`
 ```lm2
 math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1482)
 
@@ -651,8 +670,6 @@ If memory allocation failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2377)
 
@@ -697,8 +714,6 @@ If memory allocation failed.
 math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1896)
 
 Source: [tinyspline.h:2094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2094) · [tinyspline.h:2119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2119)
@@ -739,7 +754,23 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_37afc99e7f92c7fc"></a>
+**LMX example · `ts_bspline_eval`**
+
+Collect the inputs of `ts_bspline_eval` in one method description.
+
+```lm2
+ReadTsBsplineEval:
+    @math\spline\tinyspline\const_tsBSpline: spline
+    math\spline\tinyspline\tsReal: knot
+    @math\spline\tinyspline\tsDeBoorNet: net
+    @math\spline\tinyspline\tsStatus: status
+    return: math\spline\tinyspline\tsError
+    run:
+        return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)
+```
+
+Calling `run` yields a `tsError` value that another method of the same input type can receive.
 
 **C implementation:** [tinyspline.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1338)
 
@@ -787,8 +818,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1356)
 
 Source: [tinyspline.h:1746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1746) · [tinyspline.h:1777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1777)
@@ -819,8 +848,6 @@ Releases the data of `spline.` After calling this function, the data of \p splin
 math\spline\tinyspline\ts_bspline_free(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-568)
 
 Source: [tinyspline.h:1217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1217) · [tinyspline.h:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1225)
@@ -850,8 +877,6 @@ Creates a new spline whose data points to NULL.
 ```lm2
 math\spline\tinyspline\ts_bspline_init()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-401)
 
@@ -897,8 +922,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2211)
 
@@ -956,8 +979,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1036)
 
@@ -1018,8 +1039,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-946)
 
 Source: [tinyspline.h:1604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1604) · [tinyspline.h:1645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1645)
@@ -1057,8 +1076,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1493)
 
@@ -1098,8 +1115,6 @@ If `index` is out of range.
 math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-294)
 
 Source: [tinyspline.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L960) · [tinyspline.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L977)
@@ -1137,8 +1152,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-282)
 
 Source: [tinyspline.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L940) · [tinyspline.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L956)
@@ -1171,8 +1184,6 @@ Returns the pointer to the knot vector of `spline.` Note that the return type of
 math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-276)
 
 Source: [tinyspline.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L922) · [tinyspline.h:938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L938)
@@ -1204,8 +1215,6 @@ Returns the length of the control point array of `spline.`
 ```lm2
 math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-183)
 
@@ -1261,8 +1270,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3112)
 
 Source: [tinyspline.h:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2597) · [tinyspline.h:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2629)
@@ -1317,8 +1324,6 @@ If memory allocation failed.
 math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:2730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2730)
 
 Source: [tinyspline.h:2461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2461) · [tinyspline.h:2504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2504)
@@ -1349,8 +1354,6 @@ Moves the ownership of the data of `src` to `dest.` After calling this function,
 ```lm2
 math\spline\tinyspline\ts_bspline_move(input_src input_dest)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-559)
 
@@ -1398,8 +1401,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-459)
 
@@ -1483,8 +1484,6 @@ Returns the number of control points of `spline.`
 math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-190)
 
 Source: [tinyspline.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L766) · [tinyspline.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L775)
@@ -1517,7 +1516,17 @@ Returns the number of knots of `spline.`
 math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_0e7bd610b395c7f5"></a>
+**LMX example · `ts_bspline_num_knots`**
+
+Compare the result of `ts_bspline_num_knots` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured math\spline\tinyspline\ts_bspline_num_knots(spline)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-264)
 
@@ -1551,7 +1560,17 @@ Returns the order (degree + 1) of `spline.`
 math\spline\tinyspline\ts_bspline_order(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_69578d70d1f9f4d1"></a>
+**LMX example · `ts_bspline_order`**
+
+Compare the result of `ts_bspline_order` with a reference value `expected` of the same type.
+
+```lm2
+size_t: observed math\spline\tinyspline\ts_bspline_order(spline)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [tinyspline.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-171)
 
@@ -1605,8 +1624,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3074)
 
 Source: [tinyspline.h:2542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2542) · [tinyspline.h:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2572)
@@ -1653,8 +1670,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1393)
 
 Source: [tinyspline.h:1783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1783) · [tinyspline.h:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1811)
@@ -1693,8 +1708,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3096)
 
@@ -1738,8 +1751,6 @@ pre:
 math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-247)
 
 Source: [tinyspline.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L874) · [tinyspline.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L894)
@@ -1778,8 +1789,6 @@ pre:
 ```lm2
 math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-237)
 
@@ -1825,8 +1834,6 @@ If setting the knot at `index` results in a knot vector containing
 math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-368)
 
 Source: [tinyspline.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1039) · [tinyspline.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1061)
@@ -1869,8 +1876,6 @@ pre:
 ```lm2
 math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-303)
 
@@ -1951,8 +1956,6 @@ Returns the size of the control point array of `spline.` This function may be us
 math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-196)
 
 Source: [tinyspline.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L777) · [tinyspline.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L787)
@@ -1985,8 +1988,6 @@ The size of the knot array of `spline.`
 ```lm2
 math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-270)
 
@@ -2028,8 +2029,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2239)
 
@@ -2073,8 +2072,6 @@ If memory allocation failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1743)
 
@@ -2156,8 +2153,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2273)
 
 Source: [tinyspline.h:2300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2300) · [tinyspline.h:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2363)
@@ -2194,8 +2189,6 @@ If allocating memory failed.
 ```lm2
 math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2306)
 
@@ -2234,8 +2227,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3058)
 
 Source: [tinyspline.h:2522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2522) · [tinyspline.h:2538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2538)
@@ -2267,8 +2258,6 @@ Generates a sequence of `num` knots with uniform distribution. `Uniform` means t
 ```lm2
 math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1876)
 
@@ -2314,8 +2303,6 @@ pre:
 ```lm2
 math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3418)
 
@@ -2370,8 +2357,6 @@ pre:
 math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3336)
 
 Source: [tinyspline.h:2935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2935) · [tinyspline.h:2972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2972)
@@ -2417,8 +2402,6 @@ pre:
 math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3399)
 
 Source: [tinyspline.h:2979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2979) · [tinyspline.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L3009)
@@ -2459,8 +2442,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-737)
 
 Source: [tinyspline.h:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1543) · [tinyspline.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1562)
@@ -2493,8 +2474,6 @@ Returns the dimensionality of `net`, that is, the number of components of its po
 math\spline\tinyspline\ts_deboornet_dimension(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-606)
 
 Source: [tinyspline.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1356) · [tinyspline.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1368)
@@ -2524,8 +2503,6 @@ Releases the data of `net.` After calling this function, the data of `net` point
 ```lm2
 math\spline\tinyspline\ts_deboornet_free(input_net)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-730)
 
@@ -2559,8 +2536,6 @@ Returns the index of the knot of `net.`
 math\spline\tinyspline\ts_deboornet_index(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-588)
 
 Source: [tinyspline.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1321) · [tinyspline.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1330)
@@ -2590,8 +2565,6 @@ Creates a new net whose data points to NULL.
 ```lm2
 math\spline\tinyspline\ts_deboornet_init()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-693)
 
@@ -2625,8 +2598,6 @@ Returns the knot (sometimes also referred to as `u` or `t`) of `net.`
 math\spline\tinyspline\ts_deboornet_knot(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-582)
 
 Source: [tinyspline.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1310) · [tinyspline.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1319)
@@ -2659,7 +2630,17 @@ Returns the length of the point array of `net.`
 math\spline\tinyspline\ts_deboornet_len_points(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_bd316808e8f29b56"></a>
+**LMX example · `ts_deboornet_len_points`**
+
+Compare the result of `ts_deboornet_len_points` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured math\spline\tinyspline\ts_deboornet_len_points(net)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-612)
 
@@ -2693,7 +2674,17 @@ Returns the length of the result array of `net.`
 math\spline\tinyspline\ts_deboornet_len_result(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_82f91564951781e9"></a>
+**LMX example · `ts_deboornet_len_result`**
+
+Compare the result of `ts_deboornet_len_result` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured math\spline\tinyspline\ts_deboornet_len_result(net)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-649)
 
@@ -2726,8 +2717,6 @@ Moves the ownership of the data of `src` to `dest.` After calling this function,
 math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-752)
 
 Source: [tinyspline.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1566) · [tinyspline.h:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1578)
@@ -2759,8 +2748,6 @@ Returns the multiplicity of the knot of `net.`
 ```lm2
 math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-594)
 
@@ -2795,8 +2782,6 @@ net.
 math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-600)
 
 Source: [tinyspline.h:1343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1343) · [tinyspline.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1354)
@@ -2829,8 +2814,6 @@ Returns the number of points of `net.`
 math\spline\tinyspline\ts_deboornet_num_points(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-619)
 
 Source: [tinyspline.h:1381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1381) · [tinyspline.h:1390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1390)
@@ -2862,8 +2845,6 @@ Returns the number of points in the result array of `net` (1 <= num_result <= 2)
 ```lm2
 math\spline\tinyspline\ts_deboornet_num_result(input_net)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-656)
 
@@ -2902,8 +2883,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-637)
 
 Source: [tinyspline.h:1420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1420) · [tinyspline.h:1436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1436)
@@ -2935,8 +2914,6 @@ Returns the pointer to the point array of `net.` Note that the return type of th
 ```lm2
 math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-631)
 
@@ -2975,8 +2952,6 @@ If allocating memory failed.
 math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-674)
 
 Source: [tinyspline.h:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1491) · [tinyspline.h:1507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1507)
@@ -3009,8 +2984,6 @@ Returns the pointer to the result array of `net.` Note that the return type of t
 math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-668)
 
 Source: [tinyspline.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1475) · [tinyspline.h:1489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1489)
@@ -3042,8 +3015,6 @@ Returns the size of the point array of `net.` This function may be useful when c
 ```lm2
 math\spline\tinyspline\ts_deboornet_sof_points(input_net)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-625)
 
@@ -3078,8 +3049,6 @@ The size of the result array of `net.`
 math\spline\tinyspline\ts_deboornet_sof_result(input_net)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-662)
 
 Source: [tinyspline.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1463) · [tinyspline.h:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1473)
@@ -3113,8 +3082,6 @@ Returns the euclidean distance of the points `x` and `y.`
 ```lm2
 math\spline\tinyspline\ts_distance(input_x input_y input_dim)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3466)
 
@@ -3152,7 +3119,17 @@ If `x` and `y` are not equal.
 math\spline\tinyspline\ts_knots_equal(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_469ec2746db6e862"></a>
+**LMX example · `ts_knots_equal`**
+
+Compare the result of `ts_knots_equal` with a reference value `expected` of the same type.
+
+```lm2
+int: observed math\spline\tinyspline\ts_knots_equal(x y)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [tinyspline.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3451)
 
@@ -3190,8 +3167,6 @@ pre:
 math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3148)
 
 Source: [tinyspline.h:2646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2646) · [tinyspline.h:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2659)
@@ -3228,8 +3203,6 @@ pre:
 math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3181)
 
 Source: [tinyspline.h:2706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2706) · [tinyspline.h:2722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2722)
@@ -3263,8 +3236,6 @@ pre: `x` and `y` have dimensionality `3.`
 ```lm2
 math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3278)
 
@@ -3303,8 +3274,6 @@ pre:
 math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3157)
 
 Source: [tinyspline.h:2663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2663) · [tinyspline.h:2678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2678)
@@ -3340,8 +3309,6 @@ pre:
 ```lm2
 math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3192)
 
@@ -3381,8 +3348,6 @@ pre:
 math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3168)
 
 Source: [tinyspline.h:2683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2683) · [tinyspline.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2700)
@@ -3419,8 +3384,6 @@ pre:
 math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3203)
 
 Source: [tinyspline.h:2746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2746) · [tinyspline.h:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2762)
@@ -3453,8 +3416,6 @@ Adds vector `y` to vector `x` and stores the result in vector `out.`
 ```lm2
 math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3214)
 
@@ -3496,8 +3457,6 @@ pre:
 math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3253)
 
 Source: [tinyspline.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2825) · [tinyspline.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2849)
@@ -3536,7 +3495,22 @@ post:
 math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ad6807bb3254aaed"></a>
+**LMX example · `ts_vec_dot`**
+
+Collect the inputs of `ts_vec_dot` in one method description.
+
+```lm2
+ReadTsVecDot:
+    @math\spline\tinyspline\const_tsReal: x
+    @math\spline\tinyspline\const_tsReal: y
+    size_t: dim
+    return: math\spline\tinyspline\tsReal
+    run:
+        return: math\spline\tinyspline\ts_vec_dot(x y dim)
+```
+
+Calling `run` yields a `tsReal` value that another method of the same input type can receive.
 
 **C implementation:** [tinyspline.c:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3241)
 
@@ -3575,8 +3549,6 @@ post:
 math\spline\tinyspline\ts_vec_mag(input_x input_dim)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3307)
 
 Source: [tinyspline.h:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2891) · [tinyspline.h:2902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2902)
@@ -3609,8 +3581,6 @@ Multiplies vector `x` with scalar `val` and stores the result in vector \p out.
 ```lm2
 math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3318)
 
@@ -3649,8 +3619,6 @@ post:
 math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tinyspline.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3292)
 
 Source: [tinyspline.h:2872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2872) · [tinyspline.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2887)
@@ -3683,8 +3651,6 @@ Subtracts vector `y` from vector `x` and stores the result in vector \p out.
 ```lm2
 math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3225)
 

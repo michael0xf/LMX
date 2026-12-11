@@ -12,8 +12,8 @@ A registration connects an event source, a readiness condition and a callback. O
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9499) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Example](../../docs/core_catalog/bindings/help/network_extra_libevent.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9499) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
 
 <a id="purpose-loop"></a>
 ## Event loop and handlers
@@ -38,8 +38,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [os2/poll.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpoll.c&lang=en#line-21) · [unix/poll.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpoll.c&lang=en#line-71) · [select.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fselect.c&lang=en#line-32)
 
   Source: [apr_poll.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L284) · [apr_poll.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L300)
@@ -57,8 +55,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\poll_method_defname()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation — source variants:** [os2/pollset.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-311) · [unix/pollset.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-191)
 
@@ -78,8 +74,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pollcb.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-192)
 
   Source: [apr_poll.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L361) · [apr_poll.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L378)
@@ -97,8 +91,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pollcb.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-183)
 
@@ -118,8 +110,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pollcb.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-90)
 
   Source: [apr_poll.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L338) · [apr_poll.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L355)
@@ -137,8 +127,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollcb_method_name(input_pollcb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pollcb.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-221)
 
@@ -158,8 +146,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pollcb.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-205)
 
   Source: [apr_poll.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L403) · [apr_poll.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L420)
@@ -177,8 +163,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollcb_remove(input_pollcb input_descriptor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pollcb.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-198)
 
@@ -198,7 +182,17 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollcb_wakeup(input_pollcb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8693b60fab130aa4"></a>
+  **LMX example · `apr_pollcb_wakeup`**
+
+  Call `pollcb_wakeup` once and compare the status with the one expected for this case.
+
+  ```lm2
+  net\event\apr\apr_status_t: observed net\event\apr\pollcb_wakeup(pollcb)
+  int: matched observed = expectedStatus
+  ```
+
+  Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
   **C implementation:** [pollcb.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-213)
 
@@ -218,8 +212,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollset_add(input_pollset input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [os2/pollset.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-118) · [unix/pollset.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-229)
 
   Source: [apr_poll.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L203) · [apr_poll.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L229)
@@ -237,8 +229,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [os2/pollset.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-43) · [unix/pollset.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-202)
 
@@ -258,8 +248,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [os2/pollset.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-92) · [unix/pollset.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-101)
 
   Source: [apr_poll.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L159) · [apr_poll.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L191)
@@ -277,8 +265,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollset_destroy(input_pollset)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [os2/pollset.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-108) · [unix/pollset.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-211)
 
@@ -298,8 +284,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollset_method_name(input_pollset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [os2/pollset.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-318) · [unix/pollset.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-186)
 
   Source: [apr_poll.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L304) · [apr_poll.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L308)
@@ -317,8 +301,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [os2/pollset.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-206) · [unix/pollset.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-241)
 
@@ -338,8 +320,6 @@ Registration defines the observed sources; waiting returns ready events.
   net\event\apr\pollset_remove(input_pollset input_descriptor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [os2/pollset.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-138) · [unix/pollset.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-235)
 
   Source: [apr_poll.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L232) · [apr_poll.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L250)
@@ -357,8 +337,6 @@ Registration defines the observed sources; waiting returns ready events.
   ```lm2
   net\event\apr\pollset_wakeup(input_pollset)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [os2/pollset.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-299) · [unix/pollset.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-221)
 
@@ -390,8 +368,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\active(input_ev input_res input_ncalls)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2915)
 
   Source: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1276) · [event.h:1291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1291)
@@ -411,8 +387,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\add(input_ev input_timeout)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2498)
 
@@ -434,8 +408,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2127)
 
   Source: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1093) · [event.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1132)
@@ -456,8 +428,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_avoid_method(input_cfg input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1181)
 
   Source: [event.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L477) · [event.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L490)
@@ -475,8 +445,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\config_free(input_cfg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1160)
 
@@ -499,8 +467,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1136)
 
   Source: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L456) · [event.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L467)
@@ -521,8 +487,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_require_features(input_cfg input_feature)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1198)
 
   Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L586) · [event.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L609)
@@ -540,8 +504,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\config_set_flag(input_cfg input_flag)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1172)
 
@@ -563,8 +525,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1217)
 
   Source: [event.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L632) · [event.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L661)
@@ -585,8 +545,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1208)
 
   Source: [event.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L620) · [event.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L630)
@@ -604,8 +562,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\debug_unassign(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
@@ -627,8 +583,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\del(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
   Source: [event.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1247) · [event.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1259)
@@ -646,8 +600,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\del_block(input_ev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2807)
 
@@ -667,8 +619,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\del_noblock(input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2813)
 
   Source: [event.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1261) · [event.h:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1267)
@@ -686,8 +636,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\dispatch()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [event.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1823)
 
@@ -707,8 +655,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\enable_debug_logging(input_which)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [log.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-76)
 
   Source: [event.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L760) · [event.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L775)
@@ -727,8 +673,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\enable_debug_mode()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-570)
 
   Source: [event.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L301) · [event.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L322)
@@ -744,8 +688,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
 
@@ -765,8 +707,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\free(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
   Source: [event.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1134) · [event.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1141)
@@ -782,8 +722,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
 
@@ -803,8 +741,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2433)
 
   Source: [event.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1379) · [event.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1387)
@@ -822,8 +758,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_base(input_ev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2463)
 
@@ -843,8 +777,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_callback(input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2477)
 
   Source: [event.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1360) · [event.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1364)
@@ -862,8 +794,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_callback_arg(input_ev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2484)
 
@@ -883,8 +813,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_events(input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2470)
 
   Source: [event.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1354) · [event.h:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1358)
@@ -902,8 +830,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_fd(input_ev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2456)
 
@@ -923,8 +849,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_method()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3487)
 
   Source: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3481) · [event_compat.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L151)
@@ -943,8 +867,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_priority(input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2491)
 
   Source: [event.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1372) · [event.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1377)
@@ -962,8 +884,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_struct_event_size()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [event.c:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2450)
 
@@ -987,8 +907,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_supported_methods()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1104)
 
   Source: [event.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L384) · [event.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L397)
@@ -1009,7 +927,17 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_282483f696452efa"></a>
+  **LMX example · `event_get_version`**
+
+  Save the address returned by `get_version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\event\libevent\get_version()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [event.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3470)
 
@@ -1029,8 +957,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_version_number()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3476)
 
   Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1419) · [event.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1431)
@@ -1048,8 +974,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\init()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [event.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-505)
 
@@ -1072,8 +996,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\initialized(input_ev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2424)
 
   Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1318) · [event.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1334)
@@ -1091,8 +1013,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\loop(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
@@ -1112,8 +1032,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\loopbreak()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1865)
 
   Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L122) · [event_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L135)
@@ -1131,8 +1049,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\loopexit(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
@@ -1155,8 +1071,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2222)
 
   Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1041) · [event.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1090)
@@ -1174,8 +1088,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
@@ -1198,8 +1110,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\pending(input_ev input_events input_tv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2389)
 
   Source: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1293) · [event.h:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1307)
@@ -1217,8 +1127,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\priority_init(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
@@ -1240,8 +1148,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
   Source: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2364) · [event.h:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1481)
@@ -1261,8 +1167,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\reinit(input_base)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-981)
 
@@ -1285,8 +1189,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\self_cbarg()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event.c:2202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2202)
 
   Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1016) · [event.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1039)
@@ -1304,8 +1206,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
@@ -1325,8 +1225,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\set_fatal_callback(input_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [log.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-84)
 
   Source: [event.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L742) · [event.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L755)
@@ -1344,8 +1242,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\set_log_callback(input_cb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [log.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-213)
 
@@ -1365,8 +1261,6 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3585)
 
   Source: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1516) · [event.h:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1539)
@@ -1384,8 +1278,6 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\libevent_global_shutdown()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [event.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3946)
 
@@ -1415,8 +1307,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:3840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3840)
 
   Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1562) · [event.h:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1573)
@@ -1438,8 +1328,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_dispatch(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
   Source: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L359) · [event.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L373)
@@ -1457,8 +1345,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
@@ -1481,8 +1367,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3813)
 
   Source: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1592) · [event.h:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1618)
@@ -1500,8 +1384,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_free(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
@@ -1521,8 +1403,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_free_nofinalize(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
 
   Source: [event.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L694) · [event.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L698)
@@ -1540,8 +1420,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_get_features(input_base)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-564)
 
@@ -1563,8 +1441,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
 
   Source: [event.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L443) · [event.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L454)
@@ -1584,8 +1460,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_get_method(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
 
@@ -1607,8 +1481,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_npriorities(input_eb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1280)
 
   Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1471) · [event.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1479)
@@ -1629,7 +1501,17 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_num_events(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f39065169f2b00fa"></a>
+  **LMX example · `event_base_get_num_events`**
+
+  Compare the result of `base_get_num_events` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [event.c:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
@@ -1649,8 +1531,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_running_event(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2208)
 
   Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1309) · [event.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1316)
@@ -1668,8 +1548,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-438)
 
@@ -1692,8 +1570,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_got_break(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
   Source: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L897) · [event.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L910)
@@ -1714,8 +1590,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_got_exit(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
@@ -1738,8 +1612,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
   Source: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L807) · [event.h:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L826)
@@ -1759,8 +1631,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_loopbreak(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
@@ -1782,8 +1652,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loopcontinue(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
   Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L862) · [event.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L880)
@@ -1804,8 +1672,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
   Source: [event.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L828) · [event.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L844)
@@ -1825,8 +1691,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_new()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [event.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-520)
 
@@ -1849,8 +1713,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_new_with_config(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
   Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678)
@@ -1870,8 +1732,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2065)
 
@@ -1893,8 +1753,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
   Source: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1441) · [event.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1469)
@@ -1915,8 +1773,6 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_set(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
   Source: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L777) · [event.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L787)
@@ -1936,8 +1792,6 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_update_cache_time(input_base)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-475)
 
@@ -1967,8 +1821,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_consume(input_evbuf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-459)
 
   Source: [tag.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L123)
@@ -1987,8 +1839,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-157)
 
   Source: [tag.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L83) · [tag.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L94)
@@ -2004,8 +1854,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_encode_int64(input_evbuf input_number)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-165)
 
@@ -2025,8 +1873,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [event_tagging.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-106)
 
   Source: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L55) · [tag.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L62)
@@ -2044,8 +1890,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-262)
 
@@ -2065,8 +1909,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-282)
 
   Source: [event_tagging.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L280) · [tag.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L99)
@@ -2082,8 +1924,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-293)
 
@@ -2101,8 +1941,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-305)
 
   Source: [tag.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L106)
@@ -2118,8 +1956,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_payload_length(input_evbuf input_plength)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-425)
 
@@ -2137,8 +1973,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_peek(input_evbuf input_ptag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-401)
 
   Source: [tag.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L117)
@@ -2154,8 +1988,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_peek_length(input_evbuf input_plength)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-407)
 
@@ -2175,8 +2007,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-472)
 
   Source: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L469) · [tag.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L114)
@@ -2194,8 +2024,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-544)
 
@@ -2217,8 +2045,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-443)
 
   Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L440) · [tag.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L64)
@@ -2237,8 +2063,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-490)
 
   Source: [event_tagging.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L487) · [tag.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L126)
@@ -2255,8 +2079,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [event_tagging.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-516)
 
   Source: [tag.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L129)
@@ -2272,8 +2094,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [event_tagging.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-563)
 
@@ -2293,8 +2113,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_enable_lock_debugging()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evthread.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-318)
 
   Source: [thread.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L221) · [thread.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L228)
@@ -2312,8 +2130,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evthread_enable_lock_debuging()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [evthread.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-312)
 
@@ -2335,7 +2151,17 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_make_base_notifiable(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8fbd39dd6cbf1134"></a>
+  **LMX example · `evthread_make_base_notifiable`**
+
+  Check whether `evthread_make_base_notifiable` succeeded.
+
+  ```lm2
+  int: status net\event\libevent\evthread_make_base_notifiable(base)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [event.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3632)
 
@@ -2355,8 +2181,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evthread.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
   Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181)
@@ -2375,8 +2199,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_set_id_callback(input_id_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evthread.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-72)
 
   Source: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L184) · [thread.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L192)
@@ -2394,8 +2216,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evthread.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
@@ -2417,8 +2237,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_use_pthreads()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evthread_pthread.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=en#line-164)
 
   Source: [thread.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L209) · [thread.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L215)
@@ -2439,8 +2257,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_use_windows_threads()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evthread_win32.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=en#line-300)
 
   Source: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L196) · [thread.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L201)
@@ -2458,8 +2274,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2394)
 
@@ -2479,8 +2293,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil.c:2408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2408)
 
   Source: [util.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L663) · [util.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L667)
@@ -2499,8 +2311,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil_time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-184)
 
   Source: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L334) · [util.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L341)
@@ -2516,8 +2326,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evutil_gai_strerror(input_err)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1640)
 
@@ -2551,8 +2359,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-465)
 
   Source: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L580) · [util.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L582)
@@ -2570,8 +2376,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1870)
 
@@ -2600,7 +2404,17 @@ A timer schedules handling after an interval; time queries help determine the ne
   net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_bce747e11186a060"></a>
+  **LMX example · `evutil_configure_monotonic_time`**
+
+  Compare the result of `evutil_configure_monotonic_time` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed net\event\libevent\evutil_configure_monotonic_time(timer flags)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [evutil_time.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-279)
 
@@ -2617,8 +2431,6 @@ A timer schedules handling after an interval; time queries help determine the ne
   ```lm2
   net\event\libevent\evutil_gettimeofday(input_tv input_tz)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil_time.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-72)
 
@@ -2647,8 +2459,6 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil.c:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1897)
 
   Source: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L612) · [util.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L614)
@@ -2667,8 +2477,6 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil.c:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2029)
 
   Source: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L621) · [util.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L623)
@@ -2686,8 +2494,6 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1993)
 
@@ -2711,7 +2517,17 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_581fac0b0e0521b3"></a>
+  **LMX example · `evutil_parse_sockaddr_port`**
+
+  Check whether `evutil_parse_sockaddr_port` succeeded.
+
+  ```lm2
+  int: status net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [evutil.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2141)
 
@@ -2730,8 +2546,6 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2277)
 
@@ -2757,8 +2571,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evutil_rand.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-195)
 
   Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L866) · [util.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L881)
@@ -2777,7 +2589,18 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7ea7fc027bff4e9c"></a>
+  **LMX example · `evutil_secure_rng_get_bytes`**
+
+  Count calls to `evutil_secure_rng_get_bytes` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      net\event\libevent\evutil_secure_rng_get_bytes(buf n)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [evutil_rand.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-188)
 
@@ -2797,8 +2620,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evutil_secure_rng_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation — source variants:** [evutil_rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-53) · [evutil_rand.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-169)
 
   Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L830) · [util.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L847)
@@ -2816,8 +2637,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [evutil_rand.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-47) · [evutil_rand.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-158)
 

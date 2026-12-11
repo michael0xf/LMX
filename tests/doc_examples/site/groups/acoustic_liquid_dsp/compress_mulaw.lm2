@@ -1,0 +1,2 @@
+float: observed audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
+float: difference observed - reference

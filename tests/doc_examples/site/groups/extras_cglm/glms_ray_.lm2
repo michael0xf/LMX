@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag math\linear\cglm\glms_ray_(inputTriangle1)
+if: flag
+    matches += 1

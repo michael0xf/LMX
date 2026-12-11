@@ -1,0 +1,6 @@
+ResidualLength:
+    const_double_ptr: residuals
+    return: double
+    run:
+        int: count 2
+        return: math\fit\cminpack\enorm(count residuals)

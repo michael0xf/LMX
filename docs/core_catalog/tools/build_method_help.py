@@ -17,6 +17,7 @@ from pathlib import Path
 import tempfile
 
 import method_help
+import typed_adapters
 import argument_help
 import external_references
 import implementation_help
@@ -56,6 +57,7 @@ def prepared_outputs(root):
         "bindings/method_help.ru.json": root / "bindings/method_help.ru.json",
         "project:third_party/lmx_c99_compact/SOURCES.json": project / "third_party/lmx_c99_compact/SOURCES.json",
         "tools/method_help.py": Path(method_help.__file__).resolve(),
+        "tools/typed_adapters.py": Path(typed_adapters.__file__).resolve(),
         "tools/build_method_help.py": Path(__file__).resolve(),
         "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
         "tools/argument_help.py": Path(argument_help.__file__).resolve(),
@@ -65,6 +67,9 @@ def prepared_outputs(root):
         "tools/source_implementation_namespaces.py": Path(__file__).with_name("source_implementation_namespaces.py"),
         "tools/extract_inventory.py": Path(__file__).with_name("extract_inventory.py"),
     }
+    for name in method_help.READER_INPUTS:
+        if (root / name).is_file():
+            paths[name] = root / name
     if (root / external_references.CONFIG_PATH).is_file():
         paths.update({name.as_posix(): root / name for name in external_references.INPUT_PATHS})
     supplement_name = argument_help.SUPPLEMENT.as_posix()
@@ -104,6 +109,13 @@ def prepared_outputs(root):
             locations[name] = source_locations(inputs[name].decode("utf-8"))
         if locations[name].get(location["body_path"]) != location["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
+    typed_inputs = {}
+    adapters = typed_adapters.load_adapters(root, typed_inputs)
+    for path, content in typed_inputs.items():
+        key = path.relative_to(root).as_posix() if path.is_relative_to(root) else (
+            "project:" + path.relative_to(project).as_posix())
+        paths[key], inputs[key] = path, content
+    records = typed_adapters.project_help(records, adapters)
     used_components = {record["component"] for record in records.values()}
     if missing := used_components - components.keys():
         raise ValueError("Method-help components missing from SOURCES.json: " + ", ".join(sorted(missing)))
@@ -112,14 +124,19 @@ def prepared_outputs(root):
     if (translated.get("format") != method_help.TRANSLATION_FORMAT or
             translated.get("language") != "ru"):
         raise ValueError("Unsupported method-help translation catalogue")
-    translations = method_help.HelpTranslations(translated.get("translations"), str(paths["bindings/method_help.ru.json"]))
+    translations = method_help.HelpTranslations(translated.get("translations"),
+                                               str(paths["bindings/method_help.ru.json"]),
+                                               translated.get("argument_revisions"))
     required = {text for record in records.values()
                 for text in method_help.record_translation_sources(record)}
     required.update(components[name]["license"] for name in used_components if components[name].get("license"))
     for text in required:
         translations(text)
+    material = method_help.reader_material(inputs, records)
+    examples, _, group_examples = material
     pages = {name: text.encode("utf-8") for name, text in
-             method_help.render_help_pages(records, components, translations=translations).items()}
+             method_help.render_help_pages(records, components, translations=translations,
+                                           material=material).items()}
     hashes = {name: digest(content) for name, content in pages.items()}
     english = {name: value for name, value in hashes.items() if not name.endswith(".ru.md")}
     coverage = method_help.help_coverage(records, retained_coverage.get("source_revision", ""),
@@ -150,6 +167,10 @@ def prepared_outputs(root):
         "coverage": {
             "components": len(used_components), "methods": len(records),
             "pages": {"en": len(english), "ru": len(pages) - len(english)},
+            "typed_adapters": len(adapters),
+            "library_examples": len(examples),
+            "group_examples": len(group_examples),
+            "group_preparations": sum(e.get("preparation") is True for e in group_examples.values()),
             "required_source_texts": len(required),
             "translated_source_texts": len(required),
             "unused_catalogue_entries": len(translations.translations.keys() - required),

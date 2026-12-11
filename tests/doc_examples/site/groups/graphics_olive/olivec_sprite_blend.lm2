@@ -1,0 +1,3 @@
+if: hasItem
+    image\olive\olivec_sprite_blend(oc x y w h sprite)
+    calls += 1

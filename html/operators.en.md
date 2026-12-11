@@ -2,13 +2,13 @@
 
 [Project documents LMX](introduction.html?lang=en)
 
-Lingvamyxa (LMX) operators and methods, grouped by purpose. Names retain their paths from the project documentation. Large groups have separate subject pages.
+Choose a task and open its group. The name above the table gives the path to its methods. For external libraries see the [call examples](#adapter-examples).
 
 - **[Basic operators](operators/basic.en.md)** — assignment, declarations, control forms and links to specialized groups.
 - **[Types and implementations](operators/types.en.md)** — native C99 representations, library-backed types, conversions and implementation code.
 - **[System operators](operators/sys.en.md)** — types, memory, names, compilation and serialization.
 
-The reference includes 33,256 adapter catalog entries, 221 standard-method paths and 24 named matrix operations, together with the basic language forms.
+The basic forms define the structure of a program. The remaining sections group methods by the data they work with.
 
 ## Contents
 
@@ -689,26 +689,29 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 <a id="adapter-use"></a>
 ## Calling through adapters
 
-A method name opens its first declaration beside its DATA and help. If an exact adapter cannot yet be generated for a source C declaration, the link opens its source card with the reason. Each group starts with argument explanations; additional method details and sources follow each listed method.
+An **adapter** is an LMX method that calls a library function. For example, `math\sqrt` computes the square root using the default implementation. To choose a specific library, include it in the path, as in `math\sdl\sqrt` or `math\cephes\sqrt`.
 
-Adapters live in `bindings/`, with one `.lm2` tree per top-level package. Within a library, methods with identical complete argument and result declarations share DATA. For example, `math\sdl\double\x\sqrt` is available as `math\sdl\sqrt`, while `math\sqrt` selects the default implementation. Another library retains its own path, such as `math\cephes\sqrt`.
+A method entry matches C parameters to LMX declarations. Find the inputs first, then check where to read the result. A function can return it directly or write it to an address you supply.
 
-Tables use native parameter names. The adapter DATA supplies the exact LMX names and types, and method help maps them to the source C declaration. The call passes values directly to the selected `c.*` gate and returns the declared native result. Output parameters write to the supplied destinations. Error conventions, size units and result ownership follow the specific library's contract.
+When a function writes to a buffer, allocate space first and check the units. An element count equals a byte count only for one-byte elements. Each function specifies how to recognise errors and who releases memory.
 
-A call uses the selected definitions in `bindings/` and the library's native profile. Keep buffers, resources and callbacks alive for the documented interval and provide sufficient writable storage for outputs. Application conversions and additional checks use ordinary LMX methods.
+A call needs the definitions from `bindings/` and the library itself. Methods with matching inputs and results can share a DATA description. This is why the short path `math\sdl\sqrt` leads to `math\sdl\double\x\sqrt`.
 
-Examples with initialized inputs and templates whose values come from the caller are identified separately. Upstream example links preserve their original context. Missing individual source prose or examples are identified in the method card and coverage report; a generated call shape shows syntax separately from an explanation of the operation. Help records the sources and execution status; a source declaration alone does not establish availability in every profile.
+The examples below put these rules together. A numeric function may need only a value. Compression also needs a destination for the result.
 
 [Adapter organization](../docs/core_catalog/GROUPED_ADAPTERS.en.md) · [Help and example format](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalogue](../docs/core_catalog/core/inventory.lmx)
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
 
-- [SDL mathematical functions](../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2).
-- [LZ4 output capacity](../docs/core_catalog/bindings/systems_lz4.help.lm2).
-- [Zstandard compression](../docs/core_catalog/bindings/archives_zstd.help.lm2).
-- [JSON parsing with jsmn](../docs/core_catalog/bindings/systems_jsmn.help.lm2).
-- [Genann calls](../docs/core_catalog/bindings/genann_genann.help.lm2).
+- [Distinguishing the HTTP code from the method result](../docs/core_catalog/bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776).
+- [Building a DNS query for example.com](../docs/core_catalog/bindings/help/network_extra_cares.md#worked-capi_d3385e7b78e22336).
+- [Finding the roots of x² − 1](../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#worked-capi_171fdad98ae31e9c).
+- [SDL mathematical functions](../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example).
+- [LZ4 output capacity](../docs/core_catalog/bindings/help/systems_lz4.md#example).
+- [Reading the Zstandard version](../docs/core_catalog/bindings/help/archives_zstd.md#example).
+- [JSON parsing with jsmn](../docs/core_catalog/bindings/help/systems_jsmn.md#example).
+- [Linear activation in Genann](../docs/core_catalog/bindings/help/genann_genann.md#example).
 - [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6).
 
 [Project documents LMX](introduction.html?lang=en)

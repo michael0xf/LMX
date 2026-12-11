@@ -1,0 +1,5 @@
+ReadVideoModeIsValid:
+    os\gb\gbVideoMode: mode
+    return: os\gb\b32
+    run:
+        return: os\gb\video_mode_is_valid(mode)

@@ -2,11 +2,35 @@
 
 Закреплённая версия исходников: `CMake project 7.2, library VERSION 0.7.2; pinned snapshot`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `cbor_encoder_get_buffer_size`
+
+В восьмибайтовый буфер запишем через `cbor_encode_uint` целое число 24. Для измерения передадим тот же указатель на начало буфера.
+
+```lm2
+EncodedBytes:
+    @document\binary\tinycbor\const_CborEncoder: encoder
+    const_uint8_t_ptr: buffer
+    return: size_t
+    run:
+        return: document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
+```
+
+Длина равна 2. Первый байт CBOR указывает способ записи, второй содержит число 24.
+
+[`cbor_encoder_get_buffer_size`](#method-capi_b4614a8ac8da2f6c)
+
+## Примеры вызовов
+
+[`cbor_encoder_get_extra_bytes_needed`](#worked-capi_a902960495df5f9d)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_fd9b235559a8a400"></a>
 ## `cbor_encode_boolean`
@@ -31,8 +55,6 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 ```lm2
 document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-255)
 
@@ -70,8 +92,6 @@ CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-463)
 
 Источник: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251) · [cborencoder.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L457)
@@ -102,8 +122,6 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 ```lm2
 document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-267)
 
@@ -136,8 +154,6 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-265)
 
 Источник: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
@@ -168,8 +184,6 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 ```lm2
 document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborencoder_float.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_float.c&lang=ru#line-32)
 
@@ -209,8 +223,6 @@ CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-409)
 
 Источник: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252) · [cborencoder.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L398)
@@ -241,8 +253,6 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 ```lm2
 document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-262)
 
@@ -278,8 +288,6 @@ CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborencoder.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-372)
 
@@ -318,8 +326,6 @@ CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t a
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-361)
 
 Источник: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245) · [cborencoder.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L353)
@@ -349,8 +355,6 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 ```lm2
 document\binary\tinycbor\cbor_encode_null(input_encoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-257)
 
@@ -388,8 +392,6 @@ sa: CborError cbor_encode_byte_string
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-489)
 
 Источник: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253) · [cborencoder.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L480)
@@ -425,8 +427,6 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-388)
 
 Источник: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246) · [cborencoder.c:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L381)
@@ -461,8 +461,6 @@ sa: CborTag
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborencoder.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-432)
 
@@ -500,8 +498,6 @@ sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-475)
 
 Источник: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248) · [cborencoder.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L468)
@@ -532,8 +528,6 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 ```lm2
 document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-249)
 
@@ -570,8 +564,6 @@ CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-348)
 
 Источник: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243) · [cborencoder.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L342)
@@ -601,8 +593,6 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 ```lm2
 document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-259)
 
@@ -640,8 +630,6 @@ CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborencoder.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-580)
 
@@ -682,8 +670,6 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder_close_container_checked.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=ru#line-48)
 
 Источник: [cborencoder_close_container_checked.c:34](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder_close_container_checked.c#L34) · [cbor.h:273](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
@@ -721,8 +707,6 @@ CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , Cbo
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborencoder.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-537)
 
@@ -765,8 +749,6 @@ CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborE
 document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-561)
 
 Источник: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271) · [cborencoder.c:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L542)
@@ -798,8 +780,6 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280)
 
 Источник: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
@@ -830,7 +810,17 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a902960495df5f9d"></a>
+**Пример на LMX · `cbor_encoder_get_extra_bytes_needed`**
+
+Сравним результат `cbor_encoder_get_extra_bytes_needed` с порогом 16, включая саму границу.
+
+```lm2
+size_t: measured document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация в заголовке:** [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-285)
 
@@ -865,8 +855,6 @@ CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , siz
 document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-195)
 
 Источник: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241) · [cborencoder.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L190)
@@ -897,8 +885,6 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborencoder.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-203)
 
 Источник: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242) · [cborencoder.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L203)
@@ -928,8 +914,6 @@ CBOR_API const char * cbor_error_string ( CborError error )
 ```lm2
 document\binary\tinycbor\cbor_error_string(input_error)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborerrorstrings.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborerrorstrings.c&lang=ru#line-80)
 
@@ -969,8 +953,6 @@ structure `parser` должна оставаться допустимой на �
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-336)
 
 Источник: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355) · [cborparser.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L326)
@@ -1003,8 +985,6 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 ```lm2
 document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-348)
 
@@ -1041,8 +1021,6 @@ CBOR_API CborError cbor_value_advance ( CborValue * it )
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-506)
 
@@ -1082,8 +1060,6 @@ CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 document\binary\tinycbor\cbor_value_advance_fixed(input_it)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-454)
 
 Источник: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
@@ -1114,8 +1090,6 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 document\binary\tinycbor\cbor_value_at_end(input_it)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-360)
 
 Источник: [cbor.h:360](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
@@ -1145,8 +1119,6 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 ```lm2
 document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-533)
 
@@ -1187,8 +1159,6 @@ CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value 
 document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-954)
 
 Источник: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491) · [cborparser.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L936)
@@ -1221,8 +1191,6 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-499)
 
@@ -1257,8 +1225,6 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-493)
 
 Источник: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
@@ -1292,8 +1258,6 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-512)
 
 Источник: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
@@ -1326,8 +1290,6 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 ```lm2
 document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-506)
 
@@ -1366,8 +1328,6 @@ iterator `it` CborValue должен указывать на контейнер.
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-569)
 
 Источник: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L559) · [cbor.h:369](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
@@ -1397,8 +1357,6 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 ```lm2
 document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-541)
 
@@ -1431,8 +1389,6 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-570)
 
 Источник: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
@@ -1463,8 +1419,6 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 ```lm2
 document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-393)
 
@@ -1499,8 +1453,6 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-555)
 
 Источник: [cbor.h:555](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
@@ -1531,8 +1483,6 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 ```lm2
 document\binary\tinycbor\cbor_value_get_double(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-626)
 
@@ -1565,8 +1515,6 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 document\binary\tinycbor\cbor_value_get_float(input_value input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-614)
 
 Источник: [cbor.h:614](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
@@ -1597,8 +1545,6 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-602)
 
@@ -1635,8 +1581,6 @@ CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value 
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser_float.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=ru#line-40)
 
 Источник: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
@@ -1668,8 +1612,6 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 document\binary\tinycbor\cbor_value_get_int(input_value input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-441)
 
 Источник: [cbor.h:441](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
@@ -1700,8 +1642,6 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-432)
 
@@ -1739,8 +1679,6 @@ CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int6
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-803)
 
@@ -1780,8 +1718,6 @@ cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_inte
 document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-843)
 
 Источник: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L828) · [cbor.h:451](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
@@ -1813,8 +1749,6 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-583)
 
 Источник: [cbor.h:583](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
@@ -1844,8 +1778,6 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 ```lm2
 document\binary\tinycbor\cbor_value_get_next_byte(input_it)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-362)
 
@@ -1878,8 +1810,6 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-418)
 
 Источник: [cbor.h:418](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
@@ -1910,8 +1840,6 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 ```lm2
 document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-403)
 
@@ -1944,8 +1872,6 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-520)
 
 Источник: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
@@ -1977,8 +1903,6 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-473)
 
 Источник: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
@@ -2009,8 +1933,6 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 ```lm2
 document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-459)
 
@@ -2045,8 +1967,6 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-549)
 
 Источник: [cbor.h:549](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
@@ -2076,8 +1996,6 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_get_type(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-381)
 
@@ -2109,8 +2027,6 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 ```lm2
 document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-425)
 
@@ -2144,8 +2060,6 @@ CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_array(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-565)
 
 Источник: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L564) · [cbor.h:565](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
@@ -2177,8 +2091,6 @@ CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_boolean(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-391)
 
@@ -2212,8 +2124,6 @@ CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_byte_string(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-468)
 
 Источник: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L467) · [cbor.h:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
@@ -2243,8 +2153,6 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 ```lm2
 document\binary\tinycbor\cbor_value_is_container(input_it)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-367)
 
@@ -2276,8 +2184,6 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_double(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-624)
 
 Источник: [cbor.h:624](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
@@ -2307,8 +2213,6 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_float(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-612)
 
@@ -2342,8 +2246,6 @@ floating point
 document\binary\tinycbor\cbor_value_is_half_float(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-599)
 
 Источник: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L598) · [cbor.h:599](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
@@ -2376,8 +2278,6 @@ integer
 document\binary\tinycbor\cbor_value_is_integer(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-411)
 
 Источник: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L410) · [cbor.h:411](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
@@ -2407,8 +2307,6 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_length_known(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-453)
 
@@ -2440,8 +2338,6 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_map(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-567)
 
 Источник: [cbor.h:567](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
@@ -2471,8 +2367,6 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-415)
 
@@ -2506,8 +2400,6 @@ CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_null(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-385)
 
 Источник: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L384) · [cbor.h:385](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
@@ -2539,8 +2431,6 @@ CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-401)
 
@@ -2574,8 +2464,6 @@ CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_tag(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-457)
 
 Источник: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L456) · [cbor.h:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
@@ -2605,8 +2493,6 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_text_string(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-470)
 
@@ -2638,8 +2524,6 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_undefined(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-387)
 
 Источник: [cbor.h:387](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
@@ -2670,8 +2554,6 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-413)
 
 Источник: [cbor.h:413](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
@@ -2701,8 +2583,6 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 ```lm2
 document\binary\tinycbor\cbor_value_is_valid(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-379)
 
@@ -2740,8 +2620,6 @@ parameter `it` и `recursed` должны быть точно такими же,
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-618)
 
@@ -2782,8 +2660,6 @@ CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const cha
 ```lm2
 document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1402)
 
@@ -2828,8 +2704,6 @@ const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 document\binary\tinycbor\cbor_value_reparse(input_it)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-397)
 
 Источник: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
@@ -2866,8 +2740,6 @@ CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-542)
 
 Источник: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L533) · [cbor.h:465](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
@@ -2897,8 +2769,6 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 ```lm2
 document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-526)
 
@@ -2942,8 +2812,6 @@ CBOR требует, чтобы текстовые string были закоди�
 document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborparser.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1314)
 
 Источник: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562) · [cborparser.c:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L1296)
@@ -2974,8 +2842,6 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-712)
 
@@ -3014,8 +2880,6 @@ CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborpretty_stdio.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-63)
 
@@ -3059,8 +2923,6 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborpretty_stdio.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-83)
 
@@ -3106,8 +2968,6 @@ function `streamFunction` будет вызываться со значение�
 document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cborpretty.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=ru#line-578)
 
 Источник: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706) · [cborpretty.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty.c#L558)
@@ -3146,8 +3006,6 @@ sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 ```lm2
 document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborvalidation.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=ru#line-640)
 
@@ -3192,8 +3050,6 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 ```lm2
 document\binary\tinycbor\cbor_value_validate_basic(input_it)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cborparser.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-433)
 

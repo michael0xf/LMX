@@ -12,644 +12,1491 @@ A transfer begins with a URL, data callbacks and request options. The easy inter
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1821) | URL transfers, protocol helpers and easy/multi handles. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L992) | Additional APR services: encoding, containers, XML and data access. |
+| libcurl | [Help](../../docs/core_catalog/bindings/base_curl.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_curl.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1821) | URL transfers, protocol helpers and easy/multi handles. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_lwip.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L992) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-http-transfer"></a>
 ## Data transfers and requests
 
-### Reading typed results
+### Reading transfer results
 
-A getinfo form specifies the exact result type of a transfer-information query.
+After a transfer you can ask for the server response code, byte count or elapsed time. Pass the transfer handle `easy` and the address of a variable for the answer. Use `long` for the response code and `double` for the duration in seconds.
 
-These helper functions take no arguments. The libcurl header uses them to report an incompatible getinfo argument type; ordinary operations use curl_easy_getinfo.
+The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the method’s return code first. Zero means the query succeeded. The variable you supplied holds the HTTP code, which could be 404.
 
-- [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2)
+- [`net\curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401)
 
-  **Call form `Wcurl_easy_getinfo_err_curl_certinfo`:** result: unbalanced C declarator
+  Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.
 
-  **Implementation in header:** [typecheck-gcc.h:384 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-384) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401):**
 
-  Source: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
+  ```lm2
+  net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
+  ```
+
+  <a id="worked-capi_71867c21a4060fd2"></a>
+  **LMX example · `curl_easy_getinfo_certinfo`**
+
+  Enable `CURLOPT_CERTINFO` before the HTTPS request and read the certificate chain details after the transfer.
+
+  ```lm2
+  @net\curl\struct_curl_certinfo: chain
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+  int: readable status = 0 && chain != 0
+  ```
+
+  When `readable` is 1, check `num_of_certs` for the certificate count. It can be zero. Libcurl owns the storage.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998)
+- [`net\curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409)
 
-  **Call form `Wcurl_easy_getinfo_err_curl_off_t`:** result: unbalanced C declarator
+  Stores the size of the downloaded data in bytes, excluding headers.
 
-  **Implementation in header:** [typecheck-gcc.h:389 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-389) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409):**
 
-  Source: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
+  ```lm2
+  net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
+  ```
+
+  <a id="worked-capi_46f10466f2814998"></a>
+  **LMX example · `curl_easy_getinfo_size_download_t`**
+
+  Check the downloaded data against an expected length of 4,096 bytes using the easy handle after a transfer.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+  int: completeLength status = 0 && bytes = 4096
+  ```
+
+  The check succeeds only if we obtained the length and it equals 4,096. Headers are excluded.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7)
+- [`net\curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417)
 
-  **Call form `Wcurl_easy_getinfo_err_curl_slist`:** result: unbalanced C declarator
+  Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.
 
-  **Implementation in header:** [typecheck-gcc.h:379 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-379) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417):**
 
-  Source: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
+  ```lm2
+  net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
+  ```
+
+  <a id="worked-capi_5bd8bd198bc578b7"></a>
+  **LMX example · `curl_easy_getinfo_cookielist`**
+
+  Ask for a copy of the cookie list to find out whether libcurl has stored any cookies.
+
+  ```lm2
+  @net\curl\struct_curl_slist: cookies
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+  int: hasCookies status = 0 && cookies != 0
+  if: hasCookies
+      net\curl\curl_slist_free_all(cookies)
+  ```
+
+  An empty list leaves `hasCookies` at 0. Release a nonempty list once the test is complete.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5)
+- [`net\curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425)
 
-  **Call form `Wcurl_easy_getinfo_err_curl_socket`:** result: unbalanced C declarator
+  Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.
 
-  **Implementation in header:** [typecheck-gcc.h:387 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-387) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425):**
 
-  Source: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
+  ```lm2
+  net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
+  ```
+
+  <a id="worked-capi_041bb469d3981de5"></a>
+  **LMX example · `curl_easy_getinfo_activesocket`**
+
+  After the transfer, check whether the connection has an active socket.
+
+  ```lm2
+  net\curl\curl_socket_t: socket
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+  int: connected status = 0 && socket != c.CURL_SOCKET_BAD
+  ```
+
+  A successful query may still return `CURL_SOCKET_BAD`. In that case there is no socket for the event loop to monitor.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0)
+- [`net\curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433)
 
-  **Call form `Wcurl_easy_getinfo_err_curl_tlssessioninfo`:** result: unbalanced C declarator
+  Provides details of the current TLS session through a pointer owned by libcurl.
 
-  **Implementation in header:** [typecheck-gcc.h:381 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-381) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433):**
 
-  Source: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
+  ```lm2
+  net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
+  ```
+
+  <a id="worked-capi_1c543750085015d0"></a>
+  **LMX example · `curl_easy_getinfo_tls_ssl_ptr`**
+
+  Query the TLS implementation during an HTTPS transfer.
+
+  ```lm2
+  @net\curl\struct_curl_tlssessioninfo: session
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+  int: hasInfo status = 0 && session != 0
+  ```
+
+  When `hasInfo` is 1, inspect the `internals` field. It can be null. Use the information pointer immediately while libcurl owns the data.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704)
+- [`net\curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441)
 
-  **Call form `Wcurl_easy_getinfo_err_double`:** result: unbalanced C declarator
+  Stores the total duration of the last transfer in seconds, including connection setup.
 
-  **Implementation in header:** [typecheck-gcc.h:377 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-377) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441):**
 
-  Source: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
+  ```lm2
+  net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
+  ```
+
+  <a id="worked-capi_24ad6ec9182dd704"></a>
+  **LMX example · `curl_easy_getinfo_total_time`**
+
+  Did the last transfer on the easy handle take more than a quarter of a second?
+
+  ```lm2
+  double: seconds 0.0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+  int: slow status = 0 && seconds > 0.25
+  ```
+
+  A duration of 0.30 seconds exceeds the threshold. Exactly 0.25 seconds is within the limit.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776)
+- [`net\curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449)
 
-  **Call form `Wcurl_easy_getinfo_err_long`:** result: unbalanced C declarator
+  Stores the last server response code. The field is zero if no response has arrived.
 
-  **Implementation in header:** [typecheck-gcc.h:375 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-375) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449):**
 
-  Source: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
+  ```lm2
+  net\curl\curl_easy_getinfo_response_code(input_easy input_status)
+  ```
+
+  <a id="worked-capi_cf6f10ba3fefb776"></a>
+  **LMX example · `curl_easy_getinfo_response_code`**
+
+  After an HTTP request, check whether the server returned 404. The easy handle retains details of the last transfer.
+
+  ```lm2
+  long: response 0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_response_code(easy, @response)
+  int: notFound status = 0 && response = 404
+  ```
+
+  A zero status means the query succeeded. Only then do we compare the server response with 404.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912)
+- [`net\curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457)
 
-  **Call form `Wcurl_easy_getinfo_err_string`:** result: unbalanced C declarator
+  Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.
 
-  **Implementation in header:** [typecheck-gcc.h:373 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-373) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457):**
 
-  Source: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
+  ```lm2
+  net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
+  ```
+
+  <a id="worked-capi_7b203014f78d8912"></a>
+  **LMX example · `curl_easy_getinfo_effective_url`**
+
+  After following a redirect from `/old` to `/new`, retrieve the final request URL.
+
+  ```lm2
+  @char: finalUrl
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+  int: canRead status = 0 && finalUrl != 0
+  ```
+
+  When `canRead` is 1, `finalUrl` points to the full URL. Copy the string if you need it after releasing the handle.
+
+  **C implementation** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-### Setting typed options
+### Setting transfer options
 
-A setopt form specifies the type of the supplied value or callback.
+Start with a URL and a timeout. Each method passes the option constant and a value of the required type to libcurl. Use `curl_easy_setopt_*` for one transfer and `curl_multi_setopt_*` for a group.
 
-These helper functions take no arguments. The libcurl header uses them to report an incompatible setopt argument type; ordinary operations use curl_easy_setopt or curl_multi_setopt.
+To have libcurl call your code, supply a callback. For example, `curl_easy_setopt_writefunction` selects the function that receives each part of the response. Use `curl_easy_setopt_writedata` to pass it the address of the object that collects the data.
 
-- [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e)
+- [`net\curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465)
 
-  **Call form `Wcurl_easy_setopt_err_CURLSH`:** result: unbalanced C declarator
+  Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.
 
-  **Implementation in header:** [typecheck-gcc.h:371 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-371) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465):**
 
-  Source: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
+  ```lm2
+  net\curl\curl_easy_setopt_share(input_easy input_share)
+  ```
+
+  <a id="worked-capi_02e8c04c6270368e"></a>
+  **LMX example · `curl_easy_setopt_share`**
+
+  Attach a `share` handle configured for a shared DNS cache.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_share(easy share)
+  int: sharedDns status = 0
+  ```
+
+  Other transfers using that handle can reuse the cached records. Detach every transfer before releasing the shared handle.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559)
+- [`net\curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473)
 
-  **Call form `Wcurl_easy_setopt_err_FILE`:** result: unbalanced C declarator
+  Directs libcurl diagnostics to an open stream.
 
-  **Implementation in header:** [typecheck-gcc.h:359 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-359) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473):**
 
-  Source: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
+  ```lm2
+  net\curl\curl_easy_setopt_stderr(input_easy input_stream)
+  ```
+
+  <a id="worked-capi_a73dcead24380559"></a>
+  **LMX example · `curl_easy_setopt_stderr`**
+
+  Choose an open file stream `stream` for diagnostic output.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_stderr(easy stream)
+  int: logSelected status = 0
+  ```
+
+  With verbose output enabled, the stream receives the messages. Keep it open until logging finishes.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e)
+- [`net\curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481)
 
-  **Call form `Wcurl_easy_setopt_err_cb_data`:** result: unbalanced C declarator
+  Supplies application data to the write callback. Keep the context alive while the callback can run.
 
-  **Implementation in header:** [typecheck-gcc.h:327 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-327) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481):**
 
-  Source: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
+  ```lm2
+  net\curl\curl_easy_setopt_writedata(input_easy input_context)
+  ```
+
+  <a id="worked-capi_39d6a2a49c67622e"></a>
+  **LMX example · `curl_easy_setopt_writedata`**
+
+  The installed write callback adds each block size to a counter. Supply the address of `received` through the transfer handle.
+
+  ```lm2
+  size_t: received 0
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_writedata(easy, @received)
+  ```
+
+  Two 512-byte blocks bring the count to 1024. Keep the counter alive throughout the callbacks.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4)
+- [`net\curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489)
 
-  **Call form `Wcurl_easy_setopt_err_chunk_bgn_cb`:** result: unbalanced C declarator
+  Installs a callback for the start of each file in a wildcard transfer.
 
-  **Implementation in header:** [typecheck-gcc.h:330 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-330) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489):**
 
-  Source: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
+  ```lm2
+  net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
+  ```
+
+  <a id="worked-capi_2586e6260bf390c4"></a>
+  **LMX example · `curl_easy_setopt_chunk_bgn_function`**
+
+  For a wildcard download, have `onBegin` check the size of each file before reading it.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+  int: filterReady status = 0
+  ```
+
+  The callback can return `CURL_CHUNK_BGN_FUNC_SKIP` for an oversized file. The transfer then moves on to the next file.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f)
+- [`net\curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497)
 
-  **Call form `Wcurl_easy_setopt_err_chunk_end_cb`:** result: unbalanced C declarator
+  Installs a callback for the end of each file in a wildcard transfer.
 
-  **Implementation in header:** [typecheck-gcc.h:332 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-332) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497):**
 
-  Source: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
+  ```lm2
+  net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
+  ```
+
+  <a id="worked-capi_62f13ac2eff6708f"></a>
+  **LMX example · `curl_easy_setopt_chunk_end_function`**
+
+  Use `onEnd` to close the current output file during a wildcard download.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+  int: finishReady status = 0
+  ```
+
+  Return `CURL_CHUNK_END_FUNC_OK` after handling the file successfully.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e)
+- [`net\curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505)
 
-  **Call form `Wcurl_easy_setopt_err_close_socket_cb`:** result: unbalanced C declarator
+  Asks the application to close sockets that libcurl no longer needs.
 
-  **Implementation in header:** [typecheck-gcc.h:334 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-334) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505):**
 
-  Source: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
+  ```lm2
+  net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
+  ```
+
+  <a id="worked-capi_e42afc6b152f409e"></a>
+  **LMX example · `curl_easy_setopt_closesocketfunction`**
+
+  The application tracks open sockets. Register `closeSocket` to remove each socket from the list when it closes.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+  int: closeReady status = 0
+  ```
+
+  The callback closes the socket and removes its entry. It returns 0 on success.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4)
+- [`net\curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513)
 
-  **Call form `Wcurl_easy_setopt_err_conv_cb`:** result: unbalanced C declarator
+  Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.
 
-  **Implementation in header:** [typecheck-gcc.h:323 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-323) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513):**
 
-  Source: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
+  ```lm2
+  net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
+  ```
+
+  <a id="worked-capi_92b588d04ba30ab4"></a>
+  **LMX example · `curl_easy_setopt_conv_from_network_function`**
+
+  Check whether the legacy `convert` callback can convert incoming data.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+  int: unsupported status = c.CURLE_UNKNOWN_OPTION
+  ```
+
+  This library returns `CURLE_UNKNOWN_OPTION`. The application must convert the received bytes itself.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760)
+- [`net\curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521)
 
-  **Call form `Wcurl_easy_setopt_err_curl`:** result: unbalanced C declarator
+  Passes the former dependency on another transfer. This version accepts the option without changing priorities.
 
-  **Implementation in header:** [typecheck-gcc.h:357 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-357) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521):**
 
-  Source: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
+  ```lm2
+  net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
+  ```
+
+  <a id="worked-capi_4abbf7a853f41760"></a>
+  **LMX example · `curl_easy_setopt_stream_depends`**
+
+  A legacy client marks an image transfer as dependent on the page transfer `parentTransfer`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+  int: accepted status = 0
+  ```
+
+  The library accepts this option for compatibility. Even with `accepted = 1` either request can finish first.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3)
+- [`net\curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529)
 
-  **Call form `Wcurl_easy_setopt_err_curl_httpost`:** result: unbalanced C declarator
+  Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.
 
-  **Implementation in header:** [typecheck-gcc.h:363 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-363) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529):**
 
-  Source: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
+  ```lm2
+  net\curl\curl_easy_setopt_httppost(input_easy input_form)
+  ```
+
+  <a id="worked-capi_ad73eb4bd142e7b3"></a>
+  **LMX example · `curl_easy_setopt_httppost`**
+
+  In an older client, `form` points to an existing `curl_httppost` field list. Attach it to the request.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_httppost(easy form)
+  int: attached status = 0
+  ```
+
+  Keep the list alive through the transfer. New forms can use `curl_easy_setopt_mimepost` with a `curl_mime` object.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8)
+- [`net\curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537)
 
-  **Call form `Wcurl_easy_setopt_err_curl_mimepost`:** result: unbalanced C declarator
+  Sets the MIME parts to send. Keep the form alive until the transfer ends.
 
-  **Implementation in header:** [typecheck-gcc.h:366 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-366) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537):**
 
-  Source: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
+  ```lm2
+  net\curl\curl_easy_setopt_mimepost(input_easy input_form)
+  ```
+
+  <a id="worked-capi_7c8e58db67765ab8"></a>
+  **LMX example · `curl_easy_setopt_mimepost`**
+
+  Attach a photo to a report. Assume `form` contains two MIME parts, the text and the image file.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_mimepost(easy form)
+  int: attached status = 0
+  ```
+
+  Status 0 confirms that the form is attached. Starting the transfer sends both parts. Keep the form alive until it finishes.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3)
+- [`net\curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545)
 
-  **Call form `Wcurl_easy_setopt_err_curl_off_t`:** result: unbalanced C declarator
+  Specifies the upload file size in bytes. The curl_off_t type accommodates large files.
 
-  **Implementation in header:** [typecheck-gcc.h:296 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-296) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545):**
 
-  Source: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
+  ```lm2
+  net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
+  ```
+
+  <a id="worked-capi_cb22c5eb1211a1a3"></a>
+  **LMX example · `curl_easy_setopt_infilesize_large`**
+
+  Set the upload size on easy before sending an 8 MiB file.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 8388608
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+  int: sizeSet status = 0
+  ```
+
+  One mebibyte is 1,048,576 bytes. The option supplies the length of 8,388,608 bytes. A callback reads the data later.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5)
+- [`net\curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553)
 
-  **Call form `Wcurl_easy_setopt_err_curl_slist`:** result: unbalanced C declarator
+  Supplies HTTP request headers. Keep the list alive while a transfer uses it.
 
-  **Implementation in header:** [typecheck-gcc.h:369 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-369) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553):**
 
-  Source: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
+  ```lm2
+  net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
+  ```
+
+  <a id="worked-capi_cd8c5be376c57fe5"></a>
+  **LMX example · `curl_easy_setopt_httpheader`**
+
+  The headers list contains an Accept header requesting JSON. Attach the list to the easy handle.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_httpheader(easy headers)
+  int: attached status = 0
+  ```
+
+  A zero status means the list was attached. Keep it alive while libcurl uses these headers.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07)
+- [`net\curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561)
 
-  **Call form `Wcurl_easy_setopt_err_curlu`:** result: unbalanced C declarator
+  Sets the request address from an existing CURLU handle.
 
-  **Implementation in header:** [typecheck-gcc.h:355 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-355) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561):**
 
-  Source: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
+  ```lm2
+  net\curl\curl_easy_setopt_curlu(input_easy input_address)
+  ```
+
+  <a id="worked-capi_1faa1ea1b41eda07"></a>
+  **LMX example · `curl_easy_setopt_curlu`**
+
+  The application has assembled a host and path in the `CURLU` handle `address`. Pass the complete handle.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_curlu(easy address)
+  int: targetSet status = 0
+  ```
+
+  Libcurl will use that URL for the next request. Keep the handle alive until the transfer finishes.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd)
+- [`net\curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569)
 
-  **Call form `Wcurl_easy_setopt_err_debug_cb`:** result: unbalanced C declarator
+  Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.
 
-  **Implementation in header:** [typecheck-gcc.h:319 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-319) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569):**
 
-  Source: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
+  ```lm2
+  net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
+  ```
+
+  <a id="worked-capi_dddcfdf81bdd6edd"></a>
+  **LMX example · `curl_easy_setopt_debugfunction`**
+
+  With `CURLOPT_VERBOSE` enabled, have `onDebug` count incoming response headers.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+  int: traceReady status = 0
+  ```
+
+  Filter by the `CURLINFO_HEADER_IN` message type. A separate argument supplies the data length.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799)
+- [`net\curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577)
 
-  **Call form `Wcurl_easy_setopt_err_error_buffer`:** result: unbalanced C declarator
+  Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.
 
-  **Implementation in header:** [typecheck-gcc.h:352 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-352) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577):**
 
-  Source: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
+  ```lm2
+  net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
+  ```
+
+  <a id="worked-capi_2c770dc064774799"></a>
+  **LMX example · `curl_easy_setopt_errorbuffer`**
+
+  Reserve 256 bytes for diagnostic text, matching `CURL_ERROR_SIZE` in the library header.
+
+  ```lm2
+  [256]char: message
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+  int: attached status = 0
+  ```
+
+  When `attached = 1`, keep the buffer alive until detached or until the handle is released. On failure, read the message if present.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28)
+- [`net\curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585)
 
-  **Call form `Wcurl_easy_setopt_err_fnmatch_cb`:** result: unbalanced C declarator
+  Supplies the filename matcher for wildcard transfers.
 
-  **Implementation in header:** [typecheck-gcc.h:336 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-336) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585):**
 
-  Source: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
+  ```lm2
+  net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
+  ```
+
+  <a id="worked-capi_d1a8d3c433beab28"></a>
+  **LMX example · `curl_easy_setopt_fnmatch_function`**
+
+  For a wildcard transfer using `*.csv`, have `match` treat `csv` and `CSV` as equivalent.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_fnmatch_function(easy match)
+  int: matcherReady status = 0
+  ```
+
+  For `table.CSV` this callback returns `CURL_FNMATCHFUNC_MATCH`.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1)
+- [`net\curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593)
 
-  **Call form `Wcurl_easy_setopt_err_hstsread_cb`:** result: unbalanced C declarator
+  Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.
 
-  **Implementation in header:** [typecheck-gcc.h:338 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-338) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593):**
 
-  Source: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
+  ```lm2
+  net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
+  ```
+
+  <a id="worked-capi_e183e38a563c16a1"></a>
+  **LMX example · `curl_easy_setopt_hstsreadfunction`**
+
+  Enable HSTS to require HTTPS for known hosts. Use `readEntry` to restore saved rules.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+  int: readerReady status = 0
+  ```
+
+  The callback supplies one entry per call and returns `CURLSTS_DONE` when it reaches the end.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1)
+- [`net\curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601)
 
-  **Call form `Wcurl_easy_setopt_err_hstswrite_cb`:** result: unbalanced C declarator
+  Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.
 
-  **Implementation in header:** [typecheck-gcc.h:340 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-340) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601):**
 
-  Source: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
+  ```lm2
+  net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
+  ```
+
+  <a id="worked-capi_42f6fb76f9a66ed1"></a>
+  **LMX example · `curl_easy_setopt_hstswritefunction`**
+
+  Use `writeEntry` to save each host name and the expiry time of its HTTPS requirement in the HSTS cache.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+  int: writerReady status = 0
+  ```
+
+  The library supplies one entry at a time. Copy the fields that must survive the callback.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec)
+- [`net\curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609)
 
-  **Call form `Wcurl_easy_setopt_err_interleave_cb`:** result: unbalanced C declarator
+  Delivers RTP data interleaved with RTSP commands on the same connection.
 
-  **Implementation in header:** [typecheck-gcc.h:346 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-346) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609):**
 
-  Source: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
+  ```lm2
+  net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
+  ```
+
+  <a id="worked-capi_b62388d25c4691ec"></a>
+  **LMX example · `curl_easy_setopt_interleavefunction`**
+
+  A camera sends RTP media over its RTSP control connection. Route these data blocks to `receiveFrame`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+  int: receiverReady status = 0
+  ```
+
+  The callback receives the block with its channel header and returns the number of bytes consumed.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b)
+- [`net\curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617)
 
-  **Call form `Wcurl_easy_setopt_err_ioctl_cb`:** result: unbalanced C declarator
+  Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.
 
-  **Implementation in header:** [typecheck-gcc.h:308 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-308) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617):**
 
-  Source: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
+  ```lm2
+  net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
+  ```
+
+  <a id="worked-capi_eb3aaa15c7b77d2b"></a>
+  **LMX example · `curl_easy_setopt_ioctlfunction`**
+
+  An older client may resend a file after a redirect. Register `onControl` to restart reading from the beginning.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+  int: controlReady status = 0
+  ```
+
+  The `CURLIOCMD_RESTARTREAD` command requests a restart. A new client can use `curl_easy_setopt_seekfunction` to reposition the file.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3)
+- [`net\curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625)
 
-  **Call form `Wcurl_easy_setopt_err_long`:** result: unbalanced C declarator
+  Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.
 
-  **Implementation in header:** [typecheck-gcc.h:294 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-294) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625):**
 
-  Source: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
+  ```lm2
+  net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
+  ```
+
+  <a id="worked-capi_4917216838ac4ff3"></a>
+  **LMX example · `curl_easy_setopt_timeout_ms`**
+
+  Allow one and a half seconds for the next request on easy, including connection setup.
+
+  ```lm2
+  long: milliseconds 1500
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+  int: configured status = 0
+  ```
+
+  The limit is expressed in milliseconds. A zero status means libcurl accepted the setting.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728)
+- [`net\curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633)
 
-  **Call form `Wcurl_easy_setopt_err_opensocket_cb`:** result: unbalanced C declarator
+  Asks the application to create a socket for a connection to the given address.
 
-  **Implementation in header:** [typecheck-gcc.h:312 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-312) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633):**
 
-  Source: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
+  ```lm2
+  net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
+  ```
+
+  <a id="worked-capi_b9f3ab5aa48bb728"></a>
+  **LMX example · `curl_easy_setopt_opensocketfunction`**
+
+  Use `openSocket` to create sockets and log the descriptors in the application.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+  int: openerReady status = 0
+  ```
+
+  Return the new socket descriptor, or `CURL_SOCKET_BAD` if socket creation failed.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d)
+- [`net\curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641)
 
-  **Call form `Wcurl_easy_setopt_err_postfields`:** result: unbalanced C declarator
+  Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.
 
-  **Implementation in header:** [typecheck-gcc.h:361 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-361) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641):**
 
-  Source: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
+  ```lm2
+  net\curl\curl_easy_setopt_postfields(input_easy input_body)
+  ```
+
+  <a id="worked-capi_df65aac35b6dd71d"></a>
+  **LMX example · `curl_easy_setopt_postfields`**
+
+  Let `body` point to the null-terminated C string `page=2&limit=10`. Use it as the POST request body.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_postfields(easy body)
+  int: bodySet status = 0
+  ```
+
+  The library retains the pointer. Keep these bytes unchanged until the transfer ends.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2)
+- [`net\curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649)
 
-  **Call form `Wcurl_easy_setopt_err_prereq_cb`:** result: unbalanced C declarator
+  Installs a callback that runs after connection setup and before the request is sent.
 
-  **Implementation in header:** [typecheck-gcc.h:348 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-348) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649):**
 
-  Source: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
+  ```lm2
+  net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
+  ```
+
+  <a id="worked-capi_851ec29a8dbf6da2"></a>
+  **LMX example · `curl_easy_setopt_prereqfunction`**
+
+  The client logs the peer address after connecting. Register `beforeRequest` for this step.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+  int: checkReady status = 0
+  ```
+
+  The address is available when the callback runs. Returning `CURL_PREREQFUNC_OK` allows the request to proceed.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba)
+- [`net\curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657)
 
-  **Call form `Wcurl_easy_setopt_err_progress_cb`:** result: unbalanced C declarator
+  Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.
 
-  **Implementation in header:** [typecheck-gcc.h:315 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-315) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657):**
 
-  Source: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
+  ```lm2
+  net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
+  ```
+
+  <a id="worked-capi_f8c099c40fe319ba"></a>
+  **LMX example · `curl_easy_setopt_progressfunction`**
+
+  A legacy progress display `onProgress` takes `double` counters. Register it with `CURLOPT_NOPROGRESS` disabled.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+  int: progressReady status = 0
+  ```
+
+  When the total size is unknown, display only the bytes received. For integer counters use `curl_easy_setopt_xferinfofunction`.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa)
+- [`net\curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665)
 
-  **Call form `Wcurl_easy_setopt_err_read_cb`:** result: unbalanced C declarator
+  Installs a callback to fill the upload buffer with data to send.
 
-  **Implementation in header:** [typecheck-gcc.h:306 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-306) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665):**
 
-  Source: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
+  ```lm2
+  net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
+  ```
+
+  <a id="worked-capi_a84a3d416eff9faa"></a>
+  **LMX example · `curl_easy_setopt_readfunction`**
+
+  Send a file in chunks. Use `readBody` to fill the next buffer supplied by libcurl.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_readfunction(easy readBody)
+  int: readerReady status = 0
+  ```
+
+  The callback returns the number of bytes placed in the buffer. Zero signals the end of the input.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4)
+- [`net\curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673)
 
-  **Call form `Wcurl_easy_setopt_err_resolver_start_callback`:** result: unbalanced C declarator
+  Sets the callback that runs before a host name is resolved to a network address.
 
-  **Implementation in header:** [typecheck-gcc.h:303 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-303) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673):**
 
-  Source: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
+  ```lm2
+  net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
+  ```
+
+  <a id="worked-capi_bb21757badaa54e4"></a>
+  **LMX example · `curl_easy_setopt_resolver_start_function`**
+
+  Use `beforeResolve` to record when the lookup of a host address starts.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+  int: clockReady status = 0
+  ```
+
+  The timestamp is taken when libcurl starts name resolution. A cache hit may avoid a new lookup.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c)
+- [`net\curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681)
 
-  **Call form `Wcurl_easy_setopt_err_seek_cb`:** result: unbalanced C declarator
+  Allows libcurl to reposition the upload source when it needs to resend data.
 
-  **Implementation in header:** [typecheck-gcc.h:325 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-325) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681):**
 
-  Source: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
+  ```lm2
+  net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
+  ```
+
+  <a id="worked-capi_f66d72a3126c2e4c"></a>
+  **LMX example · `curl_easy_setopt_seekfunction`**
+
+  Resending a file may require reading earlier data again. Register `seek` to reposition the file.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_seekfunction(easy seek)
+  int: seekReady status = 0
+  ```
+
+  Return `CURL_SEEKFUNC_OK` after reaching the requested position.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7)
+- [`net\curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689)
 
-  **Call form `Wcurl_easy_setopt_err_sockopt_cb`:** result: unbalanced C declarator
+  Installs a socket setup callback that runs after socket creation and before connection.
 
-  **Implementation in header:** [typecheck-gcc.h:310 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-310) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689):**
 
-  Source: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
+  ```lm2
+  net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
+  ```
+
+  <a id="worked-capi_fff172a9e68896d7"></a>
+  **LMX example · `curl_easy_setopt_sockoptfunction`**
+
+  Let `configureSocket` choose the socket buffer size before connecting.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+  int: setupReady status = 0
+  ```
+
+  Libcurl supplies the socket descriptor. Return `CURL_SOCKOPT_OK` once setup is complete.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420)
+- [`net\curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697)
 
-  **Call form `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** result: unbalanced C declarator
+  Asks the application to check an SSH server key before the connection proceeds.
 
-  **Implementation in header:** [typecheck-gcc.h:344 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-344) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697):**
 
-  Source: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
+  ```lm2
+  net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
+  ```
+
+  <a id="worked-capi_1655242d77493420"></a>
+  **LMX example · `curl_easy_setopt_ssh_hostkeyfunction`**
+
+  For an SFTP connection, delegate host key verification to `checkHostKey` with a known expected key.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+  int: checkReady status = 0
+  ```
+
+  The callback compares the key type, length and bytes. It returns `CURLE_OK` to accept a match.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d)
+- [`net\curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705)
 
-  **Call form `Wcurl_easy_setopt_err_ssh_key_cb`:** result: unbalanced C declarator
+  Installs a callback to compare an SSH server key against the known-host record.
 
-  **Implementation in header:** [typecheck-gcc.h:342 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-342) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705):**
 
-  Source: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
+  ```lm2
+  net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
+  ```
+
+  <a id="worked-capi_cba389d5d1d9133d"></a>
+  **LMX example · `curl_easy_setopt_ssh_keyfunction`**
+
+  With a `known_hosts` file configured, have `compareKeys` check the server key against the stored key.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+  int: comparisonReady status = 0
+  ```
+
+  If the key differs, the callback can reject the connection with `CURLKHSTAT_REJECT`.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574)
+- [`net\curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713)
 
-  **Call form `Wcurl_easy_setopt_err_ssl_ctx_cb`:** result: unbalanced C declarator
+  Allows the application to configure the TLS context before the handshake.
 
-  **Implementation in header:** [typecheck-gcc.h:321 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-321) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713):**
 
-  Source: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
+  ```lm2
+  net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
+  ```
+
+  <a id="worked-capi_20bddeea57719574"></a>
+  **LMX example · `curl_easy_setopt_ssl_ctx_function`**
+
+  The application supplies a set of trusted certificates. Use `configureTls` to add them to the TLS context.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+  int: setupReady status = 0
+  ```
+
+  The callback receives the context before the TLS handshake. The TLS backend determines how to add certificates.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461)
+- [`net\curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721)
 
-  **Call form `Wcurl_easy_setopt_err_string`:** result: C type needs a resolved declaration
+  Sets the URL for the next transfer. Libcurl copies the null-terminated string.
 
-  **Implementation in header:** [typecheck-gcc.h:298 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-298) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721):**
 
-  Source: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
+  ```lm2
+  net\curl\curl_easy_setopt_url(input_easy input_url)
+  ```
+
+  <a id="worked-capi_979a7bf098201461"></a>
+  **LMX example · `curl_easy_setopt_url`**
+
+  Let `url` point to the null-terminated C string `https://example.org/`. Start the request once libcurl accepts the address.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_url(easy url)
+  if: status = 0
+      status := net\curl\curl_easy_perform(easy)
+  ```
+
+  A setup failure skips the request. Otherwise `status` holds the transfer result. Query the HTTP response code separately.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82)
+- [`net\curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729)
 
-  **Call form `Wcurl_easy_setopt_err_trailer_cb`:** result: unbalanced C declarator
+  Supplies a callback to build trailing headers sent after the request body.
 
-  **Implementation in header:** [typecheck-gcc.h:350 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-350) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729):**
 
-  Source: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
+  ```lm2
+  net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
+  ```
+
+  <a id="worked-capi_fc270ae18b6eaf82"></a>
+  **LMX example · `curl_easy_setopt_trailerfunction`**
+
+  The checksum becomes known only after reading the entire file. Use `appendHeaders` to add it to the trailing headers.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+  int: trailerReady status = 0
+  ```
+
+  For a chunked HTTP upload, the callback builds the list of headers following the body and returns `CURL_TRAILERFUNC_OK` on success.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97)
+- [`net\curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737)
 
-  **Call form `Wcurl_easy_setopt_err_write_callback`:** result: unbalanced C declarator
+  Installs the callback that receives each block of downloaded data.
 
-  **Implementation in header:** [typecheck-gcc.h:301 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-301) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737):**
 
-  Source: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
+  ```lm2
+  net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
+  ```
+
+  <a id="worked-capi_f3bffa7b9a42dd97"></a>
+  **LMX example · `curl_easy_setopt_writefunction`**
+
+  Collect the response in memory. Register `receiveBody` to append each block to the bytes already stored.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+  int: receiverReady status = 0
+  ```
+
+  Block sizes vary. After storing a 512-byte block successfully, the callback returns 512.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a)
+- [`net\curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745)
 
-  **Call form `Wcurl_easy_setopt_err_xferinfo_cb`:** result: unbalanced C declarator
+  Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.
 
-  **Implementation in header:** [typecheck-gcc.h:317 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-317) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745):**
 
-  Source: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
+  ```lm2
+  net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
+  ```
+
+  <a id="worked-capi_7dc95a54224e822a"></a>
+  **LMX example · `curl_easy_setopt_xferinfofunction`**
+
+  Report download progress in bytes using `onProgress`. Disable `CURLOPT_NOPROGRESS` first.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+  int: progressReady status = 0
+  ```
+
+  Receiving 512 of 2048 bytes gives 25% progress. Skip the division when the total is unknown.
+
+  **C implementation** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7)
+- [`net\curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753)
 
-  **Call form `Wcurl_multi_setopt_err_cb_data`:** result: unbalanced C declarator
+  Supplies the socket callback with application data shared by the transfer group.
 
-  **Implementation in header:** [typecheck-gcc.h:281 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-281) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753):**
 
-  Source: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
+  ```lm2
+  net\curl\curl_multi_setopt_socketdata(input_multi input_context)
+  ```
+
+  <a id="worked-capi_6d10a95f27f1aaf7"></a>
+  **LMX example · `curl_multi_setopt_socketdata`**
+
+  One event loop manages the transfer group. Pass the pointer `context` to the socket callback.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketdata(multi context)
+  int: contextSet status = 0
+  ```
+
+  Each event delivers that same pointer to the callback. Keep the data available for every call.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3)
+- [`net\curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761)
 
-  **Call form `Wcurl_multi_setopt_err_charpp`:** result: unbalanced C declarator
+  Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.
 
-  **Implementation in header:** [typecheck-gcc.h:283 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-283) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761):**
 
-  Source: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
+  ```lm2
+  net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
+  ```
+
+  <a id="worked-capi_64fb6b4273df88e3"></a>
+  **LMX example · `curl_multi_setopt_pipelining_site_bl`**
+
+  A legacy client passes a null-terminated list `sites` of hosts excluded from HTTP pipelining.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+  int: accepted status = 0
+  ```
+
+  Libcurl accepts the list for compatibility and leaves request scheduling unchanged.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492)
+- [`net\curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769)
 
-  **Call form `Wcurl_multi_setopt_err_curl_off_t`:** result: unbalanced C declarator
+  Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.
 
-  **Implementation in header:** [typecheck-gcc.h:279 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-279) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769):**
 
-  Source: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
+  ```lm2
+  net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
+  ```
+
+  <a id="worked-capi_190857a67dbf4492"></a>
+  **LMX example · `curl_multi_setopt_content_length_penalty_size`**
+
+  A legacy HTTP pipeline used a 1 MiB response threshold. Check whether libcurl still accepts it.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 1048576
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+  ```
+
+  The status is 0. The option remains for compatibility and no longer changes the scheduling of requests.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a)
+- [`net\curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777)
 
-  **Call form `Wcurl_multi_setopt_err_long`:** result: unbalanced C declarator
+  Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.
 
-  **Implementation in header:** [typecheck-gcc.h:277 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-277) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777):**
 
-  Source: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
+  ```lm2
+  net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
+  ```
+
+  <a id="worked-capi_0df37b342782d84a"></a>
+  **LMX example · `curl_multi_setopt_max_total_connections`**
+
+  Limit the multi handle to six simultaneous connections.
+
+  ```lm2
+  long: limit 6
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_max_total_connections(multi limit)
+  int: configured status = 0
+  ```
+
+  Once configured, new connections beyond the limit wait for capacity. Several requests may share a connection.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885)
+- [`net\curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785)
 
-  **Call form `Wcurl_multi_setopt_err_notifycb`:** result: unbalanced C declarator
+  Registers a notification callback for the transfer group. Select the events of interest separately.
 
-  **Implementation in header:** [typecheck-gcc.h:287 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-287) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785):**
 
-  Source: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
+  ```lm2
+  net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
+  ```
+
+  <a id="worked-capi_ff9b392e35f0d885"></a>
+  **LMX example · `curl_multi_setopt_notifyfunction`**
+
+  Let `onNotify` wake the event loop when transfer completion messages arrive.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+  int: notifierReady status = 0
+  ```
+
+  After registering the callback, enable `CURLMNOTIFY_INFO_READ` with `curl_multi_notify_enable`. Registration and event selection are separate steps.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896)
+- [`net\curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793)
 
-  **Call form `Wcurl_multi_setopt_err_pushcb`:** result: unbalanced C declarator
+  Lets the application accept or decline a transfer offered by an HTTP/2 server.
 
-  **Implementation in header:** [typecheck-gcc.h:285 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-285) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793):**
 
-  Source: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
+  ```lm2
+  net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
+  ```
+
+  <a id="worked-capi_c0d61211967ca896"></a>
+  **LMX example · `curl_multi_setopt_pushfunction`**
+
+  An HTTP/2 server offers additional files. Register `onPush` to accept only resources the client needs.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_pushfunction(multi onPush)
+  int: pushReady status = 0
+  ```
+
+  For a file that is already cached, the callback can decline the offer with `CURL_PUSH_DENY`.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a)
+- [`net\curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801)
 
-  **Call form `Wcurl_multi_setopt_err_socketcb`:** result: unbalanced C declarator
+  Tells the event loop when to start or stop monitoring a socket.
 
-  **Implementation in header:** [typecheck-gcc.h:289 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-289) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801):**
 
-  Source: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
+  ```lm2
+  net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
+  ```
+
+  <a id="worked-capi_ee648cfb5e74f23a"></a>
+  **LMX example · `curl_multi_setopt_socketfunction`**
+
+  Integrate the transfer group into an event loop. Use `onSocket` to update the list of watched sockets.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+  int: watcherReady status = 0
+  ```
+
+  On `CURL_POLL_REMOVE` the callback stops watching that socket. Libcurl manages its lifetime.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942)
+- [`net\curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809)
 
-  **Call form `Wcurl_multi_setopt_err_timercb`:** result: unbalanced C declarator
+  Tells the event loop when to schedule the timer for its next call to libcurl.
 
-  **Implementation in header:** [typecheck-gcc.h:291 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-291) · [macro body: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=en#line-272)
+  **Call shape [`curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809):**
 
-  Source: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
+  ```lm2
+  net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
+  ```
+
+  <a id="worked-capi_43d9c9c1dd3b5942"></a>
+  **LMX example · `curl_multi_setopt_timerfunction`**
+
+  Attach the onTimer callback to multi so it can update the event loop timer.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+  int: installed status = 0
+  ```
+
+  A zero result confirms registration. When libcurl supplies an interval of −1, the callback should cancel the previous timer.
+
+  **C implementation** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942).
 
@@ -678,8 +1525,6 @@ Supporting functions compare and convert textual values.
   net\apr_util\uri_parse(input_p input_uri input_uptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [apr_uri.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-722)
 
   Source: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L150) · [apr_uri.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L159)
@@ -699,8 +1544,6 @@ Supporting functions compare and convert textual values.
   ```lm2
   net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [apr_uri.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-916)
 
@@ -722,7 +1565,20 @@ Supporting functions compare and convert textual values.
   net\apr_util\uri_port_of_scheme(input_scheme_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_83d297b6a90ebddd"></a>
+  **LMX example · `apr_uri_port_of_scheme`**
+
+  Collect the inputs of `uri_port_of_scheme` in one method description.
+
+  ```lm2
+  ReadUriPortOfScheme:
+      const_char_ptr: scheme_str
+      return: net\apr_util\apr_port_t
+      run:
+          return: net\apr_util\uri_port_of_scheme(scheme_str)
+  ```
+
+  Calling `run` yields a `apr_port_t` value that another method of the same input type can receive.
 
   **C implementation:** [apr_uri.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-73)
 
@@ -744,8 +1600,6 @@ Supporting functions compare and convert textual values.
   net\apr_util\uri_unparse(input_p input_uptr input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [apr_uri.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-90)
 
   Source: [apr_uri.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L129) · [apr_uri.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L146)
@@ -764,8 +1618,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_getdate(input_p input_unused)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parsedate.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=en#line-718)
 
   Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
@@ -783,8 +1635,6 @@ Supporting functions compare and convert textual values.
   ```lm2
   net\curl\curl_getenv(input_variable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [getenv.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=en#line-26)
 
@@ -862,8 +1712,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_mvaprintf(input_format input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mprintf.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1395)
 
   Source: [mprintf.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L76)
@@ -879,8 +1727,6 @@ Supporting functions compare and convert textual values.
   ```lm2
   net\curl\curl_mvfprintf(input_fd input_format input_args)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mprintf.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1476)
 
@@ -898,8 +1744,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_mvprintf(input_format input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mprintf.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1515)
 
   Source: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L65)
@@ -916,8 +1760,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mprintf.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1247)
 
   Source: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L71)
@@ -933,8 +1775,6 @@ Supporting functions compare and convert textual values.
   ```lm2
   net\curl\curl_mvsprintf(input_buffer input_format input_args)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mprintf.c:1508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1508)
 
@@ -954,8 +1794,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_strequal(input_s1 input_s2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [strequal.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76)
 
   Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L75) · [curl.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2451)
@@ -974,8 +1812,6 @@ Supporting functions compare and convert textual values.
   net\curl\curl_strnequal(input_s1 input_s2 input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [strequal.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-87)
 
   Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L86) · [curl.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2454)
@@ -991,8 +1827,6 @@ Supporting functions compare and convert textual values.
   ```lm2
   net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
 
@@ -1020,15 +1854,13 @@ Supporting functions compare and convert textual values.
       "yourfile.bin", /* name to store the file as if successful */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
+  Use an SSH/SFTP server, an account and an SSH agent holding a key supported by libssh2. Example license — curl; COPYING retained.
 
   **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440):**
 
   ```lm2
   net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
 
@@ -1044,8 +1876,6 @@ Supporting functions compare and convert textual values.
   net\curl\strcasecmp(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1899621977d001ce).
@@ -1060,8 +1890,6 @@ Supporting functions compare and convert textual values.
   net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62ca0d2b02e9f8c).
@@ -1069,38 +1897,22 @@ Supporting functions compare and convert textual values.
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
 
 <a id="example-capi_24a6fc47304e058f"></a>
-#### Call template: `net\curl_strequal`
+#### LMX example · `curl_strequal`
 
-Compare two ASCII protocol names without case sensitivity.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+The address uses `HTTP` while the protocol list uses `http`. Supply both as zero-terminated C strings.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: s1
-        const_char_ptr: s2
-        return: int
-        run:
-            return: net\curl_strequal(s1 s2)
+SameProtocol:
+    const_char_ptr: supplied
+    const_char_ptr: expected
+    return: int
+    run:
+        return: net\curl\curl_strequal(supplied expected)
 ```
 
-Native inputs of this example:
+A result of 1 means the names match when ASCII letter case is ignored.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `s1` | `"HTTP"` — A zero-terminated ASCII string. |
-| `s2` | `"http"` — The same letters with different case. |
-
-Conditions of this example:
-
-- Use the pinned compatibility symbol; curl_strequal is deprecated for future removal in the local public header. No network transfer is performed.
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
-
-Test execution status: `NOT_RUN`.
+[`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f) · [Reference inputs](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
 
 ### Single transfer: easy
 
@@ -1132,15 +1944,13 @@ Create an easy object, set options, perform the transfer and query its result.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249):**
 
   ```lm2
   net\curl\curl_easy_cleanup(input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
 
@@ -1159,8 +1969,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_duphandle(input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1002)
 
@@ -1194,7 +2002,7 @@ Create an easy object, set options, perform the transfer and query its result.
       fprintf(stderr, "TOTAL TIME: %" CURL_FORMAT_CURL_OFF_T
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **C implementation:** [easy.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
@@ -1226,15 +2034,13 @@ Create an easy object, set options, perform the transfer and query its result.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149):**
 
   ```lm2
   net\curl\curl_easy_init()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
 
@@ -1252,8 +2058,6 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_option_by_id(input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [easygetopt.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-59) · [easygetopt.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-85)
 
   Source: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
@@ -1269,8 +2073,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_option_by_name(input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [easygetopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-53) · [easygetopt.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-79)
 
@@ -1290,8 +2092,6 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_option_next(input_prev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [easygetopt.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-65) · [easygetopt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-91)
 
   Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easygetopt.c#L64) · [options.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L65)
@@ -1309,8 +2109,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_pause(input_curl input_action)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1194)
 
@@ -1330,8 +2128,6 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [easy.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1300)
 
   Source: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L88) · [easy.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L96)
@@ -1350,8 +2146,6 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_reset(input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [easy.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1142)
 
   Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1138) · [easy.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L75)
@@ -1369,8 +2163,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1371)
 
@@ -1402,7 +2194,7 @@ Create an easy object, set options, perform the transfer and query its result.
     if(result != CURLE_OK)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **C implementation:** [setopt.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
@@ -1422,8 +2214,6 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [easy.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1437)
 
   Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3322) · [curl.h:3332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3332)
@@ -1441,8 +2231,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1409)
 
@@ -1474,7 +2262,7 @@ Create an easy object, set options, perform the transfer and query its result.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015):**
 
@@ -1482,7 +2270,17 @@ Create an easy object, set options, perform the transfer and query its result.
   net\curl\curl_easy_strerror(input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2f7fae68b63fb233"></a>
+  **LMX example · `curl_easy_strerror`**
+
+  Save the address returned by `curl_easy_strerror` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\curl\curl_easy_strerror(givenError)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [strerror.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-34)
 
@@ -1501,8 +2299,6 @@ Create an easy object, set options, perform the transfer and query its result.
   ```lm2
   net\curl\curl_easy_upkeep(input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1396)
 
@@ -1532,8 +2328,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\curl\curl_easy_escape(input_curl input_string input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [escape.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-156)
 
@@ -1565,15 +2359,13 @@ URL parsing and encoding are separate from constructing and reading request head
     struct curl_header *prev = NULL;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768):**
 
   ```lm2
   net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [headers.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-56) · [headers.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-485)
 
@@ -1605,15 +2397,13 @@ URL parsing and encoding are separate from constructing and reading request head
   curl_easy_cleanup(curl);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902):**
 
   ```lm2
   net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [headers.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-218) · [headers.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-501)
 
@@ -1633,8 +2423,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [escape.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-312)
 
   Source: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736)
@@ -1652,8 +2440,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\curl\curl_escape(input_string input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [escape.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-36)
 
@@ -1673,8 +2459,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\curl\curl_pushheader_byname(input_h input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [http2.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-696) · [http2.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3009)
 
   Source: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/http2.c#L693) · [multi.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L513)
@@ -1691,7 +2475,17 @@ URL parsing and encoding are separate from constructing and reading request head
   net\curl\curl_pushheader_bynum(input_h input_num)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_51bbd504ea7aa380"></a>
+  **LMX example · `curl_pushheader_bynum`**
+
+  Save the address returned by `curl_pushheader_bynum` and check it before accessing the data.
+
+  ```lm2
+  @char: address net\curl\curl_pushheader_bynum(h num)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation — source variants:** [http2.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-680) · [http2.c:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3002)
 
@@ -1723,15 +2517,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
   **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138):**
 
   ```lm2
   net\curl\curl_slist_append(input_list input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [slist.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-85)
 
@@ -1760,15 +2552,13 @@ URL parsing and encoding are separate from constructing and reading request head
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Provide a local HTTP server or replace the localhost address in the source. Example license — curl; COPYING retained.
 
   **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369):**
 
   ```lm2
   net\curl\curl_slist_free_all(input_list)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [slist.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-124)
 
@@ -1787,8 +2577,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\curl\curl_unescape(input_string input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [escape.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-42)
 
@@ -1820,15 +2608,13 @@ URL parsing and encoding are separate from constructing and reading request head
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176):**
 
   ```lm2
   net\curl\curl_url()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [urlapi.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1412)
 
@@ -1857,15 +2643,13 @@ URL parsing and encoding are separate from constructing and reading request head
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316):**
 
   ```lm2
   net\curl\curl_url_cleanup(input_u)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [urlapi.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1417)
 
@@ -1885,8 +2669,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\curl\curl_url_dup(input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [urlapi.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1434)
 
   Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L123) · [urlapi.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L127)
@@ -1904,8 +2686,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\curl\curl_url_get(input_u input_what input_part input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [urlapi.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1682)
 
@@ -1937,15 +2717,13 @@ URL parsing and encoding are separate from constructing and reading request head
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694):**
 
   ```lm2
   net\curl\curl_url_set(input_u input_what input_part input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [urlapi.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-2090)
 
@@ -1977,15 +2755,13 @@ URL parsing and encoding are separate from constructing and reading request head
     /* set urlp to use as working URL */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994):**
 
   ```lm2
   net\curl\curl_url_strerror(input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [strerror.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-420)
 
@@ -2007,8 +2783,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\lwip\pbuf_add_header(input_p input_header_size_increment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pbuf.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-556)
 
   Source: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L535) · [pbuf.h:288](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L288)
@@ -2026,8 +2800,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pbuf.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-566)
 
@@ -2049,8 +2821,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\lwip\pbuf_free_header(input_q input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pbuf.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-676)
 
   Source: [pbuf.c:666](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L666) · [pbuf.h:291](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L291)
@@ -2071,8 +2841,6 @@ URL parsing and encoding are separate from constructing and reading request head
   net\lwip\pbuf_header(input_p input_header_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pbuf.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-651)
 
   Source: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L630) · [pbuf.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L286)
@@ -2090,8 +2858,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\lwip\pbuf_header_force(input_p input_header_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pbuf.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-661)
 
@@ -2112,8 +2878,6 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\lwip\pbuf_remove_header(input_p input_header_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pbuf.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-587)
 
@@ -2156,15 +2920,13 @@ Multipart parts specify data, field names and associated request-body headers.
   curl_easy_cleanup(curl);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
   net\curl\curl_easy_perform(input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
 
@@ -2224,8 +2986,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_addpart(input_mime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1278) · [mime.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2245)
 
   Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1277) · [curl.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2482)
@@ -2243,8 +3003,6 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net\curl\curl_mime_data(input_part input_data input_datasize)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mime.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1337) · [mime.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2279)
 
@@ -2264,8 +3022,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1479) · [mime.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2294)
 
   Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1478) · [curl.h:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2550)
@@ -2283,8 +3039,6 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net\curl\curl_mime_encoder(input_part input_encoding)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mime.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1438) · [mime.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2272)
 
@@ -2304,8 +3058,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_filedata(input_part input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1364) · [mime.c:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2287)
 
   Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1363) · [curl.h:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2540)
@@ -2324,7 +3076,21 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_filename(input_part input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_702a710aae35a2f4"></a>
+  **LMX example · `curl_mime_filename`**
+
+  Collect the inputs of `curl_mime_filename` in one method description.
+
+  ```lm2
+  ReadCurlMimeFilename:
+      @net\curl\curl_mimepart: part
+      const_char_ptr: filename
+      return: net\curl\CURLcode
+      run:
+          return: net\curl\curl_mime_filename(part filename)
+  ```
+
+  Calling `run` yields a `CURLcode` value that another method of the same input type can receive.
 
   **C implementation — source variants:** [mime.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1320) · [mime.c:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2258)
 
@@ -2344,8 +3110,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_free(input_mime)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1094) · [mime.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2240)
 
   Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1093) · [curl.h:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2473)
@@ -2363,8 +3127,6 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mime.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1461) · [mime.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2316)
 
@@ -2384,8 +3146,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_init(input_easy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1246) · [mime.c:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2234)
 
   Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L2233) · [curl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2463)
@@ -2403,8 +3163,6 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net\curl\curl_mime_name(input_part input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mime.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1303) · [mime.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2251)
 
@@ -2424,8 +3182,6 @@ Multipart parts specify data, field names and associated request-body headers.
   net\curl\curl_mime_subparts(input_part input_subparts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [mime.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1553) · [mime.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2309)
 
   Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2564) · [curl.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2571)
@@ -2443,8 +3199,6 @@ Multipart parts specify data, field names and associated request-body headers.
   ```lm2
   net\curl\curl_mime_type(input_part input_mimetype)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mime.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1412) · [mime.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2265)
 
@@ -2470,7 +3224,18 @@ Completion operations close an exchange or release resources owned by an object.
   net\curl\curl_free(input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_570104005b07b024"></a>
+  **LMX example · `curl_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      net\curl\curl_free(p)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `curl_free`.
 
   **C implementation:** [escape.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-339)
 
@@ -2507,15 +3272,13 @@ Creation and initialization prepare working state; reset returns it to the start
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193):**
 
   ```lm2
   net\curl\curl_global_cleanup()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [easy.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-289)
 
@@ -2547,15 +3310,13 @@ Creation and initialization prepare working state; reset returns it to the start
       /* First set the URL that is about to receive our POST. This URL can
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
+  Replace `postit.example.com` with the address of your POST handler. Example license — curl; COPYING retained.
 
   **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340):**
 
   ```lm2
   net\curl\curl_global_init(input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-233)
 
@@ -2575,8 +3336,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [easy.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-249)
 
   Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779)
@@ -2594,8 +3353,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\curl\curl_global_sslset(input_id input_name input_avail)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [easy.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-350)
 
@@ -2615,8 +3372,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\curl\curl_global_trace(input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [easy.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-330)
 
   Source: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809)
@@ -2634,8 +3389,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\curl\curl_version()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [version.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-140)
 
@@ -2655,7 +3408,17 @@ Creation and initialization prepare working state; reset returns it to the start
   net\curl\curl_version_info(input_stamp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8de366afb6fc7876"></a>
+  **LMX example · `curl_version_info`**
+
+  Save the address returned by `curl_version_info` and check it before accessing the data.
+
+  ```lm2
+  @net\curl\curl_version_info_data: address net\curl\curl_version_info(stamp)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [version.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-574)
 
@@ -2701,15 +3464,13 @@ Multi combines transfers and reports socket, timer and completion work.
         mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538):**
 
   ```lm2
   net\curl\curl_multi_add_handle(input_m input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-573)
 
@@ -2730,8 +3491,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3835)
 
@@ -2765,15 +3524,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277):**
 
   ```lm2
   net\curl\curl_multi_cleanup(input_m)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2984)
 
@@ -2795,8 +3552,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [multi.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1240)
 
   Source: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
@@ -2817,7 +3572,17 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_get_handles(input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8a04cab82b5f6cf5"></a>
+  **LMX example · `curl_multi_get_handles`**
+
+  Save the address returned by `curl_multi_get_handles` and check it before accessing the data.
+
+  ```lm2
+  @@net\curl\CURL: address net\curl\curl_multi_get_handles(m)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [multi.c:3916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3916)
 
@@ -2838,8 +3603,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3946)
 
@@ -2863,8 +3626,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:3094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3094)
 
@@ -2898,15 +3659,13 @@ Multi combines transfers and reports socket, timer and completion work.
       CURLMcode mresult = curl_multi_perform(multi, &still_running);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159):**
 
   ```lm2
   net\curl\curl_multi_init()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [multi.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-377)
 
@@ -2924,8 +3683,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_notify_disable(input_m input_notification)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [multi.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4226)
 
   Source: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L551)
@@ -2941,8 +3698,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_notify_enable(input_m input_notification)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4214)
 
@@ -2979,15 +3734,13 @@ Multi combines transfers and reports socket, timer and completion work.
       fprintf(stderr, "curl_multi_poll() failed, code %d.\n",
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595):**
 
   ```lm2
   net\curl\curl_multi_perform(input_m input_running_handles)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2972)
 
@@ -3021,15 +3774,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647):**
 
   ```lm2
   net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:1660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1660)
 
@@ -3063,15 +3814,13 @@ Multi combines transfers and reports socket, timer and completion work.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
+  The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
 
   **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546):**
 
   ```lm2
   net\curl\curl_multi_remove_handle(input_m input_curl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-884)
 
@@ -3119,8 +3868,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [multi.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3476)
 
   Source: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L319)
@@ -3153,8 +3900,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_strerror(input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [strerror.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-326)
 
   Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L262) · [multi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L271)
@@ -3174,8 +3919,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_timeout(input_m input_timeout_ms)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:3562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3562)
 
@@ -3197,8 +3940,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [multi.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1644)
 
   Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L163) · [multi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L171)
@@ -3219,8 +3960,6 @@ Multi combines transfers and reports socket, timer and completion work.
   net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [multi.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1295)
 
   Source: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L522) · [multi.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L531)
@@ -3240,8 +3979,6 @@ Multi combines transfers and reports socket, timer and completion work.
   ```lm2
   net\curl\curl_multi_wakeup(input_m)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [multi.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1676)
 
@@ -3265,8 +4002,6 @@ A share object shares selected data between transfers and specifies locking call
   net\curl\curl_share_cleanup(input_sh)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [curl_share.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-359)
 
   Source: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
@@ -3282,8 +4017,6 @@ A share object shares selected data between transfers and specifies locking call
   ```lm2
   net\curl\curl_share_init()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [curl_share.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-71)
 
@@ -3315,7 +4048,17 @@ A share object shares selected data between transfers and specifies locking call
   net\curl\curl_share_strerror(input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_1696662a194137b0"></a>
+  **LMX example · `curl_share_strerror`**
+
+  Save the address returned by `curl_share_strerror` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\curl\curl_share_strerror(givenError)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [strerror.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-385)
 
@@ -3344,7 +4087,17 @@ Operations transfer the next chunk or report received data; interpret the result
   net\curl\curl_ws_meta(input_curl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c968663621a573d8"></a>
+  **LMX example · `curl_ws_meta`**
+
+  Save the address returned by `curl_ws_meta` and check it before accessing the data.
+
+  ```lm2
+  @net\curl\const_struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation — source variants:** [ws.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1948) · [ws.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2060)
 
@@ -3364,8 +4117,6 @@ Operations transfer the next chunk or report received data; interpret the result
   net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [ws.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1596) · [ws.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2034)
 
   Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
@@ -3384,8 +4135,6 @@ Operations transfer the next chunk or report received data; interpret the result
   net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [ws.c:1855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1855) · [ws.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2046)
 
   Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L62) · [websockets.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L70)
@@ -3403,8 +4152,6 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [ws.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1963) · [ws.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2066)
 

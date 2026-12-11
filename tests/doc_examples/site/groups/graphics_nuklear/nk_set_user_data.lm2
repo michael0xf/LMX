@@ -1,0 +1,3 @@
+if: settingsChanged
+    ui\nuklear\nk_set_user_data(inputStructNkContext1 handle)
+    settingsChanged := 0

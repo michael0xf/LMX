@@ -1,0 +1,4 @@
+int: matches 0
+int: flag ui\nuklear\nk_nine_slice_is_sub9slice(img)
+if: flag
+    matches += 1

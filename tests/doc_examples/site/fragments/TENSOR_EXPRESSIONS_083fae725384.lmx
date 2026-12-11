@@ -1,0 +1,4 @@
+[2][2]double: A [2 0; 0 -3]
+@: determinantParts math\linear\slogdet(A)
+# determinantParts\sign = -1
+# determinantParts\logAbsDet = ln(6)

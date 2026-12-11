@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-files"></a>
 ## Opening, creation and closing
@@ -38,8 +38,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dreadonly.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-254)
 
   Source: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L237) · [netcdf_dispatch.h.in:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L161)
@@ -55,8 +53,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cdl_header_parser.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-659)
 
@@ -75,8 +71,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cdl_header_parser.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-683)
 
@@ -120,15 +114,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
    if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L71179):**
 
   ```lm2
   document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-500)
 
@@ -149,8 +139,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-573)
 
@@ -177,8 +165,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-751)
 
   Source: [dfile.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L699) · [netcdf.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L656)
@@ -198,8 +184,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-904)
 
@@ -239,15 +223,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       }
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L70423):**
 
   ```lm2
   document\netcdf\netcdf\nc_abort(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1277)
 
@@ -288,15 +268,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L70431):**
 
   ```lm2
   document\netcdf\netcdf\nc_close(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1330)
 
@@ -331,15 +307,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L70973):**
 
   ```lm2
   document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-428)
 
@@ -378,15 +350,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L71144):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-546)
 
@@ -405,8 +373,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_delete(input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nc3internal.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1687)
 
@@ -429,8 +395,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nc3internal.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1661)
 
@@ -468,15 +432,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
   if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L71021):**
 
   ```lm2
   document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-694)
 
@@ -522,15 +482,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L71124):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-806)
 
@@ -550,7 +506,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\ncabort(input_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b335966267a3c2e3"></a>
+  **LMX example · `ncabort`**
+
+  Check whether `ncabort` succeeded.
+
+  ```lm2
+  int: status document\netcdf\netcdf\ncabort(ncid)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [dv2i.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-700)
 
@@ -570,8 +536,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\ncclose(input_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dv2i.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-606)
 
   Source: [dv2i.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L594) · [netcdf.h:2063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2063)
@@ -590,8 +554,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nccreate(input_path input_cmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dv2i.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-511)
 
   Source: [dv2i.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L498) · [netcdf.h:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2042)
@@ -609,8 +571,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\ncopen(input_path input_mode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dv2i.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-536)
 
@@ -639,8 +599,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dreadonly.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-217)
 
   Source: [dreadonly.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L204) · [netcdf_dispatch.h.in:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L167)
@@ -660,8 +618,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\NC_RO_redef(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dreadonly.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-199)
 
@@ -683,8 +639,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dreadonly.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-185)
 
   Source: [dreadonly.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L174) · [netcdf_dispatch.h.in:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L184)
@@ -705,7 +659,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_RO_sync(input_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_887618405f44f786"></a>
+  **LMX example · `NC_RO_sync`**
+
+  Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [dreadonly.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-232)
 
@@ -729,15 +693,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       nc_enddef(ncid);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L78236):**
 
   ```lm2
   document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1148)
 
@@ -775,15 +735,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L70440):**
 
   ```lm2
   document\netcdf\netcdf\nc_enddef(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1057)
 
@@ -826,15 +782,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L70449):**
 
   ```lm2
   document\netcdf\netcdf\nc_redef(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-993)
 
@@ -882,15 +834,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
       ...    write data with no prefilling
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76099):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1504)
 
@@ -912,8 +860,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_sync(input_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1225)
 
   Source: [dfile.c:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1157) · [netcdf.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1060)
@@ -931,8 +877,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\ncendef(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dv2i.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-583)
 
@@ -952,8 +896,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\ncredef(input_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dv2i.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-560)
 
   Source: [dv2i.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L548) · [netcdf.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2051)
@@ -972,8 +914,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dv2i.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1636)
 
   Source: [dv2i.c:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1623) · [netcdf.h:2048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2048)
@@ -991,8 +931,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\ncsync(input_ncid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dv2i.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-677)
 
@@ -1023,8 +961,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dnotnc4.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-576)
 
   Source: [dnotnc4.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L565) · [netcdf_dispatch.h.in:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L221)
@@ -1042,8 +978,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cdl_header_parser.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-792)
 
@@ -1063,8 +997,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cdl_header_parser.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-861)
 
   Source: [cdl_header_parser.c:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/cdl_header_parser.c#L858) · [pnetcdf.h.in:4600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4600)
@@ -1083,8 +1015,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cdl_header_parser.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-812)
 
   Source: [cdl_header_parser.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/cdl_header_parser.c#L811) · [pnetcdf.h.in:4587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4587)
@@ -1102,8 +1032,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cdl_header_parser.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-936)
 
@@ -1138,15 +1066,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L78009):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1665)
 
@@ -1168,8 +1092,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dfile.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1577)
 
@@ -1193,8 +1115,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1612)
 
   Source: [dfile.c:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1585) · [netcdf.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1091)
@@ -1216,7 +1136,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_libvers()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_9a20060c44cb1494"></a>
+  **LMX example · `nc_inq_libvers`**
+
+  Save the address returned by `nc_inq_libvers` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address document\netcdf\netcdf\nc_inq_libvers()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [derror.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-27)
 
@@ -1252,15 +1182,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
      if (natts_in != 0) ERR;
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L77762):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dattinq.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-300)
 
@@ -1285,8 +1211,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dgroup.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-58)
 
   Source: [dgroup.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L46) · [netcdf.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L666)
@@ -1307,8 +1231,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ddim.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-317)
 
@@ -1331,8 +1253,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1684)
 
   Source: [dfile.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1673) · [netcdf.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1075)
@@ -1354,8 +1274,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-216)
 
   Source: [dfile.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L203) · [netcdf.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L630)
@@ -1373,8 +1291,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dv2i.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-635)
 
@@ -1394,8 +1310,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dv2i.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1666)
 
   Source: [dv2i.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1651) · [netcdf.h:2148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2148)
@@ -1413,8 +1327,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dv2i.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-920)
 
@@ -1444,8 +1356,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dfile.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-166)
 
   Source: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L136) · [netcdf.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L627)
@@ -1467,8 +1377,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_finalize()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [nc_initialize.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-170)
 
   Source: [nc_initialize.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/liblib/nc_initialize.c#L150) · [netcdf.h:2161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2161)
@@ -1486,8 +1394,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_initialize()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [nc_initialize.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-102)
 
@@ -1510,7 +1416,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_rc_get(input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_d543c83e660c4612"></a>
+  **LMX example · `nc_rc_get`**
+
+  Save the address returned by `nc_rc_get` and check it before accessing the data.
+
+  ```lm2
+  @char: address document\netcdf\netcdf\nc_rc_get(key)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [drc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-80)
 
@@ -1533,8 +1449,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [drc.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-106)
 
   Source: [drc.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/drc.c#L96) · [netcdf.h:2172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2172)
@@ -1552,8 +1466,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [nc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=en#line-120) · [nc3internal.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1124)
 
@@ -1574,8 +1486,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nc4internal.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1816)
 
@@ -1608,15 +1518,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
        }
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L70398):**
 
   ```lm2
   document\netcdf\netcdf\nc_strerror(input_ncerr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [tst_h_mem.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=en#line-20) · [derror.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-87)
 
@@ -1633,8 +1539,6 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\util_initialize()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [netcdf_vutils.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-419)
 

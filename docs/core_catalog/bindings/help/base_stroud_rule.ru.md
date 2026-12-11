@@ -2,11 +2,38 @@
 
 Закреплённая версия исходников: `upstream-snapshot-2026-11-25`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `lmx_stroud_ball_unit_volume_3d`
+
+Библиотека Страуда даёт объём шара единичного радиуса. Найдём объём шара радиуса 2.
+
+```lm2
+BallOfRadiusTwo:
+    return: double
+    run:
+        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        return: unitVolume * 8.0
+```
+
+Объём растёт как куб радиуса. Умножив примерно 4,189 на 8, получим около 33,51 кубической единицы.
+
+[`lmx_stroud_ball_unit_volume_3d`](#method-capi_2b4c9c5c84be171a)
+
+## Примеры вызовов
+
+[`lmx_stroud_ball_volume_3d`](#worked-capi_cf2e9df10c3e64ab) · [`lmx_stroud_circle_area_2d`](#worked-capi_a3dc068ea23ecc18) · [`lmx_stroud_gw_02_xiu_size`](#worked-capi_f4de8928e99cfac6) · [`lmx_stroud_hexagon_area_2d`](#worked-capi_c76c47c23ddadf36)
+
+[`lmx_stroud_lens_half_h_area_2d`](#worked-capi_354fd849422721c6) · [`lmx_stroud_r8_psi`](#worked-capi_594e080715f4c13e) · [`lmx_stroud_square_unit_size`](#worked-capi_4cdb1c8af4b16393) · [`lmx_stroud_tetra_unit_size`](#worked-capi_17bdfe1fcdbaefee)
+
+[`lmx_stroud_tvec_even`](#worked-capi_53c913ac511ebbec)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_dd7e63da60204428"></a>
 ## `lmx_stroud_ball_f1_nd`
@@ -33,8 +60,6 @@ double lmx_stroud_ball_f1_nd ( double func ( int n , double x [ ] ) , int n , do
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:11 (ball_f1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11)
 
@@ -69,8 +94,6 @@ double lmx_stroud_ball_f3_nd ( double func ( int n , double x [ ] ) , int n , do
 math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:171 (ball_f3_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-171)
 
 Источник: [lmx_stroud.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L10) · [stroud_rule.c:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L215) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L210) · [stroud_rule.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L213) · [stroud_rule.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L217)
@@ -103,8 +126,6 @@ double lmx_stroud_ball_monomial_nd ( int n , int p [ ] , double r )
 math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:316 (ball_monomial_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-316)
 
 Источник: [lmx_stroud.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L12) · [stroud_rule.c:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L349) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L351) · [stroud_rule.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L354)
@@ -134,8 +155,6 @@ double lmx_stroud_ball_unit_07_3d ( double func ( double x , double y , double z
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:378 (ball_unit_07_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-378)
 
@@ -167,8 +186,6 @@ double lmx_stroud_ball_unit_14_3d ( double func ( double x , double y , double z
 math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:498 (ball_unit_14_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-498)
 
 Источник: [lmx_stroud.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L14) · [stroud_rule.c:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L536) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -198,8 +215,6 @@ double lmx_stroud_ball_unit_15_3d ( double func ( double x , double y , double z
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:638 (ball_unit_15_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-638)
 
@@ -232,8 +247,6 @@ double lmx_stroud_ball_unit_f1_nd ( double func ( int n , double x [ ] ) , int n
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:746 (ball_unit_f1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-746)
 
 Источник: [lmx_stroud.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L16) · [stroud_rule.c:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L784) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L787)
@@ -265,8 +278,6 @@ double lmx_stroud_ball_unit_f3_nd ( double func ( int n , double x [ ] ) , int n
 math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:896 (ball_unit_f3_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-896)
 
 Источник: [lmx_stroud.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L17) · [stroud_rule.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L934) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L937)
@@ -295,7 +306,7 @@ double lmx_stroud_ball_unit_volume_3d ( void )
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 ```
 
-Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.1887902047863905. Пример не запускался (NOT_RUN).
+Ожидаемый результат — `4.1887902047863905`.
 
 **Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L8137):**
 
@@ -303,13 +314,9 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:1026 (ball_unit_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1026)
 
 Источник: [lmx_stroud.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L18)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -336,8 +343,6 @@ double lmx_stroud_ball_unit_volume_nd ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1064 (ball_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1064)
 
@@ -369,7 +374,17 @@ double lmx_stroud_ball_volume_3d ( double r )
 math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_cf2e9df10c3e64ab"></a>
+**Пример на LMX · `lmx_stroud_ball_volume_3d`**
+
+Измерим отклонение результата `lmx_stroud_ball_volume_3d` от опорного значения `reference`.
+
+```lm2
+double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+double: difference observed - reference
+```
+
+Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
 **Реализация C:** [stroud_rule.c:1136 (ball_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1136)
 
@@ -402,8 +417,6 @@ double lmx_stroud_ball_volume_nd ( int n , double r )
 math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1178 (ball_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1178)
 
 Источник: [lmx_stroud.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L21) · [stroud_rule.c:1215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1215) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:1217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1217)
@@ -434,8 +447,6 @@ double lmx_stroud_c1_geg_monomial_integral ( double alpha , int expon )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1232 (c1_geg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1232)
 
@@ -469,8 +480,6 @@ double lmx_stroud_c1_jac_monomial_integral ( double alpha , double beta , int ex
 math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1313 (c1_jac_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1313)
 
 Источник: [lmx_stroud.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L23) · [stroud_rule.c:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1339) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1341) · [stroud_rule.c:1343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1343)
@@ -500,8 +509,6 @@ double lmx_stroud_c1_leg_monomial_integral ( int expon )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1395 (c1_leg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1395)
 
@@ -537,8 +544,6 @@ double lmx_stroud_circle_annulus ( double func ( double x , double y ) , double 
 math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1455 (circle_annulus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1455)
 
 Источник: [lmx_stroud.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L25) · [stroud_rule.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1492) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:1489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1489) · [stroud_rule.c:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1496) · [stroud_rule.c:1494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1494)
@@ -569,8 +574,6 @@ double lmx_stroud_circle_annulus_area_2d ( double radius1 , double radius2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1575 (circle_annulus_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1575)
 
@@ -608,8 +611,6 @@ double lmx_stroud_circle_annulus_sector ( double func ( double x , double y ) , 
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1617 (circle_annulus_sector)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1617)
 
 Источник: [lmx_stroud.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L28) · [stroud_rule.c:1656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1656) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:1653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1653) · [stroud_rule.c:1663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1663) · [stroud_rule.c:1658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1658) · [stroud_rule.c:1660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1660)
@@ -643,8 +644,6 @@ double lmx_stroud_circle_annulus_sector_area_2d ( double radius1 , double radius
 math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1750 (circle_annulus_sector_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1750)
 
 Источник: [lmx_stroud.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L31) · [stroud_rule.c:1778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1778) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:1780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L1780)
@@ -675,7 +674,17 @@ double lmx_stroud_circle_area_2d ( double r )
 math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a3dc068ea23ecc18"></a>
+**Пример на LMX · `lmx_stroud_circle_area_2d`**
+
+Найдём площадь круглого стола диаметром 1,2 м. Функция принимает радиус.
+
+```lm2
+double: diameter 1.2
+double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+```
+
+Столешница занимает около 1,131 м².
 
 **Реализация C:** [stroud_rule.c:1798 (circle_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1798)
 
@@ -707,8 +716,6 @@ double lmx_stroud_circle_cap_area_2d ( double r , double h )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1840 (circle_cap_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1840)
 
@@ -742,8 +749,6 @@ double lmx_stroud_circle_cum ( double func ( double x , double y ) , double cent
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:1907 (circle_cum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1907)
 
@@ -781,8 +786,6 @@ void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra 
 math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:1990 (circle_rt_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1990)
 
 Источник: [lmx_stroud.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L37) · [stroud_rule.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2066) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:2062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2062) · [stroud_rule.c:2064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2064) · [stroud_rule.c:2070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2070) · [stroud_rule.c:2060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2060) · [stroud_rule.c:2072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2072)
@@ -813,8 +816,6 @@ void lmx_stroud_circle_rt_size ( int rule , int * nr , int * nt , int * nc )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:2265 (circle_rt_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2265)
 
@@ -855,8 +856,6 @@ double lmx_stroud_circle_rt_sum ( double func ( double x , double y ) , double c
 math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:2411 (circle_rt_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2411)
 
 Источник: [lmx_stroud.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L40) · [stroud_rule.c:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2451) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:2448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2448) · [stroud_rule.c:2455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2455) · [stroud_rule.c:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2459) · [stroud_rule.c:2457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2457) · [stroud_rule.c:2453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2453) · [stroud_rule.c:2461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2461) · [stroud_rule.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2463)
@@ -892,8 +891,6 @@ double lmx_stroud_circle_sector ( double func ( double x , double y ) , double c
 math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:2507 (circle_sector)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2507)
 
 Источник: [lmx_stroud.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L43) · [stroud_rule.c:2538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2538) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:2535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2535) · [stroud_rule.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2545) · [stroud_rule.c:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2540) · [stroud_rule.c:2542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2542)
@@ -925,8 +922,6 @@ double lmx_stroud_circle_sector_area_2d ( double r , double theta1 , double thet
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:2632 (circle_sector_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2632)
 
@@ -960,8 +955,6 @@ double lmx_stroud_circle_triangle_area_2d ( double r , double theta1 , double th
 math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:2677 (circle_triangle_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2677)
 
 Источник: [lmx_stroud.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L46) · [stroud_rule.c:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2708) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2710)
@@ -994,8 +987,6 @@ void lmx_stroud_circle_xy_set ( int rule , int order , double xtab [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:2727 (circle_xy_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2727)
 
 Источник: [lmx_stroud.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L47) · [stroud_rule.c:2788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2788) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2773) · [stroud_rule.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2795) · [stroud_rule.c:2792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L2792)
@@ -1025,8 +1016,6 @@ int lmx_stroud_circle_xy_size ( int rule )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:3341 (circle_xy_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3341)
 
@@ -1064,8 +1053,6 @@ double lmx_stroud_circle_xy_sum ( double func ( double x , double y ) , double c
 math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:3473 (circle_xy_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3473)
 
 Источник: [lmx_stroud.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L50) · [stroud_rule.c:3503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3503) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:3500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3500) · [stroud_rule.c:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3508) · [stroud_rule.c:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3506) · [stroud_rule.c:3514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3514) · [stroud_rule.c:3511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3511)
@@ -1098,8 +1085,6 @@ void lmx_stroud_cn_geg_00_1 ( int n , double alpha , int o , double x [ ] , doub
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:3543 (cn_geg_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3543)
 
 Источник: [lmx_stroud.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L52) · [stroud_rule.c:3579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3579) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3577) · [stroud_rule.c:3582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3582) · [stroud_rule.c:3588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3588) · [stroud_rule.c:3586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3586)
@@ -1130,8 +1115,6 @@ int lmx_stroud_cn_geg_00_1_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:3620 (cn_geg_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3620)
 
@@ -1165,8 +1148,6 @@ void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , doub
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:3680 (cn_geg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3680)
 
 Источник: [lmx_stroud.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L54) · [stroud_rule.c:3716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3716) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:3714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3714) · [stroud_rule.c:3719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3719) · [stroud_rule.c:3725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3725) · [stroud_rule.c:3723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3723)
@@ -1197,8 +1178,6 @@ int lmx_stroud_cn_geg_01_1_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:3767 (cn_geg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3767)
 
@@ -1232,8 +1211,6 @@ void lmx_stroud_cn_geg_02_xiu ( int n , double alpha , int o , double x [ ] , do
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:3827 (cn_geg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3827)
 
 Источник: [lmx_stroud.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L56) · [stroud_rule.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3872) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:3870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3870) · [stroud_rule.c:3875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3875) · [stroud_rule.c:3881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3881) · [stroud_rule.c:3879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L3879)
@@ -1264,8 +1241,6 @@ int lmx_stroud_cn_geg_02_xiu_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:3948 (cn_geg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3948)
 
@@ -1299,8 +1274,6 @@ void lmx_stroud_cn_geg_03_xiu ( int n , double alpha , int o , double x [ ] , do
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4017 (cn_geg_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4017)
 
 Источник: [lmx_stroud.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L58) · [stroud_rule.c:4062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4062) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4060) · [stroud_rule.c:4065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4065) · [stroud_rule.c:4071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4071) · [stroud_rule.c:4069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4069)
@@ -1331,8 +1304,6 @@ int lmx_stroud_cn_geg_03_xiu_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4127 (cn_geg_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4127)
 
@@ -1365,8 +1336,6 @@ double lmx_stroud_cn_geg_monomial_integral ( int n , double alpha , int expon [ 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4196 (cn_geg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4196)
 
@@ -1401,8 +1370,6 @@ void lmx_stroud_cn_jac_00_1 ( int n , double alpha , double beta , int o , doubl
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4264 (cn_jac_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4264)
 
 Источник: [lmx_stroud.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L61) · [stroud_rule.c:4301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4301) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4299) · [stroud_rule.c:4304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4304) · [stroud_rule.c:4310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4310) · [stroud_rule.c:4308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4308)
@@ -1434,8 +1401,6 @@ int lmx_stroud_cn_jac_00_1_size ( int n , double alpha , double beta )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4350 (cn_jac_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4350)
 
@@ -1470,8 +1435,6 @@ void lmx_stroud_cn_jac_01_1 ( int n , double alpha , double beta , int o , doubl
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4418 (cn_jac_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4418)
 
 Источник: [lmx_stroud.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L64) · [stroud_rule.c:4455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4455) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4453) · [stroud_rule.c:4458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4458) · [stroud_rule.c:4464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4464) · [stroud_rule.c:4462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4462)
@@ -1503,8 +1466,6 @@ int lmx_stroud_cn_jac_01_1_size ( int n , double alpha , double beta )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4514 (cn_jac_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4514)
 
@@ -1539,8 +1500,6 @@ void lmx_stroud_cn_jac_02_xiu ( int n , double alpha , double beta , int o , dou
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4582 (cn_jac_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4582)
 
 Источник: [lmx_stroud.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L69) · [stroud_rule.c:4628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4628) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4626) · [stroud_rule.c:4631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4631) · [stroud_rule.c:4637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4637) · [stroud_rule.c:4635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4635)
@@ -1572,8 +1531,6 @@ int lmx_stroud_cn_jac_02_xiu_size ( int n , double alpha , double beta )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4713 (cn_jac_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4713)
 
@@ -1608,8 +1565,6 @@ double lmx_stroud_cn_jac_monomial_integral ( int n , double alpha , double beta 
 math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4790 (cn_jac_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4790)
 
 Источник: [lmx_stroud.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L67) · [stroud_rule.c:4820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4820) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4822) · [stroud_rule.c:4824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4824) · [stroud_rule.c:4818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4818)
@@ -1641,8 +1596,6 @@ void lmx_stroud_cn_leg_01_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4846 (cn_leg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4846)
 
 Источник: [lmx_stroud.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L72) · [stroud_rule.c:4878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4878) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:4880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4880) · [stroud_rule.c:4886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4886) · [stroud_rule.c:4884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4884)
@@ -1672,8 +1625,6 @@ int lmx_stroud_cn_leg_01_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:4910 (cn_leg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4910)
 
@@ -1706,8 +1657,6 @@ void lmx_stroud_cn_leg_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:4957 (cn_leg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4957)
 
 Источник: [lmx_stroud.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L74) · [stroud_rule.c:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L4998) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5000) · [stroud_rule.c:5006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5006) · [stroud_rule.c:5004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5004)
@@ -1737,8 +1686,6 @@ int lmx_stroud_cn_leg_02_xiu_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5066 (cn_leg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5066)
 
@@ -1771,8 +1718,6 @@ void lmx_stroud_cn_leg_03_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:5122 (cn_leg_03_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5122)
 
 Источник: [lmx_stroud.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L76) · [stroud_rule.c:5167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5167) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5169) · [stroud_rule.c:5175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5175) · [stroud_rule.c:5173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5173)
@@ -1802,8 +1747,6 @@ int lmx_stroud_cn_leg_03_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5227 (cn_leg_03_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5227)
 
@@ -1836,8 +1779,6 @@ void lmx_stroud_cn_leg_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:5284 (cn_leg_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5284)
 
 Источник: [lmx_stroud.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L78) · [stroud_rule.c:5325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5325) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5327) · [stroud_rule.c:5333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5333) · [stroud_rule.c:5331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5331)
@@ -1867,8 +1808,6 @@ int lmx_stroud_cn_leg_03_xiu_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5383 (cn_leg_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5383)
 
@@ -1902,8 +1841,6 @@ void lmx_stroud_cn_leg_05_1 ( int n , int option , int o , double x [ ] , double
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:5439 (cn_leg_05_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5439)
 
 Источник: [lmx_stroud.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L80) · [stroud_rule.c:5481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5481) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5488) · [stroud_rule.c:5484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5484) · [stroud_rule.c:5494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5494) · [stroud_rule.c:5492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5492)
@@ -1933,8 +1870,6 @@ int lmx_stroud_cn_leg_05_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5662 (cn_leg_05_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5662)
 
@@ -1967,8 +1902,6 @@ void lmx_stroud_cn_leg_05_2 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:5719 (cn_leg_05_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5719)
 
 Источник: [lmx_stroud.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L82) · [stroud_rule.c:5761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5761) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5764) · [stroud_rule.c:5770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5770) · [stroud_rule.c:5768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5768)
@@ -1998,8 +1931,6 @@ int lmx_stroud_cn_leg_05_2_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5875 (cn_leg_05_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5875)
 
@@ -2032,8 +1963,6 @@ double lmx_stroud_cn_leg_monomial_integral ( int n , int expon [ ] )
 math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:5932 (cn_leg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5932)
 
 Источник: [lmx_stroud.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L84) · [stroud_rule.c:5964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5964) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5962)
@@ -2063,8 +1992,6 @@ double lmx_stroud_cone_unit_3d ( double func ( double x , double y , double z ) 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:5986 (cone_unit_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5986)
 
@@ -2096,8 +2023,6 @@ double lmx_stroud_cone_volume_3d ( double r , double h )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:6143 (cone_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6143)
 
@@ -2132,8 +2057,6 @@ double lmx_stroud_cube_shell_nd ( double func ( int n , double x [ ] ) , int n ,
 math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6183 (cube_shell_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6183)
 
 Источник: [lmx_stroud.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L87) · [stroud_rule.c:6222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6222) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:6225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6225) · [stroud_rule.c:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6227)
@@ -2166,8 +2089,6 @@ double lmx_stroud_cube_shell_volume_nd ( int n , double r1 , double r2 )
 math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6297 (cube_shell_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6297)
 
 Источник: [lmx_stroud.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L89) · [stroud_rule.c:6323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6323) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:6325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6325)
@@ -2197,8 +2118,6 @@ double lmx_stroud_cube_unit_3d ( double func ( double x , double y , double z ) 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:6344 (cube_unit_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6344)
 
@@ -2232,8 +2151,6 @@ void lmx_stroud_cube_unit_nd ( double func ( int n , double x [ ] ) , double qa 
 math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6423 (cube_unit_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6423)
 
 Источник: [lmx_stroud.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L91) · [stroud_rule.c:6468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6468) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:6473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6473) · [stroud_rule.c:6471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6471) · [stroud_rule.c:6478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6478)
@@ -2263,8 +2180,6 @@ double lmx_stroud_cube_unit_volume_nd ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:6573 (cube_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6573)
 
@@ -2297,8 +2212,6 @@ double lmx_stroud_ellipse_area_2d ( double r1 , double r2 )
 math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6615 (ellipse_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6615)
 
 Источник: [lmx_stroud.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L94) · [stroud_rule.c:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6641) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -2330,8 +2243,6 @@ double lmx_stroud_ellipse_circumference_2d ( double r1 , double r2 )
 math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6657 (ellipse_circumference_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6657)
 
 Источник: [lmx_stroud.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L95) · [stroud_rule.c:6707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6707) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -2362,8 +2273,6 @@ double lmx_stroud_ellipse_eccentricity_2d ( double r1 , double r2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:6754 (ellipse_eccentricity_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6754)
 
@@ -2397,8 +2306,6 @@ double lmx_stroud_ellipsoid_volume_3d ( double r1 , double r2 , double r3 )
 math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6807 (ellipsoid_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6807)
 
 Источник: [lmx_stroud.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L97) · [stroud_rule.c:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6840) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -2430,8 +2337,6 @@ void lmx_stroud_en_r2_01_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6856 (en_r2_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6856)
 
 Источник: [lmx_stroud.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L99) · [stroud_rule.c:6896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6896) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:6898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6898) · [stroud_rule.c:6904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6904) · [stroud_rule.c:6902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L6902)
@@ -2461,8 +2366,6 @@ int lmx_stroud_en_r2_01_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:6925 (en_r2_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6925)
 
@@ -2495,8 +2398,6 @@ void lmx_stroud_en_r2_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:6974 (en_r2_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6974)
 
 Источник: [lmx_stroud.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L101) · [stroud_rule.c:7015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7015) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7017) · [stroud_rule.c:7023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7023) · [stroud_rule.c:7021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7021)
@@ -2526,8 +2427,6 @@ int lmx_stroud_en_r2_02_xiu_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:7081 (en_r2_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7081)
 
@@ -2560,8 +2459,6 @@ void lmx_stroud_en_r2_03_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:7129 (en_r2_03_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7129)
 
 Источник: [lmx_stroud.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L103) · [stroud_rule.c:7169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7169) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7171) · [stroud_rule.c:7177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7177) · [stroud_rule.c:7175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7175)
@@ -2591,8 +2488,6 @@ int lmx_stroud_en_r2_03_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:7212 (en_r2_03_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7212)
 
@@ -2625,8 +2520,6 @@ void lmx_stroud_en_r2_03_2 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:7261 (en_r2_03_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7261)
 
 Источник: [lmx_stroud.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L105) · [stroud_rule.c:7301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7301) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7303) · [stroud_rule.c:7309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7309) · [stroud_rule.c:7307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7307)
@@ -2656,8 +2549,6 @@ int lmx_stroud_en_r2_03_2_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:7367 (en_r2_03_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7367)
 
@@ -2690,8 +2581,6 @@ void lmx_stroud_en_r2_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:7416 (en_r2_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7416)
 
 Источник: [lmx_stroud.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L106) · [stroud_rule.c:7457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7457) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7459) · [stroud_rule.c:7465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7465) · [stroud_rule.c:7463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7463)
@@ -2721,8 +2610,6 @@ int lmx_stroud_en_r2_03_xiu_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:7507 (en_r2_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7507)
 
@@ -2756,8 +2643,6 @@ void lmx_stroud_en_r2_05_1 ( int n , int option , int o , double x [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:7563 (en_r2_05_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7563)
 
 Источник: [lmx_stroud.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L109) · [stroud_rule.c:7614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7614) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7619) · [stroud_rule.c:7617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7617) · [stroud_rule.c:7625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7625) · [stroud_rule.c:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7623)
@@ -2787,8 +2672,6 @@ int lmx_stroud_en_r2_05_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:7842 (en_r2_05_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7842)
 
@@ -2821,8 +2704,6 @@ void lmx_stroud_en_r2_05_2 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:7891 (en_r2_05_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7891)
 
 Источник: [lmx_stroud.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L111) · [stroud_rule.c:7931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7931) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:7933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7933) · [stroud_rule.c:7939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7939) · [stroud_rule.c:7937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L7937)
@@ -2852,8 +2733,6 @@ int lmx_stroud_en_r2_05_2_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:8012 (en_r2_05_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8012)
 
@@ -2886,8 +2765,6 @@ void lmx_stroud_en_r2_05_3 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:8061 (en_r2_05_3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8061)
 
 Источник: [lmx_stroud.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L113) · [stroud_rule.c:8103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8103) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:8106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8106) · [stroud_rule.c:8112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8112) · [stroud_rule.c:8110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8110)
@@ -2917,8 +2794,6 @@ int lmx_stroud_en_r2_05_3_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:8194 (en_r2_05_3_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8194)
 
@@ -2951,8 +2826,6 @@ void lmx_stroud_en_r2_05_4 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:8243 (en_r2_05_4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8243)
 
 Источник: [lmx_stroud.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L115) · [stroud_rule.c:8283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8283) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:8285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8285) · [stroud_rule.c:8291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8291) · [stroud_rule.c:8289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8289)
@@ -2982,8 +2855,6 @@ int lmx_stroud_en_r2_05_4_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:8364 (en_r2_05_4_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8364)
 
@@ -3016,8 +2887,6 @@ void lmx_stroud_en_r2_05_5 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:8413 (en_r2_05_5)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8413)
 
 Источник: [lmx_stroud.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L117) · [stroud_rule.c:8456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8456) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:8458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8458) · [stroud_rule.c:8464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8464) · [stroud_rule.c:8462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8462)
@@ -3047,8 +2916,6 @@ int lmx_stroud_en_r2_05_5_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:8561 (en_r2_05_5_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8561)
 
@@ -3081,8 +2948,6 @@ void lmx_stroud_en_r2_05_6 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:8610 (en_r2_05_6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8610)
 
 Источник: [lmx_stroud.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L119) · [stroud_rule.c:8652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8652) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:8655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8655) · [stroud_rule.c:8661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8661) · [stroud_rule.c:8659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8659)
@@ -3112,8 +2977,6 @@ int lmx_stroud_en_r2_05_6_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:8778 (en_r2_05_6_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8778)
 
@@ -3147,8 +3010,6 @@ void lmx_stroud_en_r2_07_1 ( int n , int option , int o , double x [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:8827 (en_r2_07_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8827)
 
 Источник: [lmx_stroud.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L121) · [stroud_rule.c:8873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8873) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:8878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8878) · [stroud_rule.c:8876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8876) · [stroud_rule.c:8884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8884) · [stroud_rule.c:8882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L8882)
@@ -3178,8 +3039,6 @@ int lmx_stroud_en_r2_07_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:9044 (en_r2_07_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9044)
 
@@ -3212,8 +3071,6 @@ void lmx_stroud_en_r2_07_2 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:9093 (en_r2_07_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9093)
 
 Источник: [lmx_stroud.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L123) · [stroud_rule.c:9144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9144) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:9147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9147) · [stroud_rule.c:9153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9153) · [stroud_rule.c:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9151)
@@ -3243,8 +3100,6 @@ int lmx_stroud_en_r2_07_2_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:9320 (en_r2_07_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9320)
 
@@ -3278,8 +3133,6 @@ void lmx_stroud_en_r2_07_3 ( int n , int option , int o , double x [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:9369 (en_r2_07_3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9369)
 
 Источник: [lmx_stroud.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L125) · [stroud_rule.c:9430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9430) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:9435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9435) · [stroud_rule.c:9433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9433) · [stroud_rule.c:9441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9441) · [stroud_rule.c:9439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9439)
@@ -3309,8 +3162,6 @@ int lmx_stroud_en_r2_07_3_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:9700 (en_r2_07_3_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9700)
 
@@ -3344,8 +3195,6 @@ void lmx_stroud_en_r2_09_1 ( int n , int option , int o , double x [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:9749 (en_r2_09_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9749)
 
 Источник: [lmx_stroud.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L127) · [stroud_rule.c:9802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9802) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:9807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9807) · [stroud_rule.c:9805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9805) · [stroud_rule.c:9813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9813) · [stroud_rule.c:9811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L9811)
@@ -3375,8 +3224,6 @@ int lmx_stroud_en_r2_09_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:10290 (en_r2_09_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-10290)
 
@@ -3410,8 +3257,6 @@ void lmx_stroud_en_r2_11_1 ( int n , int option , int o , double x [ ] , double 
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:10343 (en_r2_11_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-10343)
 
 Источник: [lmx_stroud.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L129) · [stroud_rule.c:10397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L10397) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:10402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L10402) · [stroud_rule.c:10400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L10400) · [stroud_rule.c:10408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L10408) · [stroud_rule.c:10406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L10406)
@@ -3441,8 +3286,6 @@ int lmx_stroud_en_r2_11_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:11547 (en_r2_11_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11547)
 
@@ -3475,8 +3318,6 @@ double lmx_stroud_en_r2_monomial_integral ( int n , int alpha [ ] )
 math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:11602 (en_r2_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11602)
 
 Источник: [lmx_stroud.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L130) · [stroud_rule.c:11647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11647) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:11645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11645)
@@ -3508,8 +3349,6 @@ double lmx_stroud_ep1_glg_monomial_integral ( int expon , double alpha )
 math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:11689 (ep1_glg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11689)
 
 Источник: [lmx_stroud.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L131) · [stroud_rule.c:11722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11722) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:11719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11719)
@@ -3539,8 +3378,6 @@ double lmx_stroud_ep1_lag_monomial_integral ( int expon )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:11741 (ep1_lag_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11741)
 
@@ -3574,8 +3411,6 @@ void lmx_stroud_epn_glg_00_1 ( int n , double alpha , int o , double x [ ] , dou
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:11787 (epn_glg_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11787)
 
 Источник: [lmx_stroud.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L133) · [stroud_rule.c:11822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11822) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:11820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11820) · [stroud_rule.c:11825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11825) · [stroud_rule.c:11831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11831) · [stroud_rule.c:11829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11829)
@@ -3606,8 +3441,6 @@ int lmx_stroud_epn_glg_00_1_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:11868 (epn_glg_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11868)
 
@@ -3641,8 +3474,6 @@ void lmx_stroud_epn_glg_01_1 ( int n , double alpha , int o , double x [ ] , dou
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:11927 (epn_glg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11927)
 
 Источник: [lmx_stroud.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L135) · [stroud_rule.c:11962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11962) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:11960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11960) · [stroud_rule.c:11965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11965) · [stroud_rule.c:11971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11971) · [stroud_rule.c:11969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L11969)
@@ -3673,8 +3504,6 @@ int lmx_stroud_epn_glg_01_1_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12013 (epn_glg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12013)
 
@@ -3708,8 +3537,6 @@ void lmx_stroud_epn_glg_02_xiu ( int n , double alpha , int o , double x [ ] , d
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12072 (epn_glg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12072)
 
 Источник: [lmx_stroud.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L137) · [stroud_rule.c:12116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12116) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12114) · [stroud_rule.c:12119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12119) · [stroud_rule.c:12125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12125) · [stroud_rule.c:12123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12123)
@@ -3740,8 +3567,6 @@ int lmx_stroud_epn_glg_02_xiu_size ( int n , double alpha )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12193 (epn_glg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12193)
 
@@ -3775,8 +3600,6 @@ double lmx_stroud_epn_glg_monomial_integral ( int n , int expon [ ] , double alp
 math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12261 (epn_glg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12261)
 
 Источник: [lmx_stroud.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L139) · [stroud_rule.c:12297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12297) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12295) · [stroud_rule.c:12293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12293)
@@ -3808,8 +3631,6 @@ void lmx_stroud_epn_lag_00_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12320 (epn_lag_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12320)
 
 Источник: [lmx_stroud.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L140) · [stroud_rule.c:12353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12353) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12355) · [stroud_rule.c:12361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12361) · [stroud_rule.c:12359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12359)
@@ -3839,8 +3660,6 @@ int lmx_stroud_epn_lag_00_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12390 (epn_lag_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12390)
 
@@ -3873,8 +3692,6 @@ void lmx_stroud_epn_lag_01_1 ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12438 (epn_lag_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12438)
 
 Источник: [lmx_stroud.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L142) · [stroud_rule.c:12471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12471) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12473) · [stroud_rule.c:12479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12479) · [stroud_rule.c:12477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12477)
@@ -3904,8 +3721,6 @@ int lmx_stroud_epn_lag_01_1_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12513 (epn_lag_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12513)
 
@@ -3938,8 +3753,6 @@ void lmx_stroud_epn_lag_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12561 (epn_lag_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12561)
 
 Источник: [lmx_stroud.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L144) · [stroud_rule.c:12603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12603) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12605) · [stroud_rule.c:12611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12611) · [stroud_rule.c:12609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12609)
@@ -3969,8 +3782,6 @@ int lmx_stroud_epn_lag_02_xiu_size ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12670 (epn_lag_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12670)
 
@@ -4002,8 +3813,6 @@ double lmx_stroud_epn_lag_monomial_integral ( int n , int expon [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:12727 (epn_lag_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12727)
 
@@ -4040,8 +3849,6 @@ void lmx_stroud_gw_02_xiu ( int n , int o , double gamma0 , double delta0 , doub
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:12783 (gw_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12783)
 
 Источник: [lmx_stroud.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L147) · [stroud_rule.c:12942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12942) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:12940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12940) · [stroud_rule.c:12938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12938) · [stroud_rule.c:12934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12934) · [stroud_rule.c:12936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12936) · [stroud_rule.c:12944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12944) · [stroud_rule.c:12950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12950) · [stroud_rule.c:12948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L12948)
@@ -4072,7 +3879,17 @@ int lmx_stroud_gw_02_xiu_size ( int n )
 math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f4de8928e99cfac6"></a>
+**Пример на LMX · `lmx_stroud_gw_02_xiu_size`**
+
+Сравним результат `lmx_stroud_gw_02_xiu_size` с порогом 16, включая саму границу.
+
+```lm2
+int: measured math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [stroud_rule.c:12999 (gw_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12999)
 
@@ -4104,7 +3921,17 @@ double lmx_stroud_hexagon_area_2d ( double r )
 math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c76c47c23ddadf36"></a>
+**Пример на LMX · `lmx_stroud_hexagon_area_2d`**
+
+Измерим отклонение результата `lmx_stroud_hexagon_area_2d` от опорного значения `reference`.
+
+```lm2
+double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+double: difference observed - reference
+```
+
+Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
 **Реализация C:** [stroud_rule.c:13047 (hexagon_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13047)
 
@@ -4142,8 +3969,6 @@ double lmx_stroud_hexagon_sum ( double func ( double x , double y ) , double cen
 math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13090 (hexagon_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13090)
 
 Источник: [lmx_stroud.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L151) · [stroud_rule.c:13136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13136) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:13133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13133) · [stroud_rule.c:13140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13140) · [stroud_rule.c:13138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13138) · [stroud_rule.c:13144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13144) · [stroud_rule.c:13142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13142)
@@ -4172,13 +3997,9 @@ double lmx_stroud_hexagon_unit_area_2d ( void )
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:13173 (hexagon_unit_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13173)
 
 Источник: [lmx_stroud.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L153)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -4207,8 +4028,6 @@ void lmx_stroud_hexagon_unit_set ( int rule , int order , double xtab [ ] , doub
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:13220 (hexagon_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13220)
 
@@ -4240,8 +4059,6 @@ int lmx_stroud_hexagon_unit_size ( int rule )
 math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13407 (hexagon_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13407)
 
 Источник: [lmx_stroud.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L156) · [stroud_rule.c:13457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13457) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -4272,8 +4089,6 @@ int lmx_stroud_i4_factorial ( int n )
 math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13505 (i4_factorial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13505)
 
 Источник: [lmx_stroud.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L157) · [stroud_rule.c:13531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13531) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -4303,8 +4118,6 @@ int lmx_stroud_i4_factorial2 ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:13563 (i4_factorial2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13563)
 
@@ -4337,8 +4150,6 @@ int lmx_stroud_i4_max ( int i1 , int i2 )
 math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13619 (i4_max)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13619)
 
 Источник: [lmx_stroud.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L159) · [stroud_rule.c:13641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13641) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -4369,8 +4180,6 @@ int lmx_stroud_i4_min ( int i1 , int i2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:13662 (i4_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13662)
 
@@ -4403,8 +4212,6 @@ int lmx_stroud_i4_power ( int i , int j )
 math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13705 (i4_power)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13705)
 
 Источник: [lmx_stroud.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L161) · [stroud_rule.c:13727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13727) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -4436,8 +4243,6 @@ int lmx_stroud_i4vec_sum ( int n , int a [ ] )
 math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13785 (i4vec_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13785)
 
 Источник: [lmx_stroud.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L162) · [stroud_rule.c:13823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13823) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:13821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13821)
@@ -4466,8 +4271,6 @@ void lmx_stroud_i4vec_zero ( int n , int a [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:13843 (i4vec_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13843)
 
@@ -4501,8 +4304,6 @@ void lmx_stroud_ksub_next2 ( int n , int k , int a [ ] , int * in , int * iout )
 math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:13886 (ksub_next2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13886)
 
 Источник: [lmx_stroud.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L164) · [stroud_rule.c:13938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13938) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:13942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13942) · [stroud_rule.c:13927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13927) · [stroud_rule.c:13924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L13924)
@@ -4532,8 +4333,6 @@ void lmx_stroud_legendre_set ( int order , double xtab [ ] , double weight [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:14031 (legendre_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-14031)
 
@@ -4565,8 +4364,6 @@ void lmx_stroud_legendre_set_x1 ( int order , double xtab [ ] , double weight [ 
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:16416 (legendre_set_x1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16416)
 
 Источник: [lmx_stroud.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L166) · [stroud_rule.c:16459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16459) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:16466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16466) · [stroud_rule.c:16464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16464)
@@ -4596,8 +4393,6 @@ void lmx_stroud_legendre_set_x2 ( int order , double xtab [ ] , double weight [ 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:16606 (legendre_set_x2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16606)
 
@@ -4634,8 +4429,6 @@ double lmx_stroud_lens_half_2d ( double func ( double x , double y ) , double ce
 math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:16796 (lens_half_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16796)
 
 Источник: [lmx_stroud.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L168) · [stroud_rule.c:16848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16848) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:16845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16845) · [stroud_rule.c:16855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16855) · [stroud_rule.c:16850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16850) · [stroud_rule.c:16852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L16852)
@@ -4668,8 +4461,6 @@ double lmx_stroud_lens_half_area_2d ( double r , double theta1 , double theta2 )
 math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:16977 (lens_half_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16977)
 
 Источник: [lmx_stroud.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L170) · [stroud_rule.c:17004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17004) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17006)
@@ -4701,7 +4492,17 @@ double lmx_stroud_lens_half_h_area_2d ( double r , double h )
 math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_354fd849422721c6"></a>
+**Пример на LMX · `lmx_stroud_lens_half_h_area_2d`**
+
+Измерим отклонение результата `lmx_stroud_lens_half_h_area_2d` от опорного значения `reference`.
+
+```lm2
+double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+double: difference observed - reference
+```
+
+Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
 **Реализация C:** [stroud_rule.c:17026 (lens_half_h_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17026)
 
@@ -4733,8 +4534,6 @@ double lmx_stroud_lens_half_w_area_2d ( double r , double w )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17093 (lens_half_w_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17093)
 
@@ -4769,8 +4568,6 @@ double * lmx_stroud_monomial_value ( int dim_num , int point_num , double x [ ] 
 math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17162 (monomial_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17162)
 
 Источник: [lmx_stroud.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L173) · [stroud_rule.c:17194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17194) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17201) · [stroud_rule.c:17196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17196) · [stroud_rule.c:17199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17199)
@@ -4802,8 +4599,6 @@ double lmx_stroud_octahedron_unit_nd ( double func ( int n , double x [ ] ) , in
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17234 (octahedron_unit_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17234)
 
 Источник: [lmx_stroud.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L174) · [stroud_rule.c:17272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17272) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17275)
@@ -4833,8 +4628,6 @@ double lmx_stroud_octahedron_unit_volume_nd ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17324 (octahedron_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17324)
 
@@ -4868,8 +4661,6 @@ double lmx_stroud_parallelipiped_volume_3d ( double x [ 4 ] , double y [ 4 ] , d
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17371 (parallelipiped_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17371)
 
 Источник: [lmx_stroud.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L176) · [stroud_rule.c:17393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17393) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -4900,8 +4691,6 @@ double lmx_stroud_parallelipiped_volume_nd ( int n , double v [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17416 (parallelipiped_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17416)
 
@@ -4935,8 +4724,6 @@ double lmx_stroud_polygon_1_2d ( int n , double x [ ] , double y [ ] )
 math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17491 (polygon_1_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17491)
 
 Источник: [lmx_stroud.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L178) · [stroud_rule.c:17535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17535) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17538)
@@ -4968,8 +4755,6 @@ double lmx_stroud_polygon_x_2d ( int n , double x [ ] , double y [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17577 (polygon_x_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17577)
 
@@ -5003,8 +4788,6 @@ double lmx_stroud_polygon_xx_2d ( int n , double x [ ] , double y [ ] )
 math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17663 (polygon_xx_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17663)
 
 Источник: [lmx_stroud.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L180) · [stroud_rule.c:17704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17704) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17707)
@@ -5036,8 +4819,6 @@ double lmx_stroud_polygon_xy_2d ( int n , double x [ ] , double y [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17753 (polygon_xy_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17753)
 
@@ -5071,8 +4852,6 @@ double lmx_stroud_polygon_y_2d ( int n , double x [ ] , double y [ ] )
 math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:17845 (polygon_y_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17845)
 
 Источник: [lmx_stroud.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L182) · [stroud_rule.c:17885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17885) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:17888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L17888)
@@ -5104,8 +4883,6 @@ double lmx_stroud_polygon_yy_2d ( int n , double x [ ] , double y [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:17933 (polygon_yy_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17933)
 
@@ -5139,8 +4916,6 @@ double lmx_stroud_pyramid_unit_monomial_3d ( int alpha , int beta , int gamma )
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:19426 (pyramid_unit_monomial_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19426)
 
 Источник: [lmx_stroud.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L194) · [stroud_rule.c:19467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19467) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5170,8 +4945,6 @@ double lmx_stroud_pyramid_unit_o01_3d ( double func ( double x , double y , doub
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:18026 (pyramid_unit_o01_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18026)
 
@@ -5203,8 +4976,6 @@ double lmx_stroud_pyramid_unit_o05_3d ( double func ( double x , double y , doub
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:18110 (pyramid_unit_o05_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18110)
 
 Источник: [lmx_stroud.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L185) · [stroud_rule.c:18154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L18154) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5234,8 +5005,6 @@ double lmx_stroud_pyramid_unit_o06_3d ( double func ( double x , double y , doub
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:18213 (pyramid_unit_o06_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18213)
 
@@ -5267,8 +5036,6 @@ double lmx_stroud_pyramid_unit_o08_3d ( double func ( double x , double y , doub
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:18320 (pyramid_unit_o08_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18320)
 
 Источник: [lmx_stroud.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L187) · [stroud_rule.c:18364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L18364) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5298,8 +5065,6 @@ double lmx_stroud_pyramid_unit_o08b_3d ( double func ( double x , double y , dou
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:18435 (pyramid_unit_o08b_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18435)
 
@@ -5331,8 +5096,6 @@ double lmx_stroud_pyramid_unit_o09_3d ( double func ( double x , double y , doub
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:18550 (pyramid_unit_o09_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18550)
 
 Источник: [lmx_stroud.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L189) · [stroud_rule.c:18594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L18594) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5362,8 +5125,6 @@ double lmx_stroud_pyramid_unit_o13_3d ( double func ( double x , double y , doub
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:18669 (pyramid_unit_o13_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18669)
 
@@ -5395,8 +5156,6 @@ double lmx_stroud_pyramid_unit_o18_3d ( double func ( double x , double y , doub
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:18804 (pyramid_unit_o18_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18804)
 
 Источник: [lmx_stroud.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L191) · [stroud_rule.c:18848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L18848) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5426,8 +5185,6 @@ double lmx_stroud_pyramid_unit_o27_3d ( double func ( double x , double y , doub
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:18959 (pyramid_unit_o27_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18959)
 
@@ -5459,8 +5216,6 @@ double lmx_stroud_pyramid_unit_o48_3d ( double func ( double x , double y , doub
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:19150 (pyramid_unit_o48_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19150)
 
 Источник: [lmx_stroud.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L193) · [stroud_rule.c:19195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19195) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5489,13 +5244,9 @@ double lmx_stroud_pyramid_unit_volume_3d ( void )
 math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:19500 (pyramid_unit_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19500)
 
 Источник: [lmx_stroud.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L195)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -5523,8 +5274,6 @@ double lmx_stroud_pyramid_volume_3d ( double r , double h )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:19543 (pyramid_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19543)
 
@@ -5558,8 +5307,6 @@ double lmx_stroud_qmdpt ( double func ( int n , double x [ ] ) , int n , int nsu
 math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:19594 (qmdpt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19594)
 
 Источник: [lmx_stroud.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L197) · [stroud_rule.c:19628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19628) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:19631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19631) · [stroud_rule.c:19633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19633)
@@ -5591,8 +5338,6 @@ double lmx_stroud_qmult_1d ( double func ( double x ) , double a , double b )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:19681 (qmult_1d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19681)
 
@@ -5627,8 +5372,6 @@ double lmx_stroud_qmult_2d ( double func ( double x , double y ) , double a , do
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:19761 (qmult_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19761)
 
@@ -5666,8 +5409,6 @@ double lmx_stroud_qmult_3d ( double func ( double x , double y , double z ) , do
 math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:19866 (qmult_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19866)
 
 Источник: [lmx_stroud.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L201) · [stroud_rule.c:19914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19914) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:19921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19921) · [stroud_rule.c:19911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19911) · [stroud_rule.c:19916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L19916)
@@ -5697,8 +5438,6 @@ double lmx_stroud_r8_asin ( double s )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:19991 (r8_asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19991)
 
@@ -5731,8 +5470,6 @@ double lmx_stroud_r8_choose ( int n , int k )
 math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:20040 (r8_choose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20040)
 
 Источник: [lmx_stroud.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L205) · [stroud_rule.c:20079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L20079) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5762,8 +5499,6 @@ double lmx_stroud_r8_factorial ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:20117 (r8_factorial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20117)
 
@@ -5798,8 +5533,6 @@ double lmx_stroud_r8_hyper_2f1 ( double a , double b , double c , double x )
 math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:20165 (r8_hyper_2f1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20165)
 
 Источник: [lmx_stroud.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L207) · [stroud_rule.c:20213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L20213) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5829,8 +5562,6 @@ double lmx_stroud_r8_mop ( int i )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:20622 (r8_mop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20622)
 
@@ -5862,7 +5593,17 @@ double lmx_stroud_r8_psi ( double xx )
 math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_594e080715f4c13e"></a>
+**Пример на LMX · `lmx_stroud_r8_psi`**
+
+Вычислим постоянную Эйлера с помощью дигамма-функции. В точке 1 её значение равно этой постоянной с обратным знаком.
+
+```lm2
+double: x 1.0
+double: gamma 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+```
+
+Получим приблизительно 0,577216.
 
 **Реализация C:** [stroud_rule.c:20670 (r8_psi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20670)
 
@@ -5892,8 +5633,6 @@ void lmx_stroud_r8_swap ( double * x , double * y )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:20913 (r8_swap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20913)
 
@@ -5925,8 +5664,6 @@ void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
 math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:20952 (r8_swap3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20952)
 
 Источник: [lmx_stroud.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L211) · [stroud_rule.c:20984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L20984) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -5956,8 +5693,6 @@ double lmx_stroud_r8_uniform_01 ( int * seed )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:21002 (r8_uniform_01)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21002)
 
@@ -5991,8 +5726,6 @@ double lmx_stroud_r8ge_det ( int n , double a_lu [ ] , int pivot [ ] )
 math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21075 (r8ge_det)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21075)
 
 Источник: [lmx_stroud.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L213) · [stroud_rule.c:21113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21113) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21110) · [stroud_rule.c:21115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21115)
@@ -6025,8 +5758,6 @@ int lmx_stroud_r8ge_fa ( int n , double a [ ] , int pivot [ ] )
 math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21140 (r8ge_fa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21140)
 
 Источник: [lmx_stroud.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L214) · [stroud_rule.c:21183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21183) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21180) · [stroud_rule.c:21192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21192)
@@ -6058,8 +5789,6 @@ double lmx_stroud_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:21282 (r8vec_dot_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21282)
 
@@ -6094,8 +5823,6 @@ double lmx_stroud_r8vec_even_select ( int n , double xlo , double xhi , int ival
 math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21329 (r8vec_even_select)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21329)
 
 Источник: [lmx_stroud.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L216) · [stroud_rule.c:21359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21359) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21355) · [stroud_rule.c:21357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21357)
@@ -6127,8 +5854,6 @@ int lmx_stroud_r8vec_mirror_next ( int n , double a [ ] )
 math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21387 (r8vec_mirror_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21387)
 
 Источник: [lmx_stroud.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L217) · [stroud_rule.c:21465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21465) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21463)
@@ -6159,8 +5884,6 @@ void lmx_stroud_r8vec_print ( int n , double a [ ] , char * title )
 math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21517 (r8vec_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21517)
 
 Источник: [lmx_stroud.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L218) · [stroud_rule.c:21545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21545) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21543) · [stroud_rule.c:21547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21547)
@@ -6189,8 +5912,6 @@ void lmx_stroud_r8vec_zero ( int n , double a [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:21564 (r8vec_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21564)
 
@@ -6223,8 +5944,6 @@ double lmx_stroud_rectangle_3d ( double func ( double x , double y , double z ) 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:21607 (rectangle_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21607)
 
@@ -6263,8 +5982,6 @@ double lmx_stroud_rectangle_sub_2d ( double func ( double x , double y ) , doubl
 math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21704 (rectangle_sub_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21704)
 
 Источник: [lmx_stroud.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L222) · [stroud_rule.c:21734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21734) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21741) · [stroud_rule.c:21744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21744) · [stroud_rule.c:21748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21748) · [stroud_rule.c:21746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21746) · [stroud_rule.c:21737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21737) · [stroud_rule.c:21739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21739)
@@ -6299,8 +6016,6 @@ void lmx_stroud_rule_adjust ( double a , double b , double c , double d , int or
 math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21835 (rule_adjust)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21835)
 
 Источник: [lmx_stroud.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L225) · [stroud_rule.c:21868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21868) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21870) · [stroud_rule.c:21872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21872) · [stroud_rule.c:21874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21874)
@@ -6330,8 +6045,6 @@ int lmx_stroud_s_len_trim ( char * s )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:21899 (s_len_trim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21899)
 
@@ -6365,8 +6078,6 @@ double lmx_stroud_simplex_nd ( double func ( int n , double x [ ] ) , int n , do
 math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:21953 (simplex_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21953)
 
 Источник: [lmx_stroud.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L228) · [stroud_rule.c:21990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21990) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:21993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L21993)
@@ -6397,8 +6108,6 @@ double lmx_stroud_simplex_unit_01_nd ( double func ( int n , double x [ ] ) , in
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:22057 (simplex_unit_01_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22057)
 
@@ -6431,8 +6140,6 @@ double lmx_stroud_simplex_unit_03_nd ( double func ( int n , double x [ ] ) , in
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:22138 (simplex_unit_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22138)
 
 Источник: [lmx_stroud.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L230) · [stroud_rule.c:22183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22183) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:22186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22186)
@@ -6463,8 +6170,6 @@ double lmx_stroud_simplex_unit_05_2_nd ( double func ( int n , double x [ ] ) , 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:22534 (simplex_unit_05_2_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22534)
 
@@ -6497,8 +6202,6 @@ double lmx_stroud_simplex_unit_05_nd ( double func ( int n , double x [ ] ) , in
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:22240 (simplex_unit_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22240)
 
 Источник: [lmx_stroud.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L231) · [stroud_rule.c:22283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22283) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:22286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22286)
@@ -6528,8 +6231,6 @@ double lmx_stroud_simplex_unit_volume_nd ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:22677 (simplex_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22677)
 
@@ -6562,8 +6263,6 @@ double lmx_stroud_simplex_volume_nd ( int n , double v [ ] )
 math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:22721 (simplex_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22721)
 
 Источник: [lmx_stroud.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L234) · [stroud_rule.c:22747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22747) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:22749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22749)
@@ -6595,8 +6294,6 @@ double lmx_stroud_sin_power_int ( double a , double b , int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:22800 (sin_power_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22800)
 
@@ -6631,8 +6328,6 @@ double lmx_stroud_sphere_05_nd ( double func ( int n , double x [ ] ) , int n , 
 math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:22887 (sphere_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22887)
 
 Источник: [lmx_stroud.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L236) · [stroud_rule.c:22931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22931) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:22926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22926) · [stroud_rule.c:22929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22929) · [stroud_rule.c:22933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L22933)
@@ -6666,8 +6361,6 @@ double lmx_stroud_sphere_07_1_nd ( double func ( int n , double x [ ] ) , int n 
 math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23007 (sphere_07_1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23007)
 
 Источник: [lmx_stroud.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L238) · [stroud_rule.c:23051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23051) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23046) · [stroud_rule.c:23049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23049) · [stroud_rule.c:23053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23053)
@@ -6697,8 +6390,6 @@ double lmx_stroud_sphere_area_3d ( double r )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:23167 (sphere_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23167)
 
@@ -6731,8 +6422,6 @@ double lmx_stroud_sphere_area_nd ( int n , double r )
 math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23209 (sphere_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23209)
 
 Источник: [lmx_stroud.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L241) · [stroud_rule.c:23246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23246) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23248)
@@ -6764,8 +6453,6 @@ double lmx_stroud_sphere_cap_area_2d ( double r , double h )
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23263 (sphere_cap_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23263)
 
 Источник: [lmx_stroud.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L242) · [stroud_rule.c:23297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23297) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23295)
@@ -6796,8 +6483,6 @@ double lmx_stroud_sphere_cap_area_3d ( double r , double h )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:23332 (sphere_cap_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23332)
 
@@ -6831,8 +6516,6 @@ double lmx_stroud_sphere_cap_area_nd ( int dim_num , double r , double h )
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23393 (sphere_cap_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23393)
 
 Источник: [lmx_stroud.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L244) · [stroud_rule.c:23430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23430) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23434) · [stroud_rule.c:23432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23432)
@@ -6864,8 +6547,6 @@ double lmx_stroud_sphere_cap_volume_2d ( double r , double h )
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23508 (sphere_cap_volume_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23508)
 
 Источник: [lmx_stroud.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L245) · [stroud_rule.c:23541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23541) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23539)
@@ -6896,8 +6577,6 @@ double lmx_stroud_sphere_cap_volume_3d ( double r , double h )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:23573 (sphere_cap_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23573)
 
@@ -6931,8 +6610,6 @@ double lmx_stroud_sphere_cap_volume_nd ( int dim_num , double r , double h )
 math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23633 (sphere_cap_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23633)
 
 Источник: [lmx_stroud.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L247) · [stroud_rule.c:23690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23690) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23688)
@@ -6962,8 +6639,6 @@ double lmx_stroud_sphere_k ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:23744 (sphere_k)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23744)
 
@@ -6996,8 +6671,6 @@ double lmx_stroud_sphere_monomial_int_nd ( int n , double r , int e [ ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:23797 (sphere_monomial_int_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23797)
 
@@ -7033,8 +6706,6 @@ double lmx_stroud_sphere_shell_03_nd ( double func ( int n , double x [ ] ) , in
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:23926 (sphere_shell_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23926)
 
 Источник: [lmx_stroud.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L250) · [stroud_rule.c:23970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23970) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:23965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23965) · [stroud_rule.c:23968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23968) · [stroud_rule.c:23972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L23972)
@@ -7067,8 +6738,6 @@ double lmx_stroud_sphere_shell_volume_nd ( int n , double r1 , double r2 )
 math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24028 (sphere_shell_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24028)
 
 Источник: [lmx_stroud.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L252) · [stroud_rule.c:24054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24054) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:24056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24056)
@@ -7099,8 +6768,6 @@ double lmx_stroud_sphere_unit_03_nd ( double func ( int n , double x [ ] ) , int
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:24073 (sphere_unit_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24073)
 
@@ -7133,8 +6800,6 @@ double lmx_stroud_sphere_unit_04_nd ( double func ( int n , double x [ ] ) , int
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24155 (sphere_unit_04_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24155)
 
 Источник: [lmx_stroud.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L254) · [stroud_rule.c:24193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24193) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:24196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24196)
@@ -7165,8 +6830,6 @@ double lmx_stroud_sphere_unit_05_nd ( double func ( int n , double x [ ] ) , int
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:24270 (sphere_unit_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24270)
 
@@ -7199,8 +6862,6 @@ double lmx_stroud_sphere_unit_07_1_nd ( double func ( int n , double x [ ] ) , i
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24500 (sphere_unit_07_1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24500)
 
 Источник: [lmx_stroud.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L257) · [stroud_rule.c:24538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24538) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:24541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24541)
@@ -7232,8 +6893,6 @@ double lmx_stroud_sphere_unit_07_2_nd ( double func ( int n , double x [ ] ) , i
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24652 (sphere_unit_07_2_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24652)
 
 Источник: [lmx_stroud.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L258) · [stroud_rule.c:24692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24692) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:24695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24695)
@@ -7264,8 +6923,6 @@ double lmx_stroud_sphere_unit_07_3d ( double func ( double x , double y , double
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24386 (sphere_unit_07_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24386)
 
 Источник: [lmx_stroud.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L256) · [stroud_rule.c:24424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24424) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -7295,8 +6952,6 @@ double lmx_stroud_sphere_unit_11_3d ( double func ( double x , double y , double
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:24784 (sphere_unit_11_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24784)
 
@@ -7329,8 +6984,6 @@ double lmx_stroud_sphere_unit_11_nd ( double func ( int n , double x [ ] ) , int
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:24934 (sphere_unit_11_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24934)
 
 Источник: [lmx_stroud.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L260) · [stroud_rule.c:24990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24990) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:24993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L24993)
@@ -7360,8 +7013,6 @@ double lmx_stroud_sphere_unit_14_3d ( double func ( double x , double y , double
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:25321 (sphere_unit_14_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25321)
 
@@ -7393,8 +7044,6 @@ double lmx_stroud_sphere_unit_15_3d ( double func ( double x , double y , double
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:25445 (sphere_unit_15_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25445)
 
 Источник: [lmx_stroud.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L262) · [stroud_rule.c:25483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L25483) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -7423,13 +7072,9 @@ double lmx_stroud_sphere_unit_area_3d ( void )
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:25540 (sphere_unit_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25540)
 
 Источник: [lmx_stroud.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L263)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -7456,8 +7101,6 @@ double lmx_stroud_sphere_unit_area_nd ( int n )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:25578 (sphere_unit_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25578)
 
@@ -7488,8 +7131,6 @@ void lmx_stroud_sphere_unit_area_values ( int * n_data , int * n , double * area
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:25650 (sphere_unit_area_values)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25650)
 
@@ -7522,8 +7163,6 @@ double lmx_stroud_sphere_unit_monomial_nd ( int n , int p [ ] )
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:25788 (sphere_unit_monomial_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25788)
 
 Источник: [lmx_stroud.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L266) · [stroud_rule.c:25821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L25821) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:25823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L25823)
@@ -7553,8 +7192,6 @@ double lmx_stroud_sphere_unit_volume_nd ( int dim_num )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:25864 (sphere_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25864)
 
@@ -7586,8 +7223,6 @@ void lmx_stroud_sphere_unit_volume_values ( int * n_data , int * n , double * vo
 math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:25943 (sphere_unit_volume_values)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25943)
 
 Источник: [lmx_stroud.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L268) · [stroud_rule.c:26009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26009) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:26011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26011)
@@ -7617,8 +7252,6 @@ double lmx_stroud_sphere_volume_2d ( double r )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:26075 (sphere_volume_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26075)
 
@@ -7650,8 +7283,6 @@ double lmx_stroud_sphere_volume_3d ( double r )
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:26119 (sphere_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26119)
 
 Источник: [lmx_stroud.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L270) · [stroud_rule.c:26147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26147) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -7682,8 +7313,6 @@ double lmx_stroud_sphere_volume_nd ( int dim_num , double r )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:26163 (sphere_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26163)
 
@@ -7721,8 +7350,6 @@ double lmx_stroud_square_sum ( double func ( double x , double y ) , double cent
 math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:26221 (square_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26221)
 
 Источник: [lmx_stroud.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L272) · [stroud_rule.c:26253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26253) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:26250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26250) · [stroud_rule.c:26257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26257) · [stroud_rule.c:26255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26255) · [stroud_rule.c:26262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26262) · [stroud_rule.c:26259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26259)
@@ -7755,8 +7382,6 @@ void lmx_stroud_square_unit_set ( int rule , int order , double xtab [ ] , doubl
 math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:26291 (square_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26291)
 
 Источник: [lmx_stroud.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L274) · [stroud_rule.c:26347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26347) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:26339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26339) · [stroud_rule.c:26353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26353) · [stroud_rule.c:26351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26351)
@@ -7787,7 +7412,17 @@ int lmx_stroud_square_unit_size ( int rule )
 math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4cdb1c8af4b16393"></a>
+**Пример на LMX · `lmx_stroud_square_unit_size`**
+
+Сравним результат `lmx_stroud_square_unit_size` с порогом 16, включая саму границу.
+
+```lm2
+int: measured math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [stroud_rule.c:26573 (square_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26573)
 
@@ -7823,8 +7458,6 @@ double lmx_stroud_square_unit_sum ( double func ( double x , double y ) , int or
 math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:26663 (square_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26663)
 
 Источник: [lmx_stroud.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L277) · [stroud_rule.c:26692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26692) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:26695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26695) · [stroud_rule.c:26699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26699) · [stroud_rule.c:26697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L26697)
@@ -7856,8 +7489,6 @@ void lmx_stroud_subset_gray_next ( int n , int a [ ] , int * more , int * ncard 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:26724 (subset_gray_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26724)
 
@@ -7891,8 +7522,6 @@ double lmx_stroud_tetra_07 ( double func ( double x , double y , double z ) , do
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:26844 (tetra_07)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26844)
 
@@ -7932,8 +7561,6 @@ double lmx_stroud_tetra_sum ( double func ( double x , double y , double z ) , d
 math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:26979 (tetra_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26979)
 
 Источник: [lmx_stroud.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L282) · [stroud_rule.c:27007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27007) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:27012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27012) · [stroud_rule.c:27017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27017) · [stroud_rule.c:27010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27010) · [stroud_rule.c:27014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27014)
@@ -7968,8 +7595,6 @@ double lmx_stroud_tetra_tproduct ( double func ( double x , double y , double z 
 math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:27059 (tetra_tproduct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27059)
 
 Источник: [lmx_stroud.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L285) · [stroud_rule.c:27104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27104) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:27107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27107) · [stroud_rule.c:27110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27110)
@@ -8003,8 +7628,6 @@ void lmx_stroud_tetra_unit_set ( int rule , int order , double xtab [ ] , double
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:27232 (tetra_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27232)
 
 Источник: [lmx_stroud.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L288) · [stroud_rule.c:27295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27295) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:27285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27285) · [stroud_rule.c:27302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27302) · [stroud_rule.c:27299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27299)
@@ -8035,7 +7658,17 @@ int lmx_stroud_tetra_unit_size ( int rule )
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_17bdfe1fcdbaefee"></a>
+**Пример на LMX · `lmx_stroud_tetra_unit_size`**
+
+Сравним результат `lmx_stroud_tetra_unit_size` с порогом 16, включая саму границу.
+
+```lm2
+int: measured math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [stroud_rule.c:27752 (tetra_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27752)
 
@@ -8072,8 +7705,6 @@ double lmx_stroud_tetra_unit_sum ( double func ( double x , double y , double z 
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:27889 (tetra_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27889)
 
 Источник: [lmx_stroud.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L290) · [stroud_rule.c:27922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27922) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:27925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27925) · [stroud_rule.c:27930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27930) · [stroud_rule.c:27927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L27927)
@@ -8102,13 +7733,9 @@ double lmx_stroud_tetra_unit_volume ( void )
 math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:27956 (tetra_unit_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27956)
 
 Источник: [lmx_stroud.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L292)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -8137,8 +7764,6 @@ double lmx_stroud_tetra_volume ( double x [ 4 ] , double y [ 4 ] , double z [ 4 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:27998 (tetra_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27998)
 
@@ -8173,8 +7798,6 @@ double lmx_stroud_torus_1 ( double func ( double x , double y , double z ) , dou
 math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28041 (torus_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28041)
 
 Источник: [lmx_stroud.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L294) · [stroud_rule.c:28080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28080) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28085) · [stroud_rule.c:28083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28083)
@@ -8206,8 +7829,6 @@ double lmx_stroud_torus_14s ( double func ( double x , double y , double z ) , d
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:28135 (torus_14s)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28135)
 
@@ -8241,8 +7862,6 @@ double lmx_stroud_torus_5s2 ( double func ( double x , double y , double z ) , d
 math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28238 (torus_5s2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28238)
 
 Источник: [lmx_stroud.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L298) · [stroud_rule.c:28277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28277) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28280)
@@ -8275,8 +7894,6 @@ double lmx_stroud_torus_6s2 ( double func ( double x , double y , double z ) , d
 math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28345 (torus_6s2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28345)
 
 Источник: [lmx_stroud.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L300) · [stroud_rule.c:28384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28384) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28387)
@@ -8307,8 +7924,6 @@ double lmx_stroud_torus_area_3d ( double r1 , double r2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:28467 (torus_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28467)
 
@@ -8342,8 +7957,6 @@ double lmx_stroud_torus_square_14c ( double func ( double x , double y , double 
 math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28509 (torus_square_14c)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28509)
 
 Источник: [lmx_stroud.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L303) · [stroud_rule.c:28550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28550) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28553)
@@ -8376,8 +7989,6 @@ double lmx_stroud_torus_square_5c2 ( double func ( double x , double y , double 
 math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28617 (torus_square_5c2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28617)
 
 Источник: [lmx_stroud.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L305) · [stroud_rule.c:28658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28658) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28661) · [stroud_rule.c:28663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28663)
@@ -8408,8 +8019,6 @@ double lmx_stroud_torus_square_area_3d ( double r1 , double r2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:28729 (torus_square_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28729)
 
@@ -8442,8 +8051,6 @@ double lmx_stroud_torus_square_volume_3d ( double r1 , double r2 )
 math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28773 (torus_square_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28773)
 
 Источник: [lmx_stroud.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L308) · [stroud_rule.c:28801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28801) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -8474,8 +8081,6 @@ double lmx_stroud_torus_volume_3d ( double r1 , double r2 )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:28817 (torus_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28817)
 
@@ -8512,8 +8117,6 @@ void lmx_stroud_triangle_rule_adjust ( double xval [ 3 ] , double yval [ 3 ] , i
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:28859 (triangle_rule_adjust)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28859)
 
@@ -8552,8 +8155,6 @@ double lmx_stroud_triangle_sub ( double func ( double x , double y ) , double xv
 math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:28941 (triangle_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28941)
 
 Источник: [lmx_stroud.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L313) · [stroud_rule.c:28975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28975) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:28980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28980) · [stroud_rule.c:28986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28986) · [stroud_rule.c:28990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28990) · [stroud_rule.c:28988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28988) · [stroud_rule.c:28978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L28978)
@@ -8590,8 +8191,6 @@ double lmx_stroud_triangle_sum ( double func ( double x , double y ) , double xv
 math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:29089 (triangle_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29089)
 
 Источник: [lmx_stroud.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L316) · [stroud_rule.c:29123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29123) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:29128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29128) · [stroud_rule.c:29132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29132) · [stroud_rule.c:29130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29130) · [stroud_rule.c:29126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29126)
@@ -8626,8 +8225,6 @@ double lmx_stroud_triangle_sum_adjusted ( double func ( double x , double y ) , 
 math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:29168 (triangle_sum_adjusted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29168)
 
 Источник: [lmx_stroud.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L319) · [stroud_rule.c:29207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29207) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:29210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29210) · [stroud_rule.c:29214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29214) · [stroud_rule.c:29212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29212)
@@ -8660,8 +8257,6 @@ void lmx_stroud_triangle_unit_product_set ( int rule , int order , double xtab [
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:29235 (triangle_unit_product_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29235)
 
 Источник: [lmx_stroud.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L321) · [stroud_rule.c:29285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29285) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:29283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29283) · [stroud_rule.c:29291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29291) · [stroud_rule.c:29289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29289)
@@ -8691,8 +8286,6 @@ int lmx_stroud_triangle_unit_product_size ( int rule )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:29347 (triangle_unit_product_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29347)
 
@@ -8726,8 +8319,6 @@ void lmx_stroud_triangle_unit_set ( int rule , int order , double xtab [ ] , dou
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:29402 (triangle_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29402)
 
 Источник: [lmx_stroud.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L324) · [stroud_rule.c:29537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29537) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:29535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29535) · [stroud_rule.c:29543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29543) · [stroud_rule.c:29541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L29541)
@@ -8757,8 +8348,6 @@ int lmx_stroud_triangle_unit_size ( int rule )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:30660 (triangle_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30660)
 
@@ -8794,8 +8383,6 @@ double lmx_stroud_triangle_unit_sum ( double func ( double x , double y ) , int 
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:30850 (triangle_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30850)
 
 Источник: [lmx_stroud.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L327) · [stroud_rule.c:30879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L30879) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:30882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L30882) · [stroud_rule.c:30886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L30886) · [stroud_rule.c:30884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L30884)
@@ -8824,13 +8411,9 @@ double lmx_stroud_triangle_unit_volume ( void )
 math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [stroud_rule.c:30911 (triangle_unit_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30911)
 
 Источник: [lmx_stroud.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L329)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
@@ -8858,8 +8441,6 @@ double lmx_stroud_triangle_volume ( double x [ 3 ] , double y [ 3 ] )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:30957 (triangle_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30957)
 
@@ -8891,7 +8472,17 @@ double * lmx_stroud_tvec_even ( int nt )
 math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_53c913ac511ebbec"></a>
+**Пример на LMX · `lmx_stroud_tvec_even`**
+
+Сохраним адрес, возвращённый `lmx_stroud_tvec_even`, и проверим его перед обращением к данным.
+
+```lm2
+@double: address math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [stroud_rule.c:30997 (tvec_even)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30997)
 
@@ -8923,8 +8514,6 @@ double * lmx_stroud_tvec_even2 ( int nt )
 math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:31056 (tvec_even2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31056)
 
 Источник: [lmx_stroud.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L332) · [stroud_rule.c:31089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L31089) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2)
@@ -8954,8 +8543,6 @@ double * lmx_stroud_tvec_even3 ( int nt )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:31116 (tvec_even3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31116)
 
@@ -8989,8 +8576,6 @@ double * lmx_stroud_tvec_even_bracket ( int nt , double theta1 , double theta2 )
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:31182 (tvec_even_bracket)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31182)
 
 Источник: [lmx_stroud.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L334) · [stroud_rule.c:31219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L31219) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:31221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L31221)
@@ -9022,8 +8607,6 @@ double * lmx_stroud_tvec_even_bracket2 ( int nt , double theta1 , double theta2 
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:31256 (tvec_even_bracket2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31256)
 
@@ -9057,8 +8640,6 @@ double * lmx_stroud_tvec_even_bracket3 ( int nt , double theta1 , double theta2 
 math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [stroud_rule.c:31322 (tvec_even_bracket3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31322)
 
 Источник: [lmx_stroud.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L336) · [stroud_rule.c:31358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L31358) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:31360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L31360)
@@ -9089,8 +8670,6 @@ void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )
 ```lm2
 math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [stroud_rule.c:31383 (vec_lex_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31383)
 

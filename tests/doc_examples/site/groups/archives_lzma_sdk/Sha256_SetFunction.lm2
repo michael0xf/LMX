@@ -1,0 +1,6 @@
+ReadSha256SetFunction:
+    @archive\lzma_sdk\CSha256: p
+    uint: algo
+    return: archive\lzma_sdk\BoolInt
+    run:
+        return: archive\lzma_sdk\Sha256_SetFunction(p algo)

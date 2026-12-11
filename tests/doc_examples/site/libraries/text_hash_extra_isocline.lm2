@@ -1,0 +1,6 @@
+IsDigit:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        long: length 1
+        return: ui\terminal\isocline\ic_char_is_digit(text length)

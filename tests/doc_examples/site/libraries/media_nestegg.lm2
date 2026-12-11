@@ -1,0 +1,6 @@
+DetectWebm:
+    const_uchar_ptr: header
+    return: int
+    run:
+        size_t: length 4
+        return: video\nestegg\nestegg_sniff_webm(header length)

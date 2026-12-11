@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Operations by purpose
 
@@ -53,8 +53,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlFreePattern(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-222)
 
   Source: [pattern.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L216) · [pattern.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L45)
@@ -73,8 +71,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlFreePatternList(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-262)
 
   Source: [pattern.c:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L256) · [pattern.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L48)
@@ -92,8 +88,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1548)
 
@@ -115,8 +109,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2078)
 
   Source: [pattern.c:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2065) · [pattern.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L56)
@@ -136,8 +128,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlPatternFromRoot(input_comp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2345)
 
@@ -159,8 +149,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2242)
 
   Source: [pattern.c:2234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2234) · [pattern.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L78)
@@ -180,8 +168,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlPatternMatch(input_comp input_node)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2218)
 
@@ -204,7 +190,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatternMaxDepth(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_39c96492762a0ae4"></a>
+  **LMX example · `xmlPatternMaxDepth`**
+
+  Compare the result of `xmlPatternMaxDepth` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured document\xml\libxml2\xmlPatternMaxDepth(comp)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [pattern.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2297)
 
@@ -226,8 +222,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatternMinDepth(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2322)
 
   Source: [pattern.c:2314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2314) · [pattern.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L74)
@@ -247,8 +241,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlPatternStreamable(input_comp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2278)
 
@@ -270,8 +262,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:2203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2203)
 
   Source: [pattern.c:2193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2193) · [pattern.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L51)
@@ -291,8 +281,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlStreamPop(input_stream)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2001)
 
@@ -315,8 +303,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1940)
 
   Source: [pattern.c:1925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L1925) · [pattern.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L87)
@@ -337,8 +323,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pattern.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1989)
 
@@ -361,8 +345,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1963)
 
   Source: [pattern.c:1945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L1945) · [pattern.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L82)
@@ -384,8 +366,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pattern.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2047)
 
   Source: [pattern.c:2036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2036) · [pattern.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L97)
@@ -405,8 +385,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlreader.c:3851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3851)
 
@@ -434,8 +412,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6366)
 
   Source: [xmlregexp.c:6356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6356) · [xmlautomata.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L153)
@@ -455,8 +431,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5703)
 
@@ -478,8 +452,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6388)
 
   Source: [xmlregexp.c:6379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6379) · [xmlautomata.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L156)
@@ -499,8 +471,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6273)
 
@@ -522,8 +492,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6008)
 
   Source: [xmlregexp.c:5990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5990) · [xmlautomata.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L86)
@@ -543,8 +511,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5913)
 
@@ -566,8 +532,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6322)
 
   Source: [xmlregexp.c:6308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6308) · [xmlautomata.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L135)
@@ -588,7 +552,22 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8c58b7861cf116e2"></a>
+  **LMX example · `xmlAutomataNewCounter`**
+
+  Collect the inputs of `xmlAutomataNewCounter` in one method description.
+
+  ```lm2
+  ReadXmlAutomataNewCounter:
+      @document\xml\libxml2\xmlAutomata: am
+      int: min
+      int: max
+      return: document\xml\libxml2\XML_DEPRECATED_int
+      run:
+          return: document\xml\libxml2\xmlAutomataNewCounter(am min max)
+  ```
+
+  Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
 
   **C implementation:** [xmlregexp.c:6294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6294)
 
@@ -610,8 +589,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6346)
 
   Source: [xmlregexp.c:6332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6332) · [xmlautomata.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L141)
@@ -631,8 +608,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6248)
 
@@ -654,8 +629,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:5846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5846)
 
   Source: [xmlregexp.c:5828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5828) · [xmlautomata.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L77)
@@ -675,8 +648,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:6174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6174)
 
@@ -698,8 +669,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:6086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6086)
 
   Source: [xmlregexp.c:6066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6066) · [xmlautomata.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L114)
@@ -719,8 +688,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewState(input_am)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6229)
 
@@ -742,8 +709,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:5743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5743)
 
   Source: [xmlregexp.c:5726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5726) · [xmlautomata.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L62)
@@ -763,8 +728,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5786)
 
@@ -786,8 +749,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5719)
 
   Source: [xmlregexp.c:5709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5709) · [xmlautomata.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L55)
@@ -805,8 +766,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlFreeAutomata(input_am)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5673)
 
@@ -827,8 +786,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [xmlregexp.c:5643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5643)
 
@@ -856,8 +813,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4456)
 
   Source: [xmlregexp.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4436) · [xmlregexp.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L100)
@@ -877,8 +832,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4431)
 
@@ -901,8 +854,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4196)
 
   Source: [xmlregexp.c:4184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4184) · [xmlregexp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L81)
@@ -924,8 +875,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4214)
 
   Source: [xmlregexp.c:4201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4201) · [xmlregexp.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L86)
@@ -944,8 +893,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-3674)
 
   Source: [xmlregexp.c:3666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L3666) · [xmlregexp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L78)
@@ -963,8 +910,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5597)
 
@@ -986,8 +931,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:3615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-3615)
 
   Source: [xmlregexp.c:3603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L3603) · [xmlregexp.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L68)
@@ -1008,7 +951,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegexpCompile(input_regexp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_cfa196f97efa8598"></a>
+  **LMX example · `xmlRegexpCompile`**
+
+  Save the address returned by `xmlRegexpCompile` and check it before accessing the data.
+
+  ```lm2
+  @document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [xmlregexp.c:5486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5486)
 
@@ -1029,8 +982,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegexpExec(input_comp input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5536)
 
@@ -1053,8 +1004,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlregexp.c:5558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5558)
 
   Source: [xmlregexp.c:5542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5542) · [xmlregexp.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L53)
@@ -1070,8 +1019,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlregexp.c:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5471)
 
@@ -1101,7 +1048,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_25050b49d133e7b1"></a>
+  **LMX example · `xmlXPtrEval`**
+
+  Save the address returned by `xmlXPtrEval` and check it before accessing the data.
+
+  ```lm2
+  @document\xml\libxml2\xmlXPathObject: address document\xml\libxml2\xmlXPtrEval(str ctx)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [xpointer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=en#line-607)
 
@@ -1122,8 +1079,6 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xpointer.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=en#line-583)
 
@@ -1151,8 +1106,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-186)
 
   Source: [nanohttp.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L69) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1168,8 +1121,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [nanohttp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-28)
 
@@ -1187,8 +1138,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-89)
 
   Source: [nanohttp.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L95) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1205,7 +1154,20 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_60f7fa9c1e6274db"></a>
+  **LMX example · `xmlNanoHTTPContentLength`**
+
+  Collect the inputs of `xmlNanoHTTPContentLength` in one method description.
+
+  ```lm2
+  ReadXmlNanoHTTPContentLength:
+      @: ctx
+      return: document\xml\libxml2\XML_DEPRECATED_int
+      run:
+          return: document\xml\libxml2\xmlNanoHTTPContentLength(ctx)
+  ```
+
+  Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
 
   **C implementation:** [nanohttp.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-197)
 
@@ -1223,8 +1185,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-219)
 
   Source: [nanohttp.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L78) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1240,8 +1200,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-147)
 
@@ -1259,8 +1217,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPInit()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [nanohttp.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-21)
 
   Source: [nanohttp.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L17) · [nanohttp.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L26)
@@ -1276,8 +1232,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-128)
 
@@ -1295,8 +1249,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-105)
 
   Source: [nanohttp.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L48) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1312,8 +1264,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-230)
 
@@ -1331,8 +1281,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-48)
 
   Source: [nanohttp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L57) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1348,8 +1296,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-63)
 
@@ -1367,8 +1313,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-79)
 
   Source: [nanohttp.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L84) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1384,8 +1328,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-208)
 
@@ -1403,8 +1345,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-175)
 
   Source: [nanohttp.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L66) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1421,8 +1361,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-162)
 
   Source: [nanohttp.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/nanohttp.h#L90) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1438,8 +1376,6 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-36)
 
@@ -1472,7 +1408,20 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlCheckFilename(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_bb182d0fdc95d7f7"></a>
+  **LMX example · `xmlCheckFilename`**
+
+  Collect the inputs of `xmlCheckFilename` in one method description.
+
+  ```lm2
+  ReadXmlCheckFilename:
+      const_char_ptr: path
+      return: document\xml\libxml2\XML_DEPRECATED_int
+      run:
+          return: document\xml\libxml2\xmlCheckFilename(path)
+  ```
+
+  Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
 
   **C implementation:** [xmlIO.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-635)
 
@@ -1489,8 +1438,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parserInternals.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2415)
 
@@ -1510,8 +1457,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlCheckVersion(input_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-72)
 
   Source: [parserInternals.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L66) · [xmlexports.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlexports.h#L90)
@@ -1529,8 +1474,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlCleanupInputCallbacks()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [xmlIO.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2851)
 
@@ -1550,8 +1493,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlFileClose(input_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlIO.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1041)
 
   Source: [xmlIO.c:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1034) · [xmlIO.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L352)
@@ -1567,8 +1508,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlFileMatch(input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlIO.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-881)
 
@@ -1588,8 +1527,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlFileOpen(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlIO.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-953)
 
   Source: [xmlIO.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L946) · [xmlIO.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L344)
@@ -1608,8 +1545,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlIO.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-969)
 
   Source: [xmlIO.c:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L960) · [xmlIO.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L347)
@@ -1625,8 +1560,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlIOHTTPClose(input_context)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-293)
 
@@ -1646,8 +1579,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlIOHTTPMatch(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-241)
 
   Source: [xmlIO.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L355) · [xmlIO.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L358)
@@ -1663,8 +1594,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlIOHTTPOpen(input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-252)
 
@@ -1682,8 +1611,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanohttp.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-265)
 
   Source: [xmlIO.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L368) · [nanohttp.c:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L2)
@@ -1699,8 +1626,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanohttp.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-281)
 
@@ -1722,8 +1647,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlPopInputCallbacks()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [xmlIO.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2834)
 
   Source: [xmlIO.c:2827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2827) · [xmlIO.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L193)
@@ -1742,8 +1665,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [xmlIO.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2823)
 
   Source: [xmlIO.c:2819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2819) · [xmlIO.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L196)
@@ -1759,8 +1680,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [nanohttp.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-302)
 
@@ -1781,8 +1700,6 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlIO.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2804)
 

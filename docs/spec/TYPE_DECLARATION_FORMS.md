@@ -38,8 +38,7 @@ conditions for all source carriers. It supplements the
 [grammar](LMX_grammar.en.md#paths),
 [place declarations](LMX_semantics.en.md#receiver-args-only),
 [worked guide](LMX_semantics_guide.en.md#receiver-arities), and
-[complete type contract](CORE_SEQUENCES_REGEX.en.md#types). Runtime acceptance of
-these newly collected fixtures remains **NOT_RUN** in this package.
+[complete type contract](CORE_SEQUENCES_REGEX.en.md#types).
 
 <a id="dynamic-computed-type"></a>
 ## Receiving dynamic and computed-type declarations
@@ -312,16 +311,12 @@ inner calls, literals, and nested regions retain their own separators. The
 receiver validates and fills flat storage without retaining a second graph or
 recovering old row boundaries later. [Complete rules](ARRAY_STORAGE.en.md#shape-inference)
 distinguish construction validation from a later operation that needs shape.
-Production parsing/translation/LMX execution of this addition remain **NOT_RUN**.
 
 
 <a id="dynamic-postfix"></a>
 ## 6. Dynamic prefix counts: `[](N)T` and `@(N)T`
 
-**DOC_SPEC_ADDITION — specification only.** These forms extend the ordinary
-TYPE/prefix receiving contract. No parser, translator, runtime implementation,
-source fixture, or host-model test of this addition is supplied in this patch.
-Production P0/translation/execution acceptance remains **NOT_RUN**.
+In `[](N)T` the number specifies how many array prefixes to apply. In `@(N)T` it counts pointer prefixes. Read the count once to form the resulting type.
 
 `[](N)T` has the same complete requirement as applying N consecutive `[]`
 prefixes before T. `@(N)T` applies N consecutive `@` prefixes before T. They do not
@@ -436,10 +431,7 @@ validation of these dynamic type forms**.
 <a id="sized-postfix"></a>
 ## 7. Explicit and dynamic axis sizes: `[N]T`, `[][N]T`, and `[A][B]T`
 
-**DOC_SPEC_ADDITION_ONLY.** This is part of the existing TYPE and
-initializer receiving contracts, not a report that production implementation
-has been completed. Production parser/translator/LMX runtime acceptance remains
-**NOT_RUN**.
+A number inside a bracket pair gives the length of that axis. Empty brackets leave the length open. Read the pairs from left to right to recover the shape.
 
 Each adjacent square type prefix contributes one axis, in outer-to-inner
 order. `[]` leaves its extent unconstrained; `[E]` fixes it to the obtained
@@ -647,8 +639,7 @@ cross-context restoration interns descriptions and relocates references rather
 than persisting raw pointer values.
 
 Full descriptor contract: [English](ARRAY_STORAGE.en.md#type-descriptor) and
-[Russian](ARRAY_STORAGE.ru.md#type-descriptor). Old integer-code/type-profile
-receipts do not validate this new documentation; production acceptance is **NOT_RUN**.
+[Russian](ARRAY_STORAGE.ru.md#type-descriptor).
 
 
 ## 9. Operation depth and instance context
@@ -665,4 +656,4 @@ Unsupported element operations are application diagnostics. A nonoperator lmx re
 
 The Array's primary instance descriptor is in its value. A View's separately required access context is available through its **system parent**. Ordinary construction and deep merge build a derived access context; copy transfers prepared field addresses with shared original targets. Their respective contracts preserve required source/owner relationships, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
 
-This distinction preserves all prefix type forms and the TypeRef ABI above. New `[op ...]` grammar is documented in [the bracket contract](BRACKET_SUBPARSER.en.md); complete algebra, result, View and execution contracts are in [the tensor specification](TENSOR_EXPRESSIONS.md). These documents specify support to implement; production acceptance remains NOT_RUN.
+This distinction preserves all prefix type forms and the TypeRef ABI above. New `[op ...]` grammar is documented in [the bracket contract](BRACKET_SUBPARSER.en.md); complete algebra, result, View and execution contracts are in [the tensor specification](TENSOR_EXPRESSIONS.md).

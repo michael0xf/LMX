@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+if: flag
+    matches += 1

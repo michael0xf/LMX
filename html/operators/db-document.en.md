@@ -10,7 +10,7 @@ Group: `db\document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libbson, MongoDB C Driver and utf8proc | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L959) | BSON document construction plus MongoDB client APIs. |
+| libbson, MongoDB C Driver and utf8proc | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) · [Example](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L959) | BSON document construction plus MongoDB client APIs. |
 
 ## Operations by purpose
 
@@ -56,8 +56,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [service-gcp.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-107)
 
   Source: [service-gcp.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L83) · [service-gcp.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L89)
@@ -78,8 +76,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [service-gcp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-162)
 
@@ -102,8 +98,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [service-gcp.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-116)
 
   Source: [service-gcp.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L92) · [service-gcp.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L106)
@@ -121,8 +115,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\gcp_request_destroy(input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [service-gcp.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-92)
 
@@ -145,8 +137,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [service-gcp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-31)
 
   Source: [service-gcp.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L50) · [service-gcp.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L67)
@@ -164,8 +154,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mcd-azure.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-179)
 
@@ -188,8 +176,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-azure.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-191)
 
   Source: [mcd-azure.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L122) · [mcd-azure.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L140)
@@ -211,8 +197,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-azure.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-102)
 
   Source: [mcd-azure.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L46) · [mcd-azure.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L61)
@@ -230,8 +214,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mcd-azure.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-92)
 
@@ -254,8 +236,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-azure.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-32)
 
   Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L91) · [mcd-azure.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L107)
@@ -271,8 +251,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-client-side-encryption.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-232)
 
@@ -290,8 +268,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client-side-encryption.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-323)
 
   Source: [mongoc-client-side-encryption.h:154](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h#L154)
@@ -307,8 +283,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-client-pool.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-695)
 
@@ -326,8 +300,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2800)
 
   Source: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L281) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -343,8 +315,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-68)
 
@@ -362,8 +332,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-76)
 
   Source: [mongoc-oidc-callback.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L46)
@@ -379,8 +347,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-83)
 
@@ -398,8 +364,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-44)
 
   Source: [mongoc-oidc-callback.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L37)
@@ -415,8 +379,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-56)
 
@@ -434,8 +396,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-181)
 
   Source: [mongoc-oidc-callback.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L67)
@@ -451,8 +411,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-144)
 
@@ -470,8 +428,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-130)
 
   Source: [mongoc-oidc-callback.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L58)
@@ -487,8 +443,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-166)
 
@@ -506,7 +460,17 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7f4e2ae11c2700bf"></a>
+  **LMX example · `mongoc_oidc_callback_params_get_version`**
+
+  Compare the version number with a previously recorded `expectedVersion`.
+
+  ```lm2
+  int32_t: versionCode db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+  int: sameVersion versionCode = expectedVersion
+  ```
+
+  If they differ, both numbers remain available for display.
 
   **C implementation:** [mongoc-oidc-callback.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-116)
 
@@ -524,8 +488,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-90)
 
   Source: [mongoc-oidc-callback.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L52)
@@ -541,8 +503,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-238)
 
@@ -560,8 +520,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-247)
 
   Source: [mongoc-oidc-callback.h:79](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L79)
@@ -577,8 +535,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-oidc-callback.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-254)
 
@@ -596,8 +552,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-203)
 
   Source: [mongoc-oidc-callback.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L70)
@@ -614,8 +568,6 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-oidc-callback.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-218)
 
   Source: [mongoc-oidc-callback.h:73](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-oidc-callback.h#L73)
@@ -631,8 +583,6 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-uri.c:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2148)
 
@@ -675,8 +625,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2329)
 
   Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L209) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -714,15 +662,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
   } else {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L5523):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-client.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1359)
 
@@ -752,8 +698,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client.c:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2280)
 
   Source: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L201) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -779,8 +723,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1389)
 
   Source: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1368) · [mongoc-client.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L186)
@@ -802,8 +744,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-database.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-409)
 
   Source: [mongoc-database.c:394](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L394) · [mongoc-database.h:49](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L49)
@@ -819,8 +759,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-181)
 
@@ -850,15 +788,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
      fprintf(stderr, "Ping failure: %s\n", error.message);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7031):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-278)
 
@@ -884,8 +820,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-170)
 
@@ -922,15 +856,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L12637):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_destroy(input_database)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-103)
 
@@ -954,7 +886,19 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f0dd057c68bc239f"></a>
+  **LMX example · `mongoc_database_drop`**
+
+  Record the answer from `mongoc_database_drop` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [mongoc-database.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-320)
 
@@ -972,8 +916,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-database.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-327)
 
   Source: [mongoc-database.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L107) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -989,8 +931,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_get_name(input_database)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1229)
 
@@ -1008,8 +948,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-database.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-213)
 
   Source: [mongoc-database.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L69) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
@@ -1025,8 +963,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-255)
 
@@ -1044,8 +980,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-database.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-376)
 
   Source: [mongoc-database.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L46) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -1061,8 +995,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-356)
 
@@ -1080,8 +1012,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-database.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1238)
 
   Source: [mongoc-database.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L148) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -1097,8 +1027,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-database.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-236)
 
@@ -1116,8 +1044,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-uri.c:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2506)
 
   Source: [mongoc-uri.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L120) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
@@ -1133,8 +1059,6 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-uri.c:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2513)
 
@@ -1185,8 +1109,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bson-bcon.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-970)
 
   Source: [bson-bcon.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L203)
@@ -1205,8 +1127,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bson-bcon.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-740)
 
   Source: [bson-bcon.c:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L721) · [bson-bcon.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L201)
@@ -1222,8 +1142,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bool(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:67 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-67) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1241,8 +1159,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:68 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-68) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L68)
@@ -1258,8 +1174,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:70 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-70) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1277,8 +1191,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:53 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-53) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L53) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
@@ -1294,8 +1206,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:69 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-69) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1313,8 +1223,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:71 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-71) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L71) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
@@ -1330,8 +1238,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:52 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-52) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1349,8 +1255,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:48 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-48) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L48)
@@ -1366,8 +1270,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:49 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-49) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1385,8 +1287,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:66 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-66) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L66) · [bson-types.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L129)
@@ -1402,8 +1302,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:60 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-60) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1421,8 +1319,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:61 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-61) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L61)
@@ -1438,8 +1334,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:56 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-56) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1457,8 +1351,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:57 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-57) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L57)
@@ -1475,7 +1367,17 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_double(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5111e71aaf0ced66"></a>
+  **LMX example · `bcon_ensure_double`**
+
+  Measure how far the result of `bcon_ensure_double` lies from `reference`.
+
+  ```lm2
+  double: observed db\document\mongo_c_driver\bcon_ensure_double(_t)
+  double: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **Implementation in header:** [bson-bcon.h:50 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-50) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1493,8 +1395,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:51 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-51) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L51)
@@ -1510,8 +1410,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int32(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:62 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-62) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1529,8 +1427,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:63 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-63) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L63)
@@ -1546,8 +1442,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int64(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:64 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-64) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1565,8 +1459,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:65 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-65) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L65)
@@ -1582,8 +1474,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:54 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-54) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1601,8 +1491,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:55 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-55) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L55)
@@ -1619,8 +1507,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [bson-bcon.h:58 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-58) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
   Source: [bson-bcon.h:58](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L58)
@@ -1636,8 +1522,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [bson-bcon.h:59 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-59) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38)
 
@@ -1679,8 +1563,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bson-bcon.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-903)
 
   Source: [bson-bcon.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L206)
@@ -1698,8 +1580,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bson-bcon.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-826)
 
@@ -1739,8 +1619,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-optional.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-41)
 
   Source: [mongoc-optional.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L43)
@@ -1756,8 +1634,6 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_value(input_opt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-optional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-34)
 
@@ -1789,8 +1665,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-rpc.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2370)
 
   Source: [mcd-rpc.h:654](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L654) · [mcd-rpc.h:658](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L658)
@@ -1808,8 +1682,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mcd-rpc.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2402)
 
@@ -1829,8 +1701,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-rpc.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2478)
 
   Source: [mcd-rpc.h:722](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L722) · [mcd-rpc.h:728](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L728)
@@ -1849,7 +1719,17 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_bdcaaefc777d41ad"></a>
+  **LMX example · `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`**
+
+  Compare the result of `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [mcd-rpc.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2470)
 
@@ -1869,8 +1749,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-rpc.c:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2486)
 
   Source: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L730) · [mcd-rpc.h:734](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L734)
@@ -1888,8 +1766,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mcd-rpc.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2018)
 
@@ -1909,8 +1785,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mcd-rpc.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2066)
 
   Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L442) · [mcd-rpc.h:446](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L446)
@@ -1926,8 +1800,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-change-stream.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-614)
 
@@ -1945,8 +1817,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-change-stream.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-463)
 
   Source: [mongoc-change-stream.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L34) · [mongoc-change-stream.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-change-stream.c#L463)
@@ -1962,8 +1832,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-change-stream.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-474)
 
@@ -1981,8 +1849,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1210)
 
   Source: [mongoc-cursor.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L38) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -1998,8 +1864,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1258)
 
@@ -2029,15 +1893,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L12601):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-585)
 
@@ -2054,8 +1916,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1297)
 
@@ -2083,8 +1943,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1183)
 
   Source: [mongoc-cursor.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L56) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2100,8 +1958,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1373)
 
@@ -2119,8 +1975,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1324)
 
   Source: [mongoc-cursor.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L71) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2136,8 +1990,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1393)
 
@@ -2155,8 +2007,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1364)
 
   Source: [mongoc-cursor.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L85) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2173,8 +2023,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1168)
 
   Source: [mongoc-cursor.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L44) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2190,8 +2038,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1408)
 
@@ -2221,15 +2067,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
      fprintf(stderr, "Cursor Failure: %s\n", error.message);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6767):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1080)
 
@@ -2246,8 +2090,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1267)
 
@@ -2275,8 +2117,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1306)
 
   Source: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L68) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2293,8 +2133,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-cursor.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1382)
 
   Source: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L91) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
@@ -2310,8 +2148,6 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-cursor.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1343)
 
@@ -2351,8 +2187,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-client.c:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1465)
 
   Source: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189)
@@ -2368,8 +2202,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-537)
 
@@ -2387,8 +2219,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-bucket.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-445)
 
   Source: [mongoc-gridfs-bucket.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L80) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
@@ -2404,8 +2234,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-526)
 
@@ -2423,8 +2251,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-bucket.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-409)
 
   Source: [mongoc-gridfs-bucket.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L74) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
@@ -2440,8 +2266,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-487)
 
@@ -2459,8 +2283,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-bucket.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-84)
 
   Source: [mongoc-gridfs-bucket.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L33) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -2476,8 +2298,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-334)
 
@@ -2495,8 +2315,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-bucket.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-210)
 
   Source: [mongoc-gridfs-bucket.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L39) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
@@ -2512,8 +2330,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-163)
 
@@ -2531,8 +2347,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-bucket.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-299)
 
   Source: [mongoc-gridfs-bucket.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L53) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
@@ -2548,8 +2362,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-bucket.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-242)
 
@@ -2569,8 +2381,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-297)
 
   Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L295) · [mongoc-gridfs.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L41)
@@ -2589,8 +2399,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-245)
 
   Source: [mongoc-gridfs.c:240](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L240) · [mongoc-gridfs.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L37)
@@ -2606,8 +2414,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-162)
 
@@ -2625,8 +2431,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-141)
 
   Source: [mongoc-gridfs.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L56) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
@@ -2642,8 +2446,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-371)
 
@@ -2661,8 +2463,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Macro-generated implementation:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-105) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
 
   Source: [mongoc-gridfs-file.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L56)
@@ -2678,8 +2478,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1104)
 
@@ -2697,8 +2495,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Macro-generated implementation:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-104) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
   Source: [mongoc-gridfs-file.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L55)
@@ -2714,8 +2510,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-103) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
@@ -2745,8 +2539,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1096)
 
   Source: [mongoc-gridfs-file.h:63](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L63)
@@ -2762,8 +2554,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-102) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
@@ -2781,8 +2571,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Macro-generated implementation:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-106) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
 
   Source: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57)
@@ -2798,8 +2586,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1112)
 
@@ -2817,8 +2603,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file-list.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=en#line-120)
 
   Source: [mongoc-gridfs-file-list.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file-list.h#L37)
@@ -2834,8 +2618,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file-list.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=en#line-93)
 
@@ -2855,8 +2637,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-432)
 
   Source: [mongoc-gridfs-file.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L429) · [mongoc-gridfs-file.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L74)
@@ -2872,8 +2652,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1120)
 
@@ -2893,7 +2671,19 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_bd2c6530f2e16e42"></a>
+  **LMX example · `mongoc_gridfs_file_save`**
+
+  Record the answer from `mongoc_gridfs_file_save` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [mongoc-gridfs-file.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-130)
 
@@ -2916,8 +2706,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-991)
 
   Source: [mongoc-gridfs-file.c:959](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L959) · [mongoc-gridfs-file.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L77)
@@ -2933,8 +2721,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-105) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
 
@@ -2952,8 +2738,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Macro-generated implementation:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-104) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
   Source: [mongoc-gridfs-file.h:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L55)
@@ -2969,8 +2753,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-103) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
@@ -2990,8 +2772,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-117)
 
   Source: [mongoc-gridfs-file.c:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L108) · [mongoc-gridfs-file.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L83)
@@ -3007,8 +2787,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-102) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
 
@@ -3026,8 +2804,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Macro-generated implementation:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-106) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
 
   Source: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
@@ -3043,8 +2819,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs-file.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1064)
 
@@ -3064,8 +2838,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs-file.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-500)
 
   Source: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L497) · [mongoc-gridfs-file.h:72](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L72)
@@ -3083,8 +2855,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-222)
 
@@ -3104,8 +2874,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-189)
 
   Source: [mongoc-gridfs.c:187](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L187) · [mongoc-gridfs.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L48)
@@ -3124,8 +2892,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-181)
 
   Source: [mongoc-gridfs.c:179](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L179) · [mongoc-gridfs.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L44)
@@ -3141,8 +2907,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-320)
 
@@ -3162,8 +2926,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-gridfs.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-312)
 
   Source: [mongoc-gridfs.c:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.c#L310) · [mongoc-gridfs.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L62)
@@ -3179,8 +2941,6 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-gridfs.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-329)
 
@@ -3222,8 +2982,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_NFC(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-812)
 
   Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L783) · [utf8proc.h:784](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L784)
@@ -3241,8 +2999,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFD(input_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-805)
 
@@ -3262,8 +3018,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_NFKC(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-826)
 
   Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L787) · [utf8proc.h:788](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L788)
@@ -3281,8 +3035,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-833)
 
@@ -3302,8 +3054,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_NFKD(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-819)
 
   Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L785) · [utf8proc.h:786](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L786)
@@ -3321,8 +3071,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_category(input_codepoint)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-439)
 
@@ -3342,8 +3090,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-443)
 
   Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L729) · [utf8proc.h:733](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L733)
@@ -3361,8 +3107,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-431)
 
@@ -3382,7 +3126,20 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5ba8a95f36fa0c7f"></a>
+  **LMX example · `utf8proc_charwidth_ambiguous`**
+
+  Collect the inputs of `utf8proc_charwidth_ambiguous` in one method description.
+
+  ```lm2
+  ReadUtf8procCharwidthAmbiguous:
+      db\document\mongo_c_driver\utf8proc_int32_t: codepoint
+      return: db\document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
+      run:
+          return: db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
+  ```
+
+  Calling `run` yields a `UTF8PROC_DLLEXPORT_utf8proc_bool` value that another method of the same input type can receive.
 
   **C implementation:** [utf8proc.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-435)
 
@@ -3404,8 +3161,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-173)
 
   Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L483) · [utf8proc.h:489](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L489)
@@ -3423,8 +3178,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-540)
 
@@ -3447,8 +3200,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-452)
 
   Source: [utf8proc.h:516](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L516) · [utf8proc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L550)
@@ -3466,8 +3217,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-547)
 
@@ -3487,8 +3236,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-177)
 
   Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L491) · [utf8proc.h:500](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L500)
@@ -3506,8 +3253,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-107)
 
@@ -3530,8 +3275,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-242)
 
   Source: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L502) · [utf8proc.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L514)
@@ -3549,8 +3292,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-358)
 
@@ -3570,8 +3311,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-345)
 
   Source: [utf8proc.h:644](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L644) · [utf8proc.h:661](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L661)
@@ -3589,8 +3328,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_islower(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-417)
 
@@ -3610,8 +3347,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_isupper(input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-423)
 
   Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L699) · [utf8proc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L703)
@@ -3629,8 +3364,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-125)
 
@@ -3650,8 +3383,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-769)
 
   Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L735) · [utf8proc.h:758](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L758)
@@ -3669,8 +3400,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-775)
 
@@ -3692,8 +3421,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-624)
 
@@ -3717,8 +3444,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-745)
 
   Source: [utf8proc.h:614](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L614) · [utf8proc.h:642](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L642)
@@ -3736,8 +3461,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_tolower(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-399)
 
@@ -3757,8 +3480,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_totitle(input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utf8proc.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-411)
 
   Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L686) · [utf8proc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L691)
@@ -3776,8 +3497,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_toupper(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utf8proc.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-405)
 
@@ -3797,8 +3516,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_unicode_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [utf8proc.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-103)
 
   Source: [utf8proc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L460) · [utf8proc.h:463](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L463)
@@ -3816,8 +3533,6 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_version()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [utf8proc.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-99)
 
@@ -3846,8 +3561,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-version-functions.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-74)
 
   Source: [mongoc-version-functions.c:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L67) · [mongoc-version-functions.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L38)
@@ -3872,15 +3585,13 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **Call shape [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L10034):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cleanup()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [mongoc-init.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-init.c&lang=en#line-205)
 
@@ -3914,8 +3625,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_get_micro_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [mongoc-version-functions.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-51)
 
   Source: [mongoc-version-functions.c:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L45) · [mongoc-version-functions.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L34)
@@ -3933,8 +3642,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [mongoc-version-functions.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-40)
 
@@ -3954,7 +3661,17 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_get_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_3413b52c6eb58a36"></a>
+  **LMX example · `mongoc_get_version`**
+
+  Save the address returned by `mongoc_get_version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address db\document\mongo_c_driver\mongoc_get_version()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [mongoc-version-functions.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-62)
 
@@ -3986,7 +3703,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
+  Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its address on the command line. Example license — Apache-2.0 plus bundled third-party notices.
 
   **C implementation:** [mongoc-init.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-init.c&lang=en#line-159)
 
@@ -4004,8 +3721,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-optional.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-49)
 
   Source: [mongoc-optional.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L46)
@@ -4021,8 +3736,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_init(input_opt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-optional.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-20)
 
@@ -4040,8 +3753,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mongoc-optional.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-27)
 
   Source: [mongoc-optional.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-optional.h#L37)
@@ -4057,8 +3768,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [mongoc-rand-cng.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=en#line-67) · [mongoc-rand-common-crypto.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=en#line-43) · [mongoc-rand-openssl.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=en#line-54)
 
@@ -4087,8 +3796,6 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mongoc-util.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=en#line-120)
 

@@ -2,11 +2,51 @@
 
 Закреплённая версия исходников: `0.11.26`. Лицензия: Unlicense OR MIT-0.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `ma_volume_db_to_linear`
+
+В регуляторе громкости 0 децибел означает исходный уровень. Переведём его в множитель амплитуды и применим к отсчёту 0,25.
+
+```lm2
+UnchangedSample:
+    return: float
+    run:
+        float: decibels 0.0
+        float: gain audio\miniaudio\ma_volume_db_to_linear(decibels)
+        return: gain * 0.25
+```
+
+Множитель равен 1. На выходе останется 0,25, то есть звук сохранит громкость.
+
+[`ma_volume_db_to_linear`](#method-capi_9a2f8cee60c4d8f0)
+
+## Примеры вызовов
+
+[`ma_audio_buffer_get_length_in_pcm_frames`](#worked-capi_b126f52c94bace0f) · [`ma_audio_buffer_read_pcm_frames`](#worked-capi_521a9bfbad8a2922) · [`ma_biquad_get_heap_size`](#worked-capi_00dc8acd6a19de15) · [`ma_bpf_get_heap_size`](#worked-capi_626020283f98994d)
+
+[`ma_calculate_buffer_size_in_frames_from_milliseconds`](#worked-capi_68d72b8975512aff) · [`ma_channel_converter_get_heap_size`](#worked-capi_326141c75acdce34) · [`ma_channel_position_to_string`](#worked-capi_4f1541dc58a1e028) · [`ma_data_source_get_length_in_pcm_frames`](#worked-capi_e9c35cc6c8729b00)
+
+[`ma_data_source_read_pcm_frames`](#worked-capi_a52772972a3599e4) · [`ma_decoder_get_length_in_pcm_frames`](#worked-capi_f6ef15ef3ff2a9e5) · [`ma_delay_get_dry`](#worked-capi_32af88b26d3a152f) · [`ma_engine_get_listener_count`](#worked-capi_d741bd2febb61f89)
+
+[`ma_engine_get_sample_rate`](#worked-capi_a75e67638e298ec9) · [`ma_event_init`](#worked-capi_e02146d541f2a062) · [`ma_gainer_get_heap_size`](#worked-capi_25c954cad7f5b8d5) · [`ma_hpf_get_heap_size`](#worked-capi_21e3932b005fe599)
+
+[`ma_job_queue_get_heap_size`](#worked-capi_4387484e06f4eae6) · [`ma_lpf_get_heap_size`](#worked-capi_c744461ae794c69f) · [`ma_node_get_input_bus_count`](#worked-capi_3f436d8149f193f4) · [`ma_noise_get_heap_size`](#worked-capi_4d1b4a52fac46de4)
+
+[`ma_notch2_get_heap_size`](#worked-capi_ff861ef6b2869495) · [`ma_pcm_rb_get_sample_rate`](#worked-capi_a45ba938780a4e12) · [`ma_peak2_get_heap_size`](#worked-capi_f69ee4c50297bfdc) · [`ma_rb_get_subbuffer_size`](#worked-capi_9644b098f1389f3a)
+
+[`ma_resampler_set_rate_ratio`](#worked-capi_7bac9f5c9d6251d3) · [`ma_resource_manager_data_buffer_get_length_in_pcm_frames`](#worked-capi_486b62bd6e9dc70e) · [`ma_resource_manager_data_buffer_read_pcm_frames`](#worked-capi_790295cf67e1abf5) · [`ma_slot_allocator_get_heap_size`](#worked-capi_001e15fcf997029e)
+
+[`ma_spatializer_get_heap_size`](#worked-capi_b9d51b47c6d6f568) · [`ma_spatializer_listener_get_heap_size`](#worked-capi_9ab380350d17bf52) · [`ma_version_string`](#worked-capi_a73a7c7974198302) · [`ma_vfs_close`](#worked-capi_deea74e2c4b8925c)
+
+[`ma_volume_linear_to_db`](#worked-capi_3582f6a73d85fb13)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_ea5c7820c9d13182"></a>
 ## `ma_aligned_free`
@@ -31,8 +71,6 @@ Free — это выровненный buffer malloc.
 ```lm2
 audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59279)
 
@@ -68,8 +106,6 @@ MA_API void * ma_aligned_malloc ( size_t sz , size_t alignment , const ma_alloca
 audio\miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59256)
 
 Источник: [miniaudio.h:6142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6142) · [miniaudio.h:6145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6145) · [miniaudio.h:59256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59256) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
@@ -99,8 +135,6 @@ MA_API void ma_apply_volume_factor_f32 ( float * pSamples , ma_uint64 sampleCoun
 ```lm2
 audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45011)
 
@@ -134,8 +168,6 @@ MA_API void ma_apply_volume_factor_pcm_frames ( void * pFrames , ma_uint64 frame
 audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45079)
 
 Источник: [miniaudio.h:9835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9835) · [miniaudio.h:45079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45079)
@@ -166,8 +198,6 @@ MA_API void ma_apply_volume_factor_pcm_frames_f32 ( float * pFrames , ma_uint64 
 ```lm2
 audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45074)
 
@@ -200,8 +230,6 @@ MA_API void ma_apply_volume_factor_pcm_frames_s16 ( ma_int16 * pFrames , ma_uint
 audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45059)
 
 Источник: [miniaudio.h:9831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9831) · [miniaudio.h:45059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45059)
@@ -232,8 +260,6 @@ MA_API void ma_apply_volume_factor_pcm_frames_s24 ( void * pFrames , ma_uint64 f
 ```lm2
 audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45064)
 
@@ -266,8 +292,6 @@ MA_API void ma_apply_volume_factor_pcm_frames_s32 ( ma_int32 * pFrames , ma_uint
 audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45069)
 
 Источник: [miniaudio.h:9833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9833) · [miniaudio.h:45069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45069)
@@ -299,8 +323,6 @@ MA_API void ma_apply_volume_factor_pcm_frames_u8 ( ma_uint8 * pFrames , ma_uint6
 audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45054)
 
 Источник: [miniaudio.h:9830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9830) · [miniaudio.h:45054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45054)
@@ -330,8 +352,6 @@ MA_API void ma_apply_volume_factor_s16 ( ma_int16 * pSamples , ma_uint64 sampleC
 ```lm2
 audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44996)
 
@@ -363,8 +383,6 @@ MA_API void ma_apply_volume_factor_s24 ( void * pSamples , ma_uint64 sampleCount
 audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45001)
 
 Источник: [miniaudio.h:9819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9819) · [miniaudio.h:45001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45001)
@@ -394,8 +412,6 @@ MA_API void ma_apply_volume_factor_s32 ( ma_int32 * pSamples , ma_uint64 sampleC
 ```lm2
 audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45006)
 
@@ -427,8 +443,6 @@ MA_API void ma_apply_volume_factor_u8 ( ma_uint8 * pSamples , ma_uint64 sampleCo
 audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44991)
 
 Источник: [miniaudio.h:9817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9817) · [miniaudio.h:44991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44991)
@@ -458,8 +472,6 @@ MA_API ma_result ma_async_notification_event_init ( ma_async_notification_event 
 ```lm2
 audio\miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18575)
 
@@ -491,8 +503,6 @@ MA_API ma_result ma_async_notification_event_signal ( ma_async_notification_even
 audio\miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18636)
 
 Источник: [miniaudio.h:6329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6329) · [miniaudio.h:18636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18636) · [miniaudio.h:6318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6318)
@@ -522,8 +532,6 @@ MA_API ma_result ma_async_notification_event_uninit ( ma_async_notification_even
 ```lm2
 audio\miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18601)
 
@@ -555,8 +563,6 @@ MA_API ma_result ma_async_notification_event_wait ( ma_async_notification_event 
 audio\miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18619)
 
 Источник: [miniaudio.h:6328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6328) · [miniaudio.h:18619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18619) · [miniaudio.h:6318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6318)
@@ -586,8 +592,6 @@ MA_API ma_result ma_async_notification_poll_init ( ma_async_notification_poll * 
 ```lm2
 audio\miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18548)
 
@@ -619,8 +623,6 @@ MA_API ma_bool32 ma_async_notification_poll_is_signalled ( const ma_async_notifi
 audio\miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18560)
 
 Источник: [miniaudio.h:6310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6310) · [miniaudio.h:18560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18560) · [miniaudio.h:6303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6303)
@@ -650,8 +652,6 @@ MA_API ma_result ma_async_notification_signal ( ma_async_notification * pNotific
 ```lm2
 audio\miniaudio\ma_async_notification_signal(input_pNotification)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18526)
 
@@ -686,8 +686,6 @@ MA_API ma_result ma_audio_buffer_alloc_and_init ( const ma_audio_buffer_config *
 audio\miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60570)
 
 Источник: [miniaudio.h:5947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5947) · [miniaudio.h:60570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60570) · [miniaudio.h:5925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5925) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937)
@@ -717,8 +715,6 @@ MA_API ma_bool32 ma_audio_buffer_at_end ( const ma_audio_buffer * pAudioBuffer )
 ```lm2
 audio\miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60673)
 
@@ -754,8 +750,6 @@ MA_API ma_audio_buffer_config ma_audio_buffer_config_init ( ma_format format , m
 audio\miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60470)
 
 Источник: [miniaudio.h:5935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5935) · [miniaudio.h:60470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60470) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
@@ -786,8 +780,6 @@ MA_API ma_result ma_audio_buffer_get_available_frames ( const ma_audio_buffer * 
 ```lm2
 audio\miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60700)
 
@@ -820,8 +812,6 @@ MA_API ma_result ma_audio_buffer_get_cursor_in_pcm_frames ( const ma_audio_buffe
 audio\miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60682)
 
 Источник: [miniaudio.h:5955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5955) · [miniaudio.h:60682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60682) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937)
@@ -853,7 +843,21 @@ MA_API ma_result ma_audio_buffer_get_length_in_pcm_frames ( const ma_audio_buffe
 audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b126f52c94bace0f"></a>
+**Пример на LMX · `ma_audio_buffer_get_length_in_pcm_frames`**
+
+В стереобуфере записано 960 отсчётов. В каждом кадре по одному отсчёту левого и правого каналов.
+
+```lm2
+BufferFrames:
+    @audio\miniaudio\const_ma_audio_buffer: sound
+    @audio\miniaudio\ma_uint64: frames
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)
+```
+
+При коде 0 в поле длины получим 480 кадров.
 
 **Реализация в заголовке:** [miniaudio.h:60691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60691)
 
@@ -886,8 +890,6 @@ MA_API ma_result ma_audio_buffer_init ( const ma_audio_buffer_config * pConfig ,
 audio\miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60560)
 
 Источник: [miniaudio.h:5945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5945) · [miniaudio.h:60560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60560) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937) · [miniaudio.h:5925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5925)
@@ -918,8 +920,6 @@ MA_API ma_result ma_audio_buffer_init_copy ( const ma_audio_buffer_config * pCon
 ```lm2
 audio\miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60565)
 
@@ -952,8 +952,6 @@ MA_API ma_result ma_audio_buffer_map ( ma_audio_buffer * pAudioBuffer , void * *
 ```lm2
 audio\miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60647)
 
@@ -988,7 +986,23 @@ MA_API ma_uint64 ma_audio_buffer_read_pcm_frames ( ma_audio_buffer * pAudioBuffe
 audio\miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_521a9bfbad8a2922"></a>
+**Пример на LMX · `ma_audio_buffer_read_pcm_frames`**
+
+В конце записи осталось 80 кадров. Подготовим место для 256 кадров и отключим повторение.
+
+```lm2
+ReadTail:
+    @audio\miniaudio\ma_audio_buffer: clip
+    @: output
+    return: audio\miniaudio\ma_uint64
+    run:
+        audio\miniaudio\ma_uint64: requested 256
+        audio\miniaudio\ma_bool32: loop 0
+        return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
+```
+
+Метод вернёт 80. Остаток выходного буфера нужно заполнить отдельно, например тишиной.
 
 **Реализация в заголовке:** [miniaudio.h:60629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60629)
 
@@ -1019,8 +1033,6 @@ MA_API ma_bool32 ma_audio_buffer_ref_at_end ( const ma_audio_buffer_ref * pAudio
 ```lm2
 audio\miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60403)
 
@@ -1053,8 +1065,6 @@ MA_API ma_result ma_audio_buffer_ref_get_available_frames ( const ma_audio_buffe
 audio\miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60446)
 
 Источник: [miniaudio.h:5921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5921) · [miniaudio.h:60446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60446) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1086,8 +1096,6 @@ MA_API ma_result ma_audio_buffer_ref_get_cursor_in_pcm_frames ( const ma_audio_b
 audio\miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60412)
 
 Источник: [miniaudio.h:5919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5919) · [miniaudio.h:60412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60412) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1118,8 +1126,6 @@ MA_API ma_result ma_audio_buffer_ref_get_length_in_pcm_frames ( const ma_audio_b
 ```lm2
 audio\miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60429)
 
@@ -1155,8 +1161,6 @@ MA_API ma_result ma_audio_buffer_ref_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60243)
 
 Источник: [miniaudio.h:5911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5911) · [miniaudio.h:60243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60243) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1188,8 +1192,6 @@ MA_API ma_result ma_audio_buffer_ref_map ( ma_audio_buffer_ref * pAudioBufferRef
 ```lm2
 audio\miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60352)
 
@@ -1224,8 +1226,6 @@ MA_API ma_uint64 ma_audio_buffer_ref_read_pcm_frames ( ma_audio_buffer_ref * pAu
 audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60294)
 
 Источник: [miniaudio.h:5914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5914) · [miniaudio.h:60294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60294) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1256,8 +1256,6 @@ MA_API ma_result ma_audio_buffer_ref_seek_to_pcm_frame ( ma_audio_buffer_ref * p
 ```lm2
 audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60337)
 
@@ -1291,8 +1289,6 @@ MA_API ma_result ma_audio_buffer_ref_set_data ( ma_audio_buffer_ref * pAudioBuff
 audio\miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60281)
 
 Источник: [miniaudio.h:5913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5913) · [miniaudio.h:60281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60281) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1320,8 +1316,6 @@ MA_API void ma_audio_buffer_ref_uninit ( ma_audio_buffer_ref * pAudioBufferRef )
 ```lm2
 audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60272)
 
@@ -1356,8 +1350,6 @@ MA_API ma_result ma_audio_buffer_ref_unmap ( ma_audio_buffer_ref * pAudioBufferR
 audio\miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60381)
 
 Источник: [miniaudio.h:5917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5917) · [miniaudio.h:60381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60381) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
@@ -1389,8 +1381,6 @@ MA_API ma_result ma_audio_buffer_seek_to_pcm_frame ( ma_audio_buffer * pAudioBuf
 audio\miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60638)
 
 Источник: [miniaudio.h:5951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5951) · [miniaudio.h:60638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60638) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937)
@@ -1419,8 +1409,6 @@ MA_API void ma_audio_buffer_uninit ( ma_audio_buffer * pAudioBuffer )
 audio\miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60619)
 
 Источник: [miniaudio.h:5948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5948) · [miniaudio.h:60619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60619) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937)
@@ -1448,8 +1436,6 @@ MA_API void ma_audio_buffer_uninit_and_free ( ma_audio_buffer * pAudioBuffer )
 ```lm2
 audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60624)
 
@@ -1484,8 +1470,6 @@ MA_API ma_result ma_audio_buffer_unmap ( ma_audio_buffer * pAudioBuffer , ma_uin
 audio\miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60664)
 
 Источник: [miniaudio.h:5953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5953) · [miniaudio.h:60664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60664) · [miniaudio.h:5937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5937)
@@ -1515,8 +1499,6 @@ MA_API ma_result ma_biquad_clear_cache ( ma_biquad * pBQ )
 ```lm2
 audio\miniaudio\ma_biquad_clear_cache(input_pBQ)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47541)
 
@@ -1555,8 +1537,6 @@ MA_API ma_biquad_config ma_biquad_config_init ( ma_format format , ma_uint32 cha
 audio\miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47352)
 
 Источник: [miniaudio.h:4614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4614) · [miniaudio.h:47352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47352)
@@ -1588,7 +1568,24 @@ MA_API ma_result ma_biquad_get_heap_size ( const ma_biquad_config * pConfig , si
 audio\miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_00dc8acd6a19de15"></a>
+**Пример на LMX · `ma_biquad_get_heap_size`**
+
+Секция фильтра второго порядка хранит по два промежуточных значения на канал. Проверим запас 32 байта для стерео.
+
+```lm2
+BiquadBudget:
+    @audio\miniaudio\const_ma_biquad_config: stereo
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 32
+```
+
+Функция учитывает размер коэффициентов и выравнивание памяти. Только после успешного расчёта сравним размер с запасом.
 
 **Реализация в заголовке:** [miniaudio.h:47407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47407)
 
@@ -1619,8 +1616,6 @@ MA_API ma_uint32 ma_biquad_get_latency ( const ma_biquad * pBQ )
 ```lm2
 audio\miniaudio\ma_biquad_get_latency(input_pBQ)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47658)
 
@@ -1654,8 +1649,6 @@ MA_API ma_result ma_biquad_init ( const ma_biquad_config * pConfig , const ma_al
 audio\miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47453)
 
 Источник: [miniaudio.h:4635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4635) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:4631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4631) · [miniaudio.h:4612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4612)
@@ -1687,8 +1680,6 @@ MA_API ma_result ma_biquad_init_preallocated ( const ma_biquad_config * pConfig 
 ```lm2
 audio\miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47428)
 
@@ -1726,8 +1717,6 @@ MA_API ma_biquad_node_config ma_biquad_node_config_init ( ma_uint32 channels , f
 audio\miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75926)
 
 Источник: [miniaudio.h:10921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10921) · [miniaudio.h:75926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75926)
@@ -1761,8 +1750,6 @@ MA_API ma_result ma_biquad_node_init ( ma_node_graph * pNodeGraph , const ma_biq
 audio\miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75955)
 
 Источник: [miniaudio.h:10930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10930) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:75955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75955) · [miniaudio.h:10915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10915) · [miniaudio.h:10924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10924) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -1794,8 +1781,6 @@ MA_API ma_result ma_biquad_node_reinit ( const ma_biquad_config * pConfig , ma_b
 audio\miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75992)
 
 Источник: [miniaudio.h:10931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10931) · [miniaudio.h:4612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4612) · [miniaudio.h:75992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75992) · [miniaudio.h:10924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10924)
@@ -1824,8 +1809,6 @@ MA_API void ma_biquad_node_uninit ( ma_biquad_node * pNode , const ma_allocation
 ```lm2
 audio\miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76001)
 
@@ -1860,8 +1843,6 @@ MA_API ma_result ma_biquad_process_pcm_frames ( ma_biquad * pBQ , void * pFrames
 audio\miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47622)
 
 Источник: [miniaudio.h:4639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4639) · [miniaudio.h:47622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47622) · [miniaudio.h:4631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4631)
@@ -1893,8 +1874,6 @@ MA_API ma_result ma_biquad_reinit ( const ma_biquad_config * pConfig , ma_biquad
 audio\miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47494)
 
 Источник: [miniaudio.h:4637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4637) · [miniaudio.h:4631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4631) · [miniaudio.h:4612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4612)
@@ -1923,8 +1902,6 @@ MA_API void ma_biquad_uninit ( ma_biquad * pBQ , const ma_allocation_callbacks *
 ```lm2
 audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47483)
 
@@ -1960,8 +1937,6 @@ MA_API void ma_blend_f32 ( float * pOut , float * pInA , float * pInB , float fa
 audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59298)
 
 Источник: [miniaudio.h:6157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6157) · [miniaudio.h:6160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6160) · [miniaudio.h:59298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59298)
@@ -1996,8 +1971,6 @@ MA_API ma_bpf2_config ma_bpf2_config_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49384)
 
 Источник: [miniaudio.h:4832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4832) · [miniaudio.h:49384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49384)
@@ -2029,8 +2002,6 @@ MA_API ma_result ma_bpf2_get_heap_size ( const ma_bpf2_config * pConfig , size_t
 audio\miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49434)
 
 Источник: [miniaudio.h:4839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4839) · [miniaudio.h:49434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49434) · [miniaudio.h:4823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4823)
@@ -2060,8 +2031,6 @@ MA_API ma_uint32 ma_bpf2_get_latency ( const ma_bpf2 * pBPF )
 ```lm2
 audio\miniaudio\ma_bpf2_get_latency(input_pBPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49542)
 
@@ -2095,8 +2064,6 @@ MA_API ma_result ma_bpf2_init ( const ma_bpf2_config * pConfig , const ma_alloca
 audio\miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49466)
 
 Источник: [miniaudio.h:4841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4841) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:49466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49466) · [miniaudio.h:4834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4834) · [miniaudio.h:4823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4823)
@@ -2128,8 +2095,6 @@ MA_API ma_result ma_bpf2_init_preallocated ( const ma_bpf2_config * pConfig , vo
 ```lm2
 audio\miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49442)
 
@@ -2164,8 +2129,6 @@ MA_API ma_result ma_bpf2_process_pcm_frames ( ma_bpf2 * pBPF , void * pFramesOut
 audio\miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49533)
 
 Источник: [miniaudio.h:4844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4844) · [miniaudio.h:49533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49533) · [miniaudio.h:4834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4834)
@@ -2197,8 +2160,6 @@ MA_API ma_result ma_bpf2_reinit ( const ma_bpf2_config * pConfig , ma_bpf2 * pBP
 audio\miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49505)
 
 Источник: [miniaudio.h:4843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4843) · [miniaudio.h:49505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49505) · [miniaudio.h:4834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4834) · [miniaudio.h:4823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4823)
@@ -2227,8 +2188,6 @@ MA_API void ma_bpf2_uninit ( ma_bpf2 * pBPF , const ma_allocation_callbacks * pA
 ```lm2
 audio\miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49496)
 
@@ -2264,8 +2223,6 @@ MA_API ma_bpf_config ma_bpf_config_init ( ma_format format , ma_uint32 channels 
 audio\miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49552)
 
 Источник: [miniaudio.h:4857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4857) · [miniaudio.h:49552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49552)
@@ -2297,7 +2254,24 @@ MA_API ma_result ma_bpf_get_heap_size ( const ma_bpf_config * pConfig , size_t *
 audio\miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_626020283f98994d"></a>
+**Пример на LMX · `ma_bpf_get_heap_size`**
+
+Для записи речи настроим полосовой фильтр второго порядка с частотой 1000 Гц. Проверим, хватит ли 256 байтов рабочей памяти.
+
+```lm2
+VoiceBand:
+    @audio\miniaudio\const_ma_bpf_config: speech
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 256
+```
+
+При изменении порядка фильтра размер запрашивают заново, поскольку меняется число секций.
 
 **Реализация в заголовке:** [miniaudio.h:49711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49711)
 
@@ -2328,8 +2302,6 @@ MA_API ma_uint32 ma_bpf_get_latency ( const ma_bpf * pBPF )
 ```lm2
 audio\miniaudio\ma_bpf_get_latency(input_pBPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49855)
 
@@ -2363,8 +2335,6 @@ MA_API ma_result ma_bpf_init ( const ma_bpf_config * pConfig , const ma_allocati
 audio\miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49743)
 
 Источник: [miniaudio.h:4873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4873) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:49743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49743) · [miniaudio.h:4859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4859) · [miniaudio.h:4848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4848)
@@ -2396,8 +2366,6 @@ MA_API ma_result ma_bpf_init_preallocated ( const ma_bpf_config * pConfig , void
 ```lm2
 audio\miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49732)
 
@@ -2432,8 +2400,6 @@ MA_API ma_bpf_node_config ma_bpf_node_config_init ( ma_uint32 channels , ma_uint
 audio\miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76207)
 
 Источник: [miniaudio.h:10990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10990) · [miniaudio.h:76207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76207)
@@ -2467,8 +2433,6 @@ MA_API ma_result ma_bpf_node_init ( ma_node_graph * pNodeGraph , const ma_bpf_no
 audio\miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76236)
 
 Источник: [miniaudio.h:10999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10999) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76236) · [miniaudio.h:10984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10984) · [miniaudio.h:10993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10993) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -2500,8 +2464,6 @@ MA_API ma_result ma_bpf_node_reinit ( const ma_bpf_config * pConfig , ma_bpf_nod
 audio\miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76273)
 
 Источник: [miniaudio.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11000) · [miniaudio.h:76273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76273) · [miniaudio.h:4848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4848) · [miniaudio.h:10993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10993)
@@ -2530,8 +2492,6 @@ MA_API void ma_bpf_node_uninit ( ma_bpf_node * pNode , const ma_allocation_callb
 ```lm2
 audio\miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76284)
 
@@ -2566,8 +2526,6 @@ MA_API ma_result ma_bpf_process_pcm_frames ( ma_bpf * pBPF , void * pFramesOut ,
 audio\miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49795)
 
 Источник: [miniaudio.h:4876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4876) · [miniaudio.h:49795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49795) · [miniaudio.h:4859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4859)
@@ -2599,8 +2557,6 @@ MA_API ma_result ma_bpf_reinit ( const ma_bpf_config * pConfig , ma_bpf * pBPF )
 audio\miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49790)
 
 Источник: [miniaudio.h:4875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4875) · [miniaudio.h:49790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49790) · [miniaudio.h:4859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4859) · [miniaudio.h:4848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4848)
@@ -2629,8 +2585,6 @@ MA_API void ma_bpf_uninit ( ma_bpf * pBPF , const ma_allocation_callbacks * pAll
 ```lm2
 audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49773)
 
@@ -2690,8 +2644,6 @@ return value
 audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44725)
 
 Источник: [miniaudio.h:9604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9604) · [miniaudio.h:9654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9654) · [miniaudio.h:9621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9621) · [miniaudio.h:9617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9617) · [miniaudio.h:9626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9626)
@@ -2725,7 +2677,21 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_milliseconds ( ma_uint3
 audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_68d72b8975512aff"></a>
+**Пример на LMX · `ma_calculate_buffer_size_in_frames_from_milliseconds`**
+
+Устройство воспроизводит 48 000 кадров в секунду. Сколько кадров поместится в буфере на 10 миллисекунд?
+
+```lm2
+TenMilliseconds:
+    return: audio\miniaudio\ma_uint32
+    run:
+        audio\miniaudio\ma_uint32: duration 10
+        audio\miniaudio\ma_uint32: rate 48000
+        return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
+```
+
+Получим 480 кадров. Для стереозвука это 960 отсчётов.
 
 **Реализация в заголовке:** [miniaudio.h:44773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44773)
 
@@ -2760,8 +2726,6 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_milliseconds_from_frames ( ma_uint3
 audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44763)
 
 Источник: [miniaudio.h:9761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9761) · [miniaudio.h:9764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9764) · [miniaudio.h:44763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44763)
@@ -2794,8 +2758,6 @@ calloc()
 ```lm2
 audio\miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59216)
 
@@ -2832,8 +2794,6 @@ MA_API ma_channel_converter_config ma_channel_converter_config_init ( ma_format 
 audio\miniaudio\ma_channel_converter_config_init(input_format input_channelsIn input_pChannelMapIn input_channelsOut input_pChannelMapOut input_mixingMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54590)
 
 Источник: [miniaudio.h:5559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5559) · [miniaudio.h:54590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54590)
@@ -2865,7 +2825,24 @@ MA_API ma_result ma_channel_converter_get_heap_size ( const ma_channel_converter
 audio\miniaudio\ma_channel_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_326141c75acdce34"></a>
+**Пример на LMX · `ma_channel_converter_get_heap_size`**
+
+При сведении двух каналов в один нужно место для коэффициентов смешивания. Подготовим настройки преобразователя и отведём ему 256 байтов.
+
+```lm2
+MixStereo:
+    @audio\miniaudio\const_ma_channel_converter_config: stereoToMono
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 256
+```
+
+Метод разрешит преобразование, если расчёт прошёл успешно и запрошенная память укладывается в этот объём.
 
 **Реализация в заголовке:** [miniaudio.h:55445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-55445)
 
@@ -2899,8 +2876,6 @@ MA_API ma_result ma_channel_converter_get_input_channel_map ( const ma_channel_c
 audio\miniaudio\ma_channel_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:56076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56076)
 
 Источник: [miniaudio.h:5587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5587) · [miniaudio.h:56076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L56076) · [miniaudio.h:5580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5580)
@@ -2932,8 +2907,6 @@ MA_API ma_result ma_channel_converter_get_output_channel_map ( const ma_channel_
 ```lm2
 audio\miniaudio\ma_channel_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:56087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56087)
 
@@ -2967,8 +2940,6 @@ MA_API ma_result ma_channel_converter_init ( const ma_channel_converter_config *
 audio\miniaudio\ma_channel_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:55687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-55687)
 
 Источник: [miniaudio.h:5584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5584) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5557) · [miniaudio.h:5580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5580)
@@ -3000,8 +2971,6 @@ MA_API ma_result ma_channel_converter_init_preallocated ( const ma_channel_conve
 ```lm2
 audio\miniaudio\ma_channel_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:55466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-55466)
 
@@ -3036,8 +3005,6 @@ MA_API ma_result ma_channel_converter_process_pcm_frames ( ma_channel_converter 
 audio\miniaudio\ma_channel_converter_process_pcm_frames(input_pConverter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:56047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56047)
 
 Источник: [miniaudio.h:5586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5586) · [miniaudio.h:56047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L56047) · [miniaudio.h:5580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5580)
@@ -3066,8 +3033,6 @@ MA_API void ma_channel_converter_uninit ( ma_channel_converter * pConverter , co
 ```lm2
 audio\miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:55717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-55717)
 
@@ -3105,8 +3070,6 @@ buffer карты каналов должен иметь емкость не м�
 audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58104)
 
 Источник: [miniaudio.h:5782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5782) · [miniaudio.h:5787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5787) · [miniaudio.h:58104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58104)
@@ -3140,8 +3103,6 @@ buffer карты входных и выходных каналов должны
 ```lm2
 audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58029)
 
@@ -3177,8 +3138,6 @@ output buffer должен иметь емкость не менее `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58036)
 
@@ -3217,8 +3176,6 @@ buffer карты каналов должен иметь емкость не м�
 audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58109)
 
 Источник: [miniaudio.h:5789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5789) · [miniaudio.h:5795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5795) · [miniaudio.h:58109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58109)
@@ -3255,8 +3212,6 @@ parameter pChannelMap может иметь значение null, и в это�
 audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57279)
 
 Источник: [miniaudio.h:5716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5716) · [miniaudio.h:5721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5721) · [miniaudio.h:57279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57279)
@@ -3289,8 +3244,6 @@ MA_API void ma_channel_map_init_blank ( ma_channel * pChannelMap , ma_uint32 cha
 ```lm2
 audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:57292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57292)
 
@@ -3327,8 +3280,6 @@ buffer карты выходного канала должен иметь емк
 audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58010)
 
 Источник: [miniaudio.h:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5730) · [miniaudio.h:5735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5735) · [miniaudio.h:58010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58010)
@@ -3363,8 +3314,6 @@ buffer карты каналов должен иметь емкость не м�
 ```lm2
 audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58086)
 
@@ -3403,8 +3352,6 @@ MA_API ma_bool32 ma_channel_map_is_equal ( const ma_channel * pChannelMapA , con
 ```lm2
 audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58069)
 
@@ -3447,8 +3394,6 @@ buffer карты каналов должен иметь емкость не м�
 audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58049)
 
 Источник: [miniaudio.h:5752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5752) · [miniaudio.h:5764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5764) · [miniaudio.h:58049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58049)
@@ -3488,8 +3433,6 @@ MA_API size_t ma_channel_map_to_string ( const ma_channel * pChannelMap , ma_uin
 audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58131)
 
 Источник: [miniaudio.h:5797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5797) · [miniaudio.h:5804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5804) · [miniaudio.h:58131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58131)
@@ -3522,7 +3465,20 @@ MA_API const char * ma_channel_position_to_string ( ma_channel channel )
 audio\miniaudio\ma_channel_position_to_string(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4f1541dc58a1e028"></a>
+**Пример на LMX · `ma_channel_position_to_string`**
+
+Подпишем передний левый канал. В перечислении miniaudio ему соответствует номер 2.
+
+```lm2
+ChannelName:
+    return: const_char_ptr
+    run:
+        audio\miniaudio\ma_channel: channel 2
+        return: audio\miniaudio\ma_channel_position_to_string(channel)
+```
+
+Получим строку CHANNEL_FRONT_LEFT. Это обозначение положения динамика.
 
 **Реализация в заголовке:** [miniaudio.h:58169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58169)
 
@@ -3556,8 +3512,6 @@ MA_API void ma_clip_pcm_frames ( void * pDst , const void * pSrc , ma_uint64 fra
 audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44879)
 
 Источник: [miniaudio.h:9804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9804) · [miniaudio.h:44879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44879)
@@ -3587,8 +3541,6 @@ MA_API void ma_clip_samples_f32 ( float * pDst , const float * pSrc , ma_uint64 
 ```lm2
 audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44867)
 
@@ -3620,8 +3572,6 @@ MA_API void ma_clip_samples_s16 ( ma_int16 * pDst , const ma_int32 * pSrc , ma_u
 audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44828)
 
 Источник: [miniaudio.h:9800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9800) · [miniaudio.h:44828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44828)
@@ -3652,8 +3602,6 @@ MA_API void ma_clip_samples_s24 ( ma_uint8 * pDst , const ma_int64 * pSrc , ma_u
 audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44840)
 
 Источник: [miniaudio.h:9801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9801) · [miniaudio.h:44840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44840)
@@ -3683,8 +3631,6 @@ MA_API void ma_clip_samples_s32 ( ma_int32 * pDst , const ma_int64 * pSrc , ma_u
 ```lm2
 audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44855)
 
@@ -3717,8 +3663,6 @@ MA_API void ma_clip_samples_u8 ( ma_uint8 * pDst , const ma_int16 * pSrc , ma_ui
 ```lm2
 audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44816)
 
@@ -3760,8 +3704,6 @@ return value
 ```lm2
 audio\miniaudio\ma_context_config_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [miniaudio.h:43351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43351)
 
@@ -3843,8 +3785,6 @@ Error.
 audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:43616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43616)
 
 Источник: [miniaudio.h:8373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8373) · [miniaudio.h:8438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8438) · [miniaudio.h:8391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8391) · [miniaudio.h:8388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8388) · [miniaudio.h:8394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8394)
@@ -3905,8 +3845,6 @@ return value
 ```lm2
 audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43741)
 
@@ -3992,15 +3930,13 @@ printf("Playback Devices\n");
 for (iDevice = 0; iDevice < playbackDeviceCount; ++iDevice) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_context_get_devices`](../audio.lm2#L47381):**
 
 ```lm2
 audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43686)
 
@@ -4041,8 +3977,6 @@ return value
 ```lm2
 audio\miniaudio\ma_context_get_log(input_pContext)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43606)
 
@@ -4268,15 +4202,13 @@ if (result != MA_SUCCESS) {
     printf("Failed to retrieve device information.\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_context_init`](../audio.lm2#L43209):**
 
 ```lm2
 audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43359)
 
@@ -4317,8 +4249,6 @@ return value
 audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:43772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43772)
 
 Источник: [miniaudio.h:8537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8537) · [miniaudio.h:8551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8551) · [miniaudio.h:8543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8543)
@@ -4350,8 +4280,6 @@ MA_API size_t ma_context_sizeof ( void )
 ```lm2
 audio\miniaudio\ma_context_sizeof()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [miniaudio.h:43600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43600)
 
@@ -4407,15 +4335,13 @@ return value
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Доступные системные средства работы со звуком. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_context_uninit`](../audio.lm2#L53795):**
 
 ```lm2
 audio\miniaudio\ma_context_uninit(input_pContext)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43578)
 
@@ -4462,8 +4388,6 @@ return value 0 указывает на ошибку.
 audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58238)
 
 Источник: [miniaudio.h:5818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5818) · [miniaudio.h:5827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5827) · [miniaudio.h:58238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58238)
@@ -4497,8 +4421,6 @@ MA_API ma_uint64 ma_convert_frames_ex ( void * pOut , ma_uint64 frameCountOut , 
 ```lm2
 audio\miniaudio\ma_convert_frames_ex(input_pOut input_frameCountOut input_pIn input_frameCountIn input_pConfig)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58248)
 
@@ -4534,8 +4456,6 @@ MA_API void ma_convert_pcm_frames_format ( void * pOut , ma_format formatOut , c
 audio\miniaudio\ma_convert_pcm_frames_format(input_pOut input_formatOut input_pIn input_formatIn input_frameCount input_channels input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47236)
 
 Источник: [miniaudio.h:5693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5693) · [miniaudio.h:47236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47236)
@@ -4569,8 +4489,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_pcm_frames ( void * pDst , const v
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45206)
 
 Источник: [miniaudio.h:9845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9845) · [miniaudio.h:45206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45206)
@@ -4601,8 +4519,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_f32 ( float * pDst , const
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45192)
 
@@ -4635,8 +4551,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s16 ( ma_int16 * pDst , co
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45144)
 
 Источник: [miniaudio.h:9841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9841) · [miniaudio.h:45144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45144)
@@ -4667,8 +4581,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s24 ( ma_uint8 * pDst , co
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45159)
 
@@ -4701,8 +4613,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s32 ( ma_int32 * pDst , co
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45177)
 
 Источник: [miniaudio.h:9843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9843) · [miniaudio.h:45177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45177)
@@ -4734,8 +4644,6 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_u8 ( ma_uint8 * pDst , con
 audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45129)
 
 Источник: [miniaudio.h:9840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9840) · [miniaudio.h:45129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45129)
@@ -4766,8 +4674,6 @@ MA_API void ma_copy_and_apply_volume_factor_f32 ( float * pSamplesOut , const fl
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44967)
 
@@ -4802,8 +4708,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames ( void * pFramesOut , con
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45041)
 
 Источник: [miniaudio.h:9828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9828) · [miniaudio.h:45041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45041)
@@ -4835,8 +4739,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_f32 ( float * pFramesOut 
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45036)
 
@@ -4870,8 +4772,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s16 ( ma_int16 * pFramesO
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45021)
 
 Источник: [miniaudio.h:9824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9824) · [miniaudio.h:45021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45021)
@@ -4903,8 +4803,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s24 ( void * pFramesOut ,
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45026)
 
@@ -4938,8 +4836,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s32 ( ma_int32 * pFramesO
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45031)
 
 Источник: [miniaudio.h:9826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9826) · [miniaudio.h:45031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45031)
@@ -4971,8 +4867,6 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_u8 ( ma_uint8 * pFramesOu
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45016)
 
@@ -5006,8 +4900,6 @@ MA_API void ma_copy_and_apply_volume_factor_per_channel_f32 ( float * pFramesOut
 audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45085)
 
 Источник: [miniaudio.h:9837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9837) · [miniaudio.h:45085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45085)
@@ -5038,8 +4930,6 @@ MA_API void ma_copy_and_apply_volume_factor_s16 ( ma_int16 * pSamplesOut , const
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44916)
 
@@ -5072,8 +4962,6 @@ MA_API void ma_copy_and_apply_volume_factor_s24 ( void * pSamplesOut , const voi
 audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44929)
 
 Источник: [miniaudio.h:9813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9813) · [miniaudio.h:44929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44929)
@@ -5104,8 +4992,6 @@ MA_API void ma_copy_and_apply_volume_factor_s32 ( ma_int32 * pSamplesOut , const
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44954)
 
@@ -5142,8 +5028,6 @@ MA_API void ma_copy_and_apply_volume_factor_u8 ( ma_uint8 * pSamplesOut , const 
 audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44903)
 
 Источник: [miniaudio.h:9806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9806) · [miniaudio.h:9811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9811) · [miniaudio.h:44903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44903)
@@ -5177,8 +5061,6 @@ MA_API void ma_copy_pcm_frames ( void * dst , const void * src , ma_uint64 frame
 ```lm2
 audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44783)
 
@@ -5215,8 +5097,6 @@ MA_API ma_data_converter_config ma_data_converter_config_init ( ma_format format
 audio\miniaudio\ma_data_converter_config_init(input_formatIn input_formatOut input_channelsIn input_channelsOut input_sampleRateIn input_sampleRateOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:56119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56119)
 
 Источник: [miniaudio.h:5615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5615) · [miniaudio.h:56119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L56119)
@@ -5245,13 +5125,9 @@ MA_API ma_data_converter_config ma_data_converter_config_init_default ( void )
 audio\miniaudio\ma_data_converter_config_init_default()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:56104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56104)
 
 Источник: [miniaudio.h:5614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5614)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -5280,8 +5156,6 @@ MA_API ma_result ma_data_converter_get_expected_output_frame_count ( const ma_da
 ```lm2
 audio\miniaudio\ma_data_converter_get_expected_output_frame_count(input_pConverter input_inputFrameCount input_pOutputFrameCount)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:57206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57206)
 
@@ -5313,8 +5187,6 @@ MA_API ma_result ma_data_converter_get_heap_size ( const ma_data_converter_confi
 ```lm2
 audio\miniaudio\ma_data_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:56260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56260)
 
@@ -5348,8 +5220,6 @@ MA_API ma_result ma_data_converter_get_input_channel_map ( const ma_data_convert
 audio\miniaudio\ma_data_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57226)
 
 Источник: [miniaudio.h:5662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5662) · [miniaudio.h:57226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57226) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649)
@@ -5379,8 +5249,6 @@ MA_API ma_uint64 ma_data_converter_get_input_latency ( const ma_data_converter *
 ```lm2
 audio\miniaudio\ma_data_converter_get_input_latency(input_pConverter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:57160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57160)
 
@@ -5414,8 +5282,6 @@ MA_API ma_result ma_data_converter_get_output_channel_map ( const ma_data_conver
 audio\miniaudio\ma_data_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57241)
 
 Источник: [miniaudio.h:5663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5663) · [miniaudio.h:57241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57241) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649)
@@ -5445,8 +5311,6 @@ MA_API ma_uint64 ma_data_converter_get_output_latency ( const ma_data_converter 
 ```lm2
 audio\miniaudio\ma_data_converter_get_output_latency(input_pConverter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:57173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57173)
 
@@ -5480,8 +5344,6 @@ MA_API ma_result ma_data_converter_get_required_input_frame_count ( const ma_dat
 audio\miniaudio\ma_data_converter_get_required_input_frame_count(input_pConverter input_outputFrameCount input_pInputFrameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57186)
 
 Источник: [miniaudio.h:5660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5660) · [miniaudio.h:57186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57186) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649)
@@ -5514,8 +5376,6 @@ MA_API ma_result ma_data_converter_init ( const ma_data_converter_config * pConf
 audio\miniaudio\ma_data_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:56414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56414)
 
 Источник: [miniaudio.h:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5653) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5612) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649)
@@ -5547,8 +5407,6 @@ MA_API ma_result ma_data_converter_init_preallocated ( const ma_data_converter_c
 ```lm2
 audio\miniaudio\ma_data_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:56281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56281)
 
@@ -5584,8 +5442,6 @@ MA_API ma_result ma_data_converter_process_pcm_frames ( ma_data_converter * pCon
 audio\miniaudio\ma_data_converter_process_pcm_frames(input_pConverter input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57116)
 
 Источник: [miniaudio.h:5655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5655) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649) · [miniaudio.h:57116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57116)
@@ -5615,8 +5471,6 @@ MA_API ma_result ma_data_converter_reset ( ma_data_converter * pConverter )
 ```lm2
 audio\miniaudio\ma_data_converter_reset(input_pConverter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:57256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57256)
 
@@ -5650,8 +5504,6 @@ MA_API ma_result ma_data_converter_set_rate ( ma_data_converter * pConverter , m
 audio\miniaudio\ma_data_converter_set_rate(input_pConverter input_sampleRateIn input_sampleRateOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57134)
 
 Источник: [miniaudio.h:5656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5656) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649) · [miniaudio.h:57134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57134)
@@ -5683,8 +5535,6 @@ MA_API ma_result ma_data_converter_set_rate_ratio ( ma_data_converter * pConvert
 audio\miniaudio\ma_data_converter_set_rate_ratio(input_pConverter input_ratioInOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:57147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57147)
 
 Источник: [miniaudio.h:5657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5657) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649) · [miniaudio.h:57147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L57147)
@@ -5714,8 +5564,6 @@ MA_API void ma_data_converter_uninit ( ma_data_converter * pConverter , const ma
 audio\miniaudio\ma_data_converter_uninit(input_pConverter input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:56444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-56444)
 
 Источник: [miniaudio.h:5654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5654) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5649)
@@ -5744,13 +5592,9 @@ MA_API ma_data_source_config ma_data_source_config_init ( void )
 audio\miniaudio\ma_data_source_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:59327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59327)
 
 Источник: [miniaudio.h:5858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5858)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -5777,8 +5621,6 @@ MA_API ma_data_source * ma_data_source_get_current ( const ma_data_source * pDat
 ```lm2
 audio\miniaudio\ma_data_source_get_current(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60121)
 
@@ -5811,8 +5653,6 @@ MA_API ma_result ma_data_source_get_cursor_in_pcm_frames ( ma_data_source * pDat
 audio\miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59805)
 
 Источник: [miniaudio.h:5882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5882) · [miniaudio.h:59805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59805) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -5843,8 +5683,6 @@ MA_API ma_result ma_data_source_get_cursor_in_seconds ( ma_data_source * pDataSo
 ```lm2
 audio\miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59879)
 
@@ -5881,8 +5719,6 @@ MA_API ma_result ma_data_source_get_data_format ( ma_data_source * pDataSource ,
 audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59753)
 
 Источник: [miniaudio.h:5881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5881) · [miniaudio.h:59753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59753) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -5916,7 +5752,21 @@ MA_API ma_result ma_data_source_get_length_in_pcm_frames ( ma_data_source * pDat
 audio\miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e9c35cc6c8729b00"></a>
+**Пример на LMX · `ma_data_source_get_length_in_pcm_frames`**
+
+Двухсекундная запись при 44 100 Гц открыта как источник данных. Подготовим место для длины в кадрах.
+
+```lm2
+TrackLength:
+    @audio\miniaudio\ma_data_source: source
+    @audio\miniaudio\ma_uint64: frames
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)
+```
+
+При успехе получим 88 200 кадров. У непрерывного потока длина может быть неизвестна, поэтому сначала проверяем код возврата.
 
 **Реализация в заголовке:** [miniaudio.h:59842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59842)
 
@@ -5949,8 +5799,6 @@ MA_API ma_result ma_data_source_get_length_in_seconds ( ma_data_source * pDataSo
 audio\miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59907)
 
 Источник: [miniaudio.h:5885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5885) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872) · [miniaudio.h:59907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59907)
@@ -5980,8 +5828,6 @@ MA_API void ma_data_source_get_loop_point_in_pcm_frames ( const ma_data_source *
 ```lm2
 audio\miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60084)
 
@@ -6013,8 +5859,6 @@ MA_API ma_data_source * ma_data_source_get_next ( const ma_data_source * pDataSo
 audio\miniaudio\ma_data_source_get_next(input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60145)
 
 Источник: [miniaudio.h:5895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5895) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6045,8 +5889,6 @@ MA_API ma_data_source_get_next_proc ma_data_source_get_next_callback ( const ma_
 audio\miniaudio\ma_data_source_get_next_callback(input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60169)
 
 Источник: [miniaudio.h:5897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5897) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6076,8 +5918,6 @@ MA_API void ma_data_source_get_range_in_pcm_frames ( const ma_data_source * pDat
 ```lm2
 audio\miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60033)
 
@@ -6110,8 +5950,6 @@ MA_API ma_result ma_data_source_init ( const ma_data_source_config * pConfig , m
 audio\miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59337)
 
 Источник: [miniaudio.h:5874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5874) · [miniaudio.h:5856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5856) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6141,8 +5979,6 @@ MA_API ma_bool32 ma_data_source_is_looping ( const ma_data_source * pDataSource 
 ```lm2
 audio\miniaudio\ma_data_source_is_looping(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59955)
 
@@ -6186,15 +6022,13 @@ for (iarg = 1; iarg < argc; iarg += 1) {
         } else {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_data_source_node_config_init`](../audio.lm2#L53854):**
 
 ```lm2
 audio\miniaudio\ma_data_source_node_config_init(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75698)
 
@@ -6241,15 +6075,13 @@ if (result == MA_SUCCESS) {
         ma_decoder_uninit(&g_pSoundNodes[g_soundNodeCount].decoder);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_data_source_node_init`](../audio.lm2#L49216):**
 
 ```lm2
 audio\miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75752)
 
@@ -6281,8 +6113,6 @@ MA_API ma_bool32 ma_data_source_node_is_looping ( ma_data_source_node * pDataSou
 audio\miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75820)
 
 Источник: [miniaudio.h:10889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10889) · [miniaudio.h:75820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75820) · [miniaudio.h:10880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10880)
@@ -6313,8 +6143,6 @@ MA_API ma_result ma_data_source_node_set_looping ( ma_data_source_node * pDataSo
 ```lm2
 audio\miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75811)
 
@@ -6357,15 +6185,13 @@ ma_splitter_node_uninit(&g_splitterNode, NULL);
 /* Echo / Delay */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_data_source_node_uninit`](../audio.lm2#L47579):**
 
 ```lm2
 audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75806)
 
@@ -6402,7 +6228,23 @@ MA_API ma_result ma_data_source_read_pcm_frames ( ma_data_source * pDataSource ,
 audio\miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a52772972a3599e4"></a>
+**Пример на LMX · `ma_data_source_read_pcm_frames`**
+
+Прочитаем 10 миллисекунд звука при 48 000 Гц. Выделим место для 480 кадров в формате источника и отдельное поле для счётчика.
+
+```lm2
+ReadChunk:
+    @audio\miniaudio\ma_data_source: source
+    @: output
+    @audio\miniaudio\ma_uint64: framesRead
+    return: audio\miniaudio\ma_result
+    run:
+        audio\miniaudio\ma_uint64: requested 480
+        return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
+```
+
+При полном чтении счётчик равен 480. У конца записи проверяем и код возврата, и фактическое число кадров.
 
 **Реализация в заголовке:** [miniaudio.h:59536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59536)
 
@@ -6438,8 +6280,6 @@ MA_API ma_result ma_data_source_seek_pcm_frames ( ma_data_source * pDataSource ,
 audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59680)
 
 Источник: [miniaudio.h:5877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5877) · [miniaudio.h:59680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59680) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6474,8 +6314,6 @@ MA_API ma_result ma_data_source_seek_seconds ( ma_data_source * pDataSource , fl
 audio\miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59706)
 
 Источник: [miniaudio.h:5879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5879) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872) · [miniaudio.h:59706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59706)
@@ -6506,8 +6344,6 @@ MA_API ma_result ma_data_source_seek_to_pcm_frame ( ma_data_source * pDataSource
 ```lm2
 audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59685)
 
@@ -6542,8 +6378,6 @@ MA_API ma_result ma_data_source_seek_to_second ( ma_data_source * pDataSource , 
 audio\miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59732)
 
 Источник: [miniaudio.h:5880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5880) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872) · [miniaudio.h:59732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59732)
@@ -6574,8 +6408,6 @@ MA_API ma_result ma_data_source_set_current ( ma_data_source * pDataSource , ma_
 ```lm2
 audio\miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60108)
 
@@ -6609,8 +6441,6 @@ MA_API ma_result ma_data_source_set_loop_point_in_pcm_frames ( ma_data_source * 
 audio\miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60057)
 
 Источник: [miniaudio.h:5890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5890) · [miniaudio.h:60057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60057) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6641,8 +6471,6 @@ MA_API ma_result ma_data_source_set_looping ( ma_data_source * pDataSource , ma_
 ```lm2
 audio\miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59935)
 
@@ -6675,8 +6503,6 @@ MA_API ma_result ma_data_source_set_next ( ma_data_source * pDataSource , ma_dat
 audio\miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60132)
 
 Источник: [miniaudio.h:5894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5894) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872)
@@ -6707,8 +6533,6 @@ MA_API ma_result ma_data_source_set_next_callback ( ma_data_source * pDataSource
 ```lm2
 audio\miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60156)
 
@@ -6742,8 +6566,6 @@ MA_API ma_result ma_data_source_set_range_in_pcm_frames ( ma_data_source * pData
 audio\miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59966)
 
 Источник: [miniaudio.h:5888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5888) · [miniaudio.h:5872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5872) · [miniaudio.h:59966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59966)
@@ -6771,8 +6593,6 @@ MA_API void ma_data_source_uninit ( ma_data_source * pDataSource )
 ```lm2
 audio\miniaudio\ma_data_source_uninit(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59367)
 
@@ -6806,8 +6626,6 @@ MA_API ma_result ma_decode_file ( const char * pFilePath , ma_decoder_config * p
 ```lm2
 audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68015)
 
@@ -6845,8 +6663,6 @@ MA_API ma_result ma_decode_from_vfs ( ma_vfs * pVFS , const char * pFilePath , m
 audio\miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:67990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67990)
 
 Источник: [miniaudio.h:10115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10115) · [miniaudio.h:10119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10119) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011) · [miniaudio.h:67990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L67990) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -6880,8 +6696,6 @@ MA_API ma_result ma_decode_memory ( const void * pData , size_t dataSize , ma_de
 ```lm2
 audio\miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68020)
 
@@ -6927,15 +6741,13 @@ for (iDecoder = 0; iDecoder < g_decoderCount; ++iDecoder) {
         }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_decoder_config_init`](../audio.lm2#L43505):**
 
 ```lm2
 audio\miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:63099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-63099)
 
@@ -6965,13 +6777,9 @@ MA_API ma_decoder_config ma_decoder_config_init_default ( void )
 audio\miniaudio\ma_decoder_config_init_default()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:63114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-63114)
 
 Источник: [miniaudio.h:10050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10050)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -7006,8 +6814,6 @@ MA_API ma_result ma_decoder_get_available_frames ( ma_decoder * pDecoder , ma_ui
 audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:67881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67881)
 
 Источник: [miniaudio.h:10104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10104) · [miniaudio.h:10113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10113) · [miniaudio.h:67881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L67881) · [miniaudio.h:10013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10013)
@@ -7040,8 +6846,6 @@ MA_API ma_result ma_decoder_get_cursor_in_pcm_frames ( ma_decoder * pDecoder , m
 ```lm2
 audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67825)
 
@@ -7079,8 +6883,6 @@ MA_API ma_result ma_decoder_get_data_format ( ma_decoder * pDecoder , ma_format 
 ```lm2
 audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67800)
 
@@ -7125,7 +6927,21 @@ MA_API ma_result ma_decoder_get_length_in_pcm_frames ( ma_decoder * pDecoder , m
 audio\miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f6ef15ef3ff2a9e5"></a>
+**Пример на LMX · `ma_decoder_get_length_in_pcm_frames`**
+
+Декодер читает WAV с 16 000 кадрами в секунду. Запись длится три секунды. Передадим место для числа декодированных кадров.
+
+```lm2
+DecodedLength:
+    @audio\miniaudio\ma_decoder: decoder
+    @audio\miniaudio\ma_uint64: frames
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_decoder_get_length_in_pcm_frames(decoder frames)
+```
+
+При коде 0 длина равна 48 000 кадров. По ней можно оценить размер выходного массива.
 
 **Реализация в заголовке:** [miniaudio.h:67842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67842)
 
@@ -7160,8 +6976,6 @@ MA_API ma_result ma_decoder_init ( ma_decoder_read_proc onRead , ma_decoder_seek
 ```lm2
 audio\miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:66581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-66581)
 
@@ -7207,15 +7021,13 @@ deviceConfig = ma_device_config_init(ma_device_type_playback);
 deviceConfig.playback.format   = decoder.outputFormat;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_decoder_init_file`](../audio.lm2#L43109):**
 
 ```lm2
 audio\miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67295)
 
@@ -7248,8 +7060,6 @@ MA_API ma_result ma_decoder_init_file_w ( const wchar_t * pFilePath , const ma_d
 ```lm2
 audio\miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67437)
 
@@ -7284,8 +7094,6 @@ MA_API ma_result ma_decoder_init_memory ( const void * pData , size_t dataSize ,
 audio\miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:66700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-66700)
 
 Источник: [miniaudio.h:10053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10053) · [miniaudio.h:66700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L66700) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011) · [miniaudio.h:10013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10013)
@@ -7319,8 +7127,6 @@ MA_API ma_result ma_decoder_init_vfs ( ma_vfs * pVFS , const char * pFilePath , 
 audio\miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:67045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67045)
 
 Источник: [miniaudio.h:10054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10054) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011) · [miniaudio.h:10013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10013) · [miniaudio.h:67045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L67045) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -7353,8 +7159,6 @@ MA_API ma_result ma_decoder_init_vfs_w ( ma_vfs * pVFS , const wchar_t * pFilePa
 ```lm2
 audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67176)
 
@@ -7405,15 +7209,13 @@ int main(int argc, char** argv)
     ma_result result;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_decoder_read_pcm_frames`](../audio.lm2#L47705):**
 
 ```lm2
 audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67590)
 
@@ -7449,8 +7251,6 @@ MA_API ma_result ma_decoder_seek_to_pcm_frame ( ma_decoder * pDecoder , ma_uint6
 ```lm2
 audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67758)
 
@@ -7496,15 +7296,13 @@ if (ma_device_start(&device) != MA_SUCCESS) {
     ma_decoder_uninit(&decoder);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_decoder_uninit`](../audio.lm2#L53885):**
 
 ```lm2
 audio\miniaudio\ma_decoder_uninit(input_pDecoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:67563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67563)
 
@@ -7537,8 +7335,6 @@ MA_API ma_decoding_backend_config ma_decoding_backend_config_init ( ma_format pr
 audio\miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:63087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-63087)
 
 Источник: [miniaudio.h:9967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9967) · [miniaudio.h:63087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L63087)
@@ -7569,8 +7365,6 @@ MA_API ma_result ma_default_vfs_init ( ma_default_vfs * pVFS , const ma_allocati
 ```lm2
 audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:61959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61959)
 
@@ -7606,8 +7400,6 @@ MA_API void ma_deinterleave_pcm_frames ( ma_format format , ma_uint32 channels ,
 audio\miniaudio\ma_deinterleave_pcm_frames(input_format input_channels input_frameCount input_pInterleavedPCMFrames input_ppDeinterleavedPCMFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47241)
 
 Источник: [miniaudio.h:5695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5695) · [miniaudio.h:5698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5698) · [miniaudio.h:47241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47241)
@@ -7641,8 +7433,6 @@ MA_API ma_delay_config ma_delay_config_init ( ma_uint32 channels , ma_uint32 sam
 audio\miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50563)
 
 Источник: [miniaudio.h:5018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5018) · [miniaudio.h:50563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50563)
@@ -7672,8 +7462,6 @@ MA_API float ma_delay_get_decay ( const ma_delay * pDelay )
 ```lm2
 audio\miniaudio\ma_delay_get_decay(input_pDelay)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50707)
 
@@ -7705,7 +7493,21 @@ MA_API float ma_delay_get_dry ( const ma_delay * pDelay )
 audio\miniaudio\ma_delay_get_dry(input_pDelay)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_32af88b26d3a152f"></a>
+**Пример на LMX · `ma_delay_get_dry`**
+
+При добавлении эха часть исходного сигнала проходит без задержки. Найдём её вклад для отсчёта 0,8.
+
+```lm2
+DirectSignal:
+    @audio\miniaudio\const_ma_delay: delay
+    return: float
+    run:
+        float: dry audio\miniaudio\ma_delay_get_dry(delay)
+        return: dry * 0.8
+```
+
+Если коэффициент прямого сигнала равен 0,5, его вклад равен 0,4. Эхо добавляется отдельно.
 
 **Реализация в заголовке:** [miniaudio.h:50689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50689)
 
@@ -7736,8 +7538,6 @@ MA_API float ma_delay_get_wet ( const ma_delay * pDelay )
 ```lm2
 audio\miniaudio\ma_delay_get_wet(input_pDelay)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50671)
 
@@ -7770,8 +7570,6 @@ MA_API ma_result ma_delay_init ( const ma_delay_config * pConfig , const ma_allo
 ```lm2
 audio\miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50580)
 
@@ -7818,15 +7616,13 @@ MA_API ma_delay_node_config ma_delay_node_config_init ( ma_uint32 channels , ma_
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_delay_node_config_init`](../audio.lm2#L44143):**
 
 ```lm2
 audio\miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76676)
 
@@ -7858,8 +7654,6 @@ MA_API float ma_delay_node_get_decay ( const ma_delay_node * pDelayNode )
 audio\miniaudio\ma_delay_node_get_decay(input_pDelayNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76791)
 
 Источник: [miniaudio.h:11118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11118) · [miniaudio.h:76791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76791) · [miniaudio.h:11105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11105)
@@ -7890,8 +7684,6 @@ MA_API float ma_delay_node_get_dry ( const ma_delay_node * pDelayNode )
 audio\miniaudio\ma_delay_node_get_dry(input_pDelayNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76773)
 
 Источник: [miniaudio.h:11116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11116) · [miniaudio.h:76773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76773) · [miniaudio.h:11105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11105)
@@ -7921,8 +7713,6 @@ MA_API float ma_delay_node_get_wet ( const ma_delay_node * pDelayNode )
 ```lm2
 audio\miniaudio\ma_delay_node_get_wet(input_pDelayNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76755)
 
@@ -7969,15 +7759,13 @@ MA_API ma_result ma_delay_node_init ( ma_node_graph * pNodeGraph , const ma_dela
     ma_node_attach_output_bus(&g_delayNode, 0, ma_node_graph_get_endpoint(&g_nodeGraph), 0);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_delay_node_init`](../audio.lm2#L49234):**
 
 ```lm2
 audio\miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76705)
 
@@ -8008,8 +7796,6 @@ MA_API void ma_delay_node_set_decay ( ma_delay_node * pDelayNode , float value )
 audio\miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76782)
 
 Источник: [miniaudio.h:11117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11117) · [miniaudio.h:76782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76782) · [miniaudio.h:11105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11105)
@@ -8039,8 +7825,6 @@ MA_API void ma_delay_node_set_dry ( ma_delay_node * pDelayNode , float value )
 audio\miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76764)
 
 Источник: [miniaudio.h:11115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11115) · [miniaudio.h:76764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76764) · [miniaudio.h:11105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11105)
@@ -8069,8 +7853,6 @@ MA_API void ma_delay_node_set_wet ( ma_delay_node * pDelayNode , float value )
 ```lm2
 audio\miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76746)
 
@@ -8113,15 +7895,13 @@ MA_API void ma_delay_node_uninit ( ma_delay_node * pDelayNode , const ma_allocat
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_delay_node_uninit`](../audio.lm2#L47841):**
 
 ```lm2
 audio\miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76735)
 
@@ -8156,8 +7936,6 @@ MA_API ma_result ma_delay_process_pcm_frames ( ma_delay * pDelay , void * pFrame
 audio\miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50619)
 
 Источник: [miniaudio.h:5031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5031) · [miniaudio.h:50619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50619) · [miniaudio.h:5027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5027)
@@ -8186,8 +7964,6 @@ MA_API void ma_delay_set_decay ( ma_delay * pDelay , float value )
 ```lm2
 audio\miniaudio\ma_delay_set_decay(input_pDelay input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50698)
 
@@ -8218,8 +7994,6 @@ MA_API void ma_delay_set_dry ( ma_delay * pDelay , float value )
 audio\miniaudio\ma_delay_set_dry(input_pDelay input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50680)
 
 Источник: [miniaudio.h:5034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5034) · [miniaudio.h:5027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5027) · [miniaudio.h:50680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50680)
@@ -8249,8 +8023,6 @@ MA_API void ma_delay_set_wet ( ma_delay * pDelay , float value )
 audio\miniaudio\ma_delay_set_wet(input_pDelay input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50662)
 
 Источник: [miniaudio.h:5032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5032) · [miniaudio.h:5027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5027) · [miniaudio.h:50662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50662)
@@ -8279,8 +8051,6 @@ MA_API void ma_delay_uninit ( ma_delay * pDelay , const ma_allocation_callbacks 
 ```lm2
 audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50610)
 
@@ -8373,15 +8143,13 @@ deviceConfig.pUserData        = &encoder;
 result = ma_device_init(NULL, &deviceConfig, &device);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_device_config_init`](../audio.lm2#L41716):**
 
 ```lm2
 audio\miniaudio\ma_device_config_init(input_deviceType)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43782)
 
@@ -8414,8 +8182,6 @@ MA_API ma_context * ma_device_get_context ( ma_device * pDevice )
 ```lm2
 audio\miniaudio\ma_device_get_context(input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44367)
 
@@ -8469,8 +8235,6 @@ return value
 audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44381)
 
 Источник: [miniaudio.h:9058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9058) · [miniaudio.h:9091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9091) · [miniaudio.h:9064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9064) · [miniaudio.h:9071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9071) · [miniaudio.h:9067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9067)
@@ -8502,8 +8266,6 @@ MA_API ma_log * ma_device_get_log ( ma_device * pDevice )
 ```lm2
 audio\miniaudio\ma_device_get_log(input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44376)
 
@@ -8564,8 +8326,6 @@ ma_device_get_master_volume_gain_db()
 audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44631)
 
 Источник: [miniaudio.h:9422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9422) · [miniaudio.h:9463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9463) · [miniaudio.h:9428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9428) · [miniaudio.h:9431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9431)
@@ -8624,8 +8384,6 @@ ma_device_get_master_volume()
 ```lm2
 audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44656)
 
@@ -8690,8 +8448,6 @@ return value
 ```lm2
 audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44417)
 
@@ -8766,8 +8522,6 @@ ma_device_stop()  -> ma_device_state_stopping      -> ma_device_state_stopped
 audio\miniaudio\ma_device_get_state(input_pDevice)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44607)
 
 Источник: [miniaudio.h:9270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9270) · [miniaudio.h:9322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9322) · [miniaudio.h:9276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9276)
@@ -8830,8 +8584,6 @@ return value
 audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44677)
 
 Источник: [miniaudio.h:9556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9556) · [miniaudio.h:9601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9601) · [miniaudio.h:9573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9573) · [miniaudio.h:9562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9562) · [miniaudio.h:9569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9569) · [miniaudio.h:9565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9565)
@@ -8862,8 +8614,6 @@ MA_API ma_bool32 ma_device_id_equal ( const ma_device_id * pA , const ma_device_
 ```lm2
 audio\miniaudio\ma_device_id_equal(input_pA input_pB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332)
 
@@ -9141,15 +8891,13 @@ result = ma_device_start(&device);
 if (result != MA_SUCCESS) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_device_init`](../audio.lm2#L47358):**
 
 ```lm2
 audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43792)
 
@@ -9222,8 +8970,6 @@ ma_context_init()
 audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44201)
 
 Источник: [miniaudio.h:8954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8954) · [miniaudio.h:9010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9010) · [miniaudio.h:8966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8966) · [miniaudio.h:8963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8963) · [miniaudio.h:8972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8972) · [miniaudio.h:8969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8969) · [miniaudio.h:8975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8975)
@@ -9273,8 +9019,6 @@ ma_device_stop()
 audio\miniaudio\ma_device_is_started(input_pDevice)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44602)
 
 Источник: [miniaudio.h:9236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9236) · [miniaudio.h:9267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9267) · [miniaudio.h:9242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9242)
@@ -9303,13 +9047,9 @@ MA_API ma_device_job_thread_config ma_device_job_thread_config_init ( void )
 audio\miniaudio\ma_device_job_thread_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:43207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43207)
 
 Источник: [miniaudio.h:6759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6759)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -9338,8 +9078,6 @@ MA_API ma_result ma_device_job_thread_init ( const ma_device_job_thread_config *
 ```lm2
 audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43244)
 
@@ -9372,8 +9110,6 @@ MA_API ma_result ma_device_job_thread_next ( ma_device_job_thread * pJobThread ,
 audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:43316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316)
 
 Источник: [miniaudio.h:6771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6771) · [miniaudio.h:43316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L43316) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:6761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6761)
@@ -9405,8 +9141,6 @@ MA_API ma_result ma_device_job_thread_post ( ma_device_job_thread * pJobThread ,
 audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:43307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307)
 
 Источник: [miniaudio.h:6770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6770) · [miniaudio.h:43307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L43307) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:6761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6761)
@@ -9435,8 +9169,6 @@ MA_API void ma_device_job_thread_uninit ( ma_device_job_thread * pJobThread , co
 ```lm2
 audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:43286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43286)
 
@@ -9502,8 +9234,6 @@ return value
 audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:42863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-42863)
 
 Источник: [miniaudio.h:9325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9325) · [miniaudio.h:9371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9371) · [miniaudio.h:42863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L42863) · [miniaudio.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L7212) · [miniaudio.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45)
@@ -9565,8 +9295,6 @@ ma_device_get_master_volume_db()
 ```lm2
 audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44616)
 
@@ -9630,8 +9358,6 @@ ma_device_get_master_volume()
 ```lm2
 audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44647)
 
@@ -9702,15 +9428,13 @@ if (result != MA_SUCCESS) {
 printf("Press Enter to stop recording...\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_device_start`](../audio.lm2#L53896):**
 
 ```lm2
 audio\miniaudio\ma_device_start(input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44456)
 
@@ -9768,8 +9492,6 @@ return value
 ```lm2
 audio\miniaudio\ma_device_stop(input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44525)
 
@@ -9832,15 +9554,13 @@ getchar();
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_device_uninit`](../audio.lm2#L53933):**
 
 ```lm2
 audio\miniaudio\ma_device_uninit(input_pDevice)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:44290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44290)
 
@@ -9878,8 +9598,6 @@ MA_API ma_result ma_duplex_rb_init ( ma_format captureFormat , ma_uint32 capture
 audio\miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59091)
 
 Источник: [miniaudio.h:6108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6108) · [miniaudio.h:59091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59091) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:6103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6103)
@@ -9909,8 +9627,6 @@ MA_API ma_result ma_duplex_rb_uninit ( ma_duplex_rb * pRB )
 ```lm2
 audio\miniaudio\ma_duplex_rb_uninit(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59112)
 
@@ -9957,15 +9673,13 @@ if (ma_encoder_init_file(argv[1], &encoderConfig, &encoder) != MA_SUCCESS) {
 deviceConfig = ma_device_config_init(ma_device_type_capture);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_encoder_config_init`](../audio.lm2#L43364):**
 
 ```lm2
 audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68156)
 
@@ -10000,8 +9714,6 @@ MA_API ma_result ma_encoder_init ( ma_encoder_write_proc onWrite , ma_encoder_se
 ```lm2
 audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68315)
 
@@ -10047,15 +9759,13 @@ deviceConfig.capture.format   = encoder.config.format;
 deviceConfig.capture.channels = encoder.config.channels;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_encoder_init_file`](../audio.lm2#L43124):**
 
 ```lm2
 audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68305)
 
@@ -10088,8 +9798,6 @@ MA_API ma_result ma_encoder_init_file_w ( const wchar_t * pFilePath , const ma_e
 ```lm2
 audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68310)
 
@@ -10124,8 +9832,6 @@ MA_API ma_result ma_encoder_init_vfs ( ma_vfs * pVFS , const char * pFilePath , 
 audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68249)
 
 Источник: [miniaudio.h:10175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10175) · [miniaudio.h:10150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10150) · [miniaudio.h:68249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68249) · [miniaudio.h:10154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10154) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -10158,8 +9864,6 @@ MA_API ma_result ma_encoder_init_vfs_w ( ma_vfs * pVFS , const wchar_t * pFilePa
 ```lm2
 audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68277)
 
@@ -10197,15 +9901,13 @@ MA_API void ma_encoder_uninit ( ma_encoder * pEncoder )
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_encoder_uninit`](../audio.lm2#L53952):**
 
 ```lm2
 audio\miniaudio\ma_encoder_uninit(input_pEncoder)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68328)
 
@@ -10252,15 +9954,13 @@ int main(int argc, char** argv)
     ma_result result;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройство ввода; программа пишет WAV по указанному имени. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_encoder_write_pcm_frames`](../audio.lm2#L48052):**
 
 ```lm2
 audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68346)
 
@@ -10290,13 +9990,9 @@ MA_API ma_engine_config ma_engine_config_init ( void )
 audio\miniaudio\ma_engine_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:77729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77729)
 
 Источник: [miniaudio.h:11330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11330)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -10326,8 +10022,6 @@ MA_API ma_uint32 ma_engine_find_closest_listener ( const ma_engine * pEngine , f
 ```lm2
 audio\miniaudio\ma_engine_find_closest_listener(input_pEngine input_absolutePosX input_absolutePosY input_absolutePosZ)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78364)
 
@@ -10359,8 +10053,6 @@ MA_API ma_uint32 ma_engine_get_channels ( const ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_channels(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78253)
 
 Источник: [miniaudio.h:11376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11376) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10390,8 +10082,6 @@ MA_API ma_device * ma_engine_get_device ( ma_engine * pEngine )
 ```lm2
 audio\miniaudio\ma_engine_get_device(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78180)
 
@@ -10423,8 +10113,6 @@ MA_API ma_node * ma_engine_get_endpoint ( ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_endpoint(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78218)
 
 Источник: [miniaudio.h:11369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11369) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10454,8 +10142,6 @@ MA_API float ma_engine_get_gain_db ( ma_engine * pEngine )
 ```lm2
 audio\miniaudio\ma_engine_get_gain_db(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78349)
 
@@ -10487,7 +10173,21 @@ MA_API ma_uint32 ma_engine_get_listener_count ( const ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_listener_count(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_d741bd2febb61f89"></a>
+**Пример на LMX · `ma_engine_get_listener_count`**
+
+На разделённом экране у каждого игрока своя точка прослушивания. Проверим, настроены ли две такие точки.
+
+```lm2
+StereoView:
+    @audio\miniaudio\const_ma_engine: engine
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: listeners audio\miniaudio\ma_engine_get_listener_count(engine)
+        return: listeners >= 2
+```
+
+Движок с одним слушателем вернёт ложь, даже при стереовыводе.
 
 **Реализация в заголовке:** [miniaudio.h:78355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78355)
 
@@ -10519,8 +10219,6 @@ MA_API ma_log * ma_engine_get_log ( ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_log(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78197)
 
 Источник: [miniaudio.h:11368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11368) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10550,8 +10248,6 @@ MA_API ma_node_graph * ma_engine_get_node_graph ( ma_engine * pEngine )
 ```lm2
 audio\miniaudio\ma_engine_get_node_graph(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78152)
 
@@ -10583,8 +10279,6 @@ MA_API ma_resource_manager * ma_engine_get_resource_manager ( ma_engine * pEngin
 audio\miniaudio\ma_engine_get_resource_manager(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78162)
 
 Источник: [miniaudio.h:11365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11365) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10615,7 +10309,21 @@ MA_API ma_uint32 ma_engine_get_sample_rate ( const ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_sample_rate(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a75e67638e298ec9"></a>
+**Пример на LMX · `ma_engine_get_sample_rate`**
+
+Для паузы длиной полсекунды узнаем частоту звукового движка.
+
+```lm2
+HalfSecond:
+    @audio\miniaudio\const_ma_engine: engine
+    return: audio\miniaudio\ma_uint32
+    run:
+        audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_engine_get_sample_rate(engine)
+        return: rate / 2
+```
+
+При частоте 48 000 Гц потребуется 24 000 кадров тишины.
 
 **Реализация в заголовке:** [miniaudio.h:78258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78258)
 
@@ -10649,8 +10357,6 @@ MA_API ma_uint64 ma_engine_get_time ( const ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_time(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78243)
 
 Источник: [miniaudio.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11374) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10680,8 +10386,6 @@ MA_API ma_uint64 ma_engine_get_time_in_milliseconds ( const ma_engine * pEngine 
 ```lm2
 audio\miniaudio\ma_engine_get_time_in_milliseconds(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78228)
 
@@ -10713,8 +10417,6 @@ MA_API ma_uint64 ma_engine_get_time_in_pcm_frames ( const ma_engine * pEngine )
 audio\miniaudio\ma_engine_get_time_in_pcm_frames(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78223)
 
 Источник: [miniaudio.h:11370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11370) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10744,8 +10446,6 @@ MA_API float ma_engine_get_volume ( ma_engine * pEngine )
 ```lm2
 audio\miniaudio\ma_engine_get_volume(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78335)
 
@@ -10790,15 +10490,13 @@ ma_engine_play_sound(&engine, argv[1], NULL);
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_engine_init`](../audio.lm2#L45305):**
 
 ```lm2
 audio\miniaudio\ma_engine_init(input_pConfig input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:77795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77795)
 
@@ -10832,8 +10530,6 @@ MA_API void ma_engine_listener_get_cone ( const ma_engine * pEngine , ma_uint32 
 audio\miniaudio\ma_engine_listener_get_cone(input_pEngine input_listenerIndex input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78452)
 
 Источник: [miniaudio.h:11395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11395) · [miniaudio.h:78452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78452) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10864,8 +10560,6 @@ MA_API ma_vec3f ma_engine_listener_get_direction ( const ma_engine * pEngine , m
 ```lm2
 audio\miniaudio\ma_engine_listener_get_direction(input_pEngine input_listenerIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78416)
 
@@ -10898,8 +10592,6 @@ MA_API ma_vec3f ma_engine_listener_get_position ( const ma_engine * pEngine , ma
 audio\miniaudio\ma_engine_listener_get_position(input_pEngine input_listenerIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78398)
 
 Источник: [miniaudio.h:11389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11389) · [miniaudio.h:78398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78398) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10930,8 +10622,6 @@ MA_API ma_vec3f ma_engine_listener_get_velocity ( const ma_engine * pEngine , ma
 ```lm2
 audio\miniaudio\ma_engine_listener_get_velocity(input_pEngine input_listenerIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78434)
 
@@ -10964,8 +10654,6 @@ MA_API ma_vec3f ma_engine_listener_get_world_up ( const ma_engine * pEngine , ma
 audio\miniaudio\ma_engine_listener_get_world_up(input_pEngine input_listenerIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78482)
 
 Источник: [miniaudio.h:11397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11397) · [miniaudio.h:78482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78482) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -10996,8 +10684,6 @@ MA_API ma_bool32 ma_engine_listener_is_enabled ( const ma_engine * pEngine , ma_
 ```lm2
 audio\miniaudio\ma_engine_listener_is_enabled(input_pEngine input_listenerIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78500)
 
@@ -11031,8 +10717,6 @@ MA_API void ma_engine_listener_set_cone ( ma_engine * pEngine , ma_uint32 listen
 audio\miniaudio\ma_engine_listener_set_cone(input_pEngine input_listenerIndex input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78443)
 
 Источник: [miniaudio.h:11394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11394) · [miniaudio.h:78443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78443) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11065,8 +10749,6 @@ MA_API void ma_engine_listener_set_direction ( ma_engine * pEngine , ma_uint32 l
 audio\miniaudio\ma_engine_listener_set_direction(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78407)
 
 Источник: [miniaudio.h:11390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11390) · [miniaudio.h:78407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78407) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11096,8 +10778,6 @@ MA_API void ma_engine_listener_set_enabled ( ma_engine * pEngine , ma_uint32 lis
 ```lm2
 audio\miniaudio\ma_engine_listener_set_enabled(input_pEngine input_listenerIndex input_isEnabled)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78491)
 
@@ -11131,8 +10811,6 @@ MA_API void ma_engine_listener_set_position ( ma_engine * pEngine , ma_uint32 li
 audio\miniaudio\ma_engine_listener_set_position(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78389)
 
 Источник: [miniaudio.h:11388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11388) · [miniaudio.h:78389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78389) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11164,8 +10842,6 @@ MA_API void ma_engine_listener_set_velocity ( ma_engine * pEngine , ma_uint32 li
 ```lm2
 audio\miniaudio\ma_engine_listener_set_velocity(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78425)
 
@@ -11199,8 +10875,6 @@ MA_API void ma_engine_listener_set_world_up ( ma_engine * pEngine , ma_uint32 li
 audio\miniaudio\ma_engine_listener_set_world_up(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78473)
 
 Источник: [miniaudio.h:11396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11396) · [miniaudio.h:78473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78473) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11233,8 +10907,6 @@ MA_API ma_engine_node_config ma_engine_node_config_init ( ma_engine * pEngine , 
 audio\miniaudio\ma_engine_node_config_init(input_pEngine input_type input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76840)
 
 Источник: [miniaudio.h:11177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11177) · [miniaudio.h:76840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76840) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11265,8 +10937,6 @@ MA_API ma_result ma_engine_node_get_heap_size ( const ma_engine_node_config * pC
 ```lm2
 audio\miniaudio\ma_engine_node_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:77452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77452)
 
@@ -11300,8 +10970,6 @@ MA_API ma_result ma_engine_node_init ( const ma_engine_node_config * pConfig , c
 audio\miniaudio\ma_engine_node_init(input_pConfig input_pAllocationCallbacks input_pEngineNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:77624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77624)
 
 Источник: [miniaudio.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11218) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:77624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L77624) · [miniaudio.h:11162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11162) · [miniaudio.h:11181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11181)
@@ -11334,8 +11002,6 @@ MA_API ma_result ma_engine_node_init_preallocated ( const ma_engine_node_config 
 audio\miniaudio\ma_engine_node_init_preallocated(input_pConfig input_pHeap input_pEngineNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:77473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77473)
 
 Источник: [miniaudio.h:11217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11217) · [miniaudio.h:77473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L77473) · [miniaudio.h:11162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11162) · [miniaudio.h:11181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11181)
@@ -11364,8 +11030,6 @@ MA_API void ma_engine_node_uninit ( ma_engine_node * pEngineNode , const ma_allo
 ```lm2
 audio\miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:77654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77654)
 
@@ -11413,15 +11077,13 @@ ma_engine_uninit(&engine);
 return 0;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_engine_play_sound`](../audio.lm2#L48110):**
 
 ```lm2
 audio\miniaudio\ma_engine_play_sound(input_pEngine input_pFilePath input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78629)
 
@@ -11456,8 +11118,6 @@ MA_API ma_result ma_engine_play_sound_ex ( ma_engine * pEngine , const char * pF
 audio\miniaudio\ma_engine_play_sound_ex(input_pEngine input_pFilePath input_pNode input_nodeInputBusIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78511)
 
 Источник: [miniaudio.h:11402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11402) · [miniaudio.h:78511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78511) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -11491,8 +11151,6 @@ MA_API ma_result ma_engine_read_pcm_frames ( ma_engine * pEngine , void * pFrame
 audio\miniaudio\ma_engine_read_pcm_frames(input_pEngine input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78127)
 
 Источник: [miniaudio.h:11362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11362) · [miniaudio.h:78127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78127) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11523,8 +11181,6 @@ MA_API ma_result ma_engine_set_gain_db ( ma_engine * pEngine , float gainDB )
 ```lm2
 audio\miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78344)
 
@@ -11559,8 +11215,6 @@ MA_API ma_result ma_engine_set_time ( ma_engine * pEngine , ma_uint64 globalTime
 audio\miniaudio\ma_engine_set_time(input_pEngine input_globalTime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78248)
 
 Источник: [miniaudio.h:11375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11375) · [miniaudio.h:78248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78248) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11591,8 +11245,6 @@ MA_API ma_result ma_engine_set_time_in_milliseconds ( ma_engine * pEngine , ma_u
 ```lm2
 audio\miniaudio\ma_engine_set_time_in_milliseconds(input_pEngine input_globalTime)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78238)
 
@@ -11625,8 +11277,6 @@ MA_API ma_result ma_engine_set_time_in_pcm_frames ( ma_engine * pEngine , ma_uin
 audio\miniaudio\ma_engine_set_time_in_pcm_frames(input_pEngine input_globalTime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78233)
 
 Источник: [miniaudio.h:11372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11372) · [miniaudio.h:78233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78233) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11658,8 +11308,6 @@ MA_API ma_result ma_engine_set_volume ( ma_engine * pEngine , float volume )
 audio\miniaudio\ma_engine_set_volume(input_pEngine input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78326)
 
 Источник: [miniaudio.h:11381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11381) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:78326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78326)
@@ -11690,8 +11338,6 @@ MA_API ma_result ma_engine_start ( ma_engine * pEngine )
 audio\miniaudio\ma_engine_start(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78268)
 
 Источник: [miniaudio.h:11379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11379) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -11721,8 +11367,6 @@ MA_API ma_result ma_engine_stop ( ma_engine * pEngine )
 ```lm2
 audio\miniaudio\ma_engine_stop(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78297)
 
@@ -11760,15 +11404,13 @@ MA_API void ma_engine_uninit ( ma_engine * pEngine )
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Подготовьте звуковой файл и устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_engine_uninit`](../audio.lm2#L54066):**
 
 ```lm2
 audio\miniaudio\ma_engine_uninit(input_pEngine)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78069)
 
@@ -11814,7 +11456,7 @@ if (ma_device_start(&device) != MA_SUCCESS) {
     }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_event_init`](../audio.lm2#L54077):**
 
@@ -11822,7 +11464,20 @@ if (ma_device_start(&device) != MA_SUCCESS) {
 audio\miniaudio\ma_event_init(input_pEvent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e02146d541f2a062"></a>
+**Пример на LMX · `ma_event_init`**
+
+Один поток должен сообщить другому о готовности звукового блока. Подготовим объект события в предоставленной памяти.
+
+```lm2
+PrepareWakeup:
+    @audio\miniaudio\ma_event: event
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_event_init(event)
+```
+
+При коде 0 событие готово. Завершив работу с ним во всех потоках, освободите его через ma_event_uninit.
 
 **Реализация в заголовке:** [miniaudio.h:18223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18223)
 
@@ -11868,15 +11523,13 @@ MA_API ma_result ma_event_signal ( ma_event * pEvent )
 int main(int argc, char** argv)
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_event_signal`](../audio.lm2#L54083):**
 
 ```lm2
 audio\miniaudio\ma_event_signal(input_pEvent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18304)
 
@@ -11907,8 +11560,6 @@ MA_API void ma_event_uninit ( ma_event * pEvent )
 ```lm2
 audio\miniaudio\ma_event_uninit(input_pEvent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18265)
 
@@ -11954,15 +11605,13 @@ for (iDecoder = 0; iDecoder < g_decoderCount; ++iDecoder) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Укажите звуковые файлы и выберите устройство воспроизведения. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_event_wait`](../audio.lm2#L54089):**
 
 ```lm2
 audio\miniaudio\ma_event_wait(input_pEvent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18290)
 
@@ -11996,8 +11645,6 @@ MA_API ma_fader_config ma_fader_config_init ( ma_format format , ma_uint32 chann
 audio\miniaudio\ma_fader_config_init(input_format input_channels input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51485)
 
 Источник: [miniaudio.h:5118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5118) · [miniaudio.h:51485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51485)
@@ -12027,8 +11674,6 @@ MA_API float ma_fader_get_current_volume ( const ma_fader * pFader )
 ```lm2
 audio\miniaudio\ma_fader_get_current_volume(input_pFader)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51652)
 
@@ -12061,8 +11706,6 @@ MA_API void ma_fader_get_data_format ( const ma_fader * pFader , ma_format * pFo
 audio\miniaudio\ma_fader_get_data_format(input_pFader input_pFormat input_pChannels input_pSampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51598)
 
 Источник: [miniaudio.h:5131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5131) · [miniaudio.h:51598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51598) · [miniaudio.h:5127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5127)
@@ -12093,8 +11736,6 @@ MA_API ma_result ma_fader_init ( const ma_fader_config * pConfig , ma_fader * pF
 ```lm2
 audio\miniaudio\ma_fader_init(input_pConfig input_pFader)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51498)
 
@@ -12129,8 +11770,6 @@ MA_API ma_result ma_fader_process_pcm_frames ( ma_fader * pFader , void * pFrame
 audio\miniaudio\ma_fader_process_pcm_frames(input_pFader input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51524)
 
 Источник: [miniaudio.h:5130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5130) · [miniaudio.h:51524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51524) · [miniaudio.h:5127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5127)
@@ -12161,8 +11800,6 @@ MA_API void ma_fader_set_fade ( ma_fader * pFader , float volumeBeg , float volu
 ```lm2
 audio\miniaudio\ma_fader_set_fade(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51617)
 
@@ -12196,8 +11833,6 @@ MA_API void ma_fader_set_fade_ex ( ma_fader * pFader , float volumeBeg , float v
 audio\miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames input_startOffsetInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51622)
 
 Источник: [miniaudio.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5133) · [miniaudio.h:51622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51622) · [miniaudio.h:5127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5127)
@@ -12230,8 +11865,6 @@ MA_API ma_result ma_fence_acquire ( ma_fence * pFence )
 audio\miniaudio\ma_fence_acquire(input_pFence)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18423)
 
 Источник: [miniaudio.h:6279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6279) · [miniaudio.h:18423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18423) · [miniaudio.h:6269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6269)
@@ -12261,8 +11894,6 @@ MA_API ma_result ma_fence_init ( ma_fence * pFence )
 ```lm2
 audio\miniaudio\ma_fence_init(input_pFence)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18385)
 
@@ -12296,8 +11927,6 @@ MA_API ma_result ma_fence_release ( ma_fence * pFence )
 audio\miniaudio\ma_fence_release(input_pFence)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18453)
 
 Источник: [miniaudio.h:6280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6280) · [miniaudio.h:18453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18453) · [miniaudio.h:6269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6269)
@@ -12325,8 +11954,6 @@ MA_API void ma_fence_uninit ( ma_fence * pFence )
 ```lm2
 audio\miniaudio\ma_fence_uninit(input_pFence)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18408)
 
@@ -12360,8 +11987,6 @@ MA_API ma_result ma_fence_wait ( ma_fence * pFence )
 audio\miniaudio\ma_fence_wait(input_pFence)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18490)
 
 Источник: [miniaudio.h:6281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6281) · [miniaudio.h:18490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18490) · [miniaudio.h:6269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6269)
@@ -12392,8 +12017,6 @@ free()
 ```lm2
 audio\miniaudio\ma_free(input_p input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59239)
 
@@ -12426,8 +12049,6 @@ MA_API ma_gainer_config ma_gainer_config_init ( ma_uint32 channels , ma_uint32 s
 audio\miniaudio\ma_gainer_config_init(input_channels input_smoothTimeInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50717)
 
 Источник: [miniaudio.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5047) · [miniaudio.h:50717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50717)
@@ -12459,7 +12080,24 @@ MA_API ma_result ma_gainer_get_heap_size ( const ma_gainer_config * pConfig , si
 audio\miniaudio\ma_gainer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_25c954cad7f5b8d5"></a>
+**Пример на LMX · `ma_gainer_get_heap_size`**
+
+При плавном изменении громкости двух каналов сохраняются старый и новый коэффициенты каждого канала. Для них выделим 16 байтов.
+
+```lm2
+StereoGain:
+    @audio\miniaudio\const_ma_gainer_config: stereo
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 16
+```
+
+При четырёхбайтовом float нужны четыре числа. Успешная проверка подтверждает, что место есть.
 
 **Реализация в заголовке:** [miniaudio.h:50767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50767)
 
@@ -12491,8 +12129,6 @@ MA_API ma_result ma_gainer_get_master_volume ( const ma_gainer * pGainer , float
 ```lm2
 audio\miniaudio\ma_gainer_get_master_volume(input_pGainer input_pVolume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51265)
 
@@ -12526,8 +12162,6 @@ MA_API ma_result ma_gainer_init ( const ma_gainer_config * pConfig , const ma_al
 audio\miniaudio\ma_gainer_init(input_pConfig input_pAllocationCallbacks input_pGainer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50828)
 
 Источник: [miniaudio.h:5065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5065) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5045) · [miniaudio.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5061)
@@ -12559,8 +12193,6 @@ MA_API ma_result ma_gainer_init_preallocated ( const ma_gainer_config * pConfig 
 ```lm2
 audio\miniaudio\ma_gainer_init_preallocated(input_pConfig input_pHeap input_pGainer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50789)
 
@@ -12595,8 +12227,6 @@ MA_API ma_result ma_gainer_process_pcm_frames ( ma_gainer * pGainer , void * pFr
 audio\miniaudio\ma_gainer_process_pcm_frames(input_pGainer input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51190)
 
 Источник: [miniaudio.h:5067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5067) · [miniaudio.h:51190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51190) · [miniaudio.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5061)
@@ -12627,8 +12257,6 @@ MA_API ma_result ma_gainer_set_gain ( ma_gainer * pGainer , float newGain )
 ```lm2
 audio\miniaudio\ma_gainer_set_gain(input_pGainer input_newGain)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51218)
 
@@ -12661,8 +12289,6 @@ MA_API ma_result ma_gainer_set_gains ( ma_gainer * pGainer , float * pNewGains )
 audio\miniaudio\ma_gainer_set_gains(input_pGainer input_pNewGains)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51236)
 
 Источник: [miniaudio.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5069) · [miniaudio.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5061) · [miniaudio.h:51236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51236)
@@ -12694,8 +12320,6 @@ MA_API ma_result ma_gainer_set_master_volume ( ma_gainer * pGainer , float volum
 audio\miniaudio\ma_gainer_set_master_volume(input_pGainer input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51254)
 
 Источник: [miniaudio.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5070) · [miniaudio.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5061) · [miniaudio.h:51254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51254)
@@ -12724,8 +12348,6 @@ MA_API void ma_gainer_uninit ( ma_gainer * pGainer , const ma_allocation_callbac
 ```lm2
 audio\miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50858)
 
@@ -12760,8 +12382,6 @@ MA_API ma_result ma_get_backend_from_name ( const char * pBackendName , ma_backe
 audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19625)
 
 Источник: [miniaudio.h:9663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9663) · [miniaudio.h:9666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9666) · [miniaudio.h:19625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19625)
@@ -12793,8 +12413,6 @@ MA_API const char * ma_get_backend_name ( ma_backend backend )
 ```lm2
 audio\miniaudio\ma_get_backend_name(input_backend)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19616)
 
@@ -12839,15 +12457,13 @@ int main(int argc, char** argv)
     ma_device device;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Устройства ввода и вывода; возможна акустическая обратная связь. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобятся устройства записи и воспроизведения. Во избежание акустической обратной связи используйте наушники. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_get_bytes_per_frame`](../audio.lm2#L43407):**
 
 ```lm2
 audio\miniaudio\ma_get_bytes_per_frame(input_format input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:6171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-6171)
 
@@ -12884,8 +12500,6 @@ MA_API ma_uint32 ma_get_bytes_per_sample ( ma_format format )
 ```lm2
 audio\miniaudio\ma_get_bytes_per_sample(input_format)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59307)
 
@@ -12971,8 +12585,6 @@ Failed to retrieve enabled backends. Should never happen in this example since a
 audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19762)
 
 Источник: [miniaudio.h:9673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9673) · [miniaudio.h:9744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9744) · [miniaudio.h:9683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9683) · [miniaudio.h:9686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9686) · [miniaudio.h:9679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9679)
@@ -13004,8 +12616,6 @@ MA_API const char * ma_get_format_name ( ma_format format )
 ```lm2
 audio\miniaudio\ma_get_format_name(input_format)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59284)
 
@@ -13042,8 +12652,6 @@ MA_API ma_hishelf2_config ma_hishelf2_config_init ( ma_format format , ma_uint32
 audio\miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50391)
 
 Источник: [miniaudio.h:4987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4987) · [miniaudio.h:50391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50391)
@@ -13075,8 +12683,6 @@ MA_API ma_result ma_hishelf2_get_heap_size ( const ma_hishelf2_config * pConfig 
 audio\miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50441)
 
 Источник: [miniaudio.h:4994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4994) · [miniaudio.h:50441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50441) · [miniaudio.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4977)
@@ -13106,8 +12712,6 @@ MA_API ma_uint32 ma_hishelf2_get_latency ( const ma_hishelf2 * pFilter )
 ```lm2
 audio\miniaudio\ma_hishelf2_get_latency(input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50549)
 
@@ -13141,8 +12745,6 @@ MA_API ma_result ma_hishelf2_init ( const ma_hishelf2_config * pConfig , const m
 audio\miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50473)
 
 Источник: [miniaudio.h:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4996) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:50473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50473) · [miniaudio.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4977) · [miniaudio.h:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4989)
@@ -13174,8 +12776,6 @@ MA_API ma_result ma_hishelf2_init_preallocated ( const ma_hishelf2_config * pCon
 ```lm2
 audio\miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50449)
 
@@ -13210,8 +12810,6 @@ MA_API ma_result ma_hishelf2_process_pcm_frames ( ma_hishelf2 * pFilter , void *
 audio\miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50540)
 
 Источник: [miniaudio.h:4999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4999) · [miniaudio.h:50540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50540) · [miniaudio.h:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4989)
@@ -13243,8 +12841,6 @@ MA_API ma_result ma_hishelf2_reinit ( const ma_hishelf2_config * pConfig , ma_hi
 audio\miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50512)
 
 Источник: [miniaudio.h:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4998) · [miniaudio.h:50512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50512) · [miniaudio.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4977) · [miniaudio.h:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4989)
@@ -13273,8 +12869,6 @@ MA_API void ma_hishelf2_uninit ( ma_hishelf2 * pFilter , const ma_allocation_cal
 ```lm2
 audio\miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50503)
 
@@ -13310,8 +12904,6 @@ MA_API ma_hishelf_node_config ma_hishelf_node_config_init ( ma_uint32 channels ,
 audio\miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76584)
 
 Источник: [miniaudio.h:11082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11082) · [miniaudio.h:76584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76584)
@@ -13345,8 +12937,6 @@ MA_API ma_result ma_hishelf_node_init ( ma_node_graph * pNodeGraph , const ma_hi
 audio\miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76613)
 
 Источник: [miniaudio.h:11091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11091) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76613) · [miniaudio.h:11076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11076) · [miniaudio.h:11085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11085) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -13378,8 +12968,6 @@ MA_API ma_result ma_hishelf_node_reinit ( const ma_hishelf_config * pConfig , ma
 audio\miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76650)
 
 Источник: [miniaudio.h:11092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11092) · [miniaudio.h:76650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76650) · [miniaudio.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4977) · [miniaudio.h:11085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11085)
@@ -13408,8 +12996,6 @@ MA_API void ma_hishelf_node_uninit ( ma_hishelf_node * pNode , const ma_allocati
 ```lm2
 audio\miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76661)
 
@@ -13444,8 +13030,6 @@ MA_API ma_hpf1_config ma_hpf1_config_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48561)
 
 Источник: [miniaudio.h:4746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4746) · [miniaudio.h:48561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48561)
@@ -13477,8 +13061,6 @@ MA_API ma_result ma_hpf1_get_heap_size ( const ma_hpf1_config * pConfig , size_t
 audio\miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48626)
 
 Источник: [miniaudio.h:4761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4761) · [miniaudio.h:48626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48626) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737)
@@ -13508,8 +13090,6 @@ MA_API ma_uint32 ma_hpf1_get_latency ( const ma_hpf1 * pHPF )
 ```lm2
 audio\miniaudio\ma_hpf1_get_latency(input_pHPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48821)
 
@@ -13543,8 +13123,6 @@ MA_API ma_result ma_hpf1_init ( const ma_hpf1_config * pConfig , const ma_alloca
 audio\miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48669)
 
 Источник: [miniaudio.h:4763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4763) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:48669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48669) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737) · [miniaudio.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4749)
@@ -13576,8 +13154,6 @@ MA_API ma_result ma_hpf1_init_preallocated ( const ma_hpf1_config * pConfig , vo
 ```lm2
 audio\miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48645)
 
@@ -13612,8 +13188,6 @@ MA_API ma_result ma_hpf1_process_pcm_frames ( ma_hpf1 * pHPF , void * pFramesOut
 audio\miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48785)
 
 Источник: [miniaudio.h:4766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4766) · [miniaudio.h:48785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48785) · [miniaudio.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4749)
@@ -13645,8 +13219,6 @@ MA_API ma_result ma_hpf1_reinit ( const ma_hpf1_config * pConfig , ma_hpf1 * pHP
 audio\miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48710)
 
 Источник: [miniaudio.h:4765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4765) · [miniaudio.h:48710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48710) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737) · [miniaudio.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4749)
@@ -13675,8 +13247,6 @@ MA_API void ma_hpf1_uninit ( ma_hpf1 * pHPF , const ma_allocation_callbacks * pA
 ```lm2
 audio\miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48699)
 
@@ -13712,8 +13282,6 @@ MA_API ma_hpf2_config ma_hpf2_config_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48574)
 
 Источник: [miniaudio.h:4747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4747) · [miniaudio.h:48574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48574)
@@ -13745,8 +13313,6 @@ MA_API ma_result ma_hpf2_get_heap_size ( const ma_hpf2_config * pConfig , size_t
 audio\miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48861)
 
 Источник: [miniaudio.h:4774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4774) · [miniaudio.h:48861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48861) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737)
@@ -13776,8 +13342,6 @@ MA_API ma_uint32 ma_hpf2_get_latency ( const ma_hpf2 * pHPF )
 ```lm2
 audio\miniaudio\ma_hpf2_get_latency(input_pHPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48969)
 
@@ -13811,8 +13375,6 @@ MA_API ma_result ma_hpf2_init ( const ma_hpf2_config * pConfig , const ma_alloca
 audio\miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48893)
 
 Источник: [miniaudio.h:4776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4776) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:48893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48893) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737) · [miniaudio.h:4769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4769)
@@ -13844,8 +13406,6 @@ MA_API ma_result ma_hpf2_init_preallocated ( const ma_hpf2_config * pConfig , vo
 ```lm2
 audio\miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48869)
 
@@ -13880,8 +13440,6 @@ MA_API ma_result ma_hpf2_process_pcm_frames ( ma_hpf2 * pHPF , void * pFramesOut
 audio\miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48960)
 
 Источник: [miniaudio.h:4779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4779) · [miniaudio.h:48960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48960) · [miniaudio.h:4769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4769)
@@ -13913,8 +13471,6 @@ MA_API ma_result ma_hpf2_reinit ( const ma_hpf2_config * pConfig , ma_hpf2 * pHP
 audio\miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48932)
 
 Источник: [miniaudio.h:4778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4778) · [miniaudio.h:48932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48932) · [miniaudio.h:4737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4737) · [miniaudio.h:4769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4769)
@@ -13943,8 +13499,6 @@ MA_API void ma_hpf2_uninit ( ma_hpf2 * pHPF , const ma_allocation_callbacks * pA
 ```lm2
 audio\miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48923)
 
@@ -13980,8 +13534,6 @@ MA_API ma_hpf_config ma_hpf_config_init ( ma_format format , ma_uint32 channels 
 audio\miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48979)
 
 Источник: [miniaudio.h:4792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4792) · [miniaudio.h:48979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48979)
@@ -14013,7 +13565,24 @@ MA_API ma_result ma_hpf_get_heap_size ( const ma_hpf_config * pConfig , size_t *
 audio\miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_21e3932b005fe599"></a>
+**Пример на LMX · `ma_hpf_get_heap_size`**
+
+Чтобы ослабить низкий гул, настроим фильтр верхних частот со срезом 80 Гц. Для состояния зарезервировано 512 байтов.
+
+```lm2
+RemoveRumble:
+    @audio\miniaudio\const_ma_hpf_config: highPass
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 512
+```
+
+Метод проверяет вместимость для выбранного порядка и числа каналов до обработки первого кадра.
 
 **Реализация в заголовке:** [miniaudio.h:49204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49204)
 
@@ -14044,8 +13613,6 @@ MA_API ma_uint32 ma_hpf_get_latency ( const ma_hpf * pHPF )
 ```lm2
 audio\miniaudio\ma_hpf_get_latency(input_pHPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49369)
 
@@ -14079,8 +13646,6 @@ MA_API ma_result ma_hpf_init ( const ma_hpf_config * pConfig , const ma_allocati
 audio\miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49236)
 
 Источник: [miniaudio.h:4811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4811) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:49236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49236) · [miniaudio.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4783) · [miniaudio.h:4794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4794)
@@ -14112,8 +13677,6 @@ MA_API ma_result ma_hpf_init_preallocated ( const ma_hpf_config * pConfig , void
 ```lm2
 audio\miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49225)
 
@@ -14148,8 +13711,6 @@ MA_API ma_hpf_node_config ma_hpf_node_config_init ( ma_uint32 channels , ma_uint
 audio\miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76112)
 
 Источник: [miniaudio.h:10967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10967) · [miniaudio.h:76112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76112)
@@ -14183,8 +13744,6 @@ MA_API ma_result ma_hpf_node_init ( ma_node_graph * pNodeGraph , const ma_hpf_no
 audio\miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76141)
 
 Источник: [miniaudio.h:10976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10976) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76141) · [miniaudio.h:10961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10961) · [miniaudio.h:10970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10970) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -14216,8 +13775,6 @@ MA_API ma_result ma_hpf_node_reinit ( const ma_hpf_config * pConfig , ma_hpf_nod
 audio\miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76178)
 
 Источник: [miniaudio.h:10977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10977) · [miniaudio.h:76178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76178) · [miniaudio.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4783) · [miniaudio.h:10970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10970)
@@ -14246,8 +13803,6 @@ MA_API void ma_hpf_node_uninit ( ma_hpf_node * pNode , const ma_allocation_callb
 ```lm2
 audio\miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76189)
 
@@ -14282,8 +13837,6 @@ MA_API ma_result ma_hpf_process_pcm_frames ( ma_hpf * pHPF , void * pFramesOut ,
 audio\miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49293)
 
 Источник: [miniaudio.h:4814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4814) · [miniaudio.h:49293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49293) · [miniaudio.h:4794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4794)
@@ -14315,8 +13868,6 @@ MA_API ma_result ma_hpf_reinit ( const ma_hpf_config * pConfig , ma_hpf * pHPF )
 audio\miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49288)
 
 Источник: [miniaudio.h:4813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4813) · [miniaudio.h:49288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49288) · [miniaudio.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4783) · [miniaudio.h:4794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4794)
@@ -14345,8 +13896,6 @@ MA_API void ma_hpf_uninit ( ma_hpf * pHPF , const ma_allocation_callbacks * pAll
 ```lm2
 audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49266)
 
@@ -14382,8 +13931,6 @@ MA_API void ma_interleave_pcm_frames ( ma_format format , ma_uint32 channels , m
 audio\miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frameCount input_ppDeinterleavedPCMFrames input_pInterleavedPCMFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47291)
 
 Источник: [miniaudio.h:5700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5700) · [miniaudio.h:5703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5703) · [miniaudio.h:47291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47291)
@@ -14415,8 +13962,6 @@ MA_API ma_bool32 ma_is_backend_enabled ( ma_backend backend )
 ```lm2
 audio\miniaudio\ma_is_backend_enabled(input_backend)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:19647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19647)
 
@@ -14450,8 +13995,6 @@ MA_API ma_bool32 ma_is_loopback_supported ( ma_backend backend )
 audio\miniaudio\ma_is_loopback_supported(input_backend)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19796)
 
 Источник: [miniaudio.h:9746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9746) · [miniaudio.h:9749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9749) · [miniaudio.h:19796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19796)
@@ -14482,8 +14025,6 @@ MA_API ma_job ma_job_init ( ma_uint16 code )
 audio\miniaudio\ma_job_init(input_code)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18960)
 
 Источник: [miniaudio.h:6540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6540) · [miniaudio.h:18960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18960)
@@ -14513,8 +14054,6 @@ MA_API ma_result ma_job_process ( ma_job * pJob )
 ```lm2
 audio\miniaudio\ma_job_process(input_pJob)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:19013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19013)
 
@@ -14547,8 +14086,6 @@ MA_API ma_job_queue_config ma_job_queue_config_init ( ma_uint32 flags , ma_uint3
 audio\miniaudio\ma_job_queue_config_init(input_flags input_capacity)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19055)
 
 Источник: [miniaudio.h:6561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6561) · [miniaudio.h:19055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19055)
@@ -14580,7 +14117,24 @@ MA_API ma_result ma_job_queue_get_heap_size ( const ma_job_queue_config * pConfi
 audio\miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4387484e06f4eae6"></a>
+**Пример на LMX · `ma_job_queue_get_heap_size`**
+
+Очередь загрузки звуков рассчитана на 16 заданий. Проверим, можно ли разместить её в 8192 байтах.
+
+```lm2
+PendingJobs:
+    @audio\miniaudio\const_ma_job_queue_config: queue
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 8192
+```
+
+В расчёт включено место под записи заданий. Сами загружаемые файлы в этот размер не входят.
 
 **Реализация в заголовке:** [miniaudio.h:19113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19113)
 
@@ -14614,8 +14168,6 @@ MA_API ma_result ma_job_queue_init ( const ma_job_queue_config * pConfig , const
 audio\miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19189)
 
 Источник: [miniaudio.h:6586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6586) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:19189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19189) · [miniaudio.h:6555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6555) · [miniaudio.h:6564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6564)
@@ -14647,8 +14199,6 @@ MA_API ma_result ma_job_queue_init_preallocated ( const ma_job_queue_config * pC
 ```lm2
 audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:19134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19134)
 
@@ -14683,8 +14233,6 @@ MA_API ma_result ma_job_queue_next ( ma_job_queue * pQueue , ma_job * pJob )
 audio\miniaudio\ma_job_queue_next(input_pQueue input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19322)
 
 Источник: [miniaudio.h:6589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6589) · [miniaudio.h:19322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19322) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:6564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6564)
@@ -14716,8 +14264,6 @@ MA_API ma_result ma_job_queue_post ( ma_job_queue * pQueue , const ma_job * pJob
 audio\miniaudio\ma_job_queue_post(input_pQueue input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:19251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19251)
 
 Источник: [miniaudio.h:6588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6588) · [miniaudio.h:19251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L19251) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:6564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6564)
@@ -14746,8 +14292,6 @@ MA_API void ma_job_queue_uninit ( ma_job_queue * pQueue , const ma_allocation_ca
 ```lm2
 audio\miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:19219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19219)
 
@@ -14782,8 +14326,6 @@ MA_API ma_linear_resampler_config ma_linear_resampler_config_init ( ma_format fo
 audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53231)
 
 Источник: [miniaudio.h:5344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5344) · [miniaudio.h:53231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53231)
@@ -14816,8 +14358,6 @@ MA_API ma_result ma_linear_resampler_get_expected_output_frame_count ( const ma_
 audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53974)
 
 Источник: [miniaudio.h:5380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5380) · [miniaudio.h:53974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53974) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
@@ -14849,8 +14389,6 @@ MA_API ma_result ma_linear_resampler_get_heap_size ( const ma_linear_resampler_c
 audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53391)
 
 Источник: [miniaudio.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5370) · [miniaudio.h:5342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5342) · [miniaudio.h:53391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53391)
@@ -14881,8 +14419,6 @@ MA_API ma_uint64 ma_linear_resampler_get_input_latency ( const ma_linear_resampl
 audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53925)
 
 Источник: [miniaudio.h:5377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5377) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
@@ -14912,8 +14448,6 @@ MA_API ma_uint64 ma_linear_resampler_get_output_latency ( const ma_linear_resamp
 ```lm2
 audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53934)
 
@@ -14947,8 +14481,6 @@ MA_API ma_result ma_linear_resampler_get_required_input_frame_count ( const ma_l
 audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53943)
 
 Источник: [miniaudio.h:5379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5379) · [miniaudio.h:53943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53943) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
@@ -14981,8 +14513,6 @@ MA_API ma_result ma_linear_resampler_init ( const ma_linear_resampler_config * p
 audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53453)
 
 Источник: [miniaudio.h:5372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5372) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5342) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
@@ -15014,8 +14544,6 @@ MA_API ma_result ma_linear_resampler_init_preallocated ( const ma_linear_resampl
 ```lm2
 audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53412)
 
@@ -15051,8 +14579,6 @@ MA_API ma_result ma_linear_resampler_process_pcm_frames ( ma_linear_resampler * 
 audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53877)
 
 Источник: [miniaudio.h:5374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5374) · [miniaudio.h:53877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53877) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368)
@@ -15082,8 +14608,6 @@ MA_API ma_result ma_linear_resampler_reset ( ma_linear_resampler * pResampler )
 ```lm2
 audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54019)
 
@@ -15117,8 +14641,6 @@ MA_API ma_result ma_linear_resampler_set_rate ( ma_linear_resampler * pResampler
 audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53895)
 
 Источник: [miniaudio.h:5375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5375) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368) · [miniaudio.h:53895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53895)
@@ -15150,8 +14672,6 @@ MA_API ma_result ma_linear_resampler_set_rate_ratio ( ma_linear_resampler * pRes
 audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53900)
 
 Источник: [miniaudio.h:5376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5376) · [miniaudio.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5368) · [miniaudio.h:53900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53900)
@@ -15180,8 +14700,6 @@ MA_API void ma_linear_resampler_uninit ( ma_linear_resampler * pResampler , cons
 ```lm2
 audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53483)
 
@@ -15214,8 +14732,6 @@ MA_API ma_log_callback ma_log_callback_init ( ma_log_callback_proc onLog , void 
 audio\miniaudio\ma_log_callback_init(input_onLog input_pUserData)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:13656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13656)
 
 Источник: [miniaudio.h:4569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4569) · [miniaudio.h:13656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L13656)
@@ -15246,8 +14762,6 @@ MA_API ma_result ma_log_init ( const ma_allocation_callbacks * pAllocationCallba
 ```lm2
 audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:13668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13668)
 
@@ -15281,8 +14795,6 @@ MA_API const char * ma_log_level_to_string ( ma_uint32 logLevel )
 audio\miniaudio\ma_log_level_to_string(input_logLevel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:13615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13615)
 
 Источник: [miniaudio.h:6173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6173) · [miniaudio.h:6176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6176) · [miniaudio.h:13615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L13615)
@@ -15314,8 +14826,6 @@ MA_API ma_result ma_log_post ( ma_log * pLog , ma_uint32 level , const char * pM
 ```lm2
 audio\miniaudio\ma_log_post(input_pLog input_level input_pMessage)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:13777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13777)
 
@@ -15381,8 +14891,6 @@ MA_API ma_result ma_log_postv ( ma_log * pLog , ma_uint32 level , const char * p
 audio\miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:13843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13843)
 
 Источник: [miniaudio.h:4587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4587) · [miniaudio.h:13843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L13843) · [miniaudio.h:4572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4572)
@@ -15414,8 +14922,6 @@ MA_API ma_result ma_log_register_callback ( ma_log * pLog , ma_log_callback call
 audio\miniaudio\ma_log_register_callback(input_pLog input_callback)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:13726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13726)
 
 Источник: [miniaudio.h:4584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4584) · [miniaudio.h:13726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L13726) · [miniaudio.h:4572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4572)
@@ -15443,8 +14949,6 @@ MA_API void ma_log_uninit ( ma_log * pLog )
 ```lm2
 audio\miniaudio\ma_log_uninit(input_pLog)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:13697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13697)
 
@@ -15476,8 +14980,6 @@ MA_API ma_result ma_log_unregister_callback ( ma_log * pLog , ma_log_callback ca
 ```lm2
 audio\miniaudio\ma_log_unregister_callback(input_pLog input_callback)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:13748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-13748)
 
@@ -15514,8 +15016,6 @@ MA_API ma_loshelf2_config ma_loshelf2_config_init ( ma_format format , ma_uint32
 audio\miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50218)
 
 Источник: [miniaudio.h:4956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4956) · [miniaudio.h:50218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50218)
@@ -15547,8 +15047,6 @@ MA_API ma_result ma_loshelf2_get_heap_size ( const ma_loshelf2_config * pConfig 
 audio\miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50268)
 
 Источник: [miniaudio.h:4963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4963) · [miniaudio.h:50268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50268) · [miniaudio.h:4946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4946)
@@ -15578,8 +15076,6 @@ MA_API ma_uint32 ma_loshelf2_get_latency ( const ma_loshelf2 * pFilter )
 ```lm2
 audio\miniaudio\ma_loshelf2_get_latency(input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50376)
 
@@ -15613,8 +15109,6 @@ MA_API ma_result ma_loshelf2_init ( const ma_loshelf2_config * pConfig , const m
 audio\miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50300)
 
 Источник: [miniaudio.h:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4965) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:50300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50300) · [miniaudio.h:4946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4946) · [miniaudio.h:4958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4958)
@@ -15646,8 +15140,6 @@ MA_API ma_result ma_loshelf2_init_preallocated ( const ma_loshelf2_config * pCon
 ```lm2
 audio\miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50276)
 
@@ -15682,8 +15174,6 @@ MA_API ma_result ma_loshelf2_process_pcm_frames ( ma_loshelf2 * pFilter , void *
 audio\miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50367)
 
 Источник: [miniaudio.h:4968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4968) · [miniaudio.h:50367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50367) · [miniaudio.h:4958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4958)
@@ -15715,8 +15205,6 @@ MA_API ma_result ma_loshelf2_reinit ( const ma_loshelf2_config * pConfig , ma_lo
 audio\miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50339)
 
 Источник: [miniaudio.h:4967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4967) · [miniaudio.h:50339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50339) · [miniaudio.h:4946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4946) · [miniaudio.h:4958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4958)
@@ -15745,8 +15233,6 @@ MA_API void ma_loshelf2_uninit ( ma_loshelf2 * pFilter , const ma_allocation_cal
 ```lm2
 audio\miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50330)
 
@@ -15782,8 +15268,6 @@ MA_API ma_loshelf_node_config ma_loshelf_node_config_init ( ma_uint32 channels ,
 audio\miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76490)
 
 Источник: [miniaudio.h:11059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11059) · [miniaudio.h:76490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76490)
@@ -15817,8 +15301,6 @@ MA_API ma_result ma_loshelf_node_init ( ma_node_graph * pNodeGraph , const ma_lo
 audio\miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76519)
 
 Источник: [miniaudio.h:11068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11068) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76519) · [miniaudio.h:11053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11053) · [miniaudio.h:11062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11062) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -15850,8 +15332,6 @@ MA_API ma_result ma_loshelf_node_reinit ( const ma_loshelf_config * pConfig , ma
 audio\miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76556)
 
 Источник: [miniaudio.h:11069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11069) · [miniaudio.h:76556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76556) · [miniaudio.h:4946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4946) · [miniaudio.h:11062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11062)
@@ -15880,8 +15360,6 @@ MA_API void ma_loshelf_node_uninit ( ma_loshelf_node * pNode , const ma_allocati
 ```lm2
 audio\miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76567)
 
@@ -15912,8 +15390,6 @@ MA_API ma_result ma_lpf1_clear_cache ( ma_lpf1 * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf1_clear_cache(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47859)
 
@@ -15948,8 +15424,6 @@ MA_API ma_lpf1_config ma_lpf1_config_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47673)
 
 Источник: [miniaudio.h:4657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4657) · [miniaudio.h:47673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47673)
@@ -15981,8 +15455,6 @@ MA_API ma_result ma_lpf1_get_heap_size ( const ma_lpf1_config * pConfig , size_t
 audio\miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47739)
 
 Источник: [miniaudio.h:4672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4672) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:47739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47739)
@@ -16012,8 +15484,6 @@ MA_API ma_uint32 ma_lpf1_get_latency ( const ma_lpf1 * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf1_get_latency(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47949)
 
@@ -16047,8 +15517,6 @@ MA_API ma_result ma_lpf1_init ( const ma_lpf1_config * pConfig , const ma_alloca
 audio\miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47782)
 
 Источник: [miniaudio.h:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4674) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:47782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47782) · [miniaudio.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4660)
@@ -16080,8 +15548,6 @@ MA_API ma_result ma_lpf1_init_preallocated ( const ma_lpf1_config * pConfig , vo
 ```lm2
 audio\miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47758)
 
@@ -16116,8 +15582,6 @@ MA_API ma_result ma_lpf1_process_pcm_frames ( ma_lpf1 * pLPF , void * pFramesOut
 audio\miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47913)
 
 Источник: [miniaudio.h:4678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4678) · [miniaudio.h:47913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47913) · [miniaudio.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4660)
@@ -16149,8 +15613,6 @@ MA_API ma_result ma_lpf1_reinit ( const ma_lpf1_config * pConfig , ma_lpf1 * pLP
 audio\miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47823)
 
 Источник: [miniaudio.h:4676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4676) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:47823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47823) · [miniaudio.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4660)
@@ -16179,8 +15641,6 @@ MA_API void ma_lpf1_uninit ( ma_lpf1 * pLPF , const ma_allocation_callbacks * pA
 ```lm2
 audio\miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47812)
 
@@ -16211,8 +15671,6 @@ MA_API ma_result ma_lpf2_clear_cache ( ma_lpf2 * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf2_clear_cache(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48078)
 
@@ -16248,8 +15706,6 @@ MA_API ma_lpf2_config ma_lpf2_config_init ( ma_format format , ma_uint32 channel
 audio\miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47687)
 
 Источник: [miniaudio.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4658) · [miniaudio.h:47687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47687)
@@ -16281,8 +15737,6 @@ MA_API ma_result ma_lpf2_get_heap_size ( const ma_lpf2_config * pConfig , size_t
 audio\miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47989)
 
 Источник: [miniaudio.h:4686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4686) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:47989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47989)
@@ -16312,8 +15766,6 @@ MA_API ma_uint32 ma_lpf2_get_latency ( const ma_lpf2 * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf2_get_latency(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48108)
 
@@ -16347,8 +15799,6 @@ MA_API ma_result ma_lpf2_init ( const ma_lpf2_config * pConfig , const ma_alloca
 audio\miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48021)
 
 Источник: [miniaudio.h:4688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4688) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:48021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48021) · [miniaudio.h:4681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4681)
@@ -16380,8 +15830,6 @@ MA_API ma_result ma_lpf2_init_preallocated ( const ma_lpf2_config * pConfig , vo
 ```lm2
 audio\miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:47997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47997)
 
@@ -16416,8 +15864,6 @@ MA_API ma_result ma_lpf2_process_pcm_frames ( ma_lpf2 * pLPF , void * pFramesOut
 audio\miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48099)
 
 Источник: [miniaudio.h:4692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4692) · [miniaudio.h:48099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48099) · [miniaudio.h:4681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4681)
@@ -16449,8 +15895,6 @@ MA_API ma_result ma_lpf2_reinit ( const ma_lpf2_config * pConfig , ma_lpf2 * pLP
 audio\miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48060)
 
 Источник: [miniaudio.h:4690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4690) · [miniaudio.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4655) · [miniaudio.h:48060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48060) · [miniaudio.h:4681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4681)
@@ -16479,8 +15923,6 @@ MA_API void ma_lpf2_uninit ( ma_lpf2 * pLPF , const ma_allocation_callbacks * pA
 ```lm2
 audio\miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48051)
 
@@ -16511,8 +15953,6 @@ MA_API ma_result ma_lpf_clear_cache ( ma_lpf * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf_clear_cache(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48432)
 
@@ -16548,8 +15988,6 @@ MA_API ma_lpf_config ma_lpf_config_init ( ma_format format , ma_uint32 channels 
 audio\miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48118)
 
 Источник: [miniaudio.h:4705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4705) · [miniaudio.h:48118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48118)
@@ -16581,7 +16019,24 @@ MA_API ma_result ma_lpf_get_heap_size ( const ma_lpf_config * pConfig , size_t *
 audio\miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c744461ae794c69f"></a>
+**Пример на LMX · `ma_lpf_get_heap_size`**
+
+Подготовим фильтр нижних частот со срезом 6 кГц при частоте записи 48 кГц. Проверим запас 512 байтов.
+
+```lm2
+SoftenTreble:
+    @audio\miniaudio\const_ma_lpf_config: lowPass
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 512
+```
+
+При добавлении каналов обновите настройки и повторите запрос размера.
 
 **Реализация в заголовке:** [miniaudio.h:48343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48343)
 
@@ -16612,8 +16067,6 @@ MA_API ma_uint32 ma_lpf_get_latency ( const ma_lpf * pLPF )
 ```lm2
 audio\miniaudio\ma_lpf_get_latency(input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48546)
 
@@ -16647,8 +16100,6 @@ MA_API ma_result ma_lpf_init ( const ma_lpf_config * pConfig , const ma_allocati
 audio\miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48375)
 
 Источник: [miniaudio.h:4724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4724) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:48375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48375) · [miniaudio.h:4696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4696) · [miniaudio.h:4707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4707)
@@ -16680,8 +16131,6 @@ MA_API ma_result ma_lpf_init_preallocated ( const ma_lpf_config * pConfig , void
 ```lm2
 audio\miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48364)
 
@@ -16728,15 +16177,13 @@ MA_API ma_lpf_node_config ma_lpf_node_config_init ( ma_uint32 channels , ma_uint
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_lpf_node_config_init`](../audio.lm2#L44112):**
 
 ```lm2
 audio\miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76018)
 
@@ -16783,15 +16230,13 @@ MA_API ma_result ma_lpf_node_init ( ma_node_graph * pNodeGraph , const ma_lpf_no
     ma_node_attach_output_bus(&g_lpfNode, 0, ma_node_graph_get_endpoint(&g_nodeGraph), 0);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_lpf_node_init`](../audio.lm2#L49306):**
 
 ```lm2
 audio\miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76047)
 
@@ -16823,8 +16268,6 @@ MA_API ma_result ma_lpf_node_reinit ( const ma_lpf_config * pConfig , ma_lpf_nod
 ```lm2
 audio\miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76084)
 
@@ -16867,15 +16310,13 @@ MA_API void ma_lpf_node_uninit ( ma_lpf_node * pNode , const ma_allocation_callb
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_lpf_node_uninit`](../audio.lm2#L49091):**
 
 ```lm2
 audio\miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76095)
 
@@ -16910,8 +16351,6 @@ MA_API ma_result ma_lpf_process_pcm_frames ( ma_lpf * pLPF , void * pFramesOut ,
 audio\miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48488)
 
 Источник: [miniaudio.h:4728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4728) · [miniaudio.h:48488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48488) · [miniaudio.h:4707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4707)
@@ -16943,8 +16382,6 @@ MA_API ma_result ma_lpf_reinit ( const ma_lpf_config * pConfig , ma_lpf * pLPF )
 audio\miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:48427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48427)
 
 Источник: [miniaudio.h:4726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4726) · [miniaudio.h:48427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L48427) · [miniaudio.h:4696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4696) · [miniaudio.h:4707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4707)
@@ -16973,8 +16410,6 @@ MA_API void ma_lpf_uninit ( ma_lpf * pLPF , const ma_allocation_callbacks * pAll
 ```lm2
 audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:48405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-48405)
 
@@ -17021,15 +16456,13 @@ g_soundNodeCount = 0;
 for (iarg = 1; iarg < argc; iarg += 1) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_malloc`](../audio.lm2#L52429):**
 
 ```lm2
 audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59203)
 
@@ -17069,8 +16502,6 @@ MA_API ma_result ma_mix_pcm_frames_f32 ( float * pDst , const float * pSrc , ma_
 audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45246)
 
 Источник: [miniaudio.h:9859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9859) · [miniaudio.h:9864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9864) · [miniaudio.h:45246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45246)
@@ -17105,8 +16536,6 @@ mutex должен быть создан из допустимого context. mu
 audio\miniaudio\ma_mutex_init(input_pMutex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18167)
 
 Источник: [miniaudio.h:6204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6204) · [miniaudio.h:6209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6209) · [miniaudio.h:18167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18167)
@@ -17136,8 +16565,6 @@ MA_API void ma_mutex_lock ( ma_mutex * pMutex )
 ```lm2
 audio\miniaudio\ma_mutex_lock(input_pMutex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18194)
 
@@ -17169,8 +16596,6 @@ MA_API void ma_mutex_uninit ( ma_mutex * pMutex )
 audio\miniaudio\ma_mutex_uninit(input_pMutex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18181)
 
 Источник: [miniaudio.h:6211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6211) · [miniaudio.h:6214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6214) · [miniaudio.h:18181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18181)
@@ -17200,8 +16625,6 @@ MA_API void ma_mutex_unlock ( ma_mutex * pMutex )
 ```lm2
 audio\miniaudio\ma_mutex_unlock(input_pMutex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18208)
 
@@ -17248,15 +16671,13 @@ MA_API ma_result ma_node_attach_output_bus ( ma_node * pNode , ma_uint32 outputB
 /* Echo / Delay. */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_attach_output_bus`](../audio.lm2#L49489):**
 
 ```lm2
 audio\miniaudio\ma_node_attach_output_bus(input_pNode input_outputBusIndex input_pOtherNode input_otherNodeInputBusIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75135)
 
@@ -17286,13 +16707,9 @@ MA_API ma_node_config ma_node_config_init ( void )
 audio\miniaudio\ma_node_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:74590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74590)
 
 Источник: [miniaudio.h:10735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10735)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -17319,8 +16736,6 @@ MA_API ma_result ma_node_detach_all_output_buses ( ma_node * pNode )
 ```lm2
 audio\miniaudio\ma_node_detach_all_output_buses(input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75120)
 
@@ -17352,8 +16767,6 @@ MA_API ma_result ma_node_detach_output_bus ( ma_node * pNode , ma_uint32 outputB
 ```lm2
 audio\miniaudio\ma_node_detach_output_bus(input_pNode input_outputBusIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75093)
 
@@ -17387,8 +16800,6 @@ MA_API ma_result ma_node_get_heap_size ( ma_node_graph * pNodeGraph , const ma_n
 audio\miniaudio\ma_node_get_heap_size(input_pNodeGraph input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:74826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74826)
 
 Источник: [miniaudio.h:10809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10809) · [miniaudio.h:10733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10733) · [miniaudio.h:74826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L74826) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -17419,7 +16830,21 @@ MA_API ma_uint32 ma_node_get_input_bus_count ( const ma_node * pNode )
 audio\miniaudio\ma_node_get_input_bus_count(input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3f436d8149f193f4"></a>
+**Пример на LMX · `ma_node_get_input_bus_count`**
+
+Проверим, можно ли подать речь и музыку на разные входы узла микширования.
+
+```lm2
+CanMixPair:
+    @audio\miniaudio\const_ma_node: mixer
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: buses audio\miniaudio\ma_node_get_input_bus_count(mixer)
+        return: buses >= 2
+```
+
+Достаточно двух входных шин. Каждая шина может содержать несколько звуковых каналов.
 
 **Реализация в заголовке:** [miniaudio.h:75003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75003)
 
@@ -17452,8 +16877,6 @@ MA_API ma_uint32 ma_node_get_input_channels ( const ma_node * pNode , ma_uint32 
 audio\miniaudio\ma_node_get_input_channels(input_pNode input_inputBusIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75022)
 
 Источник: [miniaudio.h:10816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10816) · [miniaudio.h:75022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75022) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -17484,8 +16907,6 @@ MA_API ma_node_graph * ma_node_get_node_graph ( const ma_node * pNode )
 audio\miniaudio\ma_node_get_node_graph(input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:74994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74994)
 
 Источник: [miniaudio.h:10813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10813) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -17515,8 +16936,6 @@ MA_API ma_uint32 ma_node_get_output_bus_count ( const ma_node * pNode )
 ```lm2
 audio\miniaudio\ma_node_get_output_bus_count(input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75012)
 
@@ -17549,8 +16968,6 @@ MA_API float ma_node_get_output_bus_volume ( const ma_node * pNode , ma_uint32 o
 audio\miniaudio\ma_node_get_output_bus_volume(input_pNode input_outputBusIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75178)
 
 Источник: [miniaudio.h:10822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10822) · [miniaudio.h:75178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75178) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -17582,8 +16999,6 @@ MA_API ma_uint32 ma_node_get_output_channels ( const ma_node * pNode , ma_uint32
 audio\miniaudio\ma_node_get_output_channels(input_pNode input_outputBusIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75037)
 
 Источник: [miniaudio.h:10817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10817) · [miniaudio.h:75037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75037) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -17613,8 +17028,6 @@ MA_API ma_node_state ma_node_get_state ( const ma_node * pNode )
 ```lm2
 audio\miniaudio\ma_node_get_state(input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75206)
 
@@ -17646,8 +17059,6 @@ MA_API ma_node_state ma_node_get_state_by_time ( const ma_node * pNode , ma_uint
 ```lm2
 audio\miniaudio\ma_node_get_state_by_time(input_pNode input_globalTime)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75247)
 
@@ -17681,8 +17092,6 @@ MA_API ma_node_state ma_node_get_state_by_time_range ( const ma_node * pNode , m
 audio\miniaudio\ma_node_get_state_by_time_range(input_pNode input_globalTimeBeg input_globalTimeEnd)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75256)
 
 Источник: [miniaudio.h:10828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10828) · [miniaudio.h:75256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75256) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -17714,8 +17123,6 @@ MA_API ma_uint64 ma_node_get_state_time ( const ma_node * pNode , ma_node_state 
 audio\miniaudio\ma_node_get_state_time(input_pNode input_state)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75233)
 
 Источник: [miniaudio.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10826) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780) · [miniaudio.h:75233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75233)
@@ -17745,8 +17152,6 @@ MA_API ma_uint64 ma_node_get_time ( const ma_node * pNode )
 ```lm2
 audio\miniaudio\ma_node_get_time(input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75288)
 
@@ -17790,15 +17195,13 @@ ma_result result;
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_graph_config_init`](../audio.lm2#L42982):**
 
 ```lm2
 audio\miniaudio\ma_node_graph_config_init(input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73795)
 
@@ -17829,8 +17232,6 @@ MA_API ma_uint32 ma_node_graph_get_channels ( const ma_node_graph * pNodeGraph )
 ```lm2
 audio\miniaudio\ma_node_graph_get_channels(input_pNodeGraph)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:74081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74081)
 
@@ -17874,15 +17275,13 @@ MA_API ma_node * ma_node_graph_get_endpoint ( ma_node_graph * pNodeGraph )
 /* Echo / Delay. */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_graph_get_endpoint`](../audio.lm2#L54248):**
 
 ```lm2
 audio\miniaudio\ma_node_graph_get_endpoint(input_pNodeGraph)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73970)
 
@@ -17914,8 +17313,6 @@ MA_API ma_uint32 ma_node_graph_get_processing_size_in_frames ( const ma_node_gra
 audio\miniaudio\ma_node_graph_get_processing_size_in_frames(input_pNodeGraph)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:74108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74108)
 
 Источник: [miniaudio.h:10866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10866) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -17945,8 +17342,6 @@ MA_API ma_uint64 ma_node_graph_get_time ( const ma_node_graph * pNodeGraph )
 ```lm2
 audio\miniaudio\ma_node_graph_get_time(input_pNodeGraph)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:74090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74090)
 
@@ -17992,15 +17387,13 @@ MA_API ma_result ma_node_graph_init ( const ma_node_graph_config * pConfig , con
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_graph_init`](../audio.lm2#L46128):**
 
 ```lm2
 audio\miniaudio\ma_node_graph_init(input_pConfig input_pAllocationCallbacks input_pNodeGraph)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73877)
 
@@ -18047,15 +17440,13 @@ int main(int argc, char** argv)
 {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_graph_read_pcm_frames`](../audio.lm2#L49149):**
 
 ```lm2
 audio\miniaudio\ma_node_graph_read_pcm_frames(input_pNodeGraph input_pFramesOut input_frameCount input_pFramesRead)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73979)
 
@@ -18087,8 +17478,6 @@ MA_API ma_result ma_node_graph_set_time ( ma_node_graph * pNodeGraph , ma_uint64
 ```lm2
 audio\miniaudio\ma_node_graph_set_time(input_pNodeGraph input_globalTime)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:74099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74099)
 
@@ -18128,15 +17517,13 @@ MA_API void ma_node_graph_uninit ( ma_node_graph * pNodeGraph , const ma_allocat
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_graph_uninit`](../audio.lm2#L49162):**
 
 ```lm2
 audio\miniaudio\ma_node_graph_uninit(input_pNodeGraph input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73950)
 
@@ -18171,8 +17558,6 @@ MA_API ma_result ma_node_init ( ma_node_graph * pNodeGraph , const ma_node_confi
 audio\miniaudio\ma_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:74939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74939)
 
 Источник: [miniaudio.h:10811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10811) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:10733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10733) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -18205,8 +17590,6 @@ MA_API ma_result ma_node_init_preallocated ( ma_node_graph * pNodeGraph , const 
 ```lm2
 audio\miniaudio\ma_node_init_preallocated(input_pNodeGraph input_pConfig input_pHeap input_pNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:74847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74847)
 
@@ -18252,15 +17635,13 @@ MA_API ma_result ma_node_set_output_bus_volume ( ma_node * pNode , ma_uint32 out
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_node_set_output_bus_volume`](../audio.lm2#L49471):**
 
 ```lm2
 audio\miniaudio\ma_node_set_output_bus_volume(input_pNode input_outputBusIndex input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75163)
 
@@ -18292,8 +17673,6 @@ MA_API ma_result ma_node_set_state ( ma_node * pNode , ma_node_state state )
 ```lm2
 audio\miniaudio\ma_node_set_state(input_pNode input_state)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75193)
 
@@ -18327,8 +17706,6 @@ MA_API ma_result ma_node_set_state_time ( ma_node * pNode , ma_node_state state 
 audio\miniaudio\ma_node_set_state_time(input_pNode input_state input_globalTime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75217)
 
 Источник: [miniaudio.h:10825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10825) · [miniaudio.h:75217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75217) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -18360,8 +17737,6 @@ MA_API ma_result ma_node_set_time ( ma_node * pNode , ma_uint64 localTime )
 audio\miniaudio\ma_node_set_time(input_pNode input_localTime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:75297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75297)
 
 Источник: [miniaudio.h:10830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10830) · [miniaudio.h:75297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L75297) · [miniaudio.h:10780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10780)
@@ -18390,8 +17765,6 @@ MA_API void ma_node_uninit ( ma_node * pNode , const ma_allocation_callbacks * p
 ```lm2
 audio\miniaudio\ma_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:74969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-74969)
 
@@ -18427,8 +17800,6 @@ MA_API ma_noise_config ma_noise_config_init ( ma_format format , ma_uint32 chann
 audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68939)
 
 Источник: [miniaudio.h:10273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10273) · [miniaudio.h:68939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68939)
@@ -18460,7 +17831,24 @@ MA_API ma_result ma_noise_get_heap_size ( const ma_noise_config * pConfig , size
 audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4d1b4a52fac46de4"></a>
+**Пример на LMX · `ma_noise_get_heap_size`**
+
+Подготовим генератор белого шума для одного канала. Узнаем, обойдётся ли он без дополнительной памяти.
+
+```lm2
+WhiteNoise:
+    @audio\miniaudio\const_ma_noise_config: white
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 0
+```
+
+Для белого шума размер равен нулю. Розовый шум хранит промежуточные суммы и требует отдельного расчёта.
 
 **Реализация в заголовке:** [miniaudio.h:69059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69059)
 
@@ -18494,8 +17882,6 @@ MA_API ma_result ma_noise_init ( const ma_noise_config * pConfig , const ma_allo
 audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:69135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69135)
 
 Источник: [miniaudio.h:10301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10301) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10271) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
@@ -18527,8 +17913,6 @@ MA_API ma_result ma_noise_init_preallocated ( const ma_noise_config * pConfig , 
 ```lm2
 audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:69080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69080)
 
@@ -18563,8 +17947,6 @@ MA_API ma_result ma_noise_read_pcm_frames ( ma_noise * pNoise , void * pFramesOu
 audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:69490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69490)
 
 Источник: [miniaudio.h:10303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10303) · [miniaudio.h:69490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L69490) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297)
@@ -18595,8 +17977,6 @@ MA_API ma_result ma_noise_set_amplitude ( ma_noise * pNoise , double amplitude )
 ```lm2
 audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:69178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69178)
 
@@ -18629,8 +18009,6 @@ MA_API ma_result ma_noise_set_seed ( ma_noise * pNoise , ma_int32 seed )
 audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:69188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69188)
 
 Источник: [miniaudio.h:10305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10305) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297) · [miniaudio.h:69188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L69188)
@@ -18662,8 +18040,6 @@ MA_API ma_result ma_noise_set_type ( ma_noise * pNoise , ma_noise_type type )
 audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:69199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69199)
 
 Источник: [miniaudio.h:10306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10306) · [miniaudio.h:10297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10297) · [miniaudio.h:69199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L69199)
@@ -18692,8 +18068,6 @@ MA_API void ma_noise_uninit ( ma_noise * pNoise , const ma_allocation_callbacks 
 ```lm2
 audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:69165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69165)
 
@@ -18729,8 +18103,6 @@ MA_API ma_notch2_config ma_notch2_config_init ( ma_format format , ma_uint32 cha
 audio\miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49870)
 
 Источник: [miniaudio.h:4894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4894) · [miniaudio.h:49870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49870)
@@ -18762,7 +18134,24 @@ MA_API ma_result ma_notch2_get_heap_size ( const ma_notch2_config * pConfig , si
 audio\miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ff861ef6b2869495"></a>
+**Пример на LMX · `ma_notch2_get_heap_size`**
+
+Для подавления узкой помехи на 50 Гц настроим режекторный фильтр. Ограничим рабочую память 64 байтами.
+
+```lm2
+RejectHum:
+    @audio\miniaudio\const_ma_notch2_config: notch
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 64
+```
+
+Проверка учитывает состояние фильтра по всем каналам, даже если частота помехи у них одна.
 
 **Реализация в заголовке:** [miniaudio.h:49919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49919)
 
@@ -18793,8 +18182,6 @@ MA_API ma_uint32 ma_notch2_get_latency ( const ma_notch2 * pFilter )
 ```lm2
 audio\miniaudio\ma_notch2_get_latency(input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50027)
 
@@ -18828,8 +18215,6 @@ MA_API ma_result ma_notch2_init ( const ma_notch2_config * pConfig , const ma_al
 audio\miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49951)
 
 Источник: [miniaudio.h:4903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4903) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:49951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49951) · [miniaudio.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4885) · [miniaudio.h:4896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4896)
@@ -18861,8 +18246,6 @@ MA_API ma_result ma_notch2_init_preallocated ( const ma_notch2_config * pConfig 
 ```lm2
 audio\miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49927)
 
@@ -18897,8 +18280,6 @@ MA_API ma_result ma_notch2_process_pcm_frames ( ma_notch2 * pFilter , void * pFr
 audio\miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50018)
 
 Источник: [miniaudio.h:4906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4906) · [miniaudio.h:50018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50018) · [miniaudio.h:4896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4896)
@@ -18930,8 +18311,6 @@ MA_API ma_result ma_notch2_reinit ( const ma_notch2_config * pConfig , ma_notch2
 audio\miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:49990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49990)
 
 Источник: [miniaudio.h:4905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4905) · [miniaudio.h:49990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L49990) · [miniaudio.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4885) · [miniaudio.h:4896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4896)
@@ -18960,8 +18339,6 @@ MA_API void ma_notch2_uninit ( ma_notch2 * pFilter , const ma_allocation_callbac
 ```lm2
 audio\miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:49981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-49981)
 
@@ -18996,8 +18373,6 @@ MA_API ma_notch_node_config ma_notch_node_config_init ( ma_uint32 channels , ma_
 audio\miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76301)
 
 Источник: [miniaudio.h:11013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11013) · [miniaudio.h:76301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76301)
@@ -19031,8 +18406,6 @@ MA_API ma_result ma_notch_node_init ( ma_node_graph * pNodeGraph , const ma_notc
 audio\miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76330)
 
 Источник: [miniaudio.h:11022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11022) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76330) · [miniaudio.h:11007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11007) · [miniaudio.h:11016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11016) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -19064,8 +18437,6 @@ MA_API ma_result ma_notch_node_reinit ( const ma_notch_config * pConfig , ma_not
 audio\miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76367)
 
 Источник: [miniaudio.h:11023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11023) · [miniaudio.h:76367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76367) · [miniaudio.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4885) · [miniaudio.h:11016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11016)
@@ -19094,8 +18465,6 @@ MA_API void ma_notch_node_uninit ( ma_notch_node * pNode , const ma_allocation_c
 ```lm2
 audio\miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76378)
 
@@ -19130,8 +18499,6 @@ MA_API const void * ma_offset_pcm_frames_const_ptr ( const void * p , ma_uint64 
 audio\miniaudio\ma_offset_pcm_frames_const_ptr(input_p input_offsetInFrames input_format input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44810)
 
 Источник: [miniaudio.h:9791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9791) · [miniaudio.h:44810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44810)
@@ -19163,8 +18530,6 @@ static MA_INLINE const float * ma_offset_pcm_frames_const_ptr_f32 ( const float 
 ```lm2
 audio\miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:9793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9793)
 
@@ -19201,8 +18566,6 @@ MA_API void * ma_offset_pcm_frames_ptr ( void * p , ma_uint64 offsetInFrames , m
 audio\miniaudio\ma_offset_pcm_frames_ptr(input_p input_offsetInFrames input_format input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44805)
 
 Источник: [miniaudio.h:9787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9787) · [miniaudio.h:9790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9790) · [miniaudio.h:44805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44805)
@@ -19235,8 +18598,6 @@ static MA_INLINE float * ma_offset_pcm_frames_ptr_f32 ( float * p , ma_uint64 of
 audio\miniaudio\ma_offset_pcm_frames_ptr_f32(input_p input_offsetInFrames input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:9792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-9792)
 
 Источник: [miniaudio.h:9792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9792)
@@ -19266,8 +18627,6 @@ MA_API ma_paged_audio_buffer_config ma_paged_audio_buffer_config_init ( ma_paged
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_config_init(input_pData)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60878)
 
@@ -19301,8 +18660,6 @@ MA_API ma_result ma_paged_audio_buffer_data_allocate_and_append_page ( ma_paged_
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60864)
 
@@ -19338,8 +18695,6 @@ MA_API ma_result ma_paged_audio_buffer_data_allocate_page ( ma_paged_audio_buffe
 audio\miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60792)
 
 Источник: [miniaudio.h:5992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5992) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:60792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60792) · [miniaudio.h:5979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5979) · [miniaudio.h:5972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5972)
@@ -19370,8 +18725,6 @@ MA_API ma_result ma_paged_audio_buffer_data_append_page ( ma_paged_audio_buffer_
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60841)
 
@@ -19405,8 +18758,6 @@ MA_API ma_result ma_paged_audio_buffer_data_free_page ( ma_paged_audio_buffer_da
 audio\miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60829)
 
 Источник: [miniaudio.h:5993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5993) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:60829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60829) · [miniaudio.h:5979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5979) · [miniaudio.h:5972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5972)
@@ -19436,8 +18787,6 @@ MA_API ma_paged_audio_buffer_page * ma_paged_audio_buffer_data_get_head ( ma_pag
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60752)
 
@@ -19470,8 +18819,6 @@ MA_API ma_result ma_paged_audio_buffer_data_get_length_in_pcm_frames ( ma_paged_
 audio\miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60770)
 
 Источник: [miniaudio.h:5991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5991) · [miniaudio.h:60770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60770) · [miniaudio.h:5979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5979)
@@ -19501,8 +18848,6 @@ MA_API ma_paged_audio_buffer_page * ma_paged_audio_buffer_data_get_tail ( ma_pag
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60761)
 
@@ -19536,8 +18881,6 @@ MA_API ma_result ma_paged_audio_buffer_data_init ( ma_format format , ma_uint32 
 audio\miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60719)
 
 Источник: [miniaudio.h:5987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5987) · [miniaudio.h:60719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60719) · [miniaudio.h:5979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5979)
@@ -19566,8 +18909,6 @@ MA_API void ma_paged_audio_buffer_data_uninit ( ma_paged_audio_buffer_data * pDa
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60734)
 
@@ -19600,8 +18941,6 @@ MA_API ma_result ma_paged_audio_buffer_get_cursor_in_pcm_frames ( ma_paged_audio
 audio\miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61079)
 
 Источник: [miniaudio.h:6019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6019) · [miniaudio.h:61079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61079) · [miniaudio.h:6006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6006)
@@ -19633,8 +18972,6 @@ MA_API ma_result ma_paged_audio_buffer_get_length_in_pcm_frames ( ma_paged_audio
 audio\miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61096)
 
 Источник: [miniaudio.h:6020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6020) · [miniaudio.h:61096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61096) · [miniaudio.h:6006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6006)
@@ -19665,8 +19002,6 @@ MA_API ma_result ma_paged_audio_buffer_init ( const ma_paged_audio_buffer_config
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60932)
 
@@ -19703,8 +19038,6 @@ MA_API ma_result ma_paged_audio_buffer_read_pcm_frames ( ma_paged_audio_buffer *
 audio\miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:60977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60977)
 
 Источник: [miniaudio.h:6017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6017) · [miniaudio.h:60977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60977) · [miniaudio.h:6006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6006)
@@ -19736,8 +19069,6 @@ MA_API ma_result ma_paged_audio_buffer_seek_to_pcm_frame ( ma_paged_audio_buffer
 audio\miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61031)
 
 Источник: [miniaudio.h:6018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6018) · [miniaudio.h:61031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61031) · [miniaudio.h:6006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6006)
@@ -19765,8 +19096,6 @@ MA_API void ma_paged_audio_buffer_uninit ( ma_paged_audio_buffer * pPagedAudioBu
 ```lm2
 audio\miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:60968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-60968)
 
@@ -19799,8 +19128,6 @@ MA_API ma_panner_config ma_panner_config_init ( ma_format format , ma_uint32 cha
 audio\miniaudio\ma_panner_config_init(input_format input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51277)
 
 Источник: [miniaudio.h:5090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5090) · [miniaudio.h:51277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51277)
@@ -19830,8 +19157,6 @@ MA_API ma_pan_mode ma_panner_get_mode ( const ma_panner * pPanner )
 ```lm2
 audio\miniaudio\ma_panner_get_mode(input_pPanner)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51455)
 
@@ -19863,8 +19188,6 @@ MA_API float ma_panner_get_pan ( const ma_panner * pPanner )
 audio\miniaudio\ma_panner_get_pan(input_pPanner)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51473)
 
 Источник: [miniaudio.h:5106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5106) · [miniaudio.h:5088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5088)
@@ -19895,8 +19218,6 @@ MA_API ma_result ma_panner_init ( const ma_panner_config * pConfig , ma_panner *
 ```lm2
 audio\miniaudio\ma_panner_init(input_pConfig input_pPanner)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51291)
 
@@ -19931,8 +19252,6 @@ MA_API ma_result ma_panner_process_pcm_frames ( ma_panner * pPanner , void * pFr
 audio\miniaudio\ma_panner_process_pcm_frames(input_pPanner input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51420)
 
 Источник: [miniaudio.h:5102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5102) · [miniaudio.h:51420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51420) · [miniaudio.h:5088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5088)
@@ -19962,8 +19281,6 @@ MA_API void ma_panner_set_mode ( ma_panner * pPanner , ma_pan_mode mode )
 audio\miniaudio\ma_panner_set_mode(input_pPanner input_mode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51446)
 
 Источник: [miniaudio.h:5103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5103) · [miniaudio.h:51446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51446) · [miniaudio.h:5088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5088)
@@ -19992,8 +19309,6 @@ MA_API void ma_panner_set_pan ( ma_panner * pPanner , float pan )
 ```lm2
 audio\miniaudio\ma_panner_set_pan(input_pPanner input_pan)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:51464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51464)
 
@@ -20028,8 +19343,6 @@ MA_API void ma_pcm_convert ( void * pOut , ma_format formatOut , const void * pI
 audio\miniaudio\ma_pcm_convert(input_pOut input_formatOut input_pIn input_formatIn input_sampleCount input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47163)
 
 Источник: [miniaudio.h:5692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5692) · [miniaudio.h:47163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47163)
@@ -20060,8 +19373,6 @@ MA_API void ma_pcm_f32_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 ```lm2
 audio\miniaudio\ma_pcm_f32_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:46942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46942)
 
@@ -20094,8 +19405,6 @@ MA_API void ma_pcm_f32_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_f32_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47011)
 
 Источник: [miniaudio.h:5690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5690) · [miniaudio.h:47011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47011)
@@ -20127,8 +19436,6 @@ MA_API void ma_pcm_f32_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_f32_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:47076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-47076)
 
 Источник: [miniaudio.h:5691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5691) · [miniaudio.h:47076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L47076)
@@ -20159,8 +19466,6 @@ MA_API void ma_pcm_f32_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_f32_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:46620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46620)
 
@@ -20194,8 +19499,6 @@ MA_API ma_result ma_pcm_rb_acquire_read ( ma_pcm_rb * pRB , ma_uint32 * pSizeInF
 audio\miniaudio\ma_pcm_rb_acquire_read(input_pRB input_pSizeInFrames input_ppBufferOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58914)
 
 Источник: [miniaudio.h:6074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6074) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068) · [miniaudio.h:58914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58914)
@@ -20228,8 +19531,6 @@ MA_API ma_result ma_pcm_rb_acquire_write ( ma_pcm_rb * pRB , ma_uint32 * pSizeIn
 audio\miniaudio\ma_pcm_rb_acquire_write(input_pRB input_pSizeInFrames input_ppBufferOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58943)
 
 Источник: [miniaudio.h:6076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6076) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068) · [miniaudio.h:58943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58943)
@@ -20260,8 +19561,6 @@ MA_API ma_uint32 ma_pcm_rb_available_read ( ma_pcm_rb * pRB )
 audio\miniaudio\ma_pcm_rb_available_read(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58999)
 
 Источник: [miniaudio.h:6081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6081) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20291,8 +19590,6 @@ MA_API ma_uint32 ma_pcm_rb_available_write ( ma_pcm_rb * pRB )
 ```lm2
 audio\miniaudio\ma_pcm_rb_available_write(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59008)
 
@@ -20325,8 +19622,6 @@ MA_API ma_result ma_pcm_rb_commit_read ( ma_pcm_rb * pRB , ma_uint32 sizeInFrame
 audio\miniaudio\ma_pcm_rb_commit_read(input_pRB input_sizeInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58934)
 
 Источник: [miniaudio.h:6075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6075) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068) · [miniaudio.h:58934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58934)
@@ -20358,8 +19653,6 @@ MA_API ma_result ma_pcm_rb_commit_write ( ma_pcm_rb * pRB , ma_uint32 sizeInFram
 audio\miniaudio\ma_pcm_rb_commit_write(input_pRB input_sizeInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58963)
 
 Источник: [miniaudio.h:6077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6077) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068) · [miniaudio.h:58963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58963)
@@ -20389,8 +19682,6 @@ MA_API ma_uint32 ma_pcm_rb_get_channels ( const ma_pcm_rb * pRB )
 ```lm2
 audio\miniaudio\ma_pcm_rb_get_channels(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59062)
 
@@ -20422,8 +19713,6 @@ MA_API ma_format ma_pcm_rb_get_format ( const ma_pcm_rb * pRB )
 audio\miniaudio\ma_pcm_rb_get_format(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59053)
 
 Источник: [miniaudio.h:6087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6087) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20454,7 +19743,21 @@ MA_API ma_uint32 ma_pcm_rb_get_sample_rate ( const ma_pcm_rb * pRB )
 audio\miniaudio\ma_pcm_rb_get_sample_rate(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a45ba938780a4e12"></a>
+**Пример на LMX · `ma_pcm_rb_get_sample_rate`**
+
+Перед чтением из кольцевого буфера проверим, совпадает ли его частота с частотой устройства 48 000 Гц.
+
+```lm2
+SameRate:
+    @audio\miniaudio\const_ma_pcm_rb: ring
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+        return: rate = 48000
+```
+
+Для буфера на 44 100 Гц получим ложь. В этом случае понадобится пересчёт частоты.
 
 **Реализация в заголовке:** [miniaudio.h:59071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59071)
 
@@ -20486,8 +19789,6 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_offset ( ma_pcm_rb * pRB , ma_uint32 su
 ```lm2
 audio\miniaudio\ma_pcm_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59035)
 
@@ -20521,8 +19822,6 @@ MA_API void * ma_pcm_rb_get_subbuffer_ptr ( ma_pcm_rb * pRB , ma_uint32 subbuffe
 audio\miniaudio\ma_pcm_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59044)
 
 Источник: [miniaudio.h:6086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6086) · [miniaudio.h:59044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59044) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20553,8 +19852,6 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_size ( ma_pcm_rb * pRB )
 audio\miniaudio\ma_pcm_rb_get_subbuffer_size(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59017)
 
 Источник: [miniaudio.h:6083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6083) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20584,8 +19881,6 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_stride ( ma_pcm_rb * pRB )
 ```lm2
 audio\miniaudio\ma_pcm_rb_get_subbuffer_stride(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:59026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59026)
 
@@ -20621,8 +19916,6 @@ MA_API ma_result ma_pcm_rb_init ( ma_format format , ma_uint32 channels , ma_uin
 ```lm2
 audio\miniaudio\ma_pcm_rb_init(input_format input_channels input_bufferSizeInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58890)
 
@@ -20661,8 +19954,6 @@ MA_API ma_result ma_pcm_rb_init_ex ( ma_format format , ma_uint32 channels , ma_
 audio\miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSizeInFrames input_subbufferCount input_subbufferStrideInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58850)
 
 Источник: [miniaudio.h:6070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6070) · [miniaudio.h:58850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58850) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20695,8 +19986,6 @@ return value находится в frame.
 audio\miniaudio\ma_pcm_rb_pointer_distance(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58990)
 
 Источник: [miniaudio.h:6080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6080) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20724,8 +20013,6 @@ MA_API void ma_pcm_rb_reset ( ma_pcm_rb * pRB )
 ```lm2
 audio\miniaudio\ma_pcm_rb_reset(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58905)
 
@@ -20758,8 +20045,6 @@ MA_API ma_result ma_pcm_rb_seek_read ( ma_pcm_rb * pRB , ma_uint32 offsetInFrame
 audio\miniaudio\ma_pcm_rb_seek_read(input_pRB input_offsetInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58972)
 
 Источник: [miniaudio.h:6078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6078) · [miniaudio.h:58972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58972) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20791,8 +20076,6 @@ MA_API ma_result ma_pcm_rb_seek_write ( ma_pcm_rb * pRB , ma_uint32 offsetInFram
 audio\miniaudio\ma_pcm_rb_seek_write(input_pRB input_offsetInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58981)
 
 Источник: [miniaudio.h:6079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6079) · [miniaudio.h:58981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58981) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068)
@@ -20822,8 +20105,6 @@ MA_API void ma_pcm_rb_set_sample_rate ( ma_pcm_rb * pRB , ma_uint32 sampleRate )
 audio\miniaudio\ma_pcm_rb_set_sample_rate(input_pRB input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59080)
 
 Источник: [miniaudio.h:6090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6090) · [miniaudio.h:6068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6068) · [miniaudio.h:59080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59080)
@@ -20851,8 +20132,6 @@ MA_API void ma_pcm_rb_uninit ( ma_pcm_rb * pRB )
 ```lm2
 audio\miniaudio\ma_pcm_rb_uninit(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58895)
 
@@ -20885,8 +20164,6 @@ MA_API void ma_pcm_s16_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s16_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45844)
 
 Источник: [miniaudio.h:5679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5679) · [miniaudio.h:45844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45844)
@@ -20917,8 +20194,6 @@ MA_API void ma_pcm_s16_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 ```lm2
 audio\miniaudio\ma_pcm_s16_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45728)
 
@@ -20951,8 +20226,6 @@ MA_API void ma_pcm_s16_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s16_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45780)
 
 Источник: [miniaudio.h:5678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5678) · [miniaudio.h:45780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45780)
@@ -20983,8 +20256,6 @@ MA_API void ma_pcm_s16_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_s16_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45667)
 
@@ -21017,8 +20288,6 @@ MA_API void ma_pcm_s24_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s24_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:46166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46166)
 
 Источник: [miniaudio.h:5683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5683) · [miniaudio.h:46166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L46166)
@@ -21049,8 +20318,6 @@ MA_API void ma_pcm_s24_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 ```lm2
 audio\miniaudio\ma_pcm_s24_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:46042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46042)
 
@@ -21083,8 +20350,6 @@ MA_API void ma_pcm_s24_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s24_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:46102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46102)
 
 Источник: [miniaudio.h:5682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5682) · [miniaudio.h:46102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L46102)
@@ -21115,8 +20380,6 @@ MA_API void ma_pcm_s24_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_s24_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45972)
 
@@ -21149,8 +20412,6 @@ MA_API void ma_pcm_s32_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s32_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:46497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46497)
 
 Источник: [miniaudio.h:5687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5687) · [miniaudio.h:46497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L46497)
@@ -21181,8 +20442,6 @@ MA_API void ma_pcm_s32_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 ```lm2
 audio\miniaudio\ma_pcm_s32_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:46372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46372)
 
@@ -21215,8 +20474,6 @@ MA_API void ma_pcm_s32_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 audio\miniaudio\ma_pcm_s32_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:46427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46427)
 
 Источник: [miniaudio.h:5686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5686) · [miniaudio.h:46427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L46427)
@@ -21248,8 +20505,6 @@ MA_API void ma_pcm_s32_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 audio\miniaudio\ma_pcm_s32_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:46302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-46302)
 
 Источник: [miniaudio.h:5684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5684) · [miniaudio.h:46302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L46302)
@@ -21280,8 +20535,6 @@ MA_API void ma_pcm_u8_to_f32 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45515)
 
@@ -21320,8 +20573,6 @@ MA_API void ma_pcm_u8_to_s16 ( void * pOut , const void * pIn , ma_uint64 count 
 audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45347)
 
 Источник: [miniaudio.h:5667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5667) · [miniaudio.h:5672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5672) · [miniaudio.h:45347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45347)
@@ -21353,8 +20604,6 @@ MA_API void ma_pcm_u8_to_s24 ( void * pOut , const void * pIn , ma_uint64 count 
 audio\miniaudio\ma_pcm_u8_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:45404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45404)
 
 Источник: [miniaudio.h:5673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5673) · [miniaudio.h:45404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L45404)
@@ -21385,8 +20634,6 @@ MA_API void ma_pcm_u8_to_s32 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_u8_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45459)
 
@@ -21423,8 +20670,6 @@ MA_API ma_peak2_config ma_peak2_config_init ( ma_format format , ma_uint32 chann
 audio\miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50043)
 
 Источник: [miniaudio.h:4925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4925) · [miniaudio.h:50043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50043)
@@ -21456,7 +20701,24 @@ MA_API ma_result ma_peak2_get_heap_size ( const ma_peak2_config * pConfig , size
 audio\miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f69ee4c50297bfdc"></a>
+**Пример на LMX · `ma_peak2_get_heap_size`**
+
+Усилим область около 2 кГц на 3 дБ. Перед созданием этой полосы эквалайзера проверим запас 64 байта.
+
+```lm2
+EqualizerBand:
+    @audio\miniaudio\const_ma_peak2_config: band
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 64
+```
+
+Размер относится к рабочему состоянию фильтра. Буфер с самой музыкой хранится отдельно.
 
 **Реализация в заголовке:** [miniaudio.h:50095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50095)
 
@@ -21487,8 +20749,6 @@ MA_API ma_uint32 ma_peak2_get_latency ( const ma_peak2 * pFilter )
 ```lm2
 audio\miniaudio\ma_peak2_get_latency(input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50203)
 
@@ -21522,8 +20782,6 @@ MA_API ma_result ma_peak2_init ( const ma_peak2_config * pConfig , const ma_allo
 audio\miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50127)
 
 Источник: [miniaudio.h:4934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4934) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:50127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50127) · [miniaudio.h:4915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4915) · [miniaudio.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4927)
@@ -21555,8 +20813,6 @@ MA_API ma_result ma_peak2_init_preallocated ( const ma_peak2_config * pConfig , 
 ```lm2
 audio\miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50103)
 
@@ -21591,8 +20847,6 @@ MA_API ma_result ma_peak2_process_pcm_frames ( ma_peak2 * pFilter , void * pFram
 audio\miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50194)
 
 Источник: [miniaudio.h:4937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4937) · [miniaudio.h:50194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50194) · [miniaudio.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4927)
@@ -21624,8 +20878,6 @@ MA_API ma_result ma_peak2_reinit ( const ma_peak2_config * pConfig , ma_peak2 * 
 audio\miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:50166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50166)
 
 Источник: [miniaudio.h:4936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4936) · [miniaudio.h:50166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L50166) · [miniaudio.h:4915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4915) · [miniaudio.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4927)
@@ -21654,8 +20906,6 @@ MA_API void ma_peak2_uninit ( ma_peak2 * pFilter , const ma_allocation_callbacks
 ```lm2
 audio\miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:50157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-50157)
 
@@ -21691,8 +20941,6 @@ MA_API ma_peak_node_config ma_peak_node_config_init ( ma_uint32 channels , ma_ui
 audio\miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76395)
 
 Источник: [miniaudio.h:11036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11036) · [miniaudio.h:76395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76395)
@@ -21726,8 +20974,6 @@ MA_API ma_result ma_peak_node_init ( ma_node_graph * pNodeGraph , const ma_peak_
 audio\miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76424)
 
 Источник: [miniaudio.h:11045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11045) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:76424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76424) · [miniaudio.h:11030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11030) · [miniaudio.h:11039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11039) · [miniaudio.h:10843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10843)
@@ -21759,8 +21005,6 @@ MA_API ma_result ma_peak_node_reinit ( const ma_peak_config * pConfig , ma_peak_
 audio\miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:76462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76462)
 
 Источник: [miniaudio.h:11046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11046) · [miniaudio.h:76462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L76462) · [miniaudio.h:4915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4915) · [miniaudio.h:11039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11039)
@@ -21789,8 +21033,6 @@ MA_API void ma_peak_node_uninit ( ma_peak_node * pNode , const ma_allocation_cal
 ```lm2
 audio\miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:76473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-76473)
 
@@ -21827,8 +21069,6 @@ MA_API ma_pulsewave_config ma_pulsewave_config_init ( ma_format format , ma_uint
 audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68802)
 
 Источник: [miniaudio.h:10238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10238) · [miniaudio.h:68802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68802)
@@ -21859,8 +21099,6 @@ MA_API ma_result ma_pulsewave_init ( const ma_pulsewave_config * pConfig , ma_pu
 ```lm2
 audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68817)
 
@@ -21895,8 +21133,6 @@ MA_API ma_result ma_pulsewave_read_pcm_frames ( ma_pulsewave * pWaveform , void 
 audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68852)
 
 Источник: [miniaudio.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10248) · [miniaudio.h:68852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68852) · [miniaudio.h:10240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10240)
@@ -21927,8 +21163,6 @@ MA_API ma_result ma_pulsewave_seek_to_pcm_frame ( ma_pulsewave * pWaveform , ma_
 ```lm2
 audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68879)
 
@@ -21961,8 +21195,6 @@ MA_API ma_result ma_pulsewave_set_amplitude ( ma_pulsewave * pWaveform , double 
 audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68890)
 
 Источник: [miniaudio.h:10250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10250) · [miniaudio.h:68890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68890) · [miniaudio.h:10240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10240)
@@ -21993,8 +21225,6 @@ MA_API ma_result ma_pulsewave_set_duty_cycle ( ma_pulsewave * pWaveform , double
 ```lm2
 audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68926)
 
@@ -22027,8 +21257,6 @@ MA_API ma_result ma_pulsewave_set_frequency ( ma_pulsewave * pWaveform , double 
 audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68902)
 
 Источник: [miniaudio.h:10251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10251) · [miniaudio.h:68902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68902) · [miniaudio.h:10240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10240)
@@ -22060,8 +21288,6 @@ MA_API ma_result ma_pulsewave_set_sample_rate ( ma_pulsewave * pWaveform , ma_ui
 audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68914)
 
 Источник: [miniaudio.h:10252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10252) · [miniaudio.h:68914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68914) · [miniaudio.h:10240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10240)
@@ -22089,8 +21315,6 @@ MA_API void ma_pulsewave_uninit ( ma_pulsewave * pWaveform )
 ```lm2
 audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68843)
 
@@ -22124,8 +21348,6 @@ MA_API ma_result ma_rb_acquire_read ( ma_rb * pRB , size_t * pSizeInBytes , void
 audio\miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58415)
 
 Источник: [miniaudio.h:6046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6046) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040) · [miniaudio.h:58415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58415)
@@ -22158,8 +21380,6 @@ MA_API ma_result ma_rb_acquire_write ( ma_rb * pRB , size_t * pSizeInBytes , voi
 audio\miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58491)
 
 Источник: [miniaudio.h:6048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6048) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040) · [miniaudio.h:58491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58491)
@@ -22190,8 +21410,6 @@ MA_API ma_uint32 ma_rb_available_read ( ma_rb * pRB )
 audio\miniaudio\ma_rb_available_read(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58687)
 
 Источник: [miniaudio.h:6053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6053) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22221,8 +21439,6 @@ MA_API ma_uint32 ma_rb_available_write ( ma_rb * pRB )
 ```lm2
 audio\miniaudio\ma_rb_available_write(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58703)
 
@@ -22255,8 +21471,6 @@ MA_API ma_result ma_rb_commit_read ( ma_rb * pRB , size_t sizeInBytes )
 audio\miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58458)
 
 Источник: [miniaudio.h:6047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6047) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040) · [miniaudio.h:58458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58458)
@@ -22288,8 +21502,6 @@ MA_API ma_result ma_rb_commit_write ( ma_rb * pRB , size_t sizeInBytes )
 audio\miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58540)
 
 Источник: [miniaudio.h:6049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6049) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040) · [miniaudio.h:58540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58540)
@@ -22320,8 +21532,6 @@ MA_API size_t ma_rb_get_subbuffer_offset ( ma_rb * pRB , size_t subbufferIndex )
 ```lm2
 audio\miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58734)
 
@@ -22355,8 +21565,6 @@ MA_API void * ma_rb_get_subbuffer_ptr ( ma_rb * pRB , size_t subbufferIndex , vo
 audio\miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58743)
 
 Источник: [miniaudio.h:6058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6058) · [miniaudio.h:58743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58743) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22387,7 +21595,21 @@ MA_API size_t ma_rb_get_subbuffer_size ( ma_rb * pRB )
 audio\miniaudio\ma_rb_get_subbuffer_size(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9644b098f1389f3a"></a>
+**Пример на LMX · `ma_rb_get_subbuffer_size`**
+
+В кольцевом буфере четыре блока по 512 байтов. Вычислим суммарный объём полезных данных.
+
+```lm2
+RingCapacity:
+    @audio\miniaudio\ma_rb: ring
+    return: size_t
+    run:
+        size_t: blockBytes audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+        return: blockBytes * 4
+```
+
+Четыре блока вмещают 2048 байтов. Возможные промежутки между ними в это число не входят.
 
 **Реализация в заголовке:** [miniaudio.h:58712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58712)
 
@@ -22418,8 +21640,6 @@ MA_API size_t ma_rb_get_subbuffer_stride ( ma_rb * pRB )
 ```lm2
 audio\miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58721)
 
@@ -22453,8 +21673,6 @@ MA_API ma_result ma_rb_init ( size_t bufferSizeInBytes , void * pOptionalPreallo
 ```lm2
 audio\miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58389)
 
@@ -22491,8 +21709,6 @@ MA_API ma_result ma_rb_init_ex ( size_t subbufferSizeInBytes , size_t subbufferC
 audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58336)
 
 Источник: [miniaudio.h:6042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6042) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:58336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58336) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22525,8 +21741,6 @@ MA_API ma_int32 ma_rb_pointer_distance ( ma_rb * pRB )
 audio\miniaudio\ma_rb_pointer_distance(input_pRB)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58661)
 
 Источник: [miniaudio.h:6052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6052) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22554,8 +21768,6 @@ MA_API void ma_rb_reset ( ma_rb * pRB )
 ```lm2
 audio\miniaudio\ma_rb_reset(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58405)
 
@@ -22588,8 +21800,6 @@ MA_API ma_result ma_rb_seek_read ( ma_rb * pRB , size_t offsetInBytes )
 audio\miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58573)
 
 Источник: [miniaudio.h:6050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6050) · [miniaudio.h:58573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58573) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22621,8 +21831,6 @@ MA_API ma_result ma_rb_seek_write ( ma_rb * pRB , size_t offsetInBytes )
 audio\miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:58617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58617)
 
 Источник: [miniaudio.h:6051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6051) · [miniaudio.h:58617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L58617) · [miniaudio.h:6040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6040)
@@ -22650,8 +21858,6 @@ MA_API void ma_rb_uninit ( ma_rb * pRB )
 ```lm2
 audio\miniaudio\ma_rb_uninit(input_pRB)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:58394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58394)
 
@@ -22687,8 +21893,6 @@ realloc()
 audio\miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59226)
 
 Источник: [miniaudio.h:6132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6132) · [miniaudio.h:6135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6135) · [miniaudio.h:59226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59226) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379)
@@ -22722,8 +21926,6 @@ MA_API ma_resampler_config ma_resampler_config_init ( ma_format format , ma_uint
 ```lm2
 audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54166)
 
@@ -22759,8 +21961,6 @@ MA_API ma_result ma_resampler_get_expected_output_frame_count ( const ma_resampl
 audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54444)
 
 Источник: [miniaudio.h:5512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5512) · [miniaudio.h:5516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5516) · [miniaudio.h:54444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54444) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -22791,8 +21991,6 @@ MA_API ma_result ma_resampler_get_heap_size ( const ma_resampler_config * pConfi
 ```lm2
 audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54213)
 
@@ -22826,8 +22024,6 @@ MA_API ma_uint64 ma_resampler_get_input_latency ( const ma_resampler * pResample
 audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54399)
 
 Источник: [miniaudio.h:5493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5493) · [miniaudio.h:5496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5496) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -22859,8 +22055,6 @@ MA_API ma_uint64 ma_resampler_get_output_latency ( const ma_resampler * pResampl
 ```lm2
 audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54412)
 
@@ -22898,8 +22092,6 @@ MA_API ma_result ma_resampler_get_required_input_frame_count ( const ma_resample
 audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54425)
 
 Источник: [miniaudio.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5503) · [miniaudio.h:5510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5510) · [miniaudio.h:54425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54425) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -22934,8 +22126,6 @@ MA_API ma_result ma_resampler_init ( const ma_resampler_config * pConfig , const
 audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54283)
 
 Источник: [miniaudio.h:5446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5446) · [miniaudio.h:5449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5449) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5407) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -22967,8 +22157,6 @@ MA_API ma_result ma_resampler_init_preallocated ( const ma_resampler_config * pC
 ```lm2
 audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54246)
 
@@ -23018,8 +22206,6 @@ MA_API ma_result ma_resampler_process_pcm_frames ( ma_resampler * pResampler , c
 audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54330)
 
 Источник: [miniaudio.h:5456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5456) · [miniaudio.h:5478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5478) · [miniaudio.h:54330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54330) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -23051,8 +22237,6 @@ MA_API ma_result ma_resampler_reset ( ma_resampler * pResampler )
 ```lm2
 audio\miniaudio\ma_resampler_reset(input_pResampler)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54463)
 
@@ -23087,8 +22271,6 @@ MA_API ma_result ma_resampler_set_rate ( ma_resampler * pResampler , ma_uint32 s
 ```lm2
 audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:54347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54347)
 
@@ -23125,7 +22307,21 @@ MA_API ma_result ma_resampler_set_rate_ratio ( ma_resampler * pResampler , float
 audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_7bac9f5c9d6251d3"></a>
+**Пример на LMX · `ma_resampler_set_rate_ratio`**
+
+Увеличим частоту с 24 до 48 кГц. В преобразователь с изменяемой частотой передаётся отношение входной частоты к выходной.
+
+```lm2
+DoubleRate:
+    @audio\miniaudio\ma_resampler: resampler
+    return: audio\miniaudio\ma_result
+    run:
+        float: ratio 0.5
+        return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
+```
+
+Отношение равно 0,5. При коде 0 преобразователь применит новую настройку.
 
 **Реализация в заголовке:** [miniaudio.h:54374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54374)
 
@@ -23158,8 +22354,6 @@ MA_API void ma_resampler_uninit ( ma_resampler * pResampler , const ma_allocatio
 audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:54313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54313)
 
 Источник: [miniaudio.h:5451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5451) · [miniaudio.h:5454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5454) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441)
@@ -23188,13 +22382,9 @@ MA_API ma_resource_manager_config ma_resource_manager_config_init ( void )
 audio\miniaudio\ma_resource_manager_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:70185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-70185)
 
 Источник: [miniaudio.h:10541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10541)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -23222,8 +22412,6 @@ MA_API ma_result ma_resource_manager_data_buffer_get_available_frames ( ma_resou
 ```lm2
 audio\miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:71890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71890)
 
@@ -23255,8 +22443,6 @@ MA_API ma_result ma_resource_manager_data_buffer_get_cursor_in_pcm_frames ( ma_r
 ```lm2
 audio\miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:71815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71815)
 
@@ -23293,8 +22479,6 @@ MA_API ma_result ma_resource_manager_data_buffer_get_data_format ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71772)
 
 Источник: [miniaudio.h:10581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10581) · [miniaudio.h:71772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71772) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
@@ -23326,7 +22510,21 @@ MA_API ma_result ma_resource_manager_data_buffer_get_length_in_pcm_frames ( ma_r
 audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_486b62bd6e9dc70e"></a>
+**Пример на LMX · `ma_resource_manager_data_buffer_get_length_in_pcm_frames`**
+
+Дождёмся загрузки короткой заставки длиной полсекунды при 48 000 Гц. Запросим её длину у менеджера ресурсов.
+
+```lm2
+ClipLength:
+    @audio\miniaudio\ma_resource_manager_data_buffer: clip
+    @audio\miniaudio\ma_uint64: frames
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(clip frames)
+```
+
+Код 0 разрешает читать результат. Длина заставки равна 24 000 кадров.
 
 **Реализация в заголовке:** [miniaudio.h:71855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71855)
 
@@ -23362,8 +22560,6 @@ MA_API ma_result ma_resource_manager_data_buffer_init ( ma_resource_manager * pR
 audio\miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71513)
 
 Источник: [miniaudio.h:10575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10575) · [miniaudio.h:71513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71513) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -23395,8 +22591,6 @@ MA_API ma_result ma_resource_manager_data_buffer_init_copy ( ma_resource_manager
 ```lm2
 audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:71537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71537)
 
@@ -23432,8 +22626,6 @@ buffer данных.
 audio\miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71508)
 
 Источник: [miniaudio.h:10573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10573) · [miniaudio.h:10574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10574) · [miniaudio.h:71508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71508) · [miniaudio.h:10394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10394) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -23468,8 +22660,6 @@ MA_API ma_result ma_resource_manager_data_buffer_init_w ( ma_resource_manager * 
 audio\miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71525)
 
 Источник: [miniaudio.h:10576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10576) · [miniaudio.h:71525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71525) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -23499,8 +22689,6 @@ MA_API ma_bool32 ma_resource_manager_data_buffer_is_looping ( const ma_resource_
 ```lm2
 audio\miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:71885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71885)
 
@@ -23535,7 +22723,23 @@ MA_API ma_result ma_resource_manager_data_buffer_read_pcm_frames ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_790295cf67e1abf5"></a>
+**Пример на LMX · `ma_resource_manager_data_buffer_read_pcm_frames`**
+
+Из загруженной записи прочитаем первые 128 кадров. Буфер вывода вмещает этот объём с учётом всех каналов.
+
+```lm2
+ReadIntro:
+    @audio\miniaudio\ma_resource_manager_data_buffer: clip
+    @: output
+    @audio\miniaudio\ma_uint64: count
+    return: audio\miniaudio\ma_result
+    run:
+        audio\miniaudio\ma_uint64: request 128
+        return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
+```
+
+При успехе в count записано число прочитанных кадров. Следующее чтение продолжится с новой позиции.
 
 **Реализация в заголовке:** [miniaudio.h:71635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71635)
 
@@ -23566,8 +22770,6 @@ MA_API ma_result ma_resource_manager_data_buffer_result ( const ma_resource_mana
 ```lm2
 audio\miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:71871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71871)
 
@@ -23600,8 +22802,6 @@ MA_API ma_result ma_resource_manager_data_buffer_seek_to_pcm_frame ( ma_resource
 audio\miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71747)
 
 Источник: [miniaudio.h:10580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10580) · [miniaudio.h:71747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71747) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
@@ -23633,8 +22833,6 @@ MA_API ma_result ma_resource_manager_data_buffer_set_looping ( ma_resource_manag
 audio\miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71880)
 
 Источник: [miniaudio.h:10585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10585) · [miniaudio.h:71880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71880) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
@@ -23665,8 +22863,6 @@ MA_API ma_result ma_resource_manager_data_buffer_uninit ( ma_resource_manager_da
 audio\miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71569)
 
 Источник: [miniaudio.h:10578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10578) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
@@ -23695,13 +22891,9 @@ MA_API ma_resource_manager_data_source_config ma_resource_manager_data_source_co
 audio\miniaudio\ma_resource_manager_data_source_config_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:70425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-70425)
 
 Источник: [miniaudio.h:10408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10408)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -23729,8 +22921,6 @@ MA_API ma_result ma_resource_manager_data_source_get_available_frames ( ma_resou
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73003)
 
@@ -23762,8 +22952,6 @@ MA_API ma_result ma_resource_manager_data_source_get_cursor_in_pcm_frames ( ma_r
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72938)
 
@@ -23800,8 +22988,6 @@ MA_API ma_result ma_resource_manager_data_source_get_data_format ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72925)
 
 Источник: [miniaudio.h:10612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10612) · [miniaudio.h:72925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72925) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
@@ -23832,8 +23018,6 @@ MA_API ma_result ma_resource_manager_data_source_get_length_in_pcm_frames ( ma_r
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72951)
 
@@ -23869,8 +23053,6 @@ MA_API ma_result ma_resource_manager_data_source_init ( ma_resource_manager * pR
 audio\miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72805)
 
 Источник: [miniaudio.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10606) · [miniaudio.h:72805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72805) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -23902,8 +23084,6 @@ MA_API ma_result ma_resource_manager_data_source_init_copy ( ma_resource_manager
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72829)
 
@@ -23939,8 +23119,6 @@ MA_API ma_result ma_resource_manager_data_source_init_ex ( ma_resource_manager *
 audio\miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72788)
 
 Источник: [miniaudio.h:10604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10604) · [miniaudio.h:10605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10605) · [miniaudio.h:72788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72788) · [miniaudio.h:10394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10394) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -23975,8 +23153,6 @@ MA_API ma_result ma_resource_manager_data_source_init_w ( ma_resource_manager * 
 audio\miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72817)
 
 Источник: [miniaudio.h:10607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10607) · [miniaudio.h:72817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72817) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24006,8 +23182,6 @@ MA_API ma_bool32 ma_resource_manager_data_source_is_looping ( const ma_resource_
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72990)
 
@@ -24042,8 +23216,6 @@ MA_API ma_result ma_resource_manager_data_source_read_pcm_frames ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72868)
 
 Источник: [miniaudio.h:10610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10610) · [miniaudio.h:72868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72868) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
@@ -24073,8 +23245,6 @@ MA_API ma_result ma_resource_manager_data_source_result ( const ma_resource_mana
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72964)
 
@@ -24107,8 +23277,6 @@ MA_API ma_result ma_resource_manager_data_source_seek_to_pcm_frame ( ma_resource
 audio\miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72886)
 
 Источник: [miniaudio.h:10611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10611) · [miniaudio.h:72886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72886) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
@@ -24140,8 +23308,6 @@ MA_API ma_result ma_resource_manager_data_source_set_looping ( ma_resource_manag
 audio\miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72977)
 
 Источник: [miniaudio.h:10616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10616) · [miniaudio.h:72977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72977) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
@@ -24171,8 +23337,6 @@ MA_API ma_result ma_resource_manager_data_source_uninit ( ma_resource_manager_da
 ```lm2
 audio\miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72854)
 
@@ -24205,8 +23369,6 @@ MA_API ma_result ma_resource_manager_data_stream_get_available_frames ( ma_resou
 audio\miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72730)
 
 Источник: [miniaudio.h:10602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10602) · [miniaudio.h:72730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72730) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24237,8 +23399,6 @@ MA_API ma_result ma_resource_manager_data_stream_get_cursor_in_pcm_frames ( ma_r
 ```lm2
 audio\miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72640)
 
@@ -24275,8 +23435,6 @@ MA_API ma_result ma_resource_manager_data_stream_get_data_format ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72604)
 
 Источник: [miniaudio.h:10596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10596) · [miniaudio.h:72604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72604) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24307,8 +23465,6 @@ MA_API ma_result ma_resource_manager_data_stream_get_length_in_pcm_frames ( ma_r
 ```lm2
 audio\miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72672)
 
@@ -24344,8 +23500,6 @@ MA_API ma_result ma_resource_manager_data_stream_init ( ma_resource_manager * pR
 audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72239)
 
 Источник: [miniaudio.h:10591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10591) · [miniaudio.h:72239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72239) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24379,8 +23533,6 @@ stream данных.
 ```lm2
 audio\miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72102)
 
@@ -24416,8 +23568,6 @@ MA_API ma_result ma_resource_manager_data_stream_init_w ( ma_resource_manager * 
 audio\miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72251)
 
 Источник: [miniaudio.h:10592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10592) · [miniaudio.h:72251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72251) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482) · [miniaudio.h:10349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10349) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24447,8 +23597,6 @@ MA_API ma_bool32 ma_resource_manager_data_stream_is_looping ( const ma_resource_
 ```lm2
 audio\miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72721)
 
@@ -24483,8 +23631,6 @@ MA_API ma_result ma_resource_manager_data_stream_read_pcm_frames ( ma_resource_m
 audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72478)
 
 Источник: [miniaudio.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10594) · [miniaudio.h:72478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72478) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24514,8 +23660,6 @@ MA_API ma_result ma_resource_manager_data_stream_result ( const ma_resource_mana
 ```lm2
 audio\miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72707)
 
@@ -24548,8 +23692,6 @@ MA_API ma_result ma_resource_manager_data_stream_seek_to_pcm_frame ( ma_resource
 audio\miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72548)
 
 Источник: [miniaudio.h:10595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10595) · [miniaudio.h:72548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72548) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24581,8 +23723,6 @@ MA_API ma_result ma_resource_manager_data_stream_set_looping ( ma_resource_manag
 audio\miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72716)
 
 Источник: [miniaudio.h:10600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10600) · [miniaudio.h:72716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72716) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24613,8 +23753,6 @@ MA_API ma_result ma_resource_manager_data_stream_uninit ( ma_resource_manager_da
 audio\miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72263)
 
 Источник: [miniaudio.h:10593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10593) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
@@ -24644,8 +23782,6 @@ MA_API ma_log * ma_resource_manager_get_log ( ma_resource_manager * pResourceMan
 ```lm2
 audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:70414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-70414)
 
@@ -24680,8 +23816,6 @@ MA_API ma_result ma_resource_manager_init ( const ma_resource_manager_config * p
 audio\miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:70211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-70211)
 
 Источник: [miniaudio.h:10556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10556) · [miniaudio.h:10557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10557) · [miniaudio.h:10539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10539) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24713,8 +23847,6 @@ MA_API ma_result ma_resource_manager_next_job ( ma_resource_manager * pResourceM
 audio\miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:73038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73038)
 
 Источник: [miniaudio.h:10623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10623) · [miniaudio.h:73038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L73038) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24743,13 +23875,9 @@ MA_API ma_resource_manager_pipeline_notifications ma_resource_manager_pipeline_n
 audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [miniaudio.h:69537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-69537)
 
 Источник: [miniaudio.h:10355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10355)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
 
@@ -24779,8 +23907,6 @@ MA_API ma_result ma_resource_manager_post_job ( ma_resource_manager * pResourceM
 ```lm2
 audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73023)
 
@@ -24813,8 +23939,6 @@ MA_API ma_result ma_resource_manager_post_job_quit ( ma_resource_manager * pReso
 ```lm2
 audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73032)
 
@@ -24849,8 +23973,6 @@ MA_API ma_result ma_resource_manager_process_job ( ma_resource_manager * pResour
 audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:73652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73652)
 
 Источник: [miniaudio.h:10624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10624) · [miniaudio.h:73652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L73652) · [miniaudio.h:6422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6422) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24882,8 +24004,6 @@ MA_API ma_result ma_resource_manager_process_next_job ( ma_resource_manager * pR
 ```lm2
 audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:73661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-73661)
 
@@ -24923,8 +24043,6 @@ MA_API ma_result ma_resource_manager_register_decoded_data ( ma_resource_manager
 audio\miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71974)
 
 Источник: [miniaudio.h:10564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10564) · [miniaudio.h:71974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71974) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24961,8 +24079,6 @@ MA_API ma_result ma_resource_manager_register_decoded_data_w ( ma_resource_manag
 audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71979)
 
 Источник: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10565) · [miniaudio.h:71979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71979) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -24998,8 +24114,6 @@ MA_API ma_result ma_resource_manager_register_encoded_data ( ma_resource_manager
 audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71995)
 
 Источник: [miniaudio.h:10566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10566) · [miniaudio.h:71995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71995) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -25032,8 +24146,6 @@ MA_API ma_result ma_resource_manager_register_encoded_data_w ( ma_resource_manag
 ```lm2
 audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72000)
 
@@ -25069,8 +24181,6 @@ MA_API ma_result ma_resource_manager_register_file ( ma_resource_manager * pReso
 audio\miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71945)
 
 Источник: [miniaudio.h:10561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10561) · [miniaudio.h:10562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10562) · [miniaudio.h:71945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71945) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -25103,8 +24213,6 @@ MA_API ma_result ma_resource_manager_register_file_w ( ma_resource_manager * pRe
 audio\miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:71950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71950)
 
 Источник: [miniaudio.h:10563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10563) · [miniaudio.h:71950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71950) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -25132,8 +24240,6 @@ MA_API void ma_resource_manager_uninit ( ma_resource_manager * pResourceManager 
 ```lm2
 audio\miniaudio\ma_resource_manager_uninit(input_pResourceManager)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:70359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-70359)
 
@@ -25166,8 +24272,6 @@ MA_API ma_result ma_resource_manager_unregister_data ( ma_resource_manager * pRe
 audio\miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72016)
 
 Источник: [miniaudio.h:10570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10570) · [miniaudio.h:72016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72016) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -25198,8 +24302,6 @@ MA_API ma_result ma_resource_manager_unregister_data_w ( ma_resource_manager * p
 ```lm2
 audio\miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72021)
 
@@ -25232,8 +24334,6 @@ MA_API ma_result ma_resource_manager_unregister_file ( ma_resource_manager * pRe
 audio\miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:72006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72006)
 
 Источник: [miniaudio.h:10568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10568) · [miniaudio.h:72006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72006) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
@@ -25264,8 +24364,6 @@ MA_API ma_result ma_resource_manager_unregister_file_w ( ma_resource_manager * p
 ```lm2
 audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:72011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72011)
 
@@ -25299,8 +24397,6 @@ MA_API const char * ma_result_description ( ma_result result )
 audio\miniaudio\ma_result_description(input_result)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:59125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59125)
 
 Источник: [miniaudio.h:6117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6117) · [miniaudio.h:6120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6120) · [miniaudio.h:59125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59125)
@@ -25332,8 +24428,6 @@ MA_API ma_result ma_semaphore_init ( int initialValue , ma_semaphore * pSemaphor
 audio\miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18319)
 
 Источник: [miniaudio.h:6248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6248) · [miniaudio.h:18319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18319) · [miniaudio.h:4488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4488)
@@ -25364,8 +24458,6 @@ MA_API ma_result ma_semaphore_release ( ma_semaphore * pSemaphore )
 audio\miniaudio\ma_semaphore_release(input_pSemaphore)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18361)
 
 Источник: [miniaudio.h:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6251) · [miniaudio.h:18361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18361) · [miniaudio.h:4488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4488)
@@ -25393,8 +24485,6 @@ MA_API void ma_semaphore_uninit ( ma_semaphore * pSemaphore )
 ```lm2
 audio\miniaudio\ma_semaphore_uninit(input_pSemaphore)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18333)
 
@@ -25425,8 +24515,6 @@ MA_API ma_result ma_semaphore_wait ( ma_semaphore * pSemaphore )
 ```lm2
 audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18347)
 
@@ -25464,8 +24552,6 @@ MA_API void ma_silence_pcm_frames ( void * p , ma_uint64 frameCount , ma_format 
 audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44792)
 
 Источник: [miniaudio.h:9776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9776) · [miniaudio.h:9784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9784) · [miniaudio.h:44792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L44792)
@@ -25497,8 +24583,6 @@ MA_API ma_result ma_slot_allocator_alloc ( ma_slot_allocator * pAllocator , ma_u
 audio\miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18813)
 
 Источник: [miniaudio.h:6385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6385) · [miniaudio.h:18813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18813) · [miniaudio.h:6369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6369)
@@ -25528,8 +24612,6 @@ MA_API ma_slot_allocator_config ma_slot_allocator_config_init ( ma_uint32 capaci
 ```lm2
 audio\miniaudio\ma_slot_allocator_config_init(input_capacity)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18660)
 
@@ -25562,8 +24644,6 @@ MA_API ma_result ma_slot_allocator_free ( ma_slot_allocator * pAllocator , ma_ui
 audio\miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18879)
 
 Источник: [miniaudio.h:6386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6386) · [miniaudio.h:18879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18879) · [miniaudio.h:6369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6369)
@@ -25595,7 +24675,24 @@ MA_API ma_result ma_slot_allocator_get_heap_size ( const ma_slot_allocator_confi
 audio\miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_001e15fcf997029e"></a>
+**Пример на LMX · `ma_slot_allocator_get_heap_size`**
+
+Для 64 одновременно звучащих голосов подготовим распределитель на 64 места. Проверим его служебные данные при бюджете 1024 байта.
+
+```lm2
+VoiceSlots:
+    @audio\miniaudio\const_ma_slot_allocator_config: slots
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 1024
+```
+
+Размер относится к учёту занятых мест. Записи самих голосов надо хранить отдельно.
 
 **Реализация в заголовке:** [miniaudio.h:18721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18721)
 
@@ -25629,8 +24726,6 @@ MA_API ma_result ma_slot_allocator_init ( const ma_slot_allocator_config * pConf
 audio\miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18772)
 
 Источник: [miniaudio.h:6383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6383) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:18772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18772) · [miniaudio.h:6369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6369) · [miniaudio.h:6356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6356)
@@ -25663,8 +24758,6 @@ MA_API ma_result ma_slot_allocator_init_preallocated ( const ma_slot_allocator_c
 audio\miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:18742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18742)
 
 Источник: [miniaudio.h:6382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6382) · [miniaudio.h:18742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L18742) · [miniaudio.h:6369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6369) · [miniaudio.h:6356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6356)
@@ -25693,8 +24786,6 @@ MA_API void ma_slot_allocator_uninit ( ma_slot_allocator * pAllocator , const ma
 ```lm2
 audio\miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:18802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18802)
 
@@ -25726,8 +24817,6 @@ MA_API ma_bool32 ma_sound_at_end ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_at_end(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79685)
 
 Источник: [miniaudio.h:11480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11480) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -25757,8 +24846,6 @@ MA_API ma_sound_config ma_sound_config_init ( void )
 ```lm2
 audio\miniaudio\ma_sound_config_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [miniaudio.h:77677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77677)
 
@@ -25792,8 +24879,6 @@ MA_API ma_sound_config ma_sound_config_init_2 ( ma_engine * pEngine )
 audio\miniaudio\ma_sound_config_init_2(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:77682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77682)
 
 Источник: [miniaudio.h:11255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11255) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -25823,8 +24908,6 @@ MA_API ma_attenuation_model ma_sound_get_attenuation_model ( const ma_sound * pS
 ```lm2
 audio\miniaudio\ma_sound_get_attenuation_model(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79321)
 
@@ -25857,8 +24940,6 @@ MA_API void ma_sound_get_cone ( const ma_sound * pSound , float * pInnerAngleInR
 audio\miniaudio\ma_sound_get_cone(input_pSound input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79447)
 
 Источник: [miniaudio.h:11459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11459) · [miniaudio.h:79447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79447) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -25888,8 +24969,6 @@ MA_API float ma_sound_get_current_fade_volume ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_current_fade_volume(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79553)
 
@@ -25922,8 +25001,6 @@ MA_API ma_result ma_sound_get_cursor_in_pcm_frames ( const ma_sound * pSound , m
 audio\miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79770)
 
 Источник: [miniaudio.h:11484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11484) · [miniaudio.h:79770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79770) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -25954,8 +25031,6 @@ MA_API ma_result ma_sound_get_cursor_in_seconds ( const ma_sound * pSound , floa
 ```lm2
 audio\miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79806)
 
@@ -25992,8 +25067,6 @@ MA_API ma_result ma_sound_get_data_format ( const ma_sound * pSound , ma_format 
 audio\miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79737)
 
 Источник: [miniaudio.h:11483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11483) · [miniaudio.h:79737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79737) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26023,8 +25096,6 @@ MA_API ma_data_source * ma_sound_get_data_source ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_data_source(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79011)
 
@@ -26056,8 +25127,6 @@ MA_API ma_vec3f ma_sound_get_direction ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_direction(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79285)
 
 Источник: [miniaudio.h:11441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11441) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26087,8 +25156,6 @@ MA_API ma_vec3f ma_sound_get_direction_to_listener ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_direction_to_listener(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79239)
 
@@ -26120,8 +25187,6 @@ MA_API float ma_sound_get_directional_attenuation_factor ( const ma_sound * pSou
 audio\miniaudio\ma_sound_get_directional_attenuation_factor(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79495)
 
 Источник: [miniaudio.h:11463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11463) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26152,8 +25217,6 @@ MA_API float ma_sound_get_doppler_factor ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_doppler_factor(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79477)
 
 Источник: [miniaudio.h:11461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11461) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26183,8 +25246,6 @@ MA_API ma_engine * ma_sound_get_engine ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_engine(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79002)
 
@@ -26217,8 +25278,6 @@ MA_API ma_result ma_sound_get_length_in_pcm_frames ( const ma_sound * pSound , m
 audio\miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79792)
 
 Источник: [miniaudio.h:11485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11485) · [miniaudio.h:79792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79792) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26250,8 +25309,6 @@ MA_API ma_result ma_sound_get_length_in_seconds ( const ma_sound * pSound , floa
 audio\miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79832)
 
 Источник: [miniaudio.h:11487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11487) · [miniaudio.h:79832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79832) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26281,8 +25338,6 @@ MA_API ma_uint32 ma_sound_get_listener_index ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_listener_index(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79222)
 
@@ -26314,8 +25369,6 @@ MA_API float ma_sound_get_max_distance ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_max_distance(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79429)
 
 Источник: [miniaudio.h:11457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11457) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26345,8 +25398,6 @@ MA_API float ma_sound_get_max_gain ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_max_gain(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79393)
 
@@ -26378,8 +25429,6 @@ MA_API float ma_sound_get_min_distance ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_min_distance(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79411)
 
 Источник: [miniaudio.h:11455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11455) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26409,8 +25458,6 @@ MA_API float ma_sound_get_min_gain ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_min_gain(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79375)
 
@@ -26442,8 +25489,6 @@ MA_API float ma_sound_get_pan ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_pan(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79137)
 
 Источник: [miniaudio.h:11427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11427) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26473,8 +25518,6 @@ MA_API ma_pan_mode ma_sound_get_pan_mode ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_pan_mode(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79155)
 
@@ -26506,8 +25549,6 @@ MA_API ma_uint32 ma_sound_get_pinned_listener_index ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_pinned_listener_index(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79213)
 
 Источник: [miniaudio.h:11435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11435) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26537,8 +25578,6 @@ MA_API float ma_sound_get_pitch ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_pitch(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79177)
 
@@ -26570,8 +25609,6 @@ MA_API ma_vec3f ma_sound_get_position ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_position(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79267)
 
 Источник: [miniaudio.h:11439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11439) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26601,8 +25638,6 @@ MA_API ma_positioning ma_sound_get_positioning ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_positioning(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79339)
 
@@ -26634,8 +25669,6 @@ MA_API float ma_sound_get_rolloff ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_rolloff(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79357)
 
 Источник: [miniaudio.h:11449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11449) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26665,8 +25698,6 @@ MA_API ma_uint64 ma_sound_get_time_in_milliseconds ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79646)
 
@@ -26698,8 +25729,6 @@ MA_API ma_uint64 ma_sound_get_time_in_pcm_frames ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79637)
 
 Источник: [miniaudio.h:11476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11476) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26729,8 +25758,6 @@ MA_API ma_vec3f ma_sound_get_velocity ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_get_velocity(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79303)
 
@@ -26762,8 +25789,6 @@ MA_API float ma_sound_get_volume ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_get_volume(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79115)
 
 Источник: [miniaudio.h:11425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11425) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -26793,8 +25818,6 @@ MA_API ma_sound_group_config ma_sound_group_config_init ( void )
 ```lm2
 audio\miniaudio\ma_sound_group_config_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [miniaudio.h:77704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77704)
 
@@ -26828,8 +25851,6 @@ MA_API ma_sound_group_config ma_sound_group_config_init_2 ( ma_engine * pEngine 
 audio\miniaudio\ma_sound_group_config_init_2(input_pEngine)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:77709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-77709)
 
 Источник: [miniaudio.h:11293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11293) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294)
@@ -26859,8 +25880,6 @@ MA_API ma_attenuation_model ma_sound_group_get_attenuation_model ( const ma_soun
 ```lm2
 audio\miniaudio\ma_sound_group_get_attenuation_model(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80028)
 
@@ -26893,8 +25912,6 @@ MA_API void ma_sound_group_get_cone ( const ma_sound_group * pGroup , float * pI
 audio\miniaudio\ma_sound_group_get_cone(input_pGroup input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80098)
 
 Источник: [miniaudio.h:11531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11531) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:80098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80098)
@@ -26924,8 +25941,6 @@ MA_API float ma_sound_group_get_current_fade_volume ( ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80133)
 
@@ -26957,8 +25972,6 @@ MA_API ma_vec3f ma_sound_group_get_direction ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_direction(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80008)
 
 Источник: [miniaudio.h:11513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11513) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -26988,8 +26001,6 @@ MA_API ma_vec3f ma_sound_group_get_direction_to_listener ( const ma_sound_group 
 ```lm2
 audio\miniaudio\ma_sound_group_get_direction_to_listener(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79988)
 
@@ -27021,8 +26032,6 @@ MA_API float ma_sound_group_get_directional_attenuation_factor ( const ma_sound_
 audio\miniaudio\ma_sound_group_get_directional_attenuation_factor(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80118)
 
 Источник: [miniaudio.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11535) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27052,8 +26061,6 @@ MA_API float ma_sound_group_get_doppler_factor ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_doppler_factor(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80108)
 
@@ -27085,8 +26092,6 @@ MA_API ma_engine * ma_sound_group_get_engine ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_engine(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79908)
 
 Источник: [miniaudio.h:11493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11493) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27116,8 +26121,6 @@ MA_API ma_uint32 ma_sound_group_get_listener_index ( const ma_sound_group * pGro
 ```lm2
 audio\miniaudio\ma_sound_group_get_listener_index(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79983)
 
@@ -27149,8 +26152,6 @@ MA_API float ma_sound_group_get_max_distance ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_max_distance(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80088)
 
 Источник: [miniaudio.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11529) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27180,8 +26181,6 @@ MA_API float ma_sound_group_get_max_gain ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_max_gain(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80068)
 
@@ -27213,8 +26212,6 @@ MA_API float ma_sound_group_get_min_distance ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_min_distance(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80078)
 
 Источник: [miniaudio.h:11527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11527) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27244,8 +26241,6 @@ MA_API float ma_sound_group_get_min_gain ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_min_gain(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80058)
 
@@ -27277,8 +26272,6 @@ MA_API float ma_sound_group_get_pan ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_pan(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79938)
 
 Источник: [miniaudio.h:11499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11499) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27308,8 +26301,6 @@ MA_API ma_pan_mode ma_sound_group_get_pan_mode ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_pan_mode(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79948)
 
@@ -27341,8 +26332,6 @@ MA_API ma_uint32 ma_sound_group_get_pinned_listener_index ( const ma_sound_group
 audio\miniaudio\ma_sound_group_get_pinned_listener_index(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79978)
 
 Источник: [miniaudio.h:11507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11507) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27372,8 +26361,6 @@ MA_API float ma_sound_group_get_pitch ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_pitch(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79958)
 
@@ -27405,8 +26392,6 @@ MA_API ma_vec3f ma_sound_group_get_position ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_position(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79998)
 
 Источник: [miniaudio.h:11511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11511) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27436,8 +26421,6 @@ MA_API ma_positioning ma_sound_group_get_positioning ( const ma_sound_group * pG
 ```lm2
 audio\miniaudio\ma_sound_group_get_positioning(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80038)
 
@@ -27469,8 +26452,6 @@ MA_API float ma_sound_group_get_rolloff ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_rolloff(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80048)
 
 Источник: [miniaudio.h:11521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11521) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27500,8 +26481,6 @@ MA_API ma_uint64 ma_sound_group_get_time_in_pcm_frames ( const ma_sound_group * 
 ```lm2
 audio\miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80163)
 
@@ -27533,8 +26512,6 @@ MA_API ma_vec3f ma_sound_group_get_velocity ( const ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_get_velocity(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80018)
 
 Источник: [miniaudio.h:11515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11515) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27564,8 +26541,6 @@ MA_API float ma_sound_group_get_volume ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_get_volume(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79928)
 
@@ -27600,8 +26575,6 @@ MA_API ma_result ma_sound_group_init ( ma_engine * pEngine , ma_uint32 flags , m
 audio\miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79864)
 
 Источник: [miniaudio.h:11490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11490) · [miniaudio.h:79864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79864) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27634,8 +26607,6 @@ MA_API ma_result ma_sound_group_init_ex ( ma_engine * pEngine , const ma_sound_g
 audio\miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79872)
 
 Источник: [miniaudio.h:11491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11491) · [miniaudio.h:79872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79872) · [miniaudio.h:11227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11227) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27665,8 +26636,6 @@ MA_API ma_bool32 ma_sound_group_is_playing ( const ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_is_playing(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80158)
 
@@ -27698,8 +26667,6 @@ MA_API ma_bool32 ma_sound_group_is_spatialization_enabled ( const ma_sound_group
 audio\miniaudio\ma_sound_group_is_spatialization_enabled(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79968)
 
 Источник: [miniaudio.h:11505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11505) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27728,8 +26695,6 @@ MA_API void ma_sound_group_set_attenuation_model ( ma_sound_group * pGroup , ma_
 ```lm2
 audio\miniaudio\ma_sound_group_set_attenuation_model(input_pGroup input_attenuationModel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80023)
 
@@ -27762,8 +26727,6 @@ MA_API void ma_sound_group_set_cone ( ma_sound_group * pGroup , float innerAngle
 audio\miniaudio\ma_sound_group_set_cone(input_pGroup input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80093)
 
 Источник: [miniaudio.h:11530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11530) · [miniaudio.h:80093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80093) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27795,8 +26758,6 @@ MA_API void ma_sound_group_set_direction ( ma_sound_group * pGroup , float x , f
 audio\miniaudio\ma_sound_group_set_direction(input_pGroup input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80003)
 
 Источник: [miniaudio.h:11512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11512) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:80003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80003)
@@ -27826,8 +26787,6 @@ MA_API void ma_sound_group_set_directional_attenuation_factor ( ma_sound_group *
 audio\miniaudio\ma_sound_group_set_directional_attenuation_factor(input_pGroup input_directionalAttenuationFactor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80113)
 
 Источник: [miniaudio.h:11534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11534) · [miniaudio.h:80113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80113) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27856,8 +26815,6 @@ MA_API void ma_sound_group_set_doppler_factor ( ma_sound_group * pGroup , float 
 ```lm2
 audio\miniaudio\ma_sound_group_set_doppler_factor(input_pGroup input_dopplerFactor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80103)
 
@@ -27890,8 +26847,6 @@ MA_API void ma_sound_group_set_fade_in_milliseconds ( ma_sound_group * pGroup , 
 audio\miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80128)
 
 Источник: [miniaudio.h:11537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11537) · [miniaudio.h:80128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80128) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27923,8 +26878,6 @@ MA_API void ma_sound_group_set_fade_in_pcm_frames ( ma_sound_group * pGroup , fl
 audio\miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80123)
 
 Источник: [miniaudio.h:11536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11536) · [miniaudio.h:80123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80123) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -27953,8 +26906,6 @@ MA_API void ma_sound_group_set_max_distance ( ma_sound_group * pGroup , float ma
 ```lm2
 audio\miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80083)
 
@@ -27985,8 +26936,6 @@ MA_API void ma_sound_group_set_max_gain ( ma_sound_group * pGroup , float maxGai
 audio\miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80063)
 
 Источник: [miniaudio.h:11524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11524) · [miniaudio.h:80063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80063) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28015,8 +26964,6 @@ MA_API void ma_sound_group_set_min_distance ( ma_sound_group * pGroup , float mi
 ```lm2
 audio\miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80073)
 
@@ -28047,8 +26994,6 @@ MA_API void ma_sound_group_set_min_gain ( ma_sound_group * pGroup , float minGai
 audio\miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80053)
 
 Источник: [miniaudio.h:11522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11522) · [miniaudio.h:80053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80053) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28077,8 +27022,6 @@ MA_API void ma_sound_group_set_pan ( ma_sound_group * pGroup , float pan )
 ```lm2
 audio\miniaudio\ma_sound_group_set_pan(input_pGroup input_pan)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79933)
 
@@ -28109,8 +27052,6 @@ MA_API void ma_sound_group_set_pan_mode ( ma_sound_group * pGroup , ma_pan_mode 
 audio\miniaudio\ma_sound_group_set_pan_mode(input_pGroup input_panMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79943)
 
 Источник: [miniaudio.h:11500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11500) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:79943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79943)
@@ -28140,8 +27081,6 @@ MA_API void ma_sound_group_set_pinned_listener_index ( ma_sound_group * pGroup ,
 audio\miniaudio\ma_sound_group_set_pinned_listener_index(input_pGroup input_listenerIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79973)
 
 Источник: [miniaudio.h:11506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11506) · [miniaudio.h:79973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79973) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28170,8 +27109,6 @@ MA_API void ma_sound_group_set_pitch ( ma_sound_group * pGroup , float pitch )
 ```lm2
 audio\miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79953)
 
@@ -28204,8 +27141,6 @@ MA_API void ma_sound_group_set_position ( ma_sound_group * pGroup , float x , fl
 audio\miniaudio\ma_sound_group_set_position(input_pGroup input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79993)
 
 Источник: [miniaudio.h:11510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11510) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:79993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79993)
@@ -28234,8 +27169,6 @@ MA_API void ma_sound_group_set_positioning ( ma_sound_group * pGroup , ma_positi
 ```lm2
 audio\miniaudio\ma_sound_group_set_positioning(input_pGroup input_positioning)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80033)
 
@@ -28266,8 +27199,6 @@ MA_API void ma_sound_group_set_rolloff ( ma_sound_group * pGroup , float rolloff
 audio\miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80043)
 
 Источник: [miniaudio.h:11520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11520) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:80043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80043)
@@ -28296,8 +27227,6 @@ MA_API void ma_sound_group_set_spatialization_enabled ( ma_sound_group * pGroup 
 ```lm2
 audio\miniaudio\ma_sound_group_set_spatialization_enabled(input_pGroup input_enabled)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79963)
 
@@ -28328,8 +27257,6 @@ MA_API void ma_sound_group_set_start_time_in_milliseconds ( ma_sound_group * pGr
 audio\miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80143)
 
 Источник: [miniaudio.h:11540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11540) · [miniaudio.h:80143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80143) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28358,8 +27285,6 @@ MA_API void ma_sound_group_set_start_time_in_pcm_frames ( ma_sound_group * pGrou
 ```lm2
 audio\miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80138)
 
@@ -28390,8 +27315,6 @@ MA_API void ma_sound_group_set_stop_time_in_milliseconds ( ma_sound_group * pGro
 audio\miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80153)
 
 Источник: [miniaudio.h:11542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11542) · [miniaudio.h:80153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80153) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28420,8 +27343,6 @@ MA_API void ma_sound_group_set_stop_time_in_pcm_frames ( ma_sound_group * pGroup
 ```lm2
 audio\miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:80148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80148)
 
@@ -28454,8 +27375,6 @@ MA_API void ma_sound_group_set_velocity ( ma_sound_group * pGroup , float x , fl
 audio\miniaudio\ma_sound_group_set_velocity(input_pGroup input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:80013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80013)
 
 Источник: [miniaudio.h:11514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11514) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:80013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L80013)
@@ -28484,8 +27403,6 @@ MA_API void ma_sound_group_set_volume ( ma_sound_group * pGroup , float volume )
 ```lm2
 audio\miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79923)
 
@@ -28517,8 +27434,6 @@ MA_API ma_result ma_sound_group_start ( ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_start(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79913)
 
 Источник: [miniaudio.h:11494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11494) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28549,8 +27464,6 @@ MA_API ma_result ma_sound_group_stop ( ma_sound_group * pGroup )
 audio\miniaudio\ma_sound_group_stop(input_pGroup)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79918)
 
 Источник: [miniaudio.h:11495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11495) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28578,8 +27491,6 @@ MA_API void ma_sound_group_uninit ( ma_sound_group * pGroup )
 ```lm2
 audio\miniaudio\ma_sound_group_uninit(input_pGroup)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79903)
 
@@ -28615,8 +27526,6 @@ MA_API ma_result ma_sound_init_copy ( ma_engine * pEngine , const ma_sound * pEx
 audio\miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78875)
 
 Источник: [miniaudio.h:11409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11409) · [miniaudio.h:78875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78875) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290)
@@ -28648,8 +27557,6 @@ MA_API ma_result ma_sound_init_ex ( ma_engine * pEngine , const ma_sound_config 
 ```lm2
 audio\miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78940)
 
@@ -28684,8 +27591,6 @@ MA_API ma_result ma_sound_init_from_data_source ( ma_engine * pEngine , ma_data_
 ```lm2
 audio\miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78931)
 
@@ -28722,8 +27627,6 @@ MA_API ma_result ma_sound_init_from_file ( ma_engine * pEngine , const char * pF
 audio\miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78841)
 
 Источник: [miniaudio.h:11407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11407) · [miniaudio.h:78841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78841) · [miniaudio.h:6269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6269) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -28759,8 +27662,6 @@ MA_API ma_result ma_sound_init_from_file_w ( ma_engine * pEngine , const wchar_t
 audio\miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:78858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78858)
 
 Источник: [miniaudio.h:11408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11408) · [miniaudio.h:78858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L78858) · [miniaudio.h:6269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6269) · [miniaudio.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L294) · [miniaudio.h:11290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11290) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -28790,8 +27691,6 @@ MA_API ma_bool32 ma_sound_is_looping ( const ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_is_looping(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79671)
 
@@ -28823,8 +27722,6 @@ MA_API ma_bool32 ma_sound_is_playing ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_is_playing(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79628)
 
 Источник: [miniaudio.h:11475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11475) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -28855,8 +27752,6 @@ MA_API ma_bool32 ma_sound_is_spatialization_enabled ( const ma_sound * pSound )
 audio\miniaudio\ma_sound_is_spatialization_enabled(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79195)
 
 Источник: [miniaudio.h:11433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11433) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -28884,8 +27779,6 @@ MA_API void ma_sound_reset_fade ( ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_reset_fade(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79095)
 
@@ -28915,8 +27808,6 @@ MA_API void ma_sound_reset_start_time ( ma_sound * pSound )
 audio\miniaudio\ma_sound_reset_start_time(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79085)
 
 Источник: [miniaudio.h:11420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11420) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -28944,8 +27835,6 @@ MA_API void ma_sound_reset_stop_time ( ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79090)
 
@@ -28976,8 +27865,6 @@ MA_API void ma_sound_reset_stop_time_and_fade ( ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79100)
 
@@ -29012,8 +27899,6 @@ MA_API ma_result ma_sound_seek_to_pcm_frame ( ma_sound * pSound , ma_uint64 fram
 audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79699)
 
 Источник: [miniaudio.h:11481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11481) · [miniaudio.h:79699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79699) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29047,8 +27932,6 @@ MA_API ma_result ma_sound_seek_to_second ( ma_sound * pSound , float seekPointIn
 audio\miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79716)
 
 Источник: [miniaudio.h:11482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11482) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79716)
@@ -29077,8 +27960,6 @@ MA_API void ma_sound_set_attenuation_model ( ma_sound * pSound , ma_attenuation_
 ```lm2
 audio\miniaudio\ma_sound_set_attenuation_model(input_pSound input_attenuationModel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79312)
 
@@ -29111,8 +27992,6 @@ MA_API void ma_sound_set_cone ( ma_sound * pSound , float innerAngleInRadians , 
 audio\miniaudio\ma_sound_set_cone(input_pSound input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79438)
 
 Источник: [miniaudio.h:11458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11458) · [miniaudio.h:79438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79438) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29144,8 +28023,6 @@ MA_API void ma_sound_set_direction ( ma_sound * pSound , float x , float y , flo
 audio\miniaudio\ma_sound_set_direction(input_pSound input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79276)
 
 Источник: [miniaudio.h:11440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11440) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79276)
@@ -29175,8 +28052,6 @@ MA_API void ma_sound_set_directional_attenuation_factor ( ma_sound * pSound , fl
 audio\miniaudio\ma_sound_set_directional_attenuation_factor(input_pSound input_directionalAttenuationFactor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79486)
 
 Источник: [miniaudio.h:11462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11462) · [miniaudio.h:79486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79486) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29205,8 +28080,6 @@ MA_API void ma_sound_set_doppler_factor ( ma_sound * pSound , float dopplerFacto
 ```lm2
 audio\miniaudio\ma_sound_set_doppler_factor(input_pSound input_dopplerFactor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79468)
 
@@ -29240,8 +28113,6 @@ MA_API ma_result ma_sound_set_end_callback ( ma_sound * pSound , ma_sound_end_pr
 audio\miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79846)
 
 Источник: [miniaudio.h:11488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11488) · [miniaudio.h:79846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79846) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29273,8 +28144,6 @@ MA_API void ma_sound_set_fade_in_milliseconds ( ma_sound * pSound , float volume
 audio\miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79514)
 
 Источник: [miniaudio.h:11465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11465) · [miniaudio.h:79514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79514) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29305,8 +28174,6 @@ MA_API void ma_sound_set_fade_in_pcm_frames ( ma_sound * pSound , float volumeBe
 ```lm2
 audio\miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79505)
 
@@ -29340,8 +28207,6 @@ MA_API void ma_sound_set_fade_start_in_milliseconds ( ma_sound * pSound , float 
 audio\miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79540)
 
 Источник: [miniaudio.h:11467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11467) · [miniaudio.h:79540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79540) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29374,8 +28239,6 @@ MA_API void ma_sound_set_fade_start_in_pcm_frames ( ma_sound * pSound , float vo
 audio\miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79523)
 
 Источник: [miniaudio.h:11466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11466) · [miniaudio.h:79523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79523) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29404,8 +28267,6 @@ MA_API void ma_sound_set_looping ( ma_sound * pSound , ma_bool32 isLooping )
 ```lm2
 audio\miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79656)
 
@@ -29436,8 +28297,6 @@ MA_API void ma_sound_set_max_distance ( ma_sound * pSound , float maxDistance )
 audio\miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79420)
 
 Источник: [miniaudio.h:11456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11456) · [miniaudio.h:79420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79420) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29466,8 +28325,6 @@ MA_API void ma_sound_set_max_gain ( ma_sound * pSound , float maxGain )
 ```lm2
 audio\miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79384)
 
@@ -29498,8 +28355,6 @@ MA_API void ma_sound_set_min_distance ( ma_sound * pSound , float minDistance )
 audio\miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79402)
 
 Источник: [miniaudio.h:11454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11454) · [miniaudio.h:79402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79402) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29528,8 +28383,6 @@ MA_API void ma_sound_set_min_gain ( ma_sound * pSound , float minGain )
 ```lm2
 audio\miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79366)
 
@@ -29560,8 +28413,6 @@ MA_API void ma_sound_set_pan ( ma_sound * pSound , float pan )
 audio\miniaudio\ma_sound_set_pan(input_pSound input_pan)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79128)
 
 Источник: [miniaudio.h:11426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11426) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79128)
@@ -29590,8 +28441,6 @@ MA_API void ma_sound_set_pan_mode ( ma_sound * pSound , ma_pan_mode panMode )
 ```lm2
 audio\miniaudio\ma_sound_set_pan_mode(input_pSound input_panMode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79146)
 
@@ -29622,8 +28471,6 @@ MA_API void ma_sound_set_pinned_listener_index ( ma_sound * pSound , ma_uint32 l
 audio\miniaudio\ma_sound_set_pinned_listener_index(input_pSound input_listenerIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79204)
 
 Источник: [miniaudio.h:11434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11434) · [miniaudio.h:79204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79204) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29652,8 +28499,6 @@ MA_API void ma_sound_set_pitch ( ma_sound * pSound , float pitch )
 ```lm2
 audio\miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79164)
 
@@ -29686,8 +28531,6 @@ MA_API void ma_sound_set_position ( ma_sound * pSound , float x , float y , floa
 audio\miniaudio\ma_sound_set_position(input_pSound input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79258)
 
 Источник: [miniaudio.h:11438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11438) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79258)
@@ -29716,8 +28559,6 @@ MA_API void ma_sound_set_positioning ( ma_sound * pSound , ma_positioning positi
 ```lm2
 audio\miniaudio\ma_sound_set_positioning(input_pSound input_positioning)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79330)
 
@@ -29748,8 +28589,6 @@ MA_API void ma_sound_set_rolloff ( ma_sound * pSound , float rolloff )
 audio\miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79348)
 
 Источник: [miniaudio.h:11448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11448) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79348)
@@ -29778,8 +28617,6 @@ MA_API void ma_sound_set_spatialization_enabled ( ma_sound * pSound , ma_bool32 
 ```lm2
 audio\miniaudio\ma_sound_set_spatialization_enabled(input_pSound input_enabled)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79186)
 
@@ -29810,8 +28647,6 @@ MA_API void ma_sound_set_start_time_in_milliseconds ( ma_sound * pSound , ma_uin
 audio\miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79571)
 
 Источник: [miniaudio.h:11470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11470) · [miniaudio.h:79571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79571) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29840,8 +28675,6 @@ MA_API void ma_sound_set_start_time_in_pcm_frames ( ma_sound * pSound , ma_uint6
 ```lm2
 audio\miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79562)
 
@@ -29872,8 +28705,6 @@ MA_API void ma_sound_set_stop_time_in_milliseconds ( ma_sound * pSound , ma_uint
 audio\miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79589)
 
 Источник: [miniaudio.h:11472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11472) · [miniaudio.h:79589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79589) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29902,8 +28733,6 @@ MA_API void ma_sound_set_stop_time_in_pcm_frames ( ma_sound * pSound , ma_uint64
 ```lm2
 audio\miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79580)
 
@@ -29935,8 +28764,6 @@ MA_API void ma_sound_set_stop_time_with_fade_in_milliseconds ( ma_sound * pSound
 audio\miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79615)
 
 Источник: [miniaudio.h:11474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11474) · [miniaudio.h:79615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79615) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -29966,8 +28793,6 @@ MA_API void ma_sound_set_stop_time_with_fade_in_pcm_frames ( ma_sound * pSound ,
 ```lm2
 audio\miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79598)
 
@@ -30000,8 +28825,6 @@ MA_API void ma_sound_set_velocity ( ma_sound * pSound , float x , float y , floa
 audio\miniaudio\ma_sound_set_velocity(input_pSound input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79294)
 
 Источник: [miniaudio.h:11442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11442) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257) · [miniaudio.h:79294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79294)
@@ -30030,8 +28853,6 @@ MA_API void ma_sound_set_volume ( ma_sound * pSound , float volume )
 ```lm2
 audio\miniaudio\ma_sound_set_volume(input_pSound input_volume)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79106)
 
@@ -30063,8 +28884,6 @@ MA_API ma_result ma_sound_start ( ma_sound * pSound )
 audio\miniaudio\ma_sound_start(input_pSound)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79020)
 
 Источник: [miniaudio.h:11416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11416) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -30094,8 +28913,6 @@ MA_API ma_result ma_sound_stop ( ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_stop(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:79048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79048)
 
@@ -30130,8 +28947,6 @@ MA_API ma_result ma_sound_stop_with_fade_in_milliseconds ( ma_sound * pSound , m
 audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79072)
 
 Источник: [miniaudio.h:11419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11419) · [miniaudio.h:79072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79072) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -30165,8 +28980,6 @@ MA_API ma_result ma_sound_stop_with_fade_in_pcm_frames ( ma_sound * pSound , ma_
 audio\miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:79060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79060)
 
 Источник: [miniaudio.h:11418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11418) · [miniaudio.h:79060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L79060) · [miniaudio.h:11257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L11257)
@@ -30194,8 +29007,6 @@ MA_API void ma_sound_uninit ( ma_sound * pSound )
 ```lm2
 audio\miniaudio\ma_sound_uninit(input_pSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:78973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78973)
 
@@ -30228,8 +29039,6 @@ MA_API ma_spatializer_config ma_spatializer_config_init ( ma_uint32 channelsIn ,
 audio\miniaudio\ma_spatializer_config_init(input_channelsIn input_channelsOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52250)
 
 Источник: [miniaudio.h:5244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5244) · [miniaudio.h:52250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52250)
@@ -30259,8 +29068,6 @@ MA_API ma_attenuation_model ma_spatializer_get_attenuation_model ( const ma_spat
 ```lm2
 audio\miniaudio\ma_spatializer_get_attenuation_model(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52885)
 
@@ -30293,8 +29100,6 @@ MA_API void ma_spatializer_get_cone ( const ma_spatializer * pSpatializer , floa
 audio\miniaudio\ma_spatializer_get_cone(input_pSpatializer input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53013)
 
 Источник: [miniaudio.h:5303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5303) · [miniaudio.h:53013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53013) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30324,8 +29129,6 @@ MA_API ma_vec3f ma_spatializer_get_direction ( const ma_spatializer * pSpatializ
 ```lm2
 audio\miniaudio\ma_spatializer_get_direction(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53095)
 
@@ -30357,8 +29160,6 @@ MA_API float ma_spatializer_get_directional_attenuation_factor ( const ma_spatia
 audio\miniaudio\ma_spatializer_get_directional_attenuation_factor(input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53059)
 
 Источник: [miniaudio.h:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5307) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30388,8 +29189,6 @@ MA_API float ma_spatializer_get_doppler_factor ( const ma_spatializer * pSpatial
 ```lm2
 audio\miniaudio\ma_spatializer_get_doppler_factor(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53041)
 
@@ -30422,7 +29221,24 @@ MA_API ma_result ma_spatializer_get_heap_size ( const ma_spatializer_config * pC
 audio\miniaudio\ma_spatializer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b9d51b47c6d6f568"></a>
+**Пример на LMX · `ma_spatializer_get_heap_size`**
+
+Разместим один монофонический источник между левым и правым каналами. Перед созданием пространственного обработчика проверим запас 256 байтов.
+
+```lm2
+PlaceSound:
+    @audio\miniaudio\const_ma_spatializer_config: monoToStereo
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 256
+```
+
+Память рассчитывается для выбранного сочетания одного входа и двух выходов.
 
 **Реализация в заголовке:** [miniaudio.h:52352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52352)
 
@@ -30453,8 +29269,6 @@ MA_API ma_uint32 ma_spatializer_get_input_channels ( const ma_spatializer * pSpa
 ```lm2
 audio\miniaudio\ma_spatializer_get_input_channels(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52858)
 
@@ -30487,8 +29301,6 @@ MA_API ma_result ma_spatializer_get_master_volume ( const ma_spatializer * pSpat
 audio\miniaudio\ma_spatializer_get_master_volume(input_pSpatializer input_pVolume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52849)
 
 Источник: [miniaudio.h:5285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5285) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:52849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52849)
@@ -30518,8 +29330,6 @@ MA_API float ma_spatializer_get_max_distance ( const ma_spatializer * pSpatializ
 ```lm2
 audio\miniaudio\ma_spatializer_get_max_distance(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52993)
 
@@ -30551,8 +29361,6 @@ MA_API float ma_spatializer_get_max_gain ( const ma_spatializer * pSpatializer )
 audio\miniaudio\ma_spatializer_get_max_gain(input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52957)
 
 Источник: [miniaudio.h:5297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5297) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30582,8 +29390,6 @@ MA_API float ma_spatializer_get_min_distance ( const ma_spatializer * pSpatializ
 ```lm2
 audio\miniaudio\ma_spatializer_get_min_distance(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52975)
 
@@ -30615,8 +29421,6 @@ MA_API float ma_spatializer_get_min_gain ( const ma_spatializer * pSpatializer )
 audio\miniaudio\ma_spatializer_get_min_gain(input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52939)
 
 Источник: [miniaudio.h:5295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5295) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30646,8 +29450,6 @@ MA_API ma_uint32 ma_spatializer_get_output_channels ( const ma_spatializer * pSp
 ```lm2
 audio\miniaudio\ma_spatializer_get_output_channels(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52867)
 
@@ -30679,8 +29481,6 @@ MA_API ma_vec3f ma_spatializer_get_position ( const ma_spatializer * pSpatialize
 audio\miniaudio\ma_spatializer_get_position(input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53077)
 
 Источник: [miniaudio.h:5309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5309) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30710,8 +29510,6 @@ MA_API ma_positioning ma_spatializer_get_positioning ( const ma_spatializer * pS
 ```lm2
 audio\miniaudio\ma_spatializer_get_positioning(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52903)
 
@@ -30744,8 +29542,6 @@ MA_API void ma_spatializer_get_relative_position_and_direction ( const ma_spatia
 audio\miniaudio\ma_spatializer_get_relative_position_and_direction(input_pSpatializer input_pListener input_pRelativePos input_pRelativeDir)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53122)
 
 Источник: [miniaudio.h:5314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5314) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:53122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53122) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30776,8 +29572,6 @@ MA_API float ma_spatializer_get_rolloff ( const ma_spatializer * pSpatializer )
 audio\miniaudio\ma_spatializer_get_rolloff(input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52921)
 
 Источник: [miniaudio.h:5293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5293) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30807,8 +29601,6 @@ MA_API ma_vec3f ma_spatializer_get_velocity ( const ma_spatializer * pSpatialize
 ```lm2
 audio\miniaudio\ma_spatializer_get_velocity(input_pSpatializer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53113)
 
@@ -30842,8 +29634,6 @@ MA_API ma_result ma_spatializer_init ( const ma_spatializer_config * pConfig , c
 audio\miniaudio\ma_spatializer_init(input_pConfig input_pAllocationCallbacks input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52446)
 
 Источник: [miniaudio.h:5281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5281) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5242) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30876,8 +29666,6 @@ MA_API ma_result ma_spatializer_init_preallocated ( const ma_spatializer_config 
 audio\miniaudio\ma_spatializer_init_preallocated(input_pConfig input_pHeap input_pSpatializer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52374)
 
 Источник: [miniaudio.h:5280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5280) · [miniaudio.h:5242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5242) · [miniaudio.h:52374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52374) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -30908,8 +29696,6 @@ MA_API ma_spatializer_listener_config ma_spatializer_listener_config_init ( ma_u
 audio\miniaudio\ma_spatializer_listener_config_init(input_channelsOut)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:51945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51945)
 
 Источник: [miniaudio.h:5185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5185) · [miniaudio.h:51945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L51945)
@@ -30939,8 +29725,6 @@ MA_API ma_channel * ma_spatializer_listener_get_channel_map ( ma_spatializer_lis
 ```lm2
 audio\miniaudio\ma_spatializer_listener_get_channel_map(input_pListener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52100)
 
@@ -30973,8 +29757,6 @@ MA_API void ma_spatializer_listener_get_cone ( const ma_spatializer_listener * p
 audio\miniaudio\ma_spatializer_listener_get_cone(input_pListener input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52120)
 
 Источник: [miniaudio.h:5207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5207) · [miniaudio.h:52120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52120) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31004,8 +29786,6 @@ MA_API ma_vec3f ma_spatializer_listener_get_direction ( const ma_spatializer_lis
 ```lm2
 audio\miniaudio\ma_spatializer_listener_get_direction(input_pListener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52166)
 
@@ -31038,7 +29818,24 @@ MA_API ma_result ma_spatializer_listener_get_heap_size ( const ma_spatializer_li
 audio\miniaudio\ma_spatializer_listener_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9ab380350d17bf52"></a>
+**Пример на LMX · `ma_spatializer_listener_get_heap_size`**
+
+Для слушателя с шестью каналами вывода проверим, хватит ли 128 байтов на его настройки в памяти.
+
+```lm2
+ListenerLayout:
+    @audio\miniaudio\const_ma_spatializer_listener_config: listener
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 128
+```
+
+Запрошенный размер зависит от схемы вывода. При переходе на стерео его можно уточнить повторно.
 
 **Реализация в заголовке:** [miniaudio.h:51993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51993)
 
@@ -31070,8 +29867,6 @@ MA_API ma_vec3f ma_spatializer_listener_get_position ( const ma_spatializer_list
 audio\miniaudio\ma_spatializer_listener_get_position(input_pListener)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52148)
 
 Источник: [miniaudio.h:5209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5209) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31101,8 +29896,6 @@ MA_API float ma_spatializer_listener_get_speed_of_sound ( const ma_spatializer_l
 ```lm2
 audio\miniaudio\ma_spatializer_listener_get_speed_of_sound(input_pListener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52202)
 
@@ -31134,8 +29927,6 @@ MA_API ma_vec3f ma_spatializer_listener_get_velocity ( const ma_spatializer_list
 audio\miniaudio\ma_spatializer_listener_get_velocity(input_pListener)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52184)
 
 Источник: [miniaudio.h:5213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5213) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31165,8 +29956,6 @@ MA_API ma_vec3f ma_spatializer_listener_get_world_up ( const ma_spatializer_list
 ```lm2
 audio\miniaudio\ma_spatializer_listener_get_world_up(input_pListener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52220)
 
@@ -31200,8 +29989,6 @@ MA_API ma_result ma_spatializer_listener_init ( const ma_spatializer_listener_co
 audio\miniaudio\ma_spatializer_listener_init(input_pConfig input_pAllocationCallbacks input_pListener)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52059)
 
 Источник: [miniaudio.h:5203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5203) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:5183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5183) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31234,8 +30021,6 @@ MA_API ma_result ma_spatializer_listener_init_preallocated ( const ma_spatialize
 audio\miniaudio\ma_spatializer_listener_init_preallocated(input_pConfig input_pHeap input_pListener)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52014)
 
 Источник: [miniaudio.h:5202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5202) · [miniaudio.h:5183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5183) · [miniaudio.h:52014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52014) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31265,8 +30050,6 @@ MA_API ma_bool32 ma_spatializer_listener_is_enabled ( const ma_spatializer_liste
 ```lm2
 audio\miniaudio\ma_spatializer_listener_is_enabled(input_pListener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52238)
 
@@ -31299,8 +30082,6 @@ MA_API void ma_spatializer_listener_set_cone ( ma_spatializer_listener * pListen
 audio\miniaudio\ma_spatializer_listener_set_cone(input_pListener input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52109)
 
 Источник: [miniaudio.h:5206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5206) · [miniaudio.h:52109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52109) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199)
@@ -31332,8 +30113,6 @@ MA_API void ma_spatializer_listener_set_direction ( ma_spatializer_listener * pL
 audio\miniaudio\ma_spatializer_listener_set_direction(input_pListener input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52157)
 
 Источник: [miniaudio.h:5210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5210) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:52157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52157)
@@ -31362,8 +30141,6 @@ MA_API void ma_spatializer_listener_set_enabled ( ma_spatializer_listener * pLis
 ```lm2
 audio\miniaudio\ma_spatializer_listener_set_enabled(input_pListener input_isEnabled)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52229)
 
@@ -31396,8 +30173,6 @@ MA_API void ma_spatializer_listener_set_position ( ma_spatializer_listener * pLi
 audio\miniaudio\ma_spatializer_listener_set_position(input_pListener input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52139)
 
 Источник: [miniaudio.h:5208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5208) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:52139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52139)
@@ -31426,8 +30201,6 @@ MA_API void ma_spatializer_listener_set_speed_of_sound ( ma_spatializer_listener
 ```lm2
 audio\miniaudio\ma_spatializer_listener_set_speed_of_sound(input_pListener input_speedOfSound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52193)
 
@@ -31460,8 +30233,6 @@ MA_API void ma_spatializer_listener_set_velocity ( ma_spatializer_listener * pLi
 audio\miniaudio\ma_spatializer_listener_set_velocity(input_pListener input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52175)
 
 Источник: [miniaudio.h:5212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5212) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:52175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52175)
@@ -31493,8 +30264,6 @@ MA_API void ma_spatializer_listener_set_world_up ( ma_spatializer_listener * pLi
 audio\miniaudio\ma_spatializer_listener_set_world_up(input_pListener input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52211)
 
 Источник: [miniaudio.h:5216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5216) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:52211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52211)
@@ -31523,8 +30292,6 @@ MA_API void ma_spatializer_listener_uninit ( ma_spatializer_listener * pListener
 ```lm2
 audio\miniaudio\ma_spatializer_listener_uninit(input_pListener input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52089)
 
@@ -31560,8 +30327,6 @@ MA_API ma_result ma_spatializer_process_pcm_frames ( ma_spatializer * pSpatializ
 audio\miniaudio\ma_spatializer_process_pcm_frames(input_pSpatializer input_pListener input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52534)
 
 Источник: [miniaudio.h:5283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5283) · [miniaudio.h:52534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52534) · [miniaudio.h:5199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5199) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -31590,8 +30355,6 @@ MA_API void ma_spatializer_set_attenuation_model ( ma_spatializer * pSpatializer
 ```lm2
 audio\miniaudio\ma_spatializer_set_attenuation_model(input_pSpatializer input_attenuationModel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52876)
 
@@ -31624,8 +30387,6 @@ MA_API void ma_spatializer_set_cone ( ma_spatializer * pSpatializer , float inne
 audio\miniaudio\ma_spatializer_set_cone(input_pSpatializer input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53002)
 
 Источник: [miniaudio.h:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5302) · [miniaudio.h:53002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53002) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -31657,8 +30418,6 @@ MA_API void ma_spatializer_set_direction ( ma_spatializer * pSpatializer , float
 audio\miniaudio\ma_spatializer_set_direction(input_pSpatializer input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53086)
 
 Источник: [miniaudio.h:5310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5310) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:53086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53086)
@@ -31688,8 +30447,6 @@ MA_API void ma_spatializer_set_directional_attenuation_factor ( ma_spatializer *
 audio\miniaudio\ma_spatializer_set_directional_attenuation_factor(input_pSpatializer input_directionalAttenuationFactor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53050)
 
 Источник: [miniaudio.h:5306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5306) · [miniaudio.h:53050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53050) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -31718,8 +30475,6 @@ MA_API void ma_spatializer_set_doppler_factor ( ma_spatializer * pSpatializer , 
 ```lm2
 audio\miniaudio\ma_spatializer_set_doppler_factor(input_pSpatializer input_dopplerFactor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:53032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53032)
 
@@ -31752,8 +30507,6 @@ MA_API ma_result ma_spatializer_set_master_volume ( ma_spatializer * pSpatialize
 audio\miniaudio\ma_spatializer_set_master_volume(input_pSpatializer input_volume)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52840)
 
 Источник: [miniaudio.h:5284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5284) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:52840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52840)
@@ -31782,8 +30535,6 @@ MA_API void ma_spatializer_set_max_distance ( ma_spatializer * pSpatializer , fl
 ```lm2
 audio\miniaudio\ma_spatializer_set_max_distance(input_pSpatializer input_maxDistance)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52984)
 
@@ -31814,8 +30565,6 @@ MA_API void ma_spatializer_set_max_gain ( ma_spatializer * pSpatializer , float 
 audio\miniaudio\ma_spatializer_set_max_gain(input_pSpatializer input_maxGain)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52948)
 
 Источник: [miniaudio.h:5296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5296) · [miniaudio.h:52948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52948) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -31845,8 +30594,6 @@ MA_API void ma_spatializer_set_min_distance ( ma_spatializer * pSpatializer , fl
 audio\miniaudio\ma_spatializer_set_min_distance(input_pSpatializer input_minDistance)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52966)
 
 Источник: [miniaudio.h:5298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5298) · [miniaudio.h:52966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52966) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277)
@@ -31875,8 +30622,6 @@ MA_API void ma_spatializer_set_min_gain ( ma_spatializer * pSpatializer , float 
 ```lm2
 audio\miniaudio\ma_spatializer_set_min_gain(input_pSpatializer input_minGain)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52930)
 
@@ -31909,8 +30654,6 @@ MA_API void ma_spatializer_set_position ( ma_spatializer * pSpatializer , float 
 audio\miniaudio\ma_spatializer_set_position(input_pSpatializer input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53068)
 
 Источник: [miniaudio.h:5308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5308) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:53068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53068)
@@ -31940,8 +30683,6 @@ MA_API void ma_spatializer_set_positioning ( ma_spatializer * pSpatializer , ma_
 audio\miniaudio\ma_spatializer_set_positioning(input_pSpatializer input_positioning)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:52894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52894)
 
 Источник: [miniaudio.h:5290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5290) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:52894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L52894)
@@ -31970,8 +30711,6 @@ MA_API void ma_spatializer_set_rolloff ( ma_spatializer * pSpatializer , float r
 ```lm2
 audio\miniaudio\ma_spatializer_set_rolloff(input_pSpatializer input_rolloff)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52912)
 
@@ -32004,8 +30743,6 @@ MA_API void ma_spatializer_set_velocity ( ma_spatializer * pSpatializer , float 
 audio\miniaudio\ma_spatializer_set_velocity(input_pSpatializer input_x input_y input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:53104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53104)
 
 Источник: [miniaudio.h:5312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5312) · [miniaudio.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5277) · [miniaudio.h:53104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L53104)
@@ -32034,8 +30771,6 @@ MA_API void ma_spatializer_uninit ( ma_spatializer * pSpatializer , const ma_all
 ```lm2
 audio\miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:52477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52477)
 
@@ -32069,8 +30804,6 @@ MA_API ma_result ma_spinlock_lock ( volatile ma_spinlock * pSpinlock )
 audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:17620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17620)
 
 Источник: [miniaudio.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6186) · [miniaudio.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6189) · [miniaudio.h:17620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L17620) · [miniaudio.h:33664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L33664)
@@ -32103,8 +30836,6 @@ MA_API ma_result ma_spinlock_lock_noyield ( volatile ma_spinlock * pSpinlock )
 audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:17625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17625)
 
 Источник: [miniaudio.h:6191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6191) · [miniaudio.h:6194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6194) · [miniaudio.h:17625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L17625) · [miniaudio.h:33664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L33664)
@@ -32136,8 +30867,6 @@ MA_API ma_result ma_spinlock_unlock ( volatile ma_spinlock * pSpinlock )
 ```lm2
 audio\miniaudio\ma_spinlock_unlock(input_pSpinlock)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:17630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-17630)
 
@@ -32181,15 +30910,13 @@ MA_API ma_splitter_node_config ma_splitter_node_config_init ( ma_uint32 channels
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_splitter_node_config_init`](../audio.lm2#L42991):**
 
 ```lm2
 audio\miniaudio\ma_splitter_node_config_init(input_channels)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75832)
 
@@ -32236,15 +30963,13 @@ MA_API ma_result ma_splitter_node_init ( ma_node_graph * pNodeGraph , const ma_s
     ma_node_attach_output_bus(&g_splitterNode, 0, &g_lpfNode,   0);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_splitter_node_init`](../audio.lm2#L49415):**
 
 ```lm2
 audio\miniaudio\ma_splitter_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pSplitterNode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75875)
 
@@ -32287,15 +31012,13 @@ ma_lpf_node_uninit(&g_lpfNode, NULL);
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Системное аудиоустройство; аргументы указаны в программе. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Понадобится доступное звуковое устройство. Аргументы указаны в исходнике. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_splitter_node_uninit`](../audio.lm2#L51953):**
 
 ```lm2
 audio\miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCallbacks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:75917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-75917)
 
@@ -32329,8 +31052,6 @@ MA_API void ma_version ( ma_uint32 * pMajor , ma_uint32 * pMinor , ma_uint32 * p
 audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:12326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12326)
 
 Источник: [miniaudio.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4505) · [miniaudio.h:4508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4508) · [miniaudio.h:12326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L12326)
@@ -32361,7 +31082,19 @@ MA_API const char * ma_version_string ( void )
 audio\miniaudio\ma_version_string()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_a73a7c7974198302"></a>
+**Пример на LMX · `ma_version_string`**
+
+Получим текст для строки версии звуковой библиотеки в окне сведений о программе.
+
+```lm2
+VersionLabel:
+    return: const_char_ptr
+    run:
+        return: audio\miniaudio\ma_version_string()
+```
+
+Для miniaudio 0.11.26 вернётся строка 0.11.26. Её можно вывести без разбиения на числа.
 
 **Реализация в заголовке:** [miniaudio.h:12341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-12341)
 
@@ -32394,7 +31127,21 @@ MA_API ma_result ma_vfs_close ( ma_vfs * pVFS , ma_vfs_file file )
 audio\miniaudio\ma_vfs_close(input_pVFS input_file)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_deea74e2c4b8925c"></a>
+**Пример на LMX · `ma_vfs_close`**
+
+Последний звуковой блок прочитан. Закроем файл через ту же виртуальную файловую систему, которая его открыла.
+
+```lm2
+CloseTrack:
+    @audio\miniaudio\ma_vfs: filesystem
+    audio\miniaudio\ma_vfs_file: file
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_vfs_close(filesystem file)
+```
+
+Код 0 означает успех. Закрытый файл больше нельзя передавать на чтение.
 
 **Реализация в заголовке:** [miniaudio.h:61150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61150)
 
@@ -32428,8 +31175,6 @@ MA_API ma_result ma_vfs_info ( ma_vfs * pVFS , ma_vfs_file file , ma_file_info *
 audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61251)
 
 Источник: [miniaudio.h:9918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9918) · [miniaudio.h:61251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61251) · [miniaudio.h:9894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9894) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -32462,8 +31207,6 @@ MA_API ma_result ma_vfs_open ( ma_vfs * pVFS , const char * pFilePath , ma_uint3
 ```lm2
 audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:61108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61108)
 
@@ -32499,8 +31242,6 @@ MA_API ma_result ma_vfs_open_and_read_file ( ma_vfs * pVFS , const char * pFileP
 audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:62116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-62116)
 
 Источник: [miniaudio.h:9919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9919) · [miniaudio.h:4379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L4379) · [miniaudio.h:62116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L62116) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -32533,8 +31274,6 @@ MA_API ma_result ma_vfs_open_w ( ma_vfs * pVFS , const wchar_t * pFilePath , ma_
 ```lm2
 audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:61129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61129)
 
@@ -32570,8 +31309,6 @@ MA_API ma_result ma_vfs_read ( ma_vfs * pVFS , ma_vfs_file file , void * pDst , 
 audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61165)
 
 Источник: [miniaudio.h:9914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9914) · [miniaudio.h:61165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61165) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -32605,8 +31342,6 @@ MA_API ma_result ma_vfs_seek ( ma_vfs * pVFS , ma_vfs_file file , ma_int64 offse
 audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61215)
 
 Источник: [miniaudio.h:9916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9916) · [miniaudio.h:61215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61215) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -32638,8 +31373,6 @@ MA_API ma_result ma_vfs_tell ( ma_vfs * pVFS , ma_vfs_file file , ma_int64 * pCu
 ```lm2
 audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:61230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61230)
 
@@ -32675,8 +31408,6 @@ MA_API ma_result ma_vfs_write ( ma_vfs * pVFS , ma_vfs_file file , const void * 
 audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:61196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61196)
 
 Источник: [miniaudio.h:9915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9915) · [miniaudio.h:61196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L61196) · [miniaudio.h:9899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9899)
@@ -32708,8 +31439,6 @@ MA_API float ma_volume_db_to_linear ( float gain )
 ```lm2
 audio\miniaudio\ma_volume_db_to_linear(input_gain)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:45240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45240)
 
@@ -32743,7 +31472,20 @@ MA_API float ma_volume_linear_to_db ( float factor )
 audio\miniaudio\ma_volume_linear_to_db(input_factor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3582f6a73d85fb13"></a>
+**Пример на LMX · `ma_volume_linear_to_db`**
+
+Амплитуда сигнала уменьшилась вдвое. Выразим изменение в децибелах.
+
+```lm2
+HalfAmplitude:
+    return: float
+    run:
+        float: factor 0.5
+        return: audio\miniaudio\ma_volume_linear_to_db(factor)
+```
+
+Получим примерно −6,02 дБ. Единичному множителю соответствовало бы 0 дБ.
 
 **Реализация в заголовке:** [miniaudio.h:45235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45235)
 
@@ -32792,15 +31534,13 @@ if (ma_device_start(&device) != MA_SUCCESS) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Для воспроизведения понадобится звуковое устройство. Сигнал формируется в программе. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_waveform_config_init`](../audio.lm2#L43837):**
 
 ```lm2
 audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68368)
 
@@ -32845,15 +31585,13 @@ if (ma_device_start(&device) != MA_SUCCESS) {
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Для воспроизведения понадобится звуковое устройство. Сигнал формируется в программе. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_waveform_init`](../audio.lm2#L46829):**
 
 ```lm2
 audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68435)
 
@@ -32900,15 +31638,13 @@ int main(int argc, char** argv)
     ma_waveform sineWave;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Для воспроизведения понадобится звуковое устройство. Сигнал формируется в программе. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_waveform_read_pcm_frames`](../audio.lm2#L52389):**
 
 ```lm2
 audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68741)
 
@@ -32941,8 +31677,6 @@ MA_API ma_result ma_waveform_seek_to_pcm_frame ( ma_waveform * pWaveform , ma_ui
 audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68791)
 
 Источник: [miniaudio.h:10222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10222) · [miniaudio.h:68791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68791) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
@@ -32973,8 +31707,6 @@ MA_API ma_result ma_waveform_set_amplitude ( ma_waveform * pWaveform , double am
 ```lm2
 audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68470)
 
@@ -33007,8 +31739,6 @@ MA_API ma_result ma_waveform_set_frequency ( ma_waveform * pWaveform , double fr
 audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68480)
 
 Источник: [miniaudio.h:10224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10224) · [miniaudio.h:68480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68480) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217)
@@ -33040,8 +31770,6 @@ MA_API ma_result ma_waveform_set_sample_rate ( ma_waveform * pWaveform , ma_uint
 audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [miniaudio.h:68502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68502)
 
 Источник: [miniaudio.h:10226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10226) · [miniaudio.h:10217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10217) · [miniaudio.h:68502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68502)
@@ -33072,8 +31800,6 @@ MA_API ma_result ma_waveform_set_type ( ma_waveform * pWaveform , ma_waveform_ty
 ```lm2
 audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68492)
 
@@ -33113,15 +31839,13 @@ MA_API void ma_waveform_uninit ( ma_waveform * pWaveform )
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиоустройство воспроизведения; входного файла нет. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
+Для воспроизведения понадобится звуковое устройство. Сигнал формируется в программе. Лицензия примера — Unlicense OR MIT-0.
 
 **Форма вызова [`ma_waveform_uninit`](../audio.lm2#L54638):**
 
 ```lm2
 audio\miniaudio\ma_waveform_uninit(input_pWaveform)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [miniaudio.h:68461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68461)
 

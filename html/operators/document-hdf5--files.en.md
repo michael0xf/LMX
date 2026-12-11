@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-files"></a>
 ## Files and drivers
@@ -41,8 +41,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2194)
 
   Source: [H5F.c:2182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2182) · [H5Fpublic.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1465)
@@ -65,8 +63,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fclose(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1027)
 
   Source: [H5F.c:1012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1012) · [H5Fpublic.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L603)
@@ -88,8 +84,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1057)
 
@@ -117,8 +111,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-638)
 
   Source: [H5F.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L612) · [H5Fpublic.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L295)
@@ -140,8 +132,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-673)
 
@@ -167,8 +157,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-957)
 
   Source: [H5F.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L945) · [H5Fpublic.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L554)
@@ -192,8 +180,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-982)
 
   Source: [H5F.c:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L971) · [H5Fpublic.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L598)
@@ -215,8 +201,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fformat_convert(input_fid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2447)
 
@@ -243,8 +227,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-152)
 
   Source: [H5F.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L133) · [H5Fpublic.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L726)
@@ -270,8 +252,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-106)
 
   Source: [H5F.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L91) · [H5Fpublic.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L706)
@@ -291,8 +271,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2683)
 
@@ -314,8 +292,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2606)
 
   Source: [H5Fpublic.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L999) · [H5Fpublic.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1015)
@@ -335,8 +311,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1725)
 
@@ -358,8 +332,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1579)
 
   Source: [H5Fpublic.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L771) · [H5Fpublic.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L795)
@@ -379,8 +351,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1659)
 
@@ -402,8 +372,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2147)
 
@@ -427,8 +395,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_freespace(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1617)
 
   Source: [H5F.c:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1607) · [H5Fpublic.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L953)
@@ -448,8 +414,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Fdeprec.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-86)
 
@@ -471,8 +435,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2055)
 
   Source: [H5Fpublic.h:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1253) · [H5Fpublic.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1297)
@@ -492,8 +454,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1540)
 
@@ -515,8 +475,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1772)
 
   Source: [H5Fpublic.h:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1085) · [H5Fpublic.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1110)
@@ -536,8 +494,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1853)
 
@@ -559,8 +515,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2567)
 
   Source: [H5Fpublic.h:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1697) · [H5Fpublic.h:1727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1727)
@@ -580,8 +534,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2364)
 
@@ -603,8 +555,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1895)
 
   Source: [H5Fpublic.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1158) · [H5Fpublic.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1190)
@@ -624,8 +574,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2104)
 
@@ -647,8 +595,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Fmpi.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fmpi.c&lang=en#line-320)
 
   Source: [H5Fpublic.h:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1849) · [H5Fpublic.h:1871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1871)
@@ -669,8 +615,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1999)
 
@@ -699,8 +643,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-216)
 
   Source: [H5F.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L203) · [H5Fpublic.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L796)
@@ -722,8 +664,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-333)
 
   Source: [H5Fpublic.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L834) · [H5Fpublic.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L872)
@@ -744,8 +684,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2519)
 
   Source: [H5Fpublic.h:1668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1668) · [H5Fpublic.h:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1695)
@@ -765,8 +703,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-422)
 
@@ -791,8 +727,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2646)
 
@@ -819,8 +753,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-464)
 
   Source: [H5F.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L453) · [H5Fpublic.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L266)
@@ -845,8 +777,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Fdeprec.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-144)
 
   Source: [H5Fdeprec.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fdeprec.c#L130) · [H5Fpublic.h:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1983)
@@ -870,8 +800,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1183)
 
@@ -899,8 +827,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-812)
 
   Source: [H5F.c:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L792) · [H5Fpublic.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L396)
@@ -923,8 +849,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-848)
 
@@ -952,8 +876,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Freopen(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1440)
 
   Source: [H5F.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1424) · [H5Fpublic.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L512)
@@ -977,8 +899,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1477)
 
   Source: [H5F.c:1464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1464) · [H5Fpublic.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L549)
@@ -1001,7 +921,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_32ea39a0d9208496"></a>
+  **LMX example · `H5Freset_mdc_hit_rate_stats`**
+
+  Check the HDF5 status after `H5Freset_mdc_hit_rate_stats`.
+
+  ```lm2
+  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5F.c:1947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1947)
 
@@ -1024,8 +954,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2485)
 
@@ -1051,8 +979,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2722)
 
   Source: [H5F.c:2711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2711) · [H5Fpublic.h:1751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1751)
@@ -1076,8 +1002,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Fdeprec.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-206)
 
@@ -1103,8 +1027,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2404)
 
   Source: [H5F.c:2391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2391) · [H5Fpublic.h:1488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1488)
@@ -1128,8 +1050,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1814)
 
@@ -1156,8 +1076,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Fmpi.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fmpi.c&lang=en#line-250)
 
   Source: [H5Fmpi.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fmpi.c#L239) · [H5Fpublic.h:1784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1784)
@@ -1179,8 +1097,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2292)
 
@@ -1204,8 +1120,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2253)
 
   Source: [H5F.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2218) · [H5Fpublic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1383)
@@ -1227,8 +1141,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2328)
 
@@ -1254,8 +1166,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5F.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1301)
 
   Source: [H5F.c:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1284) · [H5Fpublic.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L929)
@@ -1279,8 +1189,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5free_memory(input_mem)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1236)
 
@@ -1315,8 +1223,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1277)
 
   Source: [H5FD.c:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1240) · [H5FDdevelop.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L378)
@@ -1338,8 +1244,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDclose(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1023)
 
@@ -1371,8 +1275,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1106)
 
   Source: [H5FD.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1086) · [H5FDdevelop.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L376)
@@ -1394,8 +1296,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2722)
 
@@ -1419,8 +1319,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-3022)
 
   Source: [H5FD.c:3012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L3012) · [H5FDdevelop.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L414)
@@ -1440,8 +1338,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:2991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2991)
 
@@ -1465,8 +1361,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2434)
 
   Source: [H5FD.c:2423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2423) · [H5FDdevelop.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L410)
@@ -1488,8 +1382,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1326)
 
@@ -1513,8 +1405,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1368)
 
@@ -1540,8 +1430,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDget_eof(input_file input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1462)
 
   Source: [H5FD.c:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1440) · [H5FDdevelop.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L382)
@@ -1557,8 +1445,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2842)
 
@@ -1584,8 +1470,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-435)
 
   Source: [H5FD.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L422) · [H5FDdevelop.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L371)
@@ -1610,8 +1494,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-462)
 
   Source: [H5FD.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L449) · [H5FDdevelop.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L372)
@@ -1634,8 +1516,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDlock(input_file input_rw)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2581)
 
   Source: [H5FD.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2571) · [H5FDdevelop.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L412)
@@ -1656,7 +1536,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9c739aa2e1a64c96"></a>
+  **LMX example · `H5FDonion_get_revision_count`**
+
+  Check the HDF5 status after `H5FDonion_get_revision_count`.
+
+  ```lm2
+  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5FDonion.c:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=en#line-1651)
 
@@ -1682,8 +1572,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-848)
 
   Source: [H5FD.c:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L797) · [H5FDdevelop.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L374)
@@ -1700,8 +1588,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDquery(input_f input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1179)
 
   Source: [H5FDdevelop.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L377)
@@ -1717,8 +1603,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1618)
 
@@ -1748,8 +1632,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2273)
 
   Source: [H5FD.c:2232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2232) · [H5FDdevelop.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L404)
@@ -1765,8 +1647,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1884)
 
@@ -1784,8 +1664,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1717)
 
   Source: [H5FDdevelop.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L388)
@@ -1801,8 +1679,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2080)
 
@@ -1830,8 +1706,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDregister(input_cls)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-334)
 
   Source: [H5FD.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L317) · [H5FDdevelop.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L370)
@@ -1854,8 +1728,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1415)
 
@@ -1880,15 +1752,11 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   H5free_memory(filenames);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551):**
 
   ```lm2
   document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FDsubfiling.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=en#line-568)
 
@@ -1912,8 +1780,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2508)
 
   Source: [H5FD.c:2498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2498) · [H5FDdevelop.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L411)
@@ -1935,8 +1801,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDunlock(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2647)
 
@@ -1960,8 +1824,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDunregister(input_driver_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-489)
 
   Source: [H5FD.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L476) · [H5FDdevelop.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L373)
@@ -1983,8 +1845,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1663)
 
@@ -2012,8 +1872,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2367)
 
   Source: [H5FD.c:2328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2328) · [H5FDdevelop.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L407)
@@ -2040,8 +1898,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1979)
 
   Source: [H5FD.c:1942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1942) · [H5FDdevelop.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L395)
@@ -2057,8 +1913,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5FD.c:1792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1792)
 
@@ -2086,8 +1940,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5FD.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2176)
 
   Source: [H5FD.c:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2136) · [H5FDdevelop.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L401)
@@ -2111,8 +1963,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5F.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1117)
 
@@ -2143,8 +1993,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1894)
 
   Source: [H5VLconnector_passthru.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L167)
@@ -2163,8 +2011,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1113)
 
   Source: [H5VLconnector_passthru.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L151) · [H5VLconnector_passthru.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L152)
@@ -2180,8 +2026,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1530)
 
@@ -2199,8 +2043,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1221)
 
   Source: [H5VLconnector_passthru.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L155)
@@ -2216,8 +2058,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:1745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1745)
 
@@ -2242,8 +2082,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1779)
 
   Source: [H5VLcallback.c:1768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L1768) · [H5VLconnector.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1113)
@@ -2259,8 +2097,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1324)
 
@@ -2278,8 +2114,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1639)
 
   Source: [H5VLconnector_passthru.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L163)
@@ -2296,8 +2130,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1427)
 
   Source: [H5VLconnector_passthru.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L159)
@@ -2313,8 +2145,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7570)
 
@@ -2338,7 +2168,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_dda2e41447b4a1c3"></a>
+  **LMX example · `H5VLblob_optional`**
+
+  Check the HDF5 status after `H5VLblob_optional`.
+
+  ```lm2
+  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5VLcallback.c:7768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7768)
 
@@ -2362,8 +2202,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7470)
 
   Source: [H5VLcallback.c:7460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7460) · [H5VLconnector_passthru.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L274)
@@ -2386,8 +2224,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7669)
 
   Source: [H5VLcallback.c:7659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7659) · [H5VLconnector_passthru.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L279)
@@ -2403,8 +2239,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2842)
 
@@ -2424,8 +2258,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2003)
 
   Source: [H5VLconnector_passthru.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L169) · [H5VLconnector_passthru.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L170)
@@ -2441,8 +2273,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2478)
 
@@ -2460,8 +2290,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2111)
 
   Source: [H5VLconnector_passthru.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L173)
@@ -2477,8 +2305,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2687)
 
@@ -2503,8 +2329,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2720)
 
   Source: [H5VLcallback.c:2709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L2709) · [H5VLconnector.h:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1115)
@@ -2520,8 +2344,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2230)
 
@@ -2539,8 +2361,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2583)
 
   Source: [H5VLconnector_passthru.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L183)
@@ -2557,8 +2377,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2361)
 
   Source: [H5VLconnector_passthru.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L178)
@@ -2574,8 +2392,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3564)
 
@@ -2595,8 +2411,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:2949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2949)
 
   Source: [H5VLconnector_passthru.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L189) · [H5VLconnector_passthru.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L190)
@@ -2612,8 +2426,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3162)
 
@@ -2631,8 +2443,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3057)
 
   Source: [H5VLconnector_passthru.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L193)
@@ -2648,8 +2458,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:3415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3415)
 
@@ -2674,8 +2482,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:3448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3448)
 
   Source: [H5VLcallback.c:3437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L3437) · [H5VLconnector.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1117)
@@ -2691,8 +2497,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3267)
 
@@ -2720,8 +2524,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4382)
 
   Source: [H5VLconnector_passthru.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L213)
@@ -2740,8 +2542,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3664)
 
   Source: [H5VLconnector_passthru.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L203) · [H5VLconnector_passthru.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L204)
@@ -2757,8 +2557,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3994)
 
@@ -2776,8 +2574,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:3890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3890)
 
   Source: [H5VLconnector_passthru.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L206)
@@ -2793,8 +2589,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4233)
 
@@ -2819,8 +2613,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4266)
 
   Source: [H5VLcallback.c:4255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L4255) · [H5VLconnector.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1119)
@@ -2837,8 +2629,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4132)
 
   Source: [H5VLconnector_passthru.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L209)
@@ -2854,8 +2644,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:5057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5057)
 
@@ -2875,8 +2663,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4488)
 
   Source: [H5VLconnector_passthru.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L215) · [H5VLconnector_passthru.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L216)
@@ -2892,8 +2678,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:4698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4698)
 
@@ -2911,8 +2695,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4595)
 
   Source: [H5VLconnector_passthru.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L219)
@@ -2928,8 +2710,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4907)
 
@@ -2954,8 +2734,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4941)
 
   Source: [H5VLcallback.c:4930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L4930) · [H5VLconnector.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1121)
@@ -2972,8 +2750,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:4801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4801)
 
   Source: [H5VLconnector_passthru.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L223)
@@ -2989,8 +2765,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:5287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5287)
 
@@ -3010,8 +2784,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:5176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5176)
 
   Source: [H5VLconnector_passthru.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L229) · [H5VLconnector_passthru.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L230)
@@ -3027,8 +2799,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5509)
 
@@ -3046,8 +2816,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:5404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5404)
 
   Source: [H5VLconnector_passthru.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L235)
@@ -3063,8 +2831,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:5723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5723)
 
@@ -3089,8 +2855,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:5756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5756)
 
   Source: [H5VLcallback.c:5745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L5745) · [H5VLconnector.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1123)
@@ -3106,8 +2870,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5617)
 
@@ -3132,7 +2894,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject(input_obj_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_d60bf58590b56047"></a>
+  **LMX example · `H5VLobject`**
+
+  Save the address returned by `H5VLobject` and check it before accessing the data.
+
+  ```lm2
+  @: address document\hdf5\hdf5\H5VLobject(obj_id)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [H5VL.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-619)
 
@@ -3150,8 +2922,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:6002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6002)
 
   Source: [H5VLconnector_passthru.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L248)
@@ -3167,8 +2937,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6109)
 
@@ -3194,8 +2962,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-644)
 
   Source: [H5VL.c:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L633) · [H5VLpublic.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L437)
@@ -3214,8 +2980,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:5888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5888)
 
   Source: [H5VLconnector_passthru.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L245) · [H5VLconnector_passthru.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L246)
@@ -3231,8 +2995,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6323)
 
@@ -3257,8 +3019,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:6356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6356)
 
   Source: [H5VLcallback.c:6345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L6345) · [H5VLconnector.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1126)
@@ -3274,8 +3034,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6217)
 
@@ -3315,8 +3073,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLclose(input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-439)
 
   Source: [H5VL.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L425) · [H5VLpublic.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L390)
@@ -3336,8 +3092,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLclose_lib_context(input_context)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-825)
 
@@ -3362,8 +3116,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-516)
 
@@ -3391,8 +3143,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-551)
 
   Source: [H5VLcallback.c:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L535) · [H5VLconnector_passthru.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L146)
@@ -3416,8 +3166,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-653)
 
   Source: [H5VLcallback.c:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L642) · [H5VLconnector_passthru.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L148)
@@ -3433,8 +3181,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-739)
 
@@ -3459,8 +3205,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-454)
 
   Source: [H5VLcallback.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L443) · [H5VLconnector_passthru.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L144)
@@ -3476,8 +3220,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-981)
 
@@ -3502,8 +3244,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-623)
 
   Source: [H5VLcallback.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L612) · [H5VLconnector_passthru.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L147)
@@ -3526,8 +3266,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLfree_lib_state(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-861)
 
@@ -3552,8 +3290,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1000)
 
   Source: [H5VLcallback.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L989) · [H5VLconnector_passthru.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L136)
@@ -3569,8 +3305,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-300)
 
@@ -3597,7 +3331,20 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b8519af9c2a2e174"></a>
+  **LMX example · `H5VLget_connector_id`**
+
+  Collect the inputs of `H5VLget_connector_id` in one method description.
+
+  ```lm2
+  ReadH5VLgetConnectorId:
+      document\hdf5\hdf5\hid_t: obj_id
+      return: document\hdf5\hdf5\hid_t
+      run:
+          return: document\hdf5\hdf5\H5VLget_connector_id(obj_id)
+  ```
+
+  Calling `run` yields a `hid_t` value that another method of the same input type can receive.
 
   **C implementation:** [H5VL.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-290)
 
@@ -3628,8 +3375,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-324)
 
   Source: [H5VL.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L309) · [H5VLpublic.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L333)
@@ -3659,8 +3404,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-364)
 
   Source: [H5VL.c:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L349) · [H5VLpublic.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L347)
@@ -3680,8 +3423,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-407)
 
@@ -3704,8 +3445,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-676)
 
@@ -3730,8 +3469,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-769)
 
   Source: [H5VLcallback.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L758) · [H5VLconnector_passthru.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L131)
@@ -3748,8 +3485,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-330)
 
   Source: [H5VLconnector_passthru.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L142)
@@ -3765,8 +3500,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-812)
 
@@ -3791,8 +3524,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-224)
 
   Source: [H5VLcallback.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L213) · [H5VLconnector_passthru.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L138)
@@ -3808,8 +3539,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6575)
 
@@ -3829,8 +3558,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6497)
 
   Source: [H5VLconnector_passthru.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L258) · [H5VLconnector_passthru.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L259)
@@ -3846,8 +3573,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6683)
 
@@ -3875,8 +3600,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-236)
 
   Source: [H5VL.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L223) · [H5VLpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L281)
@@ -3903,8 +3626,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-263)
 
   Source: [H5VL.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L250) · [H5VLpublic.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L295)
@@ -3928,8 +3649,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLnative.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLnative.c&lang=en#line-374)
 
@@ -3955,8 +3674,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLnative.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLnative.c&lang=en#line-467)
 
   Source: [H5VLnative.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.c#L457) · [H5VLnative.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.h#L543)
@@ -3978,8 +3695,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLopen_lib_context(input_context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-772)
 
   Source: [H5VLconnector_passthru.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L87) · [H5VLconnector_passthru.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L107)
@@ -3998,8 +3713,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8223)
 
   Source: [H5VLconnector_passthru.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L291) · [H5VLconnector_passthru.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L292)
@@ -4017,8 +3730,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-892)
 
@@ -4048,8 +3759,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-82)
 
   Source: [H5VL.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L64) · [H5VLconnector.h:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1068)
@@ -4077,8 +3786,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-131)
 
@@ -4108,8 +3815,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-187)
 
   Source: [H5VL.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L169) · [H5VLpublic.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L243)
@@ -4128,8 +3833,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-943)
 
   Source: [H5VLconnector.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1109) · [H5VLconnector.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1110)
@@ -4145,8 +3848,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:7009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7009)
 
@@ -4171,8 +3872,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7372)
 
   Source: [H5VLcallback.c:7361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7361) · [H5VLconnector_passthru.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L272)
@@ -4195,8 +3894,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6902)
 
@@ -4221,8 +3918,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7228)
 
   Source: [H5VLcallback.c:7217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7217) · [H5VLconnector_passthru.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L271)
@@ -4245,8 +3940,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:7259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7259)
 
@@ -4271,8 +3964,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7118)
 
   Source: [H5VLcallback.c:7107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7107) · [H5VLconnector_passthru.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L270)
@@ -4290,8 +3981,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6792)
 
@@ -4316,8 +4005,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-805)
 
   Source: [H5VL.c:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L791) · [H5VLconnector_passthru.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L108)
@@ -4335,8 +4022,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-752)
 
@@ -4360,8 +4045,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLterminate(input_connector_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-262)
 
@@ -4389,8 +4072,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7894)
 
   Source: [H5VLcallback.c:7878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7878) · [H5VLconnector_passthru.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L283)
@@ -4414,8 +4095,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8116)
 
   Source: [H5VLcallback.c:8105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L8105) · [H5VLconnector_passthru.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L288)
@@ -4438,8 +4117,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:8004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8004)
 
@@ -4466,8 +4143,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VL.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-474)
 
   Source: [H5VL.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L457) · [H5VLpublic.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L405)
@@ -4490,8 +4165,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-1018)
 
@@ -4516,8 +4189,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5VLcallback.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-968)
 
   Source: [H5VLcallback.c:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L957) · [H5VLconnector_passthru.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L135)
@@ -4540,8 +4211,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VLcallback.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-896)
 
@@ -4567,8 +4236,6 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5VL.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-556)
 

@@ -2,11 +2,39 @@
 
 Закреплённая версия исходников: `1.0.0-lmx`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `lmx_static_embeddings_encode_ids`
+
+Пусть две строки таблицы задают векторы (1, 0) и (0, 1). Передадим номера строк 0 и 1, выделим два числа для результата и отключим нормировку длины.
+
+```lm2
+MeanVector:
+    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+    const_uint32_t_ptr: ids
+    @float: output
+    return: ml\embedding\static_embeddings\lmx_embedding_status
+    run:
+        size_t: count 2
+        int: normalize 0
+        size_t: capacity 2
+        return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
+```
+
+Код 0 означает успех. В `output` окажется среднее по каждой координате, то есть (0,5, 0,5).
+
+[`lmx_static_embeddings_encode_ids`](#method-capi_1366d11eaa6d7b12)
+
+## Примеры вызовов
+
+[`lmx_embedding_status_string`](#worked-capi_2d81a5a9e0f0d3cc)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_2d81a5a9e0f0d3cc"></a>
 ## `lmx_embedding_status_string`
@@ -31,7 +59,17 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_2d81a5a9e0f0d3cc"></a>
+**Пример на LMX · `lmx_embedding_status_string`**
+
+Сохраним адрес, возвращённый `lmx_embedding_status_string`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-64)
 
@@ -77,8 +115,6 @@ output_count должен быть не меньше table->dimensions; лишн
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 

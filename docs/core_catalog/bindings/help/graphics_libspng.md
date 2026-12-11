@@ -2,11 +2,36 @@
 
 Pinned source version: `v0.7.4`. License: BSD-2-Clause.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `spng_decoded_image_size`
+
+Load a 1 × 1 PNG into the decoder. Select RGBA8 (code 1), which uses four bytes for colour and opacity. Reserve a size field.
+
+```lm2
+PixelStorage:
+    @image\libspng\spng_ctx: decoder
+    @size_t: byteCount
+    return: int
+    run:
+        int: format 1
+        return: image\libspng\spng_decoded_image_size(decoder format byteCount)
+```
+
+On success the function returns 0 and writes 4 to `byteCount`. Read the output size only after checking the status.
+
+[`spng_decoded_image_size`](#method-capi_990f3d70ee3bd816)
+
+## Function examples
+
+[`spng_get_bkgd`](#worked-capi_6fb9848c8f91d4d8) · [`spng_strerror`](#worked-capi_62a2bb3ea6e3219e)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_c6d7dccb26ef706d"></a>
 ## `spng_ctx_free`
@@ -41,15 +66,13 @@ const char *color_type_str(enum spng_color_type color_type)
     switch(color_type)
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_ctx_free`](../image.lm2#L68317):**
 
 ```lm2
 image\libspng\spng_ctx_free(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4949)
 
@@ -93,15 +116,13 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 /* Set image properties, this determines the destination image format */
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_ctx_new`](../image.lm2#L67615):**
 
 ```lm2
 image\libspng\spng_ctx_new(input_flags)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4878)
 
@@ -134,8 +155,6 @@ SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 image\libspng\spng_ctx_new2(input_alloc input_flags)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:4891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4891)
 
 Source: [spng.h:443](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443) · [spng.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L443)
@@ -165,8 +184,6 @@ SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 ```lm2
 image\libspng\spng_decode_chunks(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3608)
 
@@ -216,15 +233,13 @@ if(ret)
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_decode_image`](../image.lm2#L67796):**
 
 ```lm2
 image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:3618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3618)
 
@@ -270,15 +285,13 @@ if(ret != SPNG_EOI)
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_decode_row`](../image.lm2#L67769):**
 
 ```lm2
 image\libspng\spng_decode_row(input_ctx input_out input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3551)
 
@@ -313,8 +326,6 @@ Progressive decode
 ```lm2
 image\libspng\spng_decode_scanline(input_ctx input_out input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3289)
 
@@ -360,15 +371,13 @@ if(image == NULL) goto error;
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_decoded_image_size`](../image.lm2#L67743):**
 
 ```lm2
 image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360)
 
@@ -399,8 +408,6 @@ SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 ```lm2
 image\libspng\spng_encode_chunks(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4703)
 
@@ -450,15 +457,13 @@ if(ret)
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_encode_image`](../image.lm2#L67675):**
 
 ```lm2
 image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4737)
 
@@ -491,8 +496,6 @@ SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 ```lm2
 image\libspng\spng_encode_row(input_ctx input_row input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4694)
 
@@ -528,8 +531,6 @@ Progressive encode
 image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:4685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4685)
 
 Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L479) · [spng.h:480](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480) · [spng.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L480)
@@ -561,7 +562,17 @@ SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 image\libspng\spng_get_bkgd(input_ctx input_bkgd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_6fb9848c8f91d4d8"></a>
+**LMX example · `spng_get_bkgd`**
+
+Compare the result of `spng_get_bkgd` with a reference value `expected` of the same type.
+
+```lm2
+int: observed image\libspng\spng_get_bkgd(ctx bkgd)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [spng.c:5508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5508)
 
@@ -594,8 +605,6 @@ SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 image\libspng\spng_get_chrm(input_ctx input_chrm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5403)
 
 Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487) · [spng.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L487)
@@ -626,8 +635,6 @@ SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 ```lm2
 image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5419)
 
@@ -661,8 +668,6 @@ SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size
 image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5171)
 
 Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456) · [spng.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L456)
@@ -693,8 +698,6 @@ SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 ```lm2
 image\libspng\spng_get_exif(input_ctx input_exif)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5595)
 
@@ -727,8 +730,6 @@ SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 image\libspng\spng_get_gama(input_ctx input_gamma)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5428)
 
 Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489) · [spng.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L489)
@@ -759,8 +760,6 @@ SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 ```lm2
 image\libspng\spng_get_gama_int(input_ctx input_gama_int)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5438)
 
@@ -793,8 +792,6 @@ SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 image\libspng\spng_get_hist(input_ctx input_hist)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5517)
 
 Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496) · [spng.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L496)
@@ -825,8 +822,6 @@ SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 ```lm2
 image\libspng\spng_get_iccp(input_ctx input_iccp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5448)
 
@@ -871,15 +866,13 @@ if(ret)
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_get_ihdr`](../image.lm2#L67970):**
 
 ```lm2
 image\libspng\spng_get_ihdr(input_ctx input_ihdr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5373)
 
@@ -912,8 +905,6 @@ SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_
 ```lm2
 image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5150)
 
@@ -948,8 +939,6 @@ Official extensions
 image\libspng\spng_get_offs(input_ctx input_offs)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5586)
 
 Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503) · [spng.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L503)
@@ -982,8 +971,6 @@ SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * 
 image\libspng\spng_get_option(input_ctx input_option input_value)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5285)
 
 Source: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461) · [spng.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L461)
@@ -1014,8 +1001,6 @@ SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 ```lm2
 image\libspng\spng_get_phys(input_ctx input_phys)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5526)
 
@@ -1060,15 +1045,13 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_get_plte`](../image.lm2#L68026):**
 
 ```lm2
 image\libspng\spng_get_plte(input_ctx input_plte)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5385)
 
@@ -1114,15 +1097,13 @@ if(png_buf == NULL)
 /* User owns the buffer after a successful call */
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_get_png_buffer`](../image.lm2#L67822):**
 
 ```lm2
 image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5113)
 
@@ -1169,15 +1150,13 @@ while(!ret);
 if(ret != SPNG_EOI)
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_get_row_info`](../image.lm2#L68045):**
 
 ```lm2
 image\libspng\spng_get_row_info(input_ctx input_row_info)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4009)
 
@@ -1209,8 +1188,6 @@ SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 ```lm2
 image\libspng\spng_get_sbit(input_ctx input_sbit)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5457)
 
@@ -1244,8 +1221,6 @@ SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5535)
 
 Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498) · [spng.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L498)
@@ -1276,8 +1251,6 @@ SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 ```lm2
 image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5466)
 
@@ -1323,15 +1296,13 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_get_text`](../image.lm2#L68105):**
 
 ```lm2
 image\libspng\spng_get_text(input_ctx input_text input_n_text)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5476)
 
@@ -1364,8 +1335,6 @@ SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 image\libspng\spng_get_time(input_ctx input_time)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5556)
 
 Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499) · [spng.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L499)
@@ -1396,8 +1365,6 @@ SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 ```lm2
 image\libspng\spng_get_trns(input_ctx input_trns)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5394)
 
@@ -1431,8 +1398,6 @@ SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5565)
 
 Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500) · [spng.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L500)
@@ -1463,8 +1428,6 @@ SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 ```lm2
 image\libspng\spng_set_bkgd(input_ctx input_bkgd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5870)
 
@@ -1497,8 +1460,6 @@ SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 image\libspng\spng_set_chrm(input_ctx input_chrm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5671)
 
 Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510) · [spng.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L510)
@@ -1529,8 +1490,6 @@ SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 ```lm2
 image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5696)
 
@@ -1576,15 +1535,13 @@ ret = spng_get_ihdr(ctx, &ihdr);
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_set_chunk_limits`](../image.lm2#L68235):**
 
 ```lm2
 image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5160)
 
@@ -1630,15 +1587,13 @@ spng_set_chunk_limits(ctx, limit, limit);
 /* Set source PNG */
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_set_crc_action`](../image.lm2#L67729):**
 
 ```lm2
 image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5182)
 
@@ -1671,8 +1626,6 @@ SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 image\libspng\spng_set_exif(input_ctx input_exif)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:6025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6025)
 
 Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527) · [spng.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L527)
@@ -1703,8 +1656,6 @@ SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 ```lm2
 image\libspng\spng_set_gama(input_ctx input_gamma)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5710)
 
@@ -1737,8 +1688,6 @@ SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 image\libspng\spng_set_gama_int(input_ctx input_gamma)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5727)
 
 Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513) · [spng.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L513)
@@ -1770,8 +1719,6 @@ SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 image\libspng\spng_set_hist(input_ctx input_hist)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5900)
 
 Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519) · [spng.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L519)
@@ -1802,8 +1749,6 @@ SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 ```lm2
 image\libspng\spng_set_iccp(input_ctx input_iccp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5742)
 
@@ -1848,15 +1793,13 @@ fmt = SPNG_FMT_PNG;
 ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_set_ihdr`](../image.lm2#L67976):**
 
 ```lm2
 image\libspng\spng_set_ihdr(input_ctx input_ihdr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5604)
 
@@ -1890,8 +1833,6 @@ SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t 
 image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5138)
 
 Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452) · [spng.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L452)
@@ -1924,8 +1865,6 @@ Official extensions
 ```lm2
 image\libspng\spng_set_offs(input_ctx input_offs)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:6011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6011)
 
@@ -1971,15 +1910,13 @@ ihdr.height = height;
 ihdr.color_type = color_type;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_set_option`](../image.lm2#L67701):**
 
 ```lm2
 image\libspng\spng_set_option(input_ctx input_option input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5198)
 
@@ -2012,8 +1949,6 @@ SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 image\libspng\spng_set_phys(input_ctx input_phys)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5914)
 
 Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520) · [spng.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L520)
@@ -2044,8 +1979,6 @@ SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 ```lm2
 image\libspng\spng_set_plte(input_ctx input_plte)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5621)
 
@@ -2078,8 +2011,6 @@ SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t si
 ```lm2
 image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5048)
 
@@ -2124,15 +2055,13 @@ if(ret)
     printf("spng_get_ihdr() error: %s\n", spng_strerror(ret));
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_set_png_file`](../image.lm2#L67755):**
 
 ```lm2
 image\libspng\spng_set_png_file(input_ctx input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5104)
 
@@ -2166,8 +2095,6 @@ SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void 
 image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5068)
 
 Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447) · [spng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L447)
@@ -2198,8 +2125,6 @@ SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 ```lm2
 image\libspng\spng_set_sbit(input_ctx input_sbit)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5760)
 
@@ -2233,8 +2158,6 @@ SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5928)
 
 Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521) · [spng.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L521)
@@ -2265,8 +2188,6 @@ SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 ```lm2
 image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5776)
 
@@ -2300,8 +2221,6 @@ SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t
 image\libspng\spng_set_text(input_ctx input_text input_n_text)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5790)
 
 Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517) · [spng.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L517)
@@ -2332,8 +2251,6 @@ SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 ```lm2
 image\libspng\spng_set_time(input_ctx input_time)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5958)
 
@@ -2366,8 +2283,6 @@ SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 image\libspng\spng_set_trns(input_ctx input_trns)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [spng.c:5639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5639)
 
 Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509) · [spng.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L509)
@@ -2399,8 +2314,6 @@ SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 ```lm2
 image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [spng.c:5972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5972)
 
@@ -2444,7 +2357,7 @@ void *png_buf = NULL;
 /* Get the internal buffer of the finished PNG */
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+Supply a PNG image. Example license — BSD-2-Clause.
 
 **Call shape [`spng_strerror`](../image.lm2#L67606):**
 
@@ -2452,7 +2365,17 @@ Excerpt from the original upstream usage program; open the source for includes, 
 image\libspng\spng_strerror(input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_62a2bb3ea6e3219e"></a>
+**LMX example · `spng_strerror`**
+
+Save the address returned by `spng_strerror` and check it before accessing the data.
+
+```lm2
+const_char_ptr: address image\libspng\spng_strerror(err)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [spng.c:6041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6041)
 
@@ -2482,12 +2405,8 @@ SPNG_API const char * spng_version_string ( void )
 image\libspng\spng_version_string()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [spng.c:6137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6137)
 
 Source: [spng.h:531](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L531)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_version_string](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L531)

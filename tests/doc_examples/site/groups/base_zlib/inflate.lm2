@@ -1,0 +1,2 @@
+int: observed archive\zlib\inflate(strm flush)
+int: matches observed = expected

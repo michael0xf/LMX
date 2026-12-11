@@ -1,0 +1,2 @@
+call(code := @C)
+call(args := @A, code := @C)

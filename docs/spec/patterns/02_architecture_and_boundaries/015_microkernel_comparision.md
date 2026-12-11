@@ -1,14 +1,14 @@
 # 015. Microkernel / Plug-in
 
-Стабильное ядро предоставляет точку расширения с заменяемой реализацией.
+Ядро оставляет часть работы подключаемому модулю. Чтобы заменить модуль, достаточно сохранить согласованный способ вызова.
 
-## Общий сценарий
+## Пример
 
 Установить plugin x*2, выполнить 5; затем установить x*3 и повторить без изменения ядра.
 
-**Ожидаемое наблюдение:** 10 + 15 = 25.
+**Результат** — 10 + 15 = 25.
 
-**Граница сравнения:** Ядро сценария. Динамическая загрузка DLL/JAR, sandbox, ABI/version negotiation и выгрузка модулей не реализованы. Паттерн microkernel шире показанного in-process ядра.
+Динамическая загрузка DLL/JAR, sandbox, ABI/version negotiation и выгрузка модулей не реализованы. Паттерн microkernel шире показанного in-process ядра.
 
 ## LMX
 
@@ -38,7 +38,7 @@ Kernel:
         return: first + execute(value := 5)
 ```
 
-Вызов Kernel\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.
+Вызов `Kernel\demo()`. Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.
 
 [Отдельный листинг](examples/lmx/015_microkernel.lm3)
 
@@ -61,8 +61,6 @@ class Example {
 }
 ```
 
-Листинг ядра; внешний вызов Example.demo(), если он определён. Внешние порты описаны в границах сценария.
-
 [Отдельный листинг](examples/java/015_microkernel.java)
 
 ## Go
@@ -80,23 +78,13 @@ func demo() int {
 }
 ```
 
-Листинг пакета; внешний вызов demo(), если он определён. main и транспортный host не входят в подсчёт.
-
 [Отдельный листинг](examples/go/015_microkernel.go)
-
-## Разбор LMX
-
-Вызов Kernel\demo(). Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.
 
 ## Сопоставление
 
 Сравнивается минимальная extension point; registry множества имён и discovery не нужны для одной точки. Все реализации используют заменяемое поведение.
 
-### Небольшие варианты записи
-
-Позиционные аргументы можно записать именованными, булев return — через if/return. Такие местные изменения записи и вызовов уже показанных leaf-методов не повторяются целыми листингами.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -104,36 +92,10 @@ func demo() int {
 | Java | 356 | 14 |
 | Go | 326 | 10 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A stable core provides an extension point with replaceable implementation.
-
-**Scenario.** Install an x*2 plugin and run 5; then install x*3 and repeat without changing the core.
-
-**Expected observation.** 10 + 15 = 25.
-
-**LMX.** Call Kernel\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.
-
-**Comparison.** This compares one minimal extension point. A multi-name registry and discovery are unnecessary for this single point; every implementation has replaceable behavior.
-
-**Scope and limitations.** DLL/JAR loading, sandboxing, ABI/version negotiation, and unloading are not implemented. Microkernel is broader than this in-process core.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Kernel\demo(). extension changes to an existing method. This neither edits a method body nor triggers hidden compilation.
-- **Java:** Core listing; call Example.demo() when supplied. External ports are described in the scenario boundary.
-- **Go:** Package listing; call demo() when supplied. main and the transport host are excluded.
-
-## Источники / Sources
+## Источники
 
 - [Eclipse — Notes on the Plug-in Architecture](https://www.eclipse.org/articles/Article-Plug-in-architecture/plugin_architecture.html) — Практическое устройство ядра и extension points.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

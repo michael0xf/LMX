@@ -1,0 +1,2 @@
+uint: measured audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+int: atLeast16 measured >= 16

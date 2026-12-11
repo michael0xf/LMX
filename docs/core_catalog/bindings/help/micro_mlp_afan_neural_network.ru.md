@@ -2,11 +2,35 @@
 
 Закреплённая версия исходников: `pinned snapshot 2024-07-05`. Лицензия: NOASSERTION.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `compute_error`
+
+Сеть выдала 3 вместо ожидаемой единицы. Оценим ошибку как половину квадрата разности.
+
+```lm2
+PredictionLoss:
+    return: double
+    run:
+        double: prediction 3.0
+        double: target 1.0
+        return: ml\afan_neural_network\compute_error(prediction target)
+```
+
+Разность равна 2, а половина её квадрата тоже равна 2. При совпадении прогноза с целью результат был бы нулевым.
+
+[`compute_error`](#method-capi_c55981e6d1e00d43)
+
+## Примеры вызовов
+
+[`compute_loss_derivative`](#worked-capi_abaccd0c59cda47f) · [`load_network`](#worked-capi_6dd628d2b2abb103)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_4740df7b22b29d1d"></a>
 ## `activation_function`
@@ -31,8 +55,6 @@ double activation_function ( double x , ActivationFunction func )
 ```lm2
 ml\afan_neural_network\activation_function(input_x input_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
 
@@ -65,8 +87,6 @@ double activation_function_derivative ( double x , ActivationFunction func )
 ml\afan_neural_network\activation_function_derivative(input_x input_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
 
 Источник: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
@@ -96,8 +116,6 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
 
@@ -130,15 +148,13 @@ double compute_error ( double output , double expected_output )
 ml\afan_neural_network\compute_error(3.0 1.0)
 ```
 
-Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
+Ожидаемый результат — `2.0`.
 
 **Форма вызова [`compute_error`](../ml.lm2#L60):**
 
 ```lm2
 ml\afan_neural_network\compute_error(input_output input_expected_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
 
@@ -173,8 +189,6 @@ double compute_loss ( double * output , double * expected_output , int length , 
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
 Источник: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54) · [neural_network.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L99)
@@ -207,7 +221,17 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_abaccd0c59cda47f"></a>
+**Пример на LMX · `compute_loss_derivative`**
+
+Измерим отклонение результата `compute_loss_derivative` от опорного значения `reference`.
+
+```lm2
+double: observed ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+double: difference observed - reference
+```
+
+Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
 **Реализация C:** [neural_network.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-127)
 
@@ -244,8 +268,6 @@ NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer 
 ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
 
 Источник: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
@@ -275,8 +297,6 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 ml\afan_neural_network\forward_propagation(input_network input_input)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
 
 Источник: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
@@ -304,8 +324,6 @@ void free_network ( NeuralNetwork * network )
 ```lm2
 ml\afan_neural_network\free_network(input_network)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
 
@@ -337,8 +355,6 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
 Источник: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
@@ -369,7 +385,17 @@ NeuralNetwork * load_network ( const char * filename )
 ml\afan_neural_network\load_network(input_filename)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6dd628d2b2abb103"></a>
+**Пример на LMX · `load_network`**
+
+Сохраним адрес, возвращённый `load_network`, и проверим его перед обращением к данным.
+
+```lm2
+@ml\afan_neural_network\NeuralNetwork: address ml\afan_neural_network\load_network(filename)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [neural_network.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-231)
 
@@ -399,8 +425,6 @@ void save_network ( NeuralNetwork * network , const char * filename )
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)
 

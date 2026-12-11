@@ -1,0 +1,2 @@
+@image\sdl\SDL_Surface: address image\sdl\DuplicateSurface(surface)
+int: hasAddress address != 0

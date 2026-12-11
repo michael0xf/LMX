@@ -1,0 +1,2 @@
+int: observed net\ssh\libssh2\publickey_shutdown(pkey)
+int: matches observed = expected

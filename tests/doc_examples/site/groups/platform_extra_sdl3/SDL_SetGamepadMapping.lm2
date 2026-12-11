@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag io\input\sdl\SetGamepadMapping(instance_id mapping)
+if: flag
+    matches += 1

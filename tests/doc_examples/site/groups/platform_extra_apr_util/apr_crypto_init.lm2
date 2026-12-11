@@ -1,0 +1,2 @@
+crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
+int: matched observed = expectedStatus

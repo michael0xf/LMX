@@ -12,7 +12,7 @@ A frame generator combines a header, payload and protection settings into a sign
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-framing"></a>
 ## Frames and packet transmission
@@ -41,8 +41,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketgen.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-75)
 
   Source: [bpacketgen.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L69) · [liquid.h:6315](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6315)
@@ -60,8 +58,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketgen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-184)
 
@@ -81,8 +77,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketgen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-221)
 
   Source: [bpacketgen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L220) · [liquid.h:6350](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6350)
@@ -101,7 +95,17 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a2d1a1fc5c72f1bd"></a>
+  **LMX example · `bpacketgen_get_packet_len`**
+
+  Compare the result of `bpacketgen_get_packet_len` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [bpacketgen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-215)
 
@@ -121,8 +125,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketgen_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketgen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-199)
 
   Source: [bpacketgen.c:198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L198) · [liquid.h:6344](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6344)
@@ -140,8 +142,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketgen.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-136)
 
@@ -161,8 +161,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketsync.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-102)
 
   Source: [liquid.h:6368](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6368) · [liquid.h:6372](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6372)
@@ -180,8 +178,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketsync.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-161)
 
@@ -201,8 +197,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketsync.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-216)
 
   Source: [bpacketsync.c:212](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L212) · [liquid.h:6385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6385)
@@ -220,8 +214,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketsync.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-268)
 
@@ -241,8 +233,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketsync.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-229)
 
   Source: [bpacketsync.c:226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketsync.c#L226) · [liquid.h:6393](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6393)
@@ -260,8 +250,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketsync.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-247)
 
@@ -281,8 +269,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketsync_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bpacketsync.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-180)
 
   Source: [liquid.h:6379](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6379) · [liquid.h:6380](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6380)
@@ -300,8 +286,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bpacketsync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-196)
 
@@ -321,8 +305,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-85)
 
   Source: [packetizer.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L79) · [liquid.h:1891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1891)
@@ -340,8 +322,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-67)
 
@@ -361,8 +341,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_copy(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-202)
 
   Source: [packetizer.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L201) · [liquid.h:1923](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1923)
@@ -380,8 +358,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-118)
 
@@ -401,8 +377,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-346)
 
   Source: [packetizer.c:340](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L340) · [liquid.h:1957](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1957)
@@ -420,8 +394,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-395)
 
@@ -441,8 +413,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_destroy(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-218)
 
   Source: [packetizer.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L217) · [liquid.h:1926](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1926)
@@ -460,8 +430,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-293)
 
@@ -481,8 +449,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_get_crc(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-273)
 
   Source: [liquid.h:1938](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1938) · [liquid.h:1939](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1939)
@@ -500,8 +466,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-262)
 
@@ -521,8 +485,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-268)
 
   Source: [packetizer.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L267) · [liquid.h:1935](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1935)
@@ -540,8 +502,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_fec0(input__p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-278)
 
@@ -561,8 +521,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_get_fec1(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-283)
 
   Source: [liquid.h:1944](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1944) · [liquid.h:1945](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1945)
@@ -581,8 +539,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_print(input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [packetizer.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-243)
 
   Source: [packetizer.c:242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L242) · [liquid.h:1929](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1929)
@@ -600,8 +556,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [packetizer.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-174)
 
@@ -632,8 +586,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64gen.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-93)
 
@@ -667,8 +619,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64gen.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-112)
 
   Source: [dsssframe64gen.c:111](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L111) · [liquid.h:6653](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6653)
@@ -686,8 +636,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64gen.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-144)
 
@@ -707,8 +655,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64gen.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-133)
 
   Source: [dsssframe64gen.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64gen.c#L132) · [liquid.h:6659](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6659)
@@ -726,8 +672,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64gen.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-126)
 
@@ -747,8 +691,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-138)
 
   Source: [dsssframe64sync.c:137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L137) · [liquid.h:6680](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6680)
@@ -766,8 +708,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-87)
 
@@ -787,8 +727,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-163)
 
   Source: [dsssframe64sync.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L162) · [liquid.h:6683](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6683)
@@ -806,8 +744,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-230)
 
@@ -827,8 +763,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-271)
 
   Source: [dsssframe64sync.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L270) · [liquid.h:6714](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6714)
@@ -846,8 +780,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-259)
 
@@ -867,8 +799,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-246)
 
   Source: [dsssframe64sync.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L245) · [liquid.h:6697](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6697)
@@ -884,8 +814,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-205)
 
@@ -905,8 +833,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-177)
 
   Source: [dsssframe64sync.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L176) · [liquid.h:6684](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6684)
@@ -924,8 +850,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-187)
 
@@ -945,8 +869,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-265)
 
   Source: [dsssframe64sync.c:264](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L264) · [liquid.h:6711](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6711)
@@ -964,8 +886,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-211)
 
@@ -985,8 +905,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-219)
 
   Source: [dsssframe64sync.c:218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L218) · [liquid.h:6689](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6689)
@@ -1004,8 +922,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframe64sync.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-252)
 
@@ -1025,8 +941,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframe64sync.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-239)
 
   Source: [dsssframe64sync.c:238](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/dsssframe64sync.c#L238) · [liquid.h:6700](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6700)
@@ -1045,8 +959,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-267)
 
   Source: [liquid.h:6603](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6603) · [liquid.h:6608](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6608)
@@ -1062,8 +974,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_create(input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframegen.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-106)
 
@@ -1081,8 +991,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-157)
 
   Source: [liquid.h:6593](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6593)
@@ -1098,8 +1006,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_getframelen(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframegen.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-252)
 
@@ -1117,8 +1023,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-194)
 
   Source: [liquid.h:6596](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6596)
@@ -1134,8 +1038,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframegen.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-189)
 
@@ -1153,8 +1055,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-177)
 
   Source: [liquid.h:6594](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6594)
@@ -1170,8 +1070,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframegen.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-222)
 
@@ -1189,8 +1087,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-234)
 
   Source: [liquid.h:6599](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6599)
@@ -1206,8 +1102,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-200)
 
@@ -1225,8 +1119,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframegen.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-305)
 
   Source: [liquid.h:6613](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6613)
@@ -1242,8 +1134,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-106)
 
@@ -1261,8 +1151,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-585)
 
   Source: [liquid.h:6636](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6636)
@@ -1278,8 +1166,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-580)
 
@@ -1297,8 +1183,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-590)
 
   Source: [liquid.h:6637](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6637)
@@ -1314,8 +1198,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-237)
 
@@ -1333,8 +1215,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-243)
 
   Source: [liquid.h:6631](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6631)
@@ -1350,8 +1230,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-165)
 
@@ -1369,8 +1247,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-266)
 
   Source: [liquid.h:6633](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6633)
@@ -1386,8 +1262,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-575)
 
@@ -1405,8 +1279,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-213)
 
   Source: [liquid.h:6628](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6628)
@@ -1422,8 +1294,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-190)
 
@@ -1441,8 +1311,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-196)
 
   Source: [liquid.h:6627](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6627)
@@ -1458,8 +1326,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-570)
 
@@ -1477,8 +1343,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dsssframesync.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-218)
 
   Source: [liquid.h:6629](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6629)
@@ -1494,8 +1358,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dsssframesync.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-249)
 
@@ -1515,8 +1377,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-343)
 
   Source: [flexframegen.c:338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L338) · [liquid.h:6229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6229)
@@ -1534,8 +1394,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_create(input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframegen.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-108)
 
@@ -1555,8 +1413,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-153)
 
   Source: [liquid.h:6201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6201) · [liquid.h:6202](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6202)
@@ -1575,7 +1431,17 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a717cccd72a14c68"></a>
+  **LMX example · `flexframegen_getframelen`**
+
+  Compare the result of `flexframegen_getframelen` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [flexframegen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-323)
 
@@ -1595,8 +1461,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-223)
 
   Source: [flexframegen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L220) · [liquid.h:6213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6213)
@@ -1614,8 +1478,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframegen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-215)
 
@@ -1635,8 +1497,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-174)
 
   Source: [flexframegen.c:173](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L173) · [liquid.h:6204](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6204)
@@ -1654,8 +1514,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-203)
 
@@ -1675,8 +1533,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-262)
 
   Source: [liquid.h:6219](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6219) · [liquid.h:6220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6220)
@@ -1694,8 +1550,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframegen.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-297)
 
@@ -1715,8 +1569,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-234)
 
   Source: [flexframegen.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L231) · [liquid.h:6216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6216)
@@ -1735,8 +1587,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframegen.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-408)
 
   Source: [liquid.h:6239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6239) · [liquid.h:6245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6245)
@@ -1752,8 +1602,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframegen.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-58)
 
@@ -1773,8 +1621,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-156)
 
   Source: [flexframesync.c:153](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L153) · [liquid.h:6253](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6253)
@@ -1792,8 +1638,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-855)
 
@@ -1813,8 +1657,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-835)
 
   Source: [flexframesync.c:834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L834) · [liquid.h:6301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6301)
@@ -1832,8 +1674,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-867)
 
@@ -1853,8 +1693,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-343)
 
   Source: [liquid.h:6275](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6275) · [liquid.h:6276](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6276)
@@ -1872,8 +1710,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-350)
 
@@ -1893,8 +1729,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-244)
 
   Source: [flexframesync.c:243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L243) · [liquid.h:6259](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6259)
@@ -1912,8 +1746,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-382)
 
@@ -1933,8 +1765,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-829)
 
   Source: [flexframesync.c:828](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L828) · [liquid.h:6298](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6298)
@@ -1952,8 +1782,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-309)
 
@@ -1973,8 +1801,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-280)
 
   Source: [flexframesync.c:279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L279) · [liquid.h:6262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6262)
@@ -1992,8 +1818,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-287)
 
@@ -2013,8 +1837,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-823)
 
   Source: [flexframesync.c:822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L822) · [liquid.h:6295](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6295)
@@ -2032,8 +1854,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [flexframesync.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-314)
 
@@ -2053,8 +1873,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [flexframesync.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-357)
 
   Source: [liquid.h:6283](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6283) · [liquid.h:6284](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6284)
@@ -2072,8 +1890,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framedatastats_print(input__stats)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framedatastats.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=en#line-51)
 
@@ -2093,8 +1909,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framedatastats_reset(input__stats)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framedatastats.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=en#line-38)
 
   Source: [framedatastats.c:37](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framedatastats.c#L37) · [liquid.h:5791](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5791)
@@ -2112,8 +1926,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framegen64_copy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framegen64.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-90)
 
@@ -2147,8 +1959,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framegen64_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framegen64.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-101)
 
   Source: [framegen64.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L100) · [liquid.h:6070](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6070)
@@ -2166,8 +1976,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framegen64.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-149)
 
@@ -2187,8 +1995,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framegen64_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framegen64.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-114)
 
   Source: [framegen64.c:113](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L113) · [liquid.h:6073](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6073)
@@ -2206,8 +2012,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_copy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-138)
 
@@ -2227,8 +2031,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-79)
 
   Source: [framesync64.c:76](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L76) · [liquid.h:6090](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6090)
@@ -2246,8 +2048,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_disable(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-300)
 
@@ -2267,8 +2067,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_debug_enable(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-294)
 
   Source: [framesync64.c:293](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L293) · [liquid.h:6122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6122)
@@ -2286,8 +2084,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-306)
 
@@ -2307,8 +2103,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-173)
 
   Source: [framesync64.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L172) · [liquid.h:6099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6099)
@@ -2326,8 +2120,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-229)
 
@@ -2347,8 +2139,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-368)
 
   Source: [framesync64.c:367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L367) · [liquid.h:6146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6146)
@@ -2366,8 +2156,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-380)
 
@@ -2387,8 +2175,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-362)
 
   Source: [framesync64.c:361](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L361) · [liquid.h:6143](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6143)
@@ -2406,8 +2192,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_prefix(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-356)
 
@@ -2427,8 +2211,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-313)
 
   Source: [framesync64.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L312) · [liquid.h:6149](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6149)
@@ -2446,8 +2228,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-191)
 
@@ -2467,8 +2247,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-202)
 
   Source: [framesync64.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L201) · [liquid.h:6105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6105)
@@ -2486,8 +2264,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-374)
 
@@ -2507,8 +2283,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-210)
 
   Source: [framesync64.c:209](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L209) · [liquid.h:6108](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6108)
@@ -2526,8 +2300,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-335)
 
@@ -2547,8 +2319,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-326)
 
   Source: [framesync64.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L325) · [liquid.h:6157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6157)
@@ -2566,8 +2336,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesync64.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-319)
 
@@ -2587,8 +2355,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesync64.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-218)
 
   Source: [framesync64.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L217) · [liquid.h:6111](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6111)
@@ -2607,8 +2373,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [framesyncstats.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=en#line-56)
 
   Source: [framesyncstats.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesyncstats.c#L55) · [liquid.h:5776](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5776)
@@ -2626,8 +2390,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesyncstats_print(input__stats)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [framesyncstats.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=en#line-62)
 
@@ -2659,8 +2421,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-392)
 
   Source: [ofdmflexframegen.c:387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L387) · [liquid.h:6775](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6775)
@@ -2678,8 +2438,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframegen.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-148)
 
@@ -2699,8 +2457,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-223)
 
   Source: [liquid.h:6744](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6744) · [liquid.h:6745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6745)
@@ -2719,7 +2475,17 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_83facd59b72c0fe4"></a>
+  **LMX example · `ofdmflexframegen_getframelen`**
+
+  Compare the result of `ofdmflexframegen_getframelen` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [ofdmflexframegen.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-375)
 
@@ -2739,8 +2505,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-285)
 
   Source: [ofdmflexframegen.c:282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L282) · [liquid.h:6756](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6756)
@@ -2758,8 +2522,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframegen.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-264)
 
@@ -2779,8 +2541,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-269)
 
   Source: [liquid.h:6747](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6747) · [liquid.h:6748](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6748)
@@ -2798,8 +2558,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframegen.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-247)
 
@@ -2819,8 +2577,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-317)
 
   Source: [liquid.h:6764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6764) · [liquid.h:6765](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6765)
@@ -2838,8 +2594,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframegen.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-350)
 
@@ -2859,8 +2613,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-293)
 
   Source: [liquid.h:6760](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6760) · [liquid.h:6761](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6761)
@@ -2879,8 +2631,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframegen.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-451)
 
   Source: [liquid.h:6785](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6785) · [liquid.h:6789](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6789)
@@ -2896,8 +2646,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframegen.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-69)
 
@@ -2917,8 +2665,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-139)
 
   Source: [ofdmflexframesync.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L132) · [liquid.h:6797](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6797)
@@ -2936,8 +2682,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-422)
 
@@ -2957,8 +2701,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-416)
 
   Source: [ofdmflexframesync.c:411](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L411) · [liquid.h:6865](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6865)
@@ -2976,8 +2718,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-428)
 
@@ -2997,8 +2737,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-285)
 
   Source: [liquid.h:6821](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6821) · [liquid.h:6822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6822)
@@ -3016,8 +2754,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-292)
 
@@ -3037,8 +2773,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-215)
 
   Source: [liquid.h:6811](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6811) · [liquid.h:6812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6812)
@@ -3056,8 +2790,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-365)
 
@@ -3077,8 +2809,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-384)
 
   Source: [ofdmflexframesync.c:383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L383) · [liquid.h:6853](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6853)
@@ -3096,8 +2826,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-396)
 
@@ -3117,8 +2845,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-378)
 
   Source: [ofdmflexframesync.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L373) · [liquid.h:6850](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6850)
@@ -3136,8 +2862,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-359)
 
@@ -3157,8 +2881,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-238)
 
   Source: [liquid.h:6814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6814) · [liquid.h:6815](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6815)
@@ -3176,8 +2898,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-322)
 
@@ -3197,8 +2917,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-390)
 
   Source: [ofdmflexframesync.c:389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L389) · [liquid.h:6856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6856)
@@ -3216,8 +2934,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-344)
 
@@ -3237,8 +2953,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-406)
 
   Source: [ofdmflexframesync.c:401](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L401) · [liquid.h:6862](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6862)
@@ -3256,8 +2970,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-251)
 
@@ -3277,8 +2989,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmflexframesync.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-299)
 
   Source: [liquid.h:6829](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6829) · [liquid.h:6830](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6830)
@@ -3296,8 +3006,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmflexframesync.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-352)
 
@@ -3317,8 +3025,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframe.common.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-174)
 
   Source: [ofdmframe.common.c:167](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L167) · [liquid.h:9706](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9706)
@@ -3336,8 +3042,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframe.common.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-220)
 
@@ -3357,8 +3061,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframe.common.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-317)
 
   Source: [ofdmframe.common.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L312) · [liquid.h:9735](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9735)
@@ -3376,8 +3078,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframe.common.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-272)
 
@@ -3397,8 +3097,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframegen.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-84)
 
   Source: [ofdmframegen.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframegen.c#L79) · [liquid.h:9745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9745)
@@ -3416,8 +3114,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframegen.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-159)
 
@@ -3437,8 +3133,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframegen.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-187)
 
   Source: [liquid.h:9758](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9758) · [liquid.h:9759](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9759)
@@ -3456,8 +3150,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-200)
 
@@ -3477,8 +3169,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframegen.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-224)
 
   Source: [liquid.h:9764](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9764) · [liquid.h:9765](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9765)
@@ -3496,8 +3186,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframegen.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-240)
 
@@ -3517,8 +3205,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframegen.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-255)
 
   Source: [liquid.h:9772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9772) · [liquid.h:9773](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9773)
@@ -3536,8 +3222,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframegen.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-268)
 
@@ -3557,8 +3241,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframegen.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-303)
 
   Source: [liquid.h:9781](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9781) · [liquid.h:9782](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9782)
@@ -3576,8 +3258,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-179)
 
@@ -3597,8 +3277,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1164)
 
   Source: [liquid.h:9838](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9838) · [liquid.h:9839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9839)
@@ -3616,8 +3294,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1138)
 
@@ -3637,8 +3313,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1175)
 
   Source: [liquid.h:9841](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9841) · [liquid.h:9842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9842)
@@ -3656,8 +3330,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-303)
 
@@ -3677,8 +3349,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-396)
 
   Source: [liquid.h:9821](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9821) · [liquid.h:9822](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9822)
@@ -3696,8 +3366,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-451)
 
@@ -3717,8 +3385,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-445)
 
   Source: [liquid.h:9826](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9826) · [liquid.h:9827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9827)
@@ -3736,8 +3402,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-391)
 
@@ -3757,8 +3421,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_print(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-348)
 
   Source: [liquid.h:9812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9812) · [liquid.h:9813](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9813)
@@ -3777,8 +3439,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ofdmframesync.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-361)
 
   Source: [liquid.h:9815](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9815) · [liquid.h:9816](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9816)
@@ -3796,8 +3456,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ofdmframesync.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-457)
 
@@ -3825,8 +3483,6 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [qpilotgen.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-44)
 
   Source: [qpilotgen.c:43](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L43) · [liquid.h:5963](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5963)
@@ -3845,7 +3501,17 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_24cf8e8e0b02826b"></a>
+  **LMX example · `qpilotgen_get_frame_len`**
+
+  Compare the result of `qpilotgen_get_frame_len` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [qpilotgen.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-151)
 
@@ -3864,8 +3530,6 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qpilotsync.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=en#line-168)
 

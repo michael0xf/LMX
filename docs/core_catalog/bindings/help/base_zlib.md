@@ -2,11 +2,37 @@
 
 Pinned source version: `1.4`. License: zlib; LICENSE retained.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `compressBound`
+
+Before compressing 100 bytes, find the extra space needed beyond the input length. `compressBound` gives an upper bound on the output size.
+
+```lm2
+CompressionMargin:
+    return: archive\zlib\uLong
+    run:
+        archive\zlib\uLong: sourceBytes 100
+        archive\zlib\uLong: capacity archive\zlib\compressBound(sourceBytes)
+        return: capacity - sourceBytes
+```
+
+A capacity of 113 bytes suffices, so the margin is 13. After compression, keep the actual number of bytes produced.
+
+[`compressBound`](#method-capi_c96172ff21b7735e)
+
+## Function examples
+
+[`deflateReset`](#worked-capi_0199d8daa46d846b) · [`deflateSetDictionary`](#worked-capi_0c48af9d462f9377) · [`gzoffset`](#worked-capi_823ffe2616e2fc21) · [`inflate`](#worked-capi_a554bff72fc1c357)
+
+[`inflateSetDictionary`](#worked-capi_145ab89df2254791)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_8a8201965bb8d0b4"></a>
 ## `adler32`
@@ -34,8 +60,6 @@ These functions are not related to compression but are exported anyway because t
 ```lm2
 archive\zlib\adler32(input_adler input_buf input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [adler32.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-128)
 
@@ -69,8 +93,6 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [adler32.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-158)
 
 Source: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030) · [adler32.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L158)
@@ -102,8 +124,6 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 ```lm2
 archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [adler32.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-162)
 
@@ -151,8 +171,6 @@ if (adler != original_adler) error();
 archive\zlib\adler32_z(input_adler input_buf input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [adler32.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-61)
 
 Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1820) · [zlib.h:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1839)
@@ -187,8 +205,6 @@ The following utility functions are implemented on top of the basic stream-orien
 ```lm2
 archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [compress.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-82)
 
@@ -229,8 +245,6 @@ buffer.
 ```lm2
 archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [compress.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-67)
 
@@ -274,8 +288,6 @@ The _z versions of the functions take size_t length arguments.
 archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [compress.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-24)
 
 Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L11) · [zlib.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1295)
@@ -312,8 +324,6 @@ Z_STREAM_ERROR if the level parameter is invalid.
 archive\zlib\compressBound(input_sourceLen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [compress.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96)
 
 Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1298) · [zlib.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1311)
@@ -345,8 +355,6 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 ```lm2
 archive\zlib\compressBound_z(input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [compress.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-91)
 
@@ -380,8 +388,6 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 ```lm2
 archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [compress.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-77)
 
@@ -424,8 +430,6 @@ negative, the result has no meaning or utility.
 archive\zlib\crc32(input_crc input_buf input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [crc32.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-946)
 
 Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1846) · [zlib.h:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1858)
@@ -457,8 +461,6 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 ```lm2
 archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [crc32.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-981)
 
@@ -492,8 +494,6 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [crc32.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-976)
 
 Source: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994) · [crc32.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L976)
@@ -524,8 +524,6 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 archive\zlib\crc32_combine_gen(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [crc32.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-964)
 
 Source: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032) · [crc32.c:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L964)
@@ -555,8 +553,6 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 ```lm2
 archive\zlib\crc32_combine_gen64(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [crc32.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-954)
 
@@ -594,8 +590,6 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 ```lm2
 archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [crc32.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-969)
 
@@ -639,8 +633,6 @@ if (crc != original_crc) error();
 ```lm2
 archive\zlib\crc32_z(input_crc input_buf input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation — source variants:** [crc32.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-508) · [crc32.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-626)
 
@@ -693,8 +685,6 @@ this will be done by deflate().
 archive\zlib\deflate(input_strm input_flush)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1000)
 
 Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L231) · [zlib.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L254)
@@ -730,8 +720,6 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 ```lm2
 archive\zlib\deflateBound(input_strm input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-948)
 
@@ -785,8 +773,6 @@ Shifts are used to approximate divisions, for speed.
 archive\zlib\deflateBound_z(input_strm input_sourceLen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-875)
 
 Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L851) · [zlib.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L771)
@@ -834,8 +820,6 @@ doesn't have enough memory anyway to duplicate compression states).
 ```lm2
 archive\zlib\deflateCopy(input_dest input_source)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1336)
 
@@ -973,8 +957,6 @@ continue compressing.
 archive\zlib\deflateEnd(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1312)
 
 Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L255) · [zlib.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L367)
@@ -1037,8 +1019,6 @@ not perform any compression: this will be done by deflate().
 archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-625)
 
 Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L621) · [zlib.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L662)
@@ -1076,8 +1056,6 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-387)
 
 Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1917)
@@ -1112,8 +1090,6 @@ deflateInit and inflateInit are macros to allow checking the zlib version and th
 ```lm2
 archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-379)
 
@@ -1152,8 +1128,6 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 archive\zlib\deflateParams(input_strm input_level input_strategy)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-793)
 
 Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L705) · [zlib.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L715)
@@ -1191,8 +1165,6 @@ that a long is 32 bits on Windows.
 archive\zlib\deflatePending(input_strm input_pending input_bits)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-736)
 
 Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L772) · [zlib.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L788)
@@ -1229,8 +1201,6 @@ stream state was inconsistent.
 ```lm2
 archive\zlib\deflatePrime(input_strm input_bits input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-759)
 
@@ -1278,7 +1248,17 @@ be called safely, though dest is not a usable stream.
 archive\zlib\deflateReset(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_0199d8daa46d846b"></a>
+**LMX example · `deflateReset`**
+
+Compare the result of `deflateReset` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\deflateReset(strm)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [deflate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-718)
 
@@ -1309,8 +1289,6 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 ```lm2
 archive\zlib\deflateResetKeep(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
@@ -1413,7 +1391,17 @@ compression: this will be done by deflate().
 archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_0c48af9d462f9377"></a>
+**LMX example · `deflateSetDictionary`**
+
+Compare the result of `deflateSetDictionary` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\deflateSetDictionary(strm dictionary dictLength)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [deflate.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-558)
 
@@ -1451,8 +1439,6 @@ source stream state was inconsistent.
 ```lm2
 archive\zlib\deflateSetHeader(input_strm input_head)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [deflate.c:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-728)
 
@@ -1511,8 +1497,6 @@ retried with more output space.
 archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-838)
 
 Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L718) · [zlib.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L753)
@@ -1552,8 +1536,6 @@ of an unsigned.
 archive\zlib\deflateUsed(input_strm input_bits)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [deflate.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-751)
 
 Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L791) · [zlib.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L806)
@@ -1583,8 +1565,6 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 ```lm2
 archive\zlib\get_crc_table()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [crc32.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-482)
 
@@ -1637,8 +1617,6 @@ will not detect if fd is invalid (unless fd is -1).
 archive\zlib\gzbuffer(input_file input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-327)
 
 Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L326) · [zlib.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1409) · [zlib.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1433)
@@ -1678,8 +1656,6 @@ functions above that do not distinguish those cases in their return values.
 ```lm2
 archive\zlib\gzclearerr(input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-535)
 
@@ -1735,8 +1711,6 @@ unneeded compression or decompression routines.
 archive\zlib\gzclose(input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzclose.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-11)
 
 Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736) · [zlib.h:1759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1759)
@@ -1775,8 +1749,6 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 archive\zlib\gzclose_r(input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzread.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-704)
 
 Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L703) · [zlib.h:1760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1760) · [zlib.h:1772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1772)
@@ -1808,8 +1780,6 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 ```lm2
 archive\zlib\gzclose_w(input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzwrite.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-702)
 
@@ -1848,8 +1818,6 @@ has grown since the previous end of file was detected.
 ```lm2
 archive\zlib\gzdirect(input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzread.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-684)
 
@@ -1930,8 +1898,6 @@ blocking.
 archive\zlib\gzdopen(input_fd input_mode)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-303)
 
 Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L302) · [zlib.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1360) · [zlib.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1408)
@@ -1972,8 +1938,6 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 archive\zlib\gzeof(input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-502)
 
 Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L501) · [zlib.h:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1710) · [zlib.h:1720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1720)
@@ -2008,8 +1972,6 @@ Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w()
 ```lm2
 archive\zlib\gzerror(input_file input_errnum)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-517)
 
@@ -2050,8 +2012,6 @@ file without having to read it into a buffer.
 ```lm2
 archive\zlib\gzflush(input_file input_flush)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzwrite.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-638)
 
@@ -2119,8 +2079,6 @@ returned until exhausted, after which the next call will signal the error.
 archive\zlib\gzfread(input_buf input_size input_nitems input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzread.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-474)
 
 Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L473) · [zlib.h:1461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1461) · [zlib.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1496)
@@ -2160,8 +2118,6 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzwrite.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-295)
 
 Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L294) · [zlib.h:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1527) · [zlib.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1536)
@@ -2196,8 +2152,6 @@ Compress and write c, converted to an unsigned char, into file. gzputc returns t
 archive\zlib\gzgetc(input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-515)
 
 Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L509) · [zlib.h:1615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1615) · [zlib.h:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1620)
@@ -2229,8 +2183,6 @@ backward compatibility
 ```lm2
 archive\zlib\gzgetc_(input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-546)
 
@@ -2275,8 +2227,6 @@ and nothing is written.
 archive\zlib\gzgets(input_file input_buf input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzread.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-618)
 
 Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L617) · [zlib.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1583) · [zlib.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1595)
@@ -2309,7 +2259,20 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 archive\zlib\gzoffset(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_823ffe2616e2fc21"></a>
+**LMX example · `gzoffset`**
+
+Collect the inputs of `gzoffset` in one method description.
+
+```lm2
+ReadGzoffset:
+    archive\zlib\gzFile: inputGzFile1
+    return: archive\zlib\z_off_t
+    run:
+        return: archive\zlib\gzoffset(inputGzFile1)
+```
+
+Calling `run` yields a `z_off_t` value that another method of the same input type can receive.
 
 **C implementation:** [gzlib.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-494)
 
@@ -2343,8 +2306,6 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 archive\zlib\gzoffset64(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
 
 Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L472) · [zlib.h:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1992) · [gzlib.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L473)
@@ -2377,8 +2338,6 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 ```lm2
 archive\zlib\gzopen(input_arg1 input_arg2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
 
@@ -2415,8 +2374,6 @@ provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change th
 archive\zlib\gzopen64(input_arg1 input_arg2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
 Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981) · [zlib.h:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1989) · [gzlib.c:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L298)
@@ -2449,8 +2406,6 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 ```lm2
 archive\zlib\gzopen_w(input_path input_mode)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-321)
 
@@ -2538,8 +2493,6 @@ middle, leaving it up to the application to reassemble them as needed.
 archive\zlib\gzputc(input_file input_c)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzwrite.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-322)
 
 Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L321) · [zlib.h:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1596) · [zlib.h:1614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1614)
@@ -2587,8 +2540,6 @@ the non-blocking write destination. The operation can be retried.
 archive\zlib\gzputs(input_file input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzwrite.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-365)
 
 Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560) · [zlib.h:1582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1582)
@@ -2628,8 +2579,6 @@ or Z_MEM_ERROR if there is a memory allocation error.
 ```lm2
 archive\zlib\gzread(input_file input_buf input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzread.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-425)
 
@@ -2683,8 +2632,6 @@ position is unchanged.
 archive\zlib\gzrewind(input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-351)
 
 Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L350) · [zlib.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1669) · [zlib.h:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1692)
@@ -2719,8 +2666,6 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
 
 Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L441) · [zlib.h:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2027) · [gzlib.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L442)
@@ -2754,8 +2699,6 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 ```lm2
 archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
 
@@ -2798,8 +2741,6 @@ too late.
 archive\zlib\gzsetparams(input_file input_level input_strategy)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzwrite.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-665)
 
 Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L664) · [zlib.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1434) · [zlib.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1449)
@@ -2832,8 +2773,6 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 archive\zlib\gztell(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzlib.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
 
 Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L464) · [zlib.h:2028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2028) · [gzlib.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L465)
@@ -2865,8 +2804,6 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 ```lm2
 archive\zlib\gztell64(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzlib.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
 
@@ -2912,8 +2849,6 @@ called again.
 archive\zlib\gzungetc(input_c input_file)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [gzread.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-551)
 
 Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L550) · [zlib.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1621) · [zlib.h:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1637)
@@ -2947,8 +2882,6 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 ```lm2
 archive\zlib\gzvprintf(input_file input_format input_va)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzwrite.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-420)
 
@@ -3005,8 +2938,6 @@ instead.
 ```lm2
 archive\zlib\gzwrite(input_file input_buf input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [gzwrite.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-270)
 
@@ -3137,7 +3068,17 @@ will return Z_BUF_ERROR if it has not reached the end of the stream.
 archive\zlib\inflate(input_strm input_flush)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a554bff72fc1c357"></a>
+**LMX example · `inflate`**
+
+Compare the result of `inflate` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\inflate(strm flush)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [inflate.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-482)
 
@@ -3196,8 +3137,6 @@ are not correct, i.e. strm is Z_NULL or the state was not initialized.
 ```lm2
 archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [infback.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-191)
 
@@ -3288,8 +3227,6 @@ cannot return Z_OK.
 archive\zlib\inflateBackEnd(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [infback.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-572)
 
 Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1145) · [zlib.h:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1212)
@@ -3329,8 +3266,6 @@ window and output buffer that is 2**windowBits bytes.
 archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [infback.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-25)
 
 Source: [infback.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/infback.c#L18) · [zlib.h:1923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1923)
@@ -3360,8 +3295,6 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 ```lm2
 archive\zlib\inflateCodesUsed(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
@@ -3407,8 +3340,6 @@ time, until success or end of the input data.
 ```lm2
 archive\zlib\inflateCopy(input_dest input_source)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1346)
 
@@ -3553,8 +3484,6 @@ recovery of the data is to be attempted.
 archive\zlib\inflateEnd(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1164)
 
 Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L406) · [zlib.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L525)
@@ -3595,8 +3524,6 @@ inflate().
 ```lm2
 archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1176)
 
@@ -3644,8 +3571,6 @@ source stream state was inconsistent.
 archive\zlib\inflateGetHeader(input_strm input_head)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1229)
 
 Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1046) · [zlib.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1073)
@@ -3679,8 +3604,6 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-181)
 
 Source: [zlib.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1921)
@@ -3712,8 +3635,6 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 ```lm2
 archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-222)
 
@@ -3763,8 +3684,6 @@ data_type with the new number of bits in buffer.
 archive\zlib\inflateMark(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1427)
 
 Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1017) · [zlib.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1045)
@@ -3802,8 +3721,6 @@ the windowBits parameter is invalid.
 ```lm2
 archive\zlib\inflatePrime(input_strm input_bits input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-227)
 
@@ -3849,8 +3766,6 @@ be called safely, though dest is not a usable stream.
 archive\zlib\inflateReset(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-125)
 
 Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L973) · [zlib.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L989)
@@ -3887,8 +3802,6 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 archive\zlib\inflateReset2(input_strm input_windowBits)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-144)
 
 Source: [zlib.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L990) · [zlib.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1000)
@@ -3918,8 +3831,6 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 ```lm2
 archive\zlib\inflateResetKeep(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
@@ -4004,7 +3915,17 @@ deferred until inflate() is called.
 archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_145ab89df2254791"></a>
+**LMX example · `inflateSetDictionary`**
+
+Compare the result of `inflateSetDictionary` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [inflate.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1196)
 
@@ -4041,8 +3962,6 @@ stream state is inconsistent.
 archive\zlib\inflateSync(input_strm)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1274)
 
 Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L940) · [zlib.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L952)
@@ -4075,8 +3994,6 @@ Returns true if inflate is currently at the end of a block generated by Z_SYNC_F
 archive\zlib\inflateSyncPoint(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
 
 Source: [inflate.c:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1330) · [zlib.h:2045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2045) · [inflate.c:1338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1338)
@@ -4108,8 +4025,6 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 archive\zlib\inflateUndermine(input_arg1 input_arg2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [inflate.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
 Source: [zlib.h:2047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2047) · [inflate.c:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1396)
@@ -4140,8 +4055,6 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 ```lm2
 archive\zlib\inflateValidate(input_arg1 input_arg2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [inflate.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
@@ -4177,8 +4090,6 @@ compressBound() returns an upper bound on the compressed size after compress() o
 ```lm2
 archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [uncompr.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-97)
 
@@ -4220,8 +4131,6 @@ buffer with the uncompressed data up to that point.
 ```lm2
 archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [uncompr.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-83)
 
@@ -4265,8 +4174,6 @@ The _z versions of the functions take size_t length arguments.
 archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [uncompr.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-29)
 
 Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/uncompr.c#L11) · [zlib.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1341)
@@ -4299,8 +4206,6 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 ```lm2
 archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [uncompr.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-92)
 
@@ -4337,8 +4242,6 @@ uncompress()
 archive\zlib\zError(input_arg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [zutil.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
 Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044) · [zutil.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L139)
@@ -4372,8 +4275,6 @@ state was inconsistent.
 archive\zlib\zlibCompileFlags()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [zutil.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-31)
 
 Source: [zlib.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1213) · [zlib.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1220)
@@ -4403,8 +4304,6 @@ basic functions
 ```lm2
 archive\zlib\zlibVersion()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [zutil.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-27)
 

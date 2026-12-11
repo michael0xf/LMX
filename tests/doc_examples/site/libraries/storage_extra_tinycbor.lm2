@@ -1,0 +1,6 @@
+EncodedBytes:
+    @document\binary\tinycbor\const_CborEncoder: encoder
+    const_uint8_t_ptr: buffer
+    return: size_t
+    run:
+        return: document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)

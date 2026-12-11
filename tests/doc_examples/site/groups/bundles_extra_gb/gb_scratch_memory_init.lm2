@@ -1,0 +1,3 @@
+if: settingsChanged
+    os\gb\scratch_memory_init(s start size)
+    settingsChanged := 0

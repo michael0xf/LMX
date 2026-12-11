@@ -1,0 +1,6 @@
+SameText:
+    @document\markup\gumbo\const_GumboStringPiece: first
+    @document\markup\gumbo\const_GumboStringPiece: second
+    return: native_bool
+    run:
+        return: document\markup\gumbo\gumbo_string_equals(first second)

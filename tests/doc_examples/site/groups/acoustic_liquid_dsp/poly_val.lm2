@@ -1,0 +1,2 @@
+double: observed audio\dsp\liquid_dsp\poly_val(_p _k _x)
+double: difference observed - reference

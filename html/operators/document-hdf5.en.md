@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Operations by purpose
 
@@ -57,8 +57,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sclose(input_space_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-474)
 
   Source: [H5S.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L464) · [H5Spublic.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L174)
@@ -79,8 +77,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Shyper.c:10667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10667)
 
   Source: [H5Shyper.c:10637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10637) · [H5Spublic.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L192)
@@ -100,8 +96,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Shyper.c:10787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10787)
 
@@ -127,8 +121,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Scopy(input_space_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-504)
 
   Source: [H5S.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L492) · [H5Spublic.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L247)
@@ -149,8 +141,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Screate(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-371)
 
   Source: [H5S.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L352) · [H5Spublic.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L266)
@@ -170,8 +160,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1335)
 
@@ -199,8 +187,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sdecode(input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1532)
 
   Source: [H5S.c:1519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1519) · [H5Spublic.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L351)
@@ -225,8 +211,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sdeprec.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=en#line-82)
 
@@ -253,8 +237,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1424)
 
   Source: [H5S.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1410) · [H5Spublic.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L375)
@@ -276,8 +258,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-542)
 
@@ -303,8 +283,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1878)
 
   Source: [H5S.c:1866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1866) · [H5Spublic.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L445)
@@ -324,8 +302,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Shyper.c:12473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12473)
 
@@ -347,8 +323,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-613)
 
   Source: [H5Spublic.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L498) · [H5Spublic.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L533)
@@ -366,8 +340,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1001)
 
@@ -389,8 +361,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Spoint.c:1649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1649)
 
   Source: [H5Spublic.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L561) · [H5Spublic.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L594)
@@ -411,8 +381,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Shyper.c:4864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-4864)
 
   Source: [H5Spublic.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L596) · [H5Spublic.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L627)
@@ -430,8 +398,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Shyper.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3503)
 
@@ -451,8 +417,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-374)
 
   Source: [H5Sselect.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L356) · [H5Spublic.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L646)
@@ -470,8 +434,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1547)
 
@@ -493,8 +455,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-918)
 
@@ -519,8 +479,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5S.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-844)
 
   Source: [H5S.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L833) · [H5Spublic.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L732)
@@ -543,8 +501,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755)
 
@@ -570,7 +526,20 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_27e0aa890a1b54c7"></a>
+  **LMX example · `H5Sget_simple_extent_type`**
+
+  Collect the inputs of `H5Sget_simple_extent_type` in one method description.
+
+  ```lm2
+  ReadH5SgetSimpleExtentType:
+      document\hdf5\hdf5\hid_t: space_id
+      return: document\hdf5\hdf5\H5S_class_t
+      run:
+          return: document\hdf5\hdf5\H5Sget_simple_extent_type(space_id)
+  ```
+
+  Calling `run` yields a `H5S_class_t` value that another method of the same input type can receive.
 
   **C implementation:** [H5S.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1699)
 
@@ -590,8 +559,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Shyper.c:12427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12427)
 
   Source: [H5Shyper.c:12406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L12406) · [H5Spublic.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L787)
@@ -609,8 +576,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sis_simple(input_space_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1164)
 
@@ -632,8 +597,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Shyper.c:10917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10917)
 
   Source: [H5Shyper.c:10894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10894) · [H5Spublic.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L829)
@@ -653,8 +616,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-125)
 
@@ -676,8 +637,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3152)
 
   Source: [H5Sselect.c:3133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L3133) · [H5Spublic.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L881)
@@ -697,8 +656,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2834)
 
@@ -720,8 +677,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2916)
 
   Source: [H5Spublic.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L915) · [H5Spublic.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L961)
@@ -741,8 +696,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3047)
 
@@ -764,8 +717,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1000)
 
   Source: [H5Sselect.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L981) · [H5Spublic.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L983)
@@ -784,8 +735,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_all(input_spaceid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sall.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=en#line-1159)
 
   Source: [H5Sall.c:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sall.c#L1141) · [H5Spublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1001)
@@ -803,8 +752,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-171)
 
@@ -826,8 +773,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Spoint.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-2458)
 
   Source: [H5Spoint.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spoint.c#L2427) · [H5Spublic.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1039)
@@ -847,8 +792,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Shyper.c:10344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10344)
 
@@ -870,8 +813,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2006)
 
   Source: [H5Sselect.c:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L1983) · [H5Spublic.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1247)
@@ -889,8 +830,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_none(input_spaceid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Snone.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=en#line-1060)
 
@@ -910,8 +849,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2683)
 
   Source: [H5Sselect.c:2650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L2650) · [H5Spublic.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1285)
@@ -929,8 +866,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Sselect.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1904)
 
@@ -950,8 +885,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Sselect.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-443)
 
   Source: [H5Sselect.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L422) · [H5Spublic.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1329)
@@ -969,8 +902,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1731)
 
@@ -991,8 +922,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5S.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1208)
 
@@ -1020,8 +949,6 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-603)
 
   Source: [H5.c:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L575) · [H5public.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L627)
@@ -1031,36 +958,21 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 <a id="example-capi_ca1d117fae20616d"></a>
-### Call template: `document\hdf5\H5Sget_simple_extent_npoints`
+### LMX example · `H5Sget_simple_extent_npoints`
 
-Count all points in a simple two-dimensional dataspace with extents 2 by 3.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Create a two-dimensional HDF5 dataspace with extents 2 × 3 and pass its identifier.
 
 ```lm2
-Examples:
-    usage:
-        document\hdf5\hdf5\hid_t: space_id
-        return: document\hdf5\hdf5\hssize_t
-        run:
-            return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
+DataPoints:
+    document\hdf5\hdf5\hid_t: space
+    return: document\hdf5\hdf5\hssize_t
+    run:
+        return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)
 ```
 
-Native inputs of this example:
+There are 6 positions. Their number depends on the shape regardless of the type of data stored.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `space_id` | A valid hid_t returned by successful H5Screate_simple with rank=2, dims=[2,3], maxdims=NULL. |
-
-Conditions of this example:
-
-- The fixture owns the dataspace ID and closes it with H5Sclose after the query. No HDF5 file is required.
-
-The check expects the native result: `6`.
-
-[LMX example](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
-
-Test execution status: `NOT_RUN`.
+[`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
 
 <a id="purpose-attributes"></a>
 ## Attributes
@@ -1091,8 +1003,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aclose(input_attr_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2242)
 
   Source: [H5A.c:2230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2230) · [H5Apublic.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L76)
@@ -1114,8 +1024,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2272)
 
@@ -1140,8 +1048,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Adeprec.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-103)
 
@@ -1169,8 +1075,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-224)
 
   Source: [H5A.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L190) · [H5Apublic.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L108)
@@ -1194,8 +1098,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-250)
 
   Source: [H5A.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L239) · [H5Apublic.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L149)
@@ -1215,8 +1117,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-372)
 
@@ -1241,8 +1141,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-399)
 
   Source: [H5A.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L388) · [H5Apublic.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L203)
@@ -1262,8 +1160,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2047)
 
@@ -1285,8 +1181,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2179)
 
   Source: [H5A.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2154) · [H5Apublic.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L245)
@@ -1306,8 +1200,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2108)
 
@@ -1334,8 +1226,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2415)
 
   Source: [H5A.c:2403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2403) · [H5Apublic.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L311)
@@ -1353,8 +1243,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2443)
 
@@ -1381,8 +1269,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2528)
 
   Source: [H5A.c:2517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2517) · [H5Apublic.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L342)
@@ -1401,8 +1287,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2556)
 
   Source: [H5A.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2547) · [H5Apublic.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L373)
@@ -1420,8 +1304,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1190)
 
@@ -1443,8 +1325,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1423)
 
   Source: [H5Apublic.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L408) · [H5Apublic.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L425)
@@ -1465,8 +1345,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1522)
 
   Source: [H5Apublic.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L427) · [H5Apublic.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L460)
@@ -1486,8 +1364,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1463)
 
@@ -1511,8 +1387,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1243)
 
   Source: [H5Apublic.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L492) · [H5Apublic.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L513)
@@ -1534,8 +1408,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1308)
 
   Source: [H5Apublic.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L515) · [H5Apublic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L552)
@@ -1554,8 +1426,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Adeprec.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-312)
 
   Source: [H5Adeprec.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L293) · [H5Apublic.h:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1150)
@@ -1573,8 +1443,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_space(input_attr_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1099)
 
@@ -1602,7 +1470,20 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5356d9e14626f9b1"></a>
+  **LMX example · `H5Aget_storage_size`**
+
+  Collect the inputs of `H5Aget_storage_size` in one method description.
+
+  ```lm2
+  ReadH5AgetStorageSize:
+      document\hdf5\hdf5\hid_t: attr_id
+      return: document\hdf5\hdf5\hsize_t
+      run:
+          return: document\hdf5\hdf5\H5Aget_storage_size(attr_id)
+  ```
+
+  Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
 
   **C implementation:** [H5A.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1384)
 
@@ -1621,8 +1502,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_type(input_attr_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1143)
 
@@ -1645,8 +1524,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Adeprec.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-387)
 
@@ -1672,8 +1549,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1884)
 
   Source: [H5Apublic.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L615) · [H5Apublic.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L671)
@@ -1698,8 +1573,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1976)
 
   Source: [H5Apublic.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L674) · [H5Apublic.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L731)
@@ -1720,8 +1593,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-540)
 
   Source: [H5A.c:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L520) · [H5Apublic.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L735)
@@ -1739,8 +1610,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-565)
 
@@ -1762,8 +1631,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-807)
 
   Source: [H5A.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L782) · [H5Apublic.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L779)
@@ -1781,8 +1648,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-834)
 
@@ -1804,8 +1669,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-669)
 
   Source: [H5A.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L647) · [H5Apublic.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L836)
@@ -1823,8 +1686,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-695)
 
@@ -1848,8 +1709,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Adeprec.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-246)
 
   Source: [H5Adeprec.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L223) · [H5Apublic.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1207)
@@ -1872,8 +1731,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Adeprec.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-179)
 
   Source: [H5Adeprec.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L156) · [H5Apublic.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1233)
@@ -1894,8 +1751,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1029)
 
   Source: [H5Apublic.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L891) · [H5Apublic.h:920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L920)
@@ -1911,8 +1766,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1052)
 
@@ -1939,8 +1792,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1673)
 
   Source: [H5A.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1662) · [H5Apublic.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L933)
@@ -1958,8 +1809,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1696)
 
@@ -1984,8 +1833,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1785)
 
   Source: [H5A.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1774) · [H5Apublic.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1019)
@@ -2003,8 +1850,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1810)
 
@@ -2026,8 +1871,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5A.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-923)
 
   Source: [H5A.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L906) · [H5Apublic.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L979)
@@ -2045,8 +1888,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-946)
 
@@ -2077,8 +1918,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1163)
 
   Source: [H5.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1134) · [H5public.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L842)
@@ -2102,8 +1941,6 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5atclose(input_func input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1083)
 
@@ -2139,8 +1976,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLappend(input_search_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5PL.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-134)
 
   Source: [H5PL.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L123) · [H5PLpublic.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L116)
@@ -2167,8 +2002,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5PL.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-326)
 
   Source: [H5PL.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L301) · [H5PLpublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L185)
@@ -2189,8 +2022,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5PL.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-106)
 
   Source: [H5PLpublic.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L91) · [H5PLpublic.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L115)
@@ -2207,8 +2038,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLget_plugin_info()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   Source: [H5PLextern.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLextern.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d32dcc3059748a5).
@@ -2224,8 +2053,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_type()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   Source: [null_vfd_plugin.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/test/null_vfd_plugin.c#L153) · [H5PLextern.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLextern.h#L36)
 
@@ -2249,8 +2076,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5PL.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-237)
 
@@ -2276,8 +2101,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLprepend(input_search_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5PL.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-165)
 
@@ -2306,8 +2129,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLremove(input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5PL.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-278)
 
   Source: [H5PL.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L264) · [H5PLpublic.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L171)
@@ -2331,8 +2152,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5PL.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-196)
 
@@ -2359,8 +2178,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5PL.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-75)
 
   Source: [H5PL.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L50) · [H5PLpublic.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L53)
@@ -2385,7 +2202,17 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLsize(input_num_paths)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8fefa2e716363228"></a>
+  **LMX example · `H5PLsize`**
+
+  Check the HDF5 status after `H5PLsize`.
+
+  ```lm2
+  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5PLsize(num_paths)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5PL.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-377)
 
@@ -2410,8 +2237,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5Zfilter_avail(input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Z.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-772)
 
   Source: [H5Z.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Z.c#L763) · [H5Zpublic.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L296)
@@ -2432,15 +2257,11 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
            H5Z_FILTER_CONFIG_ENCODE_ENABLED & filter_config_flags
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43623):**
 
   ```lm2
   document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Z.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-2077)
 
@@ -2465,8 +2286,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5Zregister(input_cls)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Z.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-223)
 
   Source: [H5Z.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Z.c#L214) · [H5Zdevelop.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zdevelop.h#L242)
@@ -2490,8 +2309,6 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5Zunregister(input_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Z.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-425)
 
@@ -2531,8 +2348,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iclear_type(input_type input_force)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-191)
 
   Source: [H5I.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L179) · [H5Ipublic.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L417)
@@ -2555,8 +2370,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Idec_ref(input_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-402)
 
@@ -2583,8 +2396,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Idec_type_ref(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-534)
 
   Source: [H5I.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L509) · [H5Ipublic.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L489)
@@ -2608,8 +2419,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Idestroy_type(input_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-220)
 
@@ -2635,8 +2444,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_file_id(input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-792)
 
   Source: [H5I.c:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L779) · [H5Ipublic.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L211)
@@ -2656,8 +2463,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-852)
 
@@ -2681,8 +2486,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iget_ref(input_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-460)
 
@@ -2709,8 +2512,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_type(input_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-343)
 
   Source: [H5I.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L327) · [H5Ipublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L185)
@@ -2736,8 +2537,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_type_ref(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-560)
 
   Source: [H5I.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L549) · [H5Ipublic.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L511)
@@ -2760,8 +2559,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iinc_ref(input_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-431)
 
@@ -2788,8 +2585,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iinc_type_ref(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-489)
 
   Source: [H5I.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L478) · [H5Ipublic.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L468)
@@ -2811,8 +2606,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iis_valid(input_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-591)
 
@@ -2838,8 +2631,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-758)
 
   Source: [H5I.c:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L737) · [H5Ipublic.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L575)
@@ -2863,8 +2654,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-148)
 
@@ -2892,8 +2681,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-309)
 
   Source: [H5I.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L295) · [H5Ipublic.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L128)
@@ -2918,8 +2705,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister(input_type input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-246)
 
@@ -2946,8 +2731,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-274)
 
   Source: [H5I.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L263) · [H5Idevelop.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Idevelop.h#L58)
@@ -2967,8 +2750,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Ideprec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ideprec.c&lang=en#line-85)
 
@@ -2994,8 +2775,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-92)
 
@@ -3024,8 +2803,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5I.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-373)
 
@@ -3056,8 +2833,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-668)
 
   Source: [H5I.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L647) · [H5Ipublic.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L532)
@@ -3082,8 +2857,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Itype_exists(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5I.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-116)
 
   Source: [H5I.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L105) · [H5Ipublic.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L631)
@@ -3106,8 +2879,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mclose(input_map_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-638)
 
   Source: [H5M.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L626) · [H5Mpublic.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L320)
@@ -3129,8 +2900,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-668)
 
@@ -3157,8 +2926,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-337)
 
@@ -3188,8 +2955,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-424)
 
   Source: [H5M.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L400) · [H5Mpublic.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L259)
@@ -3213,8 +2978,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-365)
 
@@ -3240,8 +3003,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1449)
 
   Source: [H5M.c:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1433) · [H5Mpublic.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L642)
@@ -3266,8 +3027,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1222)
 
   Source: [H5M.c:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1208) · [H5Mpublic.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L527)
@@ -3291,8 +3050,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1150)
 
@@ -3320,8 +3077,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-867)
 
   Source: [H5M.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L850) · [H5Mpublic.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L403)
@@ -3344,8 +3099,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1176)
 
   Source: [H5M.c:1166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1166) · [H5Mpublic.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L519)
@@ -3366,7 +3119,17 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_53553a851c4a1597"></a>
+  **LMX example · `H5Mget_count`**
+
+  Check the HDF5 status after `H5Mget_count`.
+
+  ```lm2
+  document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5M.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-910)
 
@@ -3394,8 +3157,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-820)
 
   Source: [H5M.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L806) · [H5Mpublic.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L384)
@@ -3421,8 +3182,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mget_key_type(input_map_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-732)
 
@@ -3450,8 +3209,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_val_type(input_map_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-776)
 
   Source: [H5M.c:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L762) · [H5Mpublic.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L367)
@@ -3476,8 +3233,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1296)
 
   Source: [H5M.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1264) · [H5Mpublic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L552)
@@ -3501,8 +3256,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1377)
 
@@ -3530,8 +3283,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-567)
 
   Source: [H5M.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L551) · [H5Mpublic.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L289)
@@ -3555,8 +3306,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5M.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-593)
 
@@ -3582,8 +3331,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1018)
 
   Source: [H5M.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1001) · [H5Mpublic.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L437)
@@ -3606,8 +3353,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5M.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1044)
 
   Source: [H5M.c:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1034) · [H5Mpublic.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L473)
@@ -3627,8 +3372,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1034)
 
@@ -3652,8 +3395,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5close()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [H5.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1120)
 
   Source: [H5.c:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1110) · [H5public.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L567)
@@ -3674,8 +3415,6 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1291)
 
   Source: [H5public.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L767) · [H5public.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L782)
@@ -3695,8 +3434,6 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1257)
 
@@ -3730,8 +3467,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-327)
 
   Source: [H5ESpublic.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L200) · [H5ESpublic.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L216)
@@ -3753,8 +3488,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESclose(input_es_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-609)
 
@@ -3778,8 +3511,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5EScreate()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [H5ES.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-80)
 
@@ -3805,8 +3536,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-486)
 
   Source: [H5ES.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L476) · [H5ESpublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L318)
@@ -3826,8 +3555,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-148)
 
@@ -3849,8 +3576,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-404)
 
   Source: [H5ESpublic.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L274) · [H5ESpublic.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L292)
@@ -3870,8 +3595,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-446)
 
@@ -3893,8 +3616,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-366)
 
   Source: [H5ESpublic.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L256) · [H5ESpublic.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L272)
@@ -3915,8 +3636,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-188)
 
   Source: [H5ESpublic.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L235) · [H5ESpublic.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L254)
@@ -3932,8 +3651,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-235)
 
@@ -3956,8 +3673,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-112)
 
@@ -3983,8 +3698,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-570)
 
   Source: [H5ES.c:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L554) · [H5ESpublic.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L352)
@@ -4009,8 +3722,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5ES.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-529)
 
   Source: [H5ES.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L513) · [H5ESpublic.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L332)
@@ -4030,8 +3741,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5ES.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-288)
 
@@ -4057,8 +3766,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-895)
 
   Source: [H5E.c:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L884) · [H5Epublic.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L298)
@@ -4083,8 +3790,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-852)
 
   Source: [H5E.c:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L839) · [H5Epublic.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L665)
@@ -4107,8 +3812,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eclear1()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [H5Edeprec.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-252)
 
   Source: [H5Edeprec.c:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L241) · [H5Epublic.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L807)
@@ -4130,8 +3833,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eclear2(input_err_stack)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-625)
 
@@ -4157,8 +3858,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eclose_msg(input_err_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-200)
 
   Source: [H5E.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L190) · [H5Epublic.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L233)
@@ -4180,8 +3879,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-402)
 
@@ -4208,8 +3905,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-229)
 
   Source: [H5E.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L218) · [H5Epublic.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L248)
@@ -4233,8 +3928,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ecreate_stack()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [H5E.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-300)
 
   Source: [H5E.c:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L289) · [H5Epublic.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L283)
@@ -4254,8 +3947,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Edeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-349)
 
@@ -4277,8 +3968,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-736)
 
   Source: [H5Epublic.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L563) · [H5Epublic.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L605)
@@ -4298,8 +3987,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-171)
 
@@ -4323,8 +4010,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [H5E.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-334)
 
@@ -4351,8 +4036,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_major(input_maj)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Edeprec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-80)
 
   Source: [H5Edeprec.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L69) · [H5Epublic.h:978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L978)
@@ -4378,8 +4061,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_minor(input_min)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Edeprec.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-128)
 
   Source: [H5Edeprec.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L117) · [H5Epublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L1001)
@@ -4400,8 +4081,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-270)
 
@@ -4426,7 +4105,20 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_0c78f8eda4e94572"></a>
+  **LMX example · `H5Eget_num`**
+
+  Collect the inputs of `H5Eget_num` in one method description.
+
+  ```lm2
+  ReadH5EgetNum:
+      document\hdf5\hdf5\hid_t: error_stack_id
+      return: native_ssize_t
+      run:
+          return: document\hdf5\hdf5\H5Eget_num(error_stack_id)
+  ```
+
+  Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
 
   **C implementation:** [H5E.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-436)
 
@@ -4452,8 +4144,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-934)
 
   Source: [H5E.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L924) · [H5Epublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L318)
@@ -4475,8 +4165,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Epause_stack(input_stack_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-977)
 
@@ -4502,8 +4190,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Epop(input_err_stack input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-476)
 
   Source: [H5E.c:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L466) · [H5Epublic.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L477)
@@ -4528,15 +4214,11 @@ An error stack retains details of failed operations. An event set collects async
            HDF5-DIAG: Error detected in thread 0.
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58911):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint1(input_stream)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Edeprec.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-281)
 
@@ -4562,15 +4244,11 @@ An error stack retains details of failed operations. An event set collects async
            HDF5-DIAG: Error detected in HDF5 library version: 1.5.62 thread 0.
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52380):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-665)
 
@@ -4595,8 +4273,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5Edeprec.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-183)
 
@@ -4639,8 +4315,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-106)
 
   Source: [H5E.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L95) · [H5Epublic.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L195)
@@ -4662,8 +4336,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-1011)
 
@@ -4689,8 +4361,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Edeprec.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-397)
 
   Source: [H5Edeprec.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L376) · [H5Epublic.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L910)
@@ -4715,8 +4385,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-794)
 
   Source: [H5E.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L774) · [H5Epublic.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L606)
@@ -4738,8 +4406,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-365)
 
@@ -4765,8 +4431,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eunregister_class(input_class_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5E.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-139)
 
   Source: [H5E.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L129) · [H5Epublic.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L217)
@@ -4791,8 +4455,6 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5Edeprec.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-313)
 
   Source: [H5Edeprec.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L301) · [H5Epublic.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L943)
@@ -4816,8 +4478,6 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5E.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-691)
 

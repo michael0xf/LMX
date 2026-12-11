@@ -1,0 +1,6 @@
+ReadPoolNumBytes:
+    @os\memory\apr\apr_pool_t: p
+    int: recurse
+    return: os\memory\apr\apr_size_t
+    run:
+        return: os\memory\apr\pool_num_bytes(p recurse)

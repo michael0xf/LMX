@@ -12,7 +12,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-oscillators"></a>
 ## Oscillators and signal generation
@@ -36,8 +36,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\awgn(input__x input__nstd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randn.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-50)
 
   Source: [liquid.h:10499](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10499)
@@ -54,8 +52,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randn.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-79)
 
   Source: [liquid.h:10501](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10501)
@@ -71,8 +67,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\crandnf(input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randn.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-56)
 
@@ -92,7 +86,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randexpf(input__lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_542b5682a7c3cd08"></a>
+  **LMX example · `randexpf`**
+
+  Measure how far the result of `randexpf` lies from `reference`.
+
+  ```lm2
+  float: observed audio\dsp\liquid_dsp\randexpf(_lambda)
+  float: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **C implementation:** [randexp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-34)
 
@@ -112,8 +116,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randexp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-69)
 
   Source: [randexp.c:68](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randexp.c#L68) · [liquid.h:10512](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10512)
@@ -131,8 +133,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randexp.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-53)
 
@@ -166,8 +166,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randf_cdf(input__x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [rand.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-45)
 
   Source: [rand.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/rand.c#L44) · [liquid.h:10484](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10484)
@@ -185,8 +183,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randf_pdf(input__x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [rand.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-39)
 
@@ -206,8 +202,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randgamma.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-33)
 
   Source: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525)
@@ -225,8 +219,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randgamma.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-106)
 
@@ -246,8 +238,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randgamma.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-74)
 
   Source: [randgamma.c:65](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L65) · [liquid.h:10535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10535)
@@ -265,8 +255,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randnakm.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-33)
 
@@ -286,8 +274,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randnakm.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-92)
 
   Source: [randnakm.c:86](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randnakm.c#L86) · [liquid.h:10547](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10547)
@@ -305,8 +291,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randnakm.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-62)
 
@@ -340,8 +324,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randn.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-101)
 
   Source: [randn.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randn.c#L100) · [liquid.h:10503](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10503)
@@ -359,8 +341,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randn.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-85)
 
@@ -380,8 +360,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randricek.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-34)
 
   Source: [randricek.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randricek.c#L33) · [liquid.h:10549](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10549)
@@ -399,8 +377,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randricek.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-83)
 
@@ -420,8 +396,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randricek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-56)
 
   Source: [randricek.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randricek.c#L46) · [liquid.h:10561](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10561)
@@ -439,8 +413,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randuf(input__a input__b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [rand.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-57)
 
@@ -460,8 +432,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [rand.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-83)
 
   Source: [rand.c:82](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/rand.c#L82) · [liquid.h:10489](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10489)
@@ -479,8 +449,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [rand.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-69)
 
@@ -500,8 +468,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randweib.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-34)
 
   Source: [randweib.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randweib.c#L33) · [liquid.h:10514](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10514)
@@ -520,8 +486,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [randweib.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-80)
 
   Source: [randweib.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randweib.c#L79) · [liquid.h:10523](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10523)
@@ -539,8 +503,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [randweib.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-56)
 
@@ -568,7 +530,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_784076de596d9841"></a>
+  **LMX example · `channel_cccf_add_awgn`**
+
+  Compare the result of `channel_cccf_add_awgn` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [channel.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fchannel%2Fsrc%2Fchannel.proto.c&lang=en#line-139)
 
@@ -598,8 +570,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dds.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-145)
 
   Source: [liquid.h:5388](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5388) · [liquid.h:5437](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5437)
@@ -617,8 +587,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dds.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-67)
 
@@ -638,8 +606,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dds.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-179)
 
   Source: [liquid.h:5391](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5391) · [liquid.h:5437](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5437)
@@ -658,7 +624,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9f13e642e4f943d1"></a>
+  **LMX example · `dds_cccf_get_num_stages`**
+
+  Compare the result of `dds_cccf_get_num_stages` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [dds.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-256)
 
@@ -678,8 +654,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dds.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-248)
 
   Source: [liquid.h:5406](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5406) · [liquid.h:5437](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5437)
@@ -697,8 +671,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dds.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-206)
 
@@ -718,8 +690,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dds.proto.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-223)
 
   Source: [liquid.h:5397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5397) · [liquid.h:5437](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5437)
@@ -737,8 +707,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dds.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-238)
 
@@ -763,7 +731,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e0b33ad8a211e736"></a>
+  **LMX example · `modem_gen_rand_sym`**
+
+  Compare the result of `modem_gen_rand_sym` with a reference value `expected` of the same type.
+
+  ```lm2
+  uint: observed audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [modem.shim.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-48)
 
@@ -782,8 +760,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [modem_common.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-367)
 
@@ -815,8 +791,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-213)
 
   Source: [liquid.h:7535](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7535) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -834,8 +808,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-253)
 
@@ -855,8 +827,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-267)
 
   Source: [liquid.h:7583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7583) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -874,8 +844,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-238)
 
@@ -895,8 +863,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-227)
 
   Source: [liquid.h:7548](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7548) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -914,8 +880,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-202)
 
@@ -935,8 +899,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-189)
 
   Source: [liquid.h:7521](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7521) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -954,8 +916,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_copy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-118)
 
@@ -975,8 +935,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-74)
 
   Source: [liquid.h:7492](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7492) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -994,8 +952,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_create_default()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [msource.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-112)
 
@@ -1015,8 +971,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-145)
 
   Source: [liquid.h:7507](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7507) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1034,8 +988,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-323)
 
@@ -1055,8 +1007,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-312)
 
   Source: [liquid.h:7600](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7600) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1074,8 +1024,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-406)
 
@@ -1095,8 +1043,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-373)
 
   Source: [liquid.h:7629](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7629) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1115,7 +1061,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2152903379d67d4d"></a>
+  **LMX example · `msourcecf_get_num_samples`**
+
+  Compare the result of `msourcecf_get_num_samples` with a threshold of 16, including the boundary.
+
+  ```lm2
+  ulonglong: measured audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [msource.proto.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-335)
 
@@ -1135,8 +1091,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-341)
 
   Source: [liquid.h:7613](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7613) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1154,8 +1108,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-176)
 
@@ -1175,8 +1127,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-281)
 
   Source: [liquid.h:7594](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7594) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1194,8 +1144,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_reset(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-168)
 
@@ -1215,8 +1163,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-390)
 
   Source: [liquid.h:7637](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7637) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1235,8 +1181,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [msource.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-357)
 
   Source: [liquid.h:7621](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7621) · [liquid.h:7661](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7661)
@@ -1254,8 +1198,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [msource.proto.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-423)
 
@@ -1287,8 +1229,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-302)
 
   Source: [liquid.h:9902](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9902) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1306,8 +1246,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-326)
 
@@ -1327,8 +1265,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-520)
 
   Source: [liquid.h:9956](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9956) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1346,8 +1282,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-177)
 
@@ -1367,8 +1301,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-469)
 
   Source: [liquid.h:9945](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9945) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1386,8 +1318,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_create(input__type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-98)
 
@@ -1407,8 +1337,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-205)
 
   Source: [liquid.h:9883](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9883) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1426,8 +1354,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-361)
 
@@ -1447,8 +1373,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-351)
 
   Source: [liquid.h:9908](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9908) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1466,8 +1390,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-372)
 
@@ -1487,8 +1409,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-656)
 
   Source: [liquid.h:10006](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10006) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1506,8 +1426,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-617)
 
@@ -1527,8 +1445,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-596)
 
   Source: [liquid.h:9985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9985) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1546,8 +1462,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-579)
 
@@ -1567,7 +1481,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7530c861ac4d0567"></a>
+  **LMX example · `nco_crcf_pll_set_bandwidth`**
+
+  Compare the result of `nco_crcf_pll_set_bandwidth` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [nco.proto.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-539)
 
@@ -1587,8 +1511,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-554)
 
   Source: [liquid.h:9968](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9968) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1606,8 +1528,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-230)
 
@@ -1627,8 +1547,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-269)
 
   Source: [liquid.h:9889](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9889) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1646,8 +1564,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-290)
 
@@ -1667,8 +1583,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-314)
 
   Source: [liquid.h:9911](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9911) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1686,8 +1600,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-387)
 
@@ -1707,8 +1619,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-451)
 
   Source: [liquid.h:9942](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9942) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1726,8 +1636,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nco.proto.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-492)
 
@@ -1747,8 +1655,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\nco_crcf_step(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nco.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-338)
 
   Source: [liquid.h:9939](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9939) · [liquid.h:10019](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10019)
@@ -1760,54 +1666,124 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 <a id="family-dsp-polynomial"></a>
 ### Polynomials
 
-| Arguments | Meaning and use |
-| --- | --- |
-| `_p`, `_k` | Polynomial coefficients and their count; degree is `_k − 1`. |
-| `_roots` | Array for `_k − 1` complex roots. |
+Write coefficients in ascending powers. For x² − 1 use `[-1 0 1]`. The zero keeps the place of the missing linear term. Include it when passing the number of coefficients in `count`.
 
-- [`audio\dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_171fdad98ae31e9c)
+Even real coefficients can yield complex roots. For a polynomial of degree n, reserve room for n complex values in `roots`. Choose one of the four methods by coefficient type and precision. They share a C99 implementation of the Durand–Kerner method. Repeated or closely spaced roots can prevent convergence. A nonzero return code leaves the output array unchanged.
 
-  Find the complex roots of the polynomial using the Durand-Kerner method
+- [`audio\dsp\liquid_dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12)
 
-  **Call form `poly_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  Finds complex roots by the Durand–Kerner method. For real coefficients of type `double`, supply `double_complex` output storage. Read the roots on a zero status.
 
-  Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8156](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
+  **Call shape [`poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12):**
+
+  ```lm2
+  audio\dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count input_roots)
+  ```
+
+  <a id="worked-capi_171fdad98ae31e9c"></a>
+  **LMX example · `poly_findroots_durandkerner`**
+
+  Find both roots of x² − 1. Start with the constant term and keep the zero coefficient of x.
+
+  ```lm2
+  []double: coefficients [-1.0, 0.0, 1.0]
+  [2]double_complex: roots
+  uint: count 3
+  int: status audio\dsp\liquid_dsp\poly_findroots_durandkerner(@coefficients[0], count, @roots[0])
+  ```
+
+  Pass the address of the first element in each array. On status 0 the roots are approximately −1 and 1, in either order.
+
+  **C implementation** [roots.h:132 (lmx_poly_findroots_durandkerner)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Froots.h&lang=en#line-132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_171fdad98ae31e9c).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: poly_findroots_durandkerner](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8156)
 
-- [`audio\dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f32d2228a61ca86)
+- [`audio\dsp\liquid_dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30)
 
-  Find the complex roots of the polynomial using the Durand-Kerner method
+  Finds complex roots by the Durand–Kerner method. For complex coefficients of type `double_complex`, supply `double_complex` output storage. Read the roots on a zero status.
 
-  **Call form `polyc_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call shape [`polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30):**
 
-  Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8164](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
+  ```lm2
+  audio\dsp\liquid_dsp\polyc_findroots_durandkerner(input_coefficients input_count input_roots)
+  ```
+
+  <a id="worked-capi_0f32d2228a61ca86"></a>
+  **LMX example · `polyc_findroots_durandkerner`**
+
+  Let `coefficients` point to two double-precision complex numbers, −i and 1. They describe x − i.
+
+  ```lm2
+  double_complex: root
+  uint: count 2
+  int: status audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, @root)
+  int: solved status = 0
+  ```
+
+  A linear equation has one root. When `solved` is 1, `root` contains i.
+
+  **C implementation** [roots.h:134 (lmx_polyc_findroots_durandkerner)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Froots.h&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f32d2228a61ca86).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: polyc_findroots_durandkerner](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8164)
 
-- [`audio\dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c58b131823cdf0ca)
+- [`audio\dsp\liquid_dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39)
 
-  Find the complex roots of the polynomial using the Durand-Kerner method
+  Finds complex roots by the Durand–Kerner method. For complex coefficients of type `float_complex`, supply `float_complex` output storage. Read the roots on a zero status.
 
-  **Call form `polycf_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call shape [`polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39):**
 
-  Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8168](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
+  ```lm2
+  audio\dsp\liquid_dsp\polycf_findroots_durandkerner(input_coefficients input_count input_roots)
+  ```
+
+  <a id="worked-capi_c58b131823cdf0ca"></a>
+  **LMX example · `polycf_findroots_durandkerner`**
+
+  Let `coefficients` point to three single-precision complex numbers, −2 − i, 2 − 2i and i. Pass them in this order.
+
+  ```lm2
+  [2]float_complex: roots
+  uint: count 3
+  int: status audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, @roots[0])
+  ```
+
+  On status 0 the roots are close to i and 2 + i. Expand i(x − i)(x − 2 − i) to check the coefficients.
+
+  **C implementation** [roots.h:135 (lmx_polycf_findroots_durandkerner)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Froots.h&lang=en#line-135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c58b131823cdf0ca).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: polycf_findroots_durandkerner](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8168)
 
-- [`audio\dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f4dcfac3dc36578)
+- [`audio\dsp\liquid_dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21)
 
-  Find the complex roots of the polynomial using the Durand-Kerner method
+  Finds complex roots by the Durand–Kerner method. For real coefficients of type `float`, supply `float_complex` output storage. Read the roots on a zero status.
 
-  **Call form `polyf_findroots_durandkerner`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call shape [`polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21):**
 
-  Source: [liquid.h:8122](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8122) · [liquid.h:8160](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8160)
+  ```lm2
+  audio\dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count input_roots)
+  ```
+
+  <a id="worked-capi_7f4dcfac3dc36578"></a>
+  **LMX example · `polyf_findroots_durandkerner`**
+
+  Solve x² − 5x + 6 = 0 in single precision. The count of 3 includes every coefficient.
+
+  ```lm2
+  []float: coefficients [6.0, -5.0, 1.0]
+  [2]float_complex: roots
+  uint: count 3
+  int: status audio\dsp\liquid_dsp\polyf_findroots_durandkerner(@coefficients[0], count, @roots[0])
+  ```
+
+  On status 0 the two roots are close to 2 and 3. Their sum of 5 and product of 6 agree with the coefficients.
+
+  **C implementation** [roots.h:133 (lmx_polyf_findroots_durandkerner)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Froots.h&lang=en#line-133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7f4dcfac3dc36578).
 
@@ -1835,8 +1811,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-103)
 
   Source: [liquid.h:7342](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7342) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -1854,8 +1828,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_create()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [symstream.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-46)
 
@@ -1875,8 +1847,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-61)
 
   Source: [liquid.h:7330](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7330) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -1894,8 +1864,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-124)
 
@@ -1915,8 +1883,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-180)
 
   Source: [liquid.h:7368](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7368) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -1934,8 +1900,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-215)
 
@@ -1955,8 +1919,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-162)
 
   Source: [liquid.h:7359](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7359) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -1974,8 +1936,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-209)
 
@@ -1995,8 +1955,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-168)
 
   Source: [liquid.h:7362](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7362) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -2014,8 +1972,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-174)
 
@@ -2035,7 +1991,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_767a8907903e1bea"></a>
+  **LMX example · `symstreamcf_get_num_samples_total`**
+
+  Compare the result of `symstreamcf_get_num_samples_total` with a threshold of 16, including the boundary.
+
+  ```lm2
+  ulonglong: measured audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [symstream.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-221)
 
@@ -2055,8 +2021,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-195)
 
   Source: [liquid.h:7371](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7371) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -2074,8 +2038,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-138)
 
@@ -2095,8 +2057,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-151)
 
   Source: [liquid.h:7351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7351) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -2114,8 +2074,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-201)
 
@@ -2135,8 +2093,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstream.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-187)
 
   Source: [liquid.h:7354](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7354) · [liquid.h:7397](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7397)
@@ -2154,8 +2110,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstream.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-248)
 
@@ -2175,8 +2129,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-92)
 
   Source: [liquid.h:7427](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7427) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2194,8 +2146,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_create()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [symstreamr.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-41)
 
@@ -2215,8 +2165,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-56)
 
   Source: [liquid.h:7415](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7415) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2234,8 +2182,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-113)
 
@@ -2255,8 +2201,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-171)
 
   Source: [liquid.h:7448](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7448) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2274,8 +2218,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-159)
 
@@ -2295,8 +2237,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-204)
 
   Source: [liquid.h:7466](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7466) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2314,8 +2254,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-153)
 
@@ -2335,8 +2273,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-198)
 
   Source: [liquid.h:7463](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7463) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2354,8 +2290,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-165)
 
@@ -2375,8 +2309,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-185)
 
   Source: [liquid.h:7456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7456) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2394,8 +2326,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-128)
 
@@ -2415,8 +2345,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-142)
 
   Source: [liquid.h:7436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7436) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2434,8 +2362,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-191)
 
@@ -2455,8 +2381,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [symstreamr.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-178)
 
   Source: [liquid.h:7451](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7451) · [liquid.h:7477](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7477)
@@ -2474,8 +2398,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [symstreamr.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-238)
 
@@ -2505,8 +2427,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-101)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2522,8 +2442,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-113)
 
@@ -2541,8 +2459,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-55)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
@@ -2558,8 +2474,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-238)
 
@@ -2577,8 +2491,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-255)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2595,8 +2507,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-74)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2612,8 +2522,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-143)
 
@@ -2633,8 +2541,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-133)
 
   Source: [liquid.h:10047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10047) · [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
@@ -2650,8 +2556,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-153)
 
@@ -2669,8 +2573,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-148)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2687,7 +2589,17 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9067c865a3a152a9"></a>
+  **LMX example · `synth_crcf_get_length`**
+
+  Compare the result of `synth_crcf_get_length` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint: measured audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [synth.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-138)
 
@@ -2704,8 +2616,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-127)
 
@@ -2725,8 +2635,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-216)
 
   Source: [liquid.h:10078](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10078) · [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
@@ -2744,8 +2652,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-204)
 
@@ -2765,8 +2671,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-199)
 
   Source: [liquid.h:10069](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10069) · [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
@@ -2784,8 +2688,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-194)
 
@@ -2805,8 +2707,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-166)
 
   Source: [liquid.h:10062](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10062) · [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099)
@@ -2822,8 +2722,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-178)
 
@@ -2841,8 +2739,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-84)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2858,8 +2754,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-96)
 
@@ -2877,8 +2771,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-106)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2895,8 +2787,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [synth.proto.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-228)
 
   Source: [liquid.h:10099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10099) · [synth.proto.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/nco/src/synth.proto.c#L38)
@@ -2912,8 +2802,6 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\synth_crcf_step(input__q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [synth.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-119)
 

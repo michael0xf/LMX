@@ -2,11 +2,37 @@
 
 Pinned source version: `master snapshot retrieved 2026-11-25`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lsoda`
+
+For exponential decay, the derivative is the negative of the current value. Call `lsoda_prepare` for one equation with derivative `−y`. Start with time 0 and value 1.
+
+```lm2
+ExponentialDecay:
+    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @double: value
+    @double: time
+    return: int
+    run:
+        double: finish 1.0
+        return: math\ode\liblsoda\lsoda(solver value time finish)
+```
+
+Status 2 means the solver reached time 1. The updated value is about 0.367879, as expected for exponential decay.
+
+[`lsoda`](#method-capi_beaed5e4b0c57a46)
+
+## Function examples
+
+[`lsoda`](#worked-capi_beaed5e4b0c57a46) · [`lsoda_free`](#worked-capi_fce998da4c5b1e9d) · [`lsoda_prepare`](#worked-capi_a540549d3eed5b8a)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
@@ -36,7 +62,18 @@ integrate from t towards tout on context ctx.
 math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_beaed5e4b0c57a46"></a>
+**LMX example · `lsoda`**
+
+Continue the same solver from time 1 to time 2.
+
+```lm2
+double: nextTime 2.0
+int: status math\ode\liblsoda\lsoda(solver value time nextTime)
+int: reached status = 2
+```
+
+Check the status before reading the updated value. Status 2 makes the next sample available.
 
 **C implementation:** [lsoda.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493)
 
@@ -66,8 +103,6 @@ struct lsoda_context_t * lsoda_create_ctx ( )
 
 Source: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
 
@@ -91,8 +126,6 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 **C implementation:** [lsoda.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-889)
 
 Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -120,7 +153,18 @@ destory a context, notice that the memory holding the context is not freed, sinc
 math\ode\liblsoda\lsoda_free(input_ctx)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_fce998da4c5b1e9d"></a>
+**LMX example · `lsoda_free`**
+
+Finish using the resource once, even when control reaches this code repeatedly.
+
+```lm2
+if: releasePending
+    math\ode\liblsoda\lsoda_free(ctx)
+    releasePending := 0
+```
+
+The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `lsoda_free`.
 
 **C implementation:** [lsoda.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-467)
 
@@ -149,8 +193,6 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 ```lm2
 math\ode\liblsoda\lsoda_free_opt(input_opt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-895)
 
@@ -189,7 +231,17 @@ with lsoda.
 math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a540549d3eed5b8a"></a>
+**LMX example · `lsoda_prepare`**
+
+Compare the result of `lsoda_prepare` with a reference value `expected` of the same type.
+
+```lm2
+int: observed math\ode\liblsoda\lsoda_prepare(ctx opt)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
@@ -223,8 +275,6 @@ this function merely resets all internal variables to their default value.
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 

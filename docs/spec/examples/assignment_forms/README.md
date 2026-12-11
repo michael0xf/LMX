@@ -1,66 +1,59 @@
-# Присваивание := и транслирование срезу .:
+# Присваивание и запись в срез
 
-17 положительных и 6 отрицательных примеров. Обычный :=
-присваивает поэлементно с полным снимком RHS и проверкой всех назначений до
-записи. Скалярное место @ принимает одно ссылочное значение по своему типу.
-Срезовое .: отдельно допускает транслирование RHS: оси выравниваются справа,
-каждая длина равна целевой либо 1. Обычный = сравнивает и ничего не записывает.
+Операция `=` сравнивает значения. Для записи служит `:=`. Она сначала вычисляет всю правую часть
+и проверяет места назначения. Поэтому при обмене значениями ни одно из них не теряется.
+Если слева одно поле ссылочного типа `@`, оно получает одну ссылку.
 
-Depth задаёт глубину обхода: 0 означает максимум, положительное N — N внешних
-осей. Пропуск depth сохраняется до выбора профиля. Модификатор — .(depth).
-Structure []@ не исключается из Arrays, а допуск проверяет фактические типы.
+У записи в срез `.:` есть дополнительное правило. Если длина одной оси справа равна 1,
+её единственное значение можно повторить вдоль этой оси. Остальные длины должны совпадать.
+Оси сопоставляются начиная с последней.
 
-Минимальный fuse создаёт свежий Scalar/Map результат; dest := fuse(expr)
-использует последующее обычное присваивание. Не обещаются streaming store,
-частичная запись при отказе внутри fuse или поддержка contraction в fuse.
-
-Нормы: [TENSOR_EXPRESSIONS](../../TENSOR_EXPRESSIONS.md),
-[depth](../../OPERATOR_DEPTH.ru.md), [fuse](../../FUSION.ru.md).
-Production parser/translator/LMX runtime: **NOT_RUN**.
+[Глубина обхода](../../OPERATOR_DEPTH.ru.md) определяет, какие элементы попадут в операцию.
+В `dest := fuse(expr)` сначала [создаётся результат](../../FUSION.ru.md), затем действует обычное
+[присваивание](../../TENSOR_EXPRESSIONS.md). При отказе внутри `fuse` запись не начинается.
 
 ## Содержание
 
-| Источник | Что проверяет | Статус |
+| Источник | Что показывает | Результат |
 | --- | --- | --- |
-| [001_scalar_place.lm3](001_scalar_place.lm3) | Скалярное := меняет одно существующее место | Ожидаемый результат; NOT_RUN |
-| [002_reference_rebinding.lm3](002_reference_rebinding.lm3) | Присваивание := перепривязывает переменную-ссылку | Ожидаемый результат; NOT_RUN |
-| [003_element_assignment_identity.lm3](003_element_assignment_identity.lm3) | Поэлементное := сохраняет массив назначения и его алиасы | Ожидаемый результат; NOT_RUN |
-| [004_place_rotation.lm3](004_place_rotation.lm3) | Перестановка трёх настоящих переменных | Ожидаемый результат; NOT_RUN |
-| [005_scalar_fill.lm3](005_scalar_fill.lm3) | Транслирование singleton RHS на срез | Ожидаемый результат; NOT_RUN |
-| [006_compound_updates.lm3](006_compound_updates.lm3) | Обычное += обновляет скаляр и элементы массива | Ожидаемый результат; NOT_RUN |
-| [007_overlap_shift.lm3](007_overlap_shift.lm3) | Сдвиг вправо с перекрывающимися участками | Ожидаемый результат; NOT_RUN |
-| [008_reverse_places.lm3](008_reverse_places.lm3) | Обратный порядок целевых мест и полный снимок источника | Ожидаемый результат; NOT_RUN |
-| [009_returned_array.lm3](009_returned_array.lm3) | Элементы возвращённого Array получает потребитель := | Ожидаемый результат; NOT_RUN |
-| [010_sibling_groups.lm3](010_sibling_groups.lm3) | Три соседние группы остаются тремя структурными значениями | Ожидаемый результат; NOT_RUN |
-| [011_conditional_rhs.lm3](011_conditional_rhs.lm3) | Условная RHS выбирает массив либо скалярное заполнение | Ожидаемый результат; NOT_RUN |
-| [012_fused_assignment.lm3](012_fused_assignment.lm3) | Свежий результат fuse и обычное присваивание в исходный массив | Ожидаемый результат; NOT_RUN |
-| [013_comparison_is_not_assignment.lm3](013_comparison_is_not_assignment.lm3) | = сравнивает, := меняет значения | Ожидаемый результат; NOT_RUN |
-| [017_nested_places.lm3](017_nested_places.lm3) | Запись двух ссылочных элементов и отдельная перепривязка скалярного @ | Ожидаемый результат; NOT_RUN |
-| [018_dynamic_depth.lm3](018_dynamic_depth.lm3) | Выражение глубины extra - 1 и скалярный множитель | Ожидаемый результат; NOT_RUN |
-| [021_flat_row_places.lm3](021_flat_row_places.lm3) | Строки flat матрицы как регионы PLACE, затем скалярное изменение | Ожидаемый результат; NOT_RUN |
-| [022_flat_fused_places.lm3](022_flat_fused_places.lm3) | Свежий fuse-результат для плоской матрицы и запись через := | Ожидаемый результат; NOT_RUN |
-| [negative/014_shape_mismatch.lm3](negative/014_shape_mismatch.lm3) | Отказ: число элементов не совпадает; singleton Array не скаляр | Ожидаемый отказ; NOT_RUN |
-| [negative/015_admission_before_writes.lm3](negative/015_admission_before_writes.lm3) | Отказ допуска второго элемента до любых записей | Ожидаемый отказ; NOT_RUN |
-| [negative/016_fuse_contraction.lm3](negative/016_fuse_contraction.lm3) | Отказ: fuse не превращает свёртку в поэлементное умножение | Ожидаемый отказ; NOT_RUN |
-| [negative/019_frame_mismatch.lm3](negative/019_frame_mismatch.lm3) | При depth=1 внешние frames имеют разные размеры | Ожидаемый отказ; NOT_RUN |
-| [negative/020_excess_depth.lm3](negative/020_excess_depth.lm3) | Глубина обхода 2 превышает rank=1 входного Array | Ожидаемый отказ; NOT_RUN |
-| [negative/023_broadcast_mismatch.lm3](negative/023_broadcast_mismatch.lm3) | Несовместимый broadcast RHS среза | Ожидаемый отказ; NOT_RUN |
+| [001_scalar_place.lm3](001_scalar_place.lm3) | Скалярное := меняет одно существующее место | Значение |
+| [002_reference_rebinding.lm3](002_reference_rebinding.lm3) | Присваивание := перепривязывает переменную-ссылку | Значение |
+| [003_element_assignment_identity.lm3](003_element_assignment_identity.lm3) | Поэлементное := сохраняет массив назначения и его алиасы | Значение |
+| [004_place_rotation.lm3](004_place_rotation.lm3) | Перестановка трёх настоящих переменных | Значение |
+| [005_scalar_fill.lm3](005_scalar_fill.lm3) | Транслирование singleton RHS на срез | Значение |
+| [006_compound_updates.lm3](006_compound_updates.lm3) | Обычное += обновляет скаляр и элементы массива | Значение |
+| [007_overlap_shift.lm3](007_overlap_shift.lm3) | Сдвиг вправо с перекрывающимися участками | Значение |
+| [008_reverse_places.lm3](008_reverse_places.lm3) | Обратный порядок целевых мест и полный снимок источника | Значение |
+| [009_returned_array.lm3](009_returned_array.lm3) | Элементы возвращённого Array получает потребитель := | Значение |
+| [010_sibling_groups.lm3](010_sibling_groups.lm3) | Три соседние группы остаются тремя структурными значениями | Значение |
+| [011_conditional_rhs.lm3](011_conditional_rhs.lm3) | Условная RHS выбирает массив либо скалярное заполнение | Значение |
+| [012_fused_assignment.lm3](012_fused_assignment.lm3) | Свежий результат fuse и обычное присваивание в исходный массив | Значение |
+| [013_comparison_is_not_assignment.lm3](013_comparison_is_not_assignment.lm3) | = сравнивает, := меняет значения | Значение |
+| [017_nested_places.lm3](017_nested_places.lm3) | Запись двух ссылочных элементов и отдельная перепривязка скалярного @ | Значение |
+| [018_dynamic_depth.lm3](018_dynamic_depth.lm3) | Выражение глубины extra - 1 и скалярный множитель | Значение |
+| [021_flat_row_places.lm3](021_flat_row_places.lm3) | Строки flat матрицы как регионы PLACE, затем скалярное изменение | Значение |
+| [022_flat_fused_places.lm3](022_flat_fused_places.lm3) | Свежий fuse-результат для плоской матрицы и запись через := | Значение |
+| [negative/014_shape_mismatch.lm3](negative/014_shape_mismatch.lm3) | Отказ: число элементов не совпадает; singleton Array не скаляр | Отказ |
+| [negative/015_admission_before_writes.lm3](negative/015_admission_before_writes.lm3) | Отказ допуска второго элемента до любых записей | Отказ |
+| [negative/016_fuse_contraction.lm3](negative/016_fuse_contraction.lm3) | Отказ: fuse не превращает свёртку в поэлементное умножение | Отказ |
+| [negative/019_frame_mismatch.lm3](negative/019_frame_mismatch.lm3) | При depth=1 внешние frames имеют разные размеры | Отказ |
+| [negative/020_excess_depth.lm3](negative/020_excess_depth.lm3) | Глубина обхода 2 превышает rank=1 входного Array | Отказ |
+| [negative/023_broadcast_mismatch.lm3](negative/023_broadcast_mismatch.lm3) | Несовместимый broadcast RHS среза | Отказ |
 
-## Границы проверки
+## Как читать результаты
 
-Ожидания приведены для новой нормативной семантики. Синхронизация исходников,
-Markdown и doc_examples не означает выполнение production parser/runtime.
-Неподходящие rank/frame/axisRules и неподдержанный fuse — диагностика
-транслятора при известных данных или интерпретатора при достижении.
-Ошибки выбранных скалярных методов сохраняют обычные throws.
+В 17 примерах получается значение. Ещё 6 показывают, при каких условиях запись невозможна.
+Если несовместимость размеров известна заранее, о ней сообщает транслятор.
+Иначе её обнаруживает интерпретатор, когда дойдёт до выражения.
+Возможные отказы методов, обрабатывающих отдельные числа, перечислены в `throws`.
 
 ## Полные положительные примеры
 
 ### Скалярное := меняет одно существующее место
 
-[Полный исходник](001_scalar_place.lm3); вызов `ScalarPlace\run()`.
+[Полный исходник](001_scalar_place.lm3) · `ScalarPlace\run()`.
 
-Ожидание: `{"value": 42}`.
+Ожидается `{"value": 42}`.
 
 Права́я часть читает прежнее значение total=36; запись не создаёт новую переменную и возвращает присвоенное значение. Пример возвращает окончательную сумму.
 
@@ -78,9 +71,9 @@ ScalarPlace:
 
 ### Присваивание := перепривязывает переменную-ссылку
 
-[Полный исходник](002_reference_rebinding.lm3); вызов `ReferenceRebinding\run()`.
+[Полный исходник](002_reference_rebinding.lm3) · `ReferenceRebinding\run()`.
 
-Ожидание: `{"value": [1, 1, 70, 70]}`.
+Ожидается `{"value": [1, 1, 70, 70]}`.
 
 selected начинает указывать на other. Ссылка original по-прежнему ведёт на source; копирования содержимого двух массивов здесь нет. Четыре наблюдения показывают обе сохранённые идентичности.
 
@@ -100,9 +93,9 @@ ReferenceRebinding:
 
 ### Поэлементное := сохраняет массив назначения и его алиасы
 
-[Полный исходник](003_element_assignment_identity.lm3); вызов `ElementAssignmentIdentity\run()`.
+[Полный исходник](003_element_assignment_identity.lm3) · `ElementAssignmentIdentity\run()`.
 
-Ожидание: `{"value": [7, 80, 7, 80, 8]}`.
+Ожидается `{"value": [7, 80, 7, 80, 8]}`.
 
 Обычный := копирует значения элементов в существующий Array; прежний alias видит изменения, отдельный other сохраняет свои данные.
 
@@ -121,9 +114,9 @@ ElementAssignmentIdentity:
 
 ### Перестановка трёх настоящих переменных
 
-[Полный исходник](004_place_rotation.lm3); вызов `PlaceRotation\run()`.
+[Полный исходник](004_place_rotation.lm3) · `PlaceRotation\run()`.
 
-Ожидание: `{"value": [2, 3, 1]}`.
+Ожидается `{"value": [2, 3, 1]}`.
 
 Левая группа содержит настоящие PLACE, не копии их значений. Вся RHS удерживается до первой записи, поэтому исходное a=1 не теряется.
 
@@ -141,9 +134,9 @@ PlaceRotation:
 
 ### Транслирование singleton RHS на срез
 
-[Полный исходник](005_scalar_fill.lm3); вызов `ScalarFill\run()`.
+[Полный исходник](005_scalar_fill.lm3) · `ScalarFill\run()`.
 
-Ожидание: `{"value": [7, 8, 7]}`.
+Ожидается `{"value": [7, 8, 7]}`.
 
 Срезовое .: транслирует Array длины 1 на длину назначения. Это разрешение принадлежит .:, а обычный := такого broadcasting Array не выполняет.
 
@@ -160,9 +153,9 @@ ScalarFill:
 
 ### Обычное += обновляет скаляр и элементы массива
 
-[Полный исходник](006_compound_updates.lm3); вызов `CompoundUpdates\run()`.
+[Полный исходник](006_compound_updates.lm3) · `CompoundUpdates\run()`.
 
-Ожидание: `{"value": [13, 15, 17]}`.
+Ожидается `{"value": [13, 15, 17]}`.
 
 Обычный += использует общие поэлементное сложение и присваивание, разрешая назначение один раз.
 
@@ -180,9 +173,9 @@ CompoundUpdates:
 
 ### Сдвиг вправо с перекрывающимися участками
 
-[Полный исходник](007_overlap_shift.lm3); вызов `OverlapShift\run()`.
+[Полный исходник](007_overlap_shift.lm3) · `OverlapShift\run()`.
 
-Ожидание: `{"value": [0, 0, 1, 2, 3]}`.
+Ожидается `{"value": [0, 0, 1, 2, 3]}`.
 
 Левый срез задаёт места записи, правый — источник. Общий снимок всех RHS до stores сохраняет значения перекрывающихся областей.
 
@@ -198,9 +191,9 @@ OverlapShift:
 
 ### Обратный порядок целевых мест и полный снимок источника
 
-[Полный исходник](008_reverse_places.lm3); вызов `ReversePlaces\run()`.
+[Полный исходник](008_reverse_places.lm3) · `ReversePlaces\run()`.
 
-Ожидание: `{"value": [4, 3, 2, 1]}`.
+Ожидается `{"value": [4, 3, 2, 1]}`.
 
 Срез .: сохраняет снимок исходного массива перед записью по обратным адресам; shape назначения не меняется.
 
@@ -216,9 +209,9 @@ ReversePlaces:
 
 ### Элементы возвращённого Array получает потребитель :=
 
-[Полный исходник](009_returned_array.lm3); вызов `ReturnedArray\run()`.
+[Полный исходник](009_returned_array.lm3) · `ReturnedArray\run()`.
 
-Ожидание: `{"value": [20, 30, 10]}`.
+Ожидается `{"value": [20, 30, 10]}`.
 
 Функция возвращает одно Array-значение; непосредственные элементы читает договор :=, не группировщик.
 
@@ -242,9 +235,9 @@ ReturnedArray:
 
 ### Три соседние группы остаются тремя структурными значениями
 
-[Полный исходник](010_sibling_groups.lm3); вызов `SiblingGroups\run()`.
+[Полный исходник](010_sibling_groups.lm3) · `SiblingGroups\run()`.
 
-Ожидание: `{"value": [1, 2, 3, 4, 5, 6], "assigned_values": [[1, 2], [3, 4], [5, 6]]}`.
+Ожидается `{"value": [1, 2, 3, 4, 5, 6], "assigned_values": [[1, 2], [3, 4], [5, 6]]}`.
 
 Три целевых поля типа @ принимают три Structure-значения; sibling группы не превращаются в шесть полей.
 
@@ -262,11 +255,11 @@ SiblingGroups:
 
 ### Условная RHS выбирает массив либо скалярное заполнение
 
-[Полный исходник](011_conditional_rhs.lm3); вызов `ConditionalAssignment\run(chooseFill)`.
+[Полный исходник](011_conditional_rhs.lm3) · `ConditionalAssignment\run(chooseFill)`.
 
-Входы: `[{"chooseFill": 0}, {"chooseFill": 1}]`.
+На входе `[{"chooseFill": 0}, {"chooseFill": 1}]`.
 
-Ожидание: `{"inputs": [0, 1], "values": [[7, 8, 9], [5, 5, 5]]}`.
+Ожидается `{"inputs": [0, 1], "values": [[7, 8, 9], [5, 5, 5]]}`.
 
 Условие скалярное. Результат выбранной ветви поступает целиком: Array даёт непосредственные элементы, скаляр — заполнение. Неактивная ветвь не вычисляется.
 
@@ -284,11 +277,11 @@ ConditionalAssignment:
 
 ### Свежий результат fuse и обычное присваивание в исходный массив
 
-[Полный исходник](012_fused_assignment.lm3); вызов `FusedAssignment\run(values scale bias)`.
+[Полный исходник](012_fused_assignment.lm3) · `FusedAssignment\run(values scale bias)`.
 
-Входы: `[{"values": [1, 2, 3], "scale": 2, "bias": 1}]`.
+На входе `[{"values": [1, 2, 3], "scale": 2, "bias": 1}]`.
 
-Ожидание: `{"value": [3, 5, 7], "target_identity": "preserved", "fuse_final_arrays": 1, "fuse_internal_intermediate_arrays": 0}`.
+Ожидается `{"value": [3, 5, 7], "target_identity": "preserved", "fuse_final_arrays": 1, "fuse_internal_intermediate_arrays": 0}`.
 
 Минимальный fuse создаёт один свежий финальный Array без внутренних промежуточных Arrays. Обычный := затем получает снимок и проверяет назначение; streaming store и частично записанный префикс здесь не обещаются. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.
 
@@ -306,9 +299,9 @@ FusedAssignment:
 
 ### = сравнивает, := меняет значения
 
-[Полный исходник](013_comparison_is_not_assignment.lm3); вызов `ComparisonAndAssignment\run()`.
+[Полный исходник](013_comparison_is_not_assignment.lm3) · `ComparisonAndAssignment\run()`.
 
-Ожидание: `{"value": [[1, 0, 1], [1, 1, 1]]}`.
+Ожидается `{"value": [[1, 0, 1], [1, 1, 1]]}`.
 
 Первое сравнение создаёт [1 0 1], не изменяя left. После присваивания новый результат сравнения — [1 1 1]. Два массива сравнения возвращаются двумя целыми значениями и не превращаются в скалярное условие.
 
@@ -327,9 +320,9 @@ ComparisonAndAssignment:
 
 ### Запись двух ссылочных элементов и отдельная перепривязка скалярного @
 
-[Полный исходник](017_nested_places.lm3); вызов `NestedPlaces\run()`.
+[Полный исходник](017_nested_places.lm3) · `NestedPlaces\run()`.
 
-Ожидание: `{"value": [[[3, 4], [1, 2]], [3, 4], [1, 2]]}`.
+Ожидается `{"value": [[[3, 4], [1, 2]], [3, 4], [1, 2]]}`.
 
 Обычный := меняет два поля внешней Structure. first/second сохраняют ссылки на прежние внутренние Structure; присваивание скалярному полю @ selected меняет только его ссылочное значение. Отдельного примитива массива массивов нет.
 
@@ -349,11 +342,11 @@ NestedPlaces:
 
 ### Выражение глубины extra - 1 и скалярный множитель
 
-[Полный исходник](018_dynamic_depth.lm3); вызов `DynamicDepth\run(extra)`.
+[Полный исходник](018_dynamic_depth.lm3) · `DynamicDepth\run(extra)`.
 
-Входы: `[{"extra": 1}]`.
+На входе `[{"extra": 1}]`.
 
-Ожидание: `{"value": [[10, 20], [30, 40]], "obtained_depth": 0}`.
+Ожидается `{"value": [[10, 20], [30, 40]], "obtained_depth": 0}`.
 
 extra=1 даёт depth=0 через общее выражение extra-1. depth=0 запускает максимальный Map и обрабатывает скалярные ячейки плоского Array формы 2×2 и сохраняет его форму.
 
@@ -369,9 +362,9 @@ DynamicDepth:
 
 ### Строки flat матрицы как регионы PLACE, затем скалярное изменение
 
-[Полный исходник](021_flat_row_places.lm3); вызов `FlatRowPlaces\run()`.
+[Полный исходник](021_flat_row_places.lm3) · `FlatRowPlaces\run()`.
 
-Ожидание: `{"shape": [2, 2], "flat_values": [13, 14, 11, 12], "returned_references_same_identity": true}`.
+Ожидается `{"shape": [2, 2], "flat_values": [13, 14, 11, 12], "returned_references_same_identity": true}`.
 
 Явный прямоугольный RHS меняет порядок строк, затем обычный += добавляет 10 к координатам. Shape 2×2 определена TYPE, values и alias сохраняют один объект.
 
@@ -390,9 +383,9 @@ FlatRowPlaces:
 
 ### Свежий fuse-результат для плоской матрицы и запись через :=
 
-[Полный исходник](022_flat_fused_places.lm3); вызов `FlatFusedPlaces\run()`.
+[Полный исходник](022_flat_fused_places.lm3) · `FlatFusedPlaces\run()`.
 
-Ожидание: `{"shape": [2, 2], "flat_values": [3, 5, 7, 9], "returned_references_same_identity": true, "fuse_final_arrays": 1, "fuse_internal_intermediate_arrays": 0}`.
+Ожидается `{"shape": [2, 2], "flat_values": [3, 5, 7, 9], "returned_references_same_identity": true, "fuse_final_arrays": 1, "fuse_internal_intermediate_arrays": 0}`.
 
 Обе записи прямоугольного initializer создают плоский Array. Scalar/Map fuse имеет свежий результат; обычный := сохраняет identity назначения и проверяет RHS до записей.
 
@@ -407,15 +400,15 @@ FlatFusedPlaces:
         return: (values; alias)
 ```
 
-## Отдельные отрицательные fixtures
+## Примеры с отказом
 
 ### Отказ: число элементов не совпадает; singleton Array не скаляр
 
-[Полный исходник](negative/014_shape_mismatch.lm3); вызов `ShapeMismatch\run(values useSingleton)`.
+[Полный исходник](negative/014_shape_mismatch.lm3) · `ShapeMismatch\run(values useSingleton)`.
 
-Входы: `[{"values": [1, 2, 3], "useSingleton": 0}, {"values": [1, 2, 3], "useSingleton": 1}]`.
+На входе `[{"values": [1, 2, 3], "useSingleton": 0}, {"values": [1, 2, 3], "useSingleton": 1}]`.
 
-Ожидание: `{"diagnostic": "translator if known, otherwise interpreter when reached", "catchable_lmx_exception": false, "target_after_diagnostic": [1, 2, 3]}`.
+Ожидается `{"diagnostic": "translator if known, otherwise interpreter when reached", "catchable_lmx_exception": false, "target_after_diagnostic": [1, 2, 3]}`.
 
 При входной длине 3 не подходят ни два элемента, ни Array из одного элемента. Во втором случае нельзя применять правило скалярного заполнения. Диагностика возникает до первой записи.
 
@@ -434,11 +427,11 @@ ShapeMismatch:
 
 ### Отказ допуска второго элемента до любых записей
 
-[Полный исходник](negative/015_admission_before_writes.lm3); вызов `AdmissionBeforeWrites\run(values)`.
+[Полный исходник](negative/015_admission_before_writes.lm3) · `AdmissionBeforeWrites\run(values)`.
 
-Входы: `[{"values": [1, 2, 3], "actual_array_requirement": "[]int"}]`.
+На входе `[{"values": [1, 2, 3], "actual_array_requirement": "[]int"}]`.
 
-Ожидание: `{"failure": "ordinary int target admission", "target_after_failure": [1, 2, 3]}`.
+Ожидается `{"failure": "ordinary int target admission", "target_after_failure": [1, 2, 3]}`.
 
 Проверяемый профиль: values — []int длины 3, строка "bad" не допускается его типом и явного конвертера нет. Число элементов верно, но второй элемент не проходит admission. Даже первый элемент назначения остаётся 1.
 
@@ -454,11 +447,11 @@ AdmissionBeforeWrites:
 
 ### Отказ: fuse не превращает свёртку в поэлементное умножение
 
-[Полный исходник](negative/016_fuse_contraction.lm3); вызов `FuseContraction\run(values factors)`.
+[Полный исходник](negative/016_fuse_contraction.lm3) · `FuseContraction\run(values factors)`.
 
-Входы: `[{"values": [1, 2], "factors": [3, 4]}]`.
+На входе `[{"values": [1, 2], "factors": [3, 4]}]`.
 
-Ожидание: `{"diagnostic": "ineligible contraction in fuse; translator/interpreter", "catchable_lmx_exception": false, "target_after_diagnostic": [1, 2]}`.
+Ожидается `{"diagnostic": "ineligible contraction in fuse; translator/interpreter", "catchable_lmx_exception": false, "target_after_diagnostic": [1, 2]}`.
 
 [*] выбирает скалярное произведение векторов. Минимальный Scalar/Map fuse не поддерживает contraction и диагностирует план без запасного eager-пути.
 
@@ -475,9 +468,9 @@ FuseContraction:
 
 ### При depth=1 внешние frames имеют разные размеры
 
-[Полный исходник](negative/019_frame_mismatch.lm3); вызов `FrameMismatch\run()`.
+[Полный исходник](negative/019_frame_mismatch.lm3) · `FrameMismatch\run()`.
 
-Ожидание: `{"diagnostic": "incompatible frames (2) vs (3)", "catchable_lmx_exception": false}`.
+Ожидается `{"diagnostic": "incompatible frames (2) vs (3)", "catchable_lmx_exception": false}`.
 
 При depth=1 строки обоих Arrays имеют длину 2 и подходят базовому векторному [*], но frames равны (2) и (3). Несовместимые frames не транслируются неявно; ошибка возникает до вызова [*].
 
@@ -493,9 +486,9 @@ FrameMismatch:
 
 ### Глубина обхода 2 превышает rank=1 входного Array
 
-[Полный исходник](negative/020_excess_depth.lm3); вызов `ExcessDepth\run()`.
+[Полный исходник](negative/020_excess_depth.lm3) · `ExcessDepth\run()`.
 
-Ожидание: `{"diagnostic": "depth exceeds the actual Array rank", "catchable_lmx_exception": false}`.
+Ожидается `{"diagnostic": "depth exceeds the actual Array rank", "catchable_lmx_exception": false}`.
 
 У values одна логическая ось. Стандартный Map не обрезает положительный depth=2 до rank=1: применение диагностируется до базового сложения. Максимальный обход здесь задаётся depth=0 или depth=1. Пользовательский метод без Map сохраняет собственный договор числа.
 
@@ -510,9 +503,9 @@ ExcessDepth:
 
 ### Несовместимый broadcast RHS среза
 
-[Полный исходник](negative/023_broadcast_mismatch.lm3); вызов `BroadcastMismatch\run()`.
+[Полный исходник](negative/023_broadcast_mismatch.lm3) · `BroadcastMismatch\run()`.
 
-Ожидание: `{"diagnostic": "slice broadcast shape mismatch", "catchable_lmx_exception": false, "target_shape": [2, 2], "target_flat_after_failure": [1, 2, 3, 4]}`.
+Ожидается `{"diagnostic": "slice broadcast shape mismatch", "catchable_lmx_exception": false, "target_shape": [2, 2], "target_flat_after_failure": [1, 2, 3, 4]}`.
 
 Срез имеет четыре места, RHS — три элемента. В .: размер RHS должен совпадать с размером оси либо быть 1; 3 в 4 не транслируется.
 

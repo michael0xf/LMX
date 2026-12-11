@@ -1,0 +1,5 @@
+LiquidMajorVersion:
+    return: int
+    run:
+        int: version audio\dsp\liquid_dsp\liquid_libversion_number()
+        return: version >> 16

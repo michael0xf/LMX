@@ -36,8 +36,7 @@
 [core_standard_lisp_cases.json](../../LMX_Fn_Receivers/tests/core_standard_lisp_cases.json).
 Metadata для общего экспорта:
 [CORE_STANDARD_LISP_ADDITIONS.json](../../LMX_Fn_Receivers/CORE_STANDARD_LISP_ADDITIONS.json).
-Это **написанные реализации** поверх existing kernel adapters; их LMX runtime
-статус остаётся **NOT_RUN**.
+Эти операции опираются на адаптеры ядра.
 
 Общие функциональные, строковые, числовые и объектные дополнения параллельной
 ревизии также использованы в соответствиях: последовательности и множества,

@@ -1,0 +1,5 @@
+ReadGlIsQuery:
+    image\gpu\sdl\GLuint: id
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glIsQuery(id)

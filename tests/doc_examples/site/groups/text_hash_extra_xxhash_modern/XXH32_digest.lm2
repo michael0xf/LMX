@@ -1,0 +1,5 @@
+ReadXXH32Digest:
+    @hash\xxhash_modern\const_XXH32_state_t: statePtr
+    return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+    run:
+        return: hash\xxhash_modern\XXH32_digest(statePtr)

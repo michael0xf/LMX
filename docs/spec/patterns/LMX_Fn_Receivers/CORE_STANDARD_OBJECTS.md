@@ -116,4 +116,4 @@ This adds neither dynamic source parsing nor a namespace bypass. The operations 
 
 ## Acceptance
 
-[standard_objects_cases.json](tests/standard_objects_cases.json) records positive cases, null/empty distinctions, selected-branch counts, container identity, true-result admission and failure propagation. Every LMX execution status is **NOT_RUN**. Source inventory validation and prepared expected results are separate from native/interpreter acceptance.
+[standard_objects_cases.json](tests/standard_objects_cases.json) records positive cases, null/empty distinctions, selected-branch counts, container identity, true-result admission and failure propagation. Source inventory validation and prepared expected results are separate from native/interpreter acceptance.

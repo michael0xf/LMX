@@ -2,11 +2,36 @@
 
 Pinned source version: `snapshot a569c4759bd4`. License: Unlicense.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `mdns_ntohs`
+
+A DNS message stores the high byte first. Read hexadecimal bytes `12 34`.
+
+```lm2
+DnsNumber:
+    const_void_ptr: bytes
+    return: uint16_t
+    run:
+        return: net\discovery\mdns\mdns_ntohs(bytes)
+```
+
+The result is `0x1234`, or 4660, ready for arithmetic.
+
+[`mdns_ntohs`](#method-capi_37a84d2fbf02d1ca)
+
+## Function examples
+
+[`mdns_answer_get_record_count`](#worked-capi_bc5da6d05ca907af) · [`mdns_discovery_send`](#worked-capi_1a17c528ee5ca7a0) · [`mdns_is_string_ref`](#worked-capi_86bb8d8fb1a9f919) · [`mdns_record_parse_a`](#worked-capi_a74f2a5478d19ca2)
+
+[`mdns_socket_close`](#worked-capi_3fddaf01b5767298) · [`mdns_socket_setup_ipv4`](#worked-capi_f95f9e332768de1b)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_a84d9e26160c5561"></a>
 ## `mdns_announce_multicast`
@@ -39,8 +64,6 @@ Send a variable multicast mDNS announcement (as an unsolicited answer) with vari
 ```lm2
 net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1485)
 
@@ -78,8 +101,6 @@ static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t c
 net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1195)
 
 Source: [mdns.h:1195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
@@ -114,8 +135,6 @@ static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , 
 net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1229)
 
 Source: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
@@ -149,8 +168,6 @@ static inline void * mdns_answer_add_record_header ( void * buffer , size_t capa
 ```lm2
 net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1212)
 
@@ -189,8 +206,6 @@ static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacit
 net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1299)
 
 Source: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
@@ -222,7 +237,17 @@ static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * reco
 net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_bc5da6d05ca907af"></a>
+**LMX example · `mdns_answer_get_record_count`**
+
+Compare the result of `mdns_answer_get_record_count` with a threshold of 16, including the boundary.
+
+```lm2
+uint16_t: measured net\discovery\mdns\mdns_answer_get_record_count(records record_count)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1349)
 
@@ -263,8 +288,6 @@ static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , 
 net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1427)
 
 Source: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
@@ -301,8 +324,6 @@ Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data wi
 net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-879)
 
 Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232) · [mdns.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L228)
@@ -335,7 +356,17 @@ Send a multicast DNS-SD reqeuest on the given socket to discover available servi
 net\discovery\mdns\mdns_discovery_send(input_sock)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_1a17c528ee5ca7a0"></a>
+**LMX example · `mdns_discovery_send`**
+
+Compare the result of `mdns_discovery_send` with a reference value `expected` of the same type.
+
+```lm2
+int: observed net\discovery\mdns\mdns_discovery_send(sock)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **Implementation in header:** [mdns.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-874)
 
@@ -368,8 +399,6 @@ static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata 
 ```lm2
 net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-529)
 
@@ -410,8 +439,6 @@ Send a variable multicast mDNS announcement. Use this on service end for removin
 net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1494)
 
 Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298) · [mdns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L295)
@@ -442,8 +469,6 @@ static inline void * mdns_htonl ( void * data , uint32_t val )
 ```lm2
 net\discovery\mdns\mdns_htonl(input_data input_val)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-380)
 
@@ -476,8 +501,6 @@ static inline void * mdns_htons ( void * data , uint16_t val )
 net\discovery\mdns\mdns_htons(input_data input_val)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-373)
 
 Source: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
@@ -508,7 +531,19 @@ static inline int mdns_is_string_ref ( uint8_t val )
 net\discovery\mdns\mdns_is_string_ref(input_val)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_86bb8d8fb1a9f919"></a>
+**LMX example · `mdns_is_string_ref`**
+
+Record the answer from `mdns_is_string_ref` and count true results.
+
+```lm2
+int: matches 0
+int: flag net\discovery\mdns\mdns_is_string_ref(val)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-524)
 
@@ -541,8 +576,6 @@ static inline int mdns_multicast_send ( int sock , const void * buffer , size_t 
 ```lm2
 net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-819)
 
@@ -581,8 +614,6 @@ Send a multicast mDNS query on the given socket for the given service names. The
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1074)
 
 Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254) · [mdns.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L245)
@@ -612,8 +643,6 @@ static inline uint32_t mdns_ntohl ( const void * data )
 ```lm2
 net\discovery\mdns\mdns_ntohl(input_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-366)
 
@@ -646,8 +675,6 @@ Implementations
 ```lm2
 net\discovery\mdns\mdns_ntohs(input_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359)
 
@@ -687,8 +714,6 @@ Send a variable multicast mDNS query answer to any question with variable number
 ```lm2
 net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1476)
 
@@ -735,8 +760,6 @@ Send a variable unicast mDNS query answer to any question with variable number o
 net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1363)
 
 Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272) · [mdns.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L266)
@@ -773,8 +796,6 @@ Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, opti
 ```lm2
 net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1128)
 
@@ -814,8 +835,6 @@ Send a multicast mDNS query on the given socket for the given service name. The 
 net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1064)
 
 Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242) · [mdns.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L235)
@@ -852,7 +871,17 @@ Parse an A record, returns the IPv4 address in the record
 net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a74f2a5478d19ca2"></a>
+**LMX example · `mdns_record_parse_a`**
+
+Save the address returned by `mdns_record_parse_a` and check it before accessing the data.
+
+```lm2
+@net\discovery\mdns\struct_sockaddr_in: address net\discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [mdns.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1536)
 
@@ -889,8 +918,6 @@ Parse an AAAA record, returns the IPv6 address in the record
 ```lm2
 net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1549)
 
@@ -931,8 +958,6 @@ Parse a PTR record, returns the name in the record
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1504)
 
 Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306) · [mdns.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L302)
@@ -969,8 +994,6 @@ Parse a SRV record, returns the priority, weight, port and name in the record
 ```lm2
 net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1514)
 
@@ -1009,8 +1032,6 @@ Parse a TXT record, returns the number of key=value records parsed and stores th
 net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1562)
 
 Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327) · [mdns.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L324)
@@ -1040,8 +1061,6 @@ static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint
 ```lm2
 net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1287)
 
@@ -1083,8 +1102,6 @@ static inline size_t mdns_records_parse ( int sock , const struct sockaddr * fro
 net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-776)
 
 Source: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
@@ -1115,7 +1132,18 @@ Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
 net\discovery\mdns\mdns_socket_close(input_sock)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_3fddaf01b5767298"></a>
+**LMX example · `mdns_socket_close`**
+
+Finish using the resource once, even when control reaches this code repeatedly.
+
+```lm2
+if: releasePending
+    net\discovery\mdns\mdns_socket_close(sock)
+    releasePending := 0
+```
+
+The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mdns_socket_close`.
 
 **Implementation in header:** [mdns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-515)
 
@@ -1152,8 +1180,6 @@ Listen for incoming multicast DNS-SD and mDNS query requests. The socket should 
 ```lm2
 net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-983)
 
@@ -1193,8 +1219,6 @@ and queries, you must set MDNS_PORT as port.
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-387)
 
 Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185) · [mdns.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L177)
@@ -1226,8 +1250,6 @@ Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific i
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-451)
 
@@ -1262,7 +1284,17 @@ Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a spe
 net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f95f9e332768de1b"></a>
+**LMX example · `mdns_socket_setup_ipv4`**
+
+Compare the result of `mdns_socket_setup_ipv4` with a reference value `expected` of the same type.
+
+```lm2
+int: observed net\discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **Implementation in header:** [mdns.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-399)
 
@@ -1296,8 +1328,6 @@ Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a spe
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-463)
 
@@ -1336,8 +1366,6 @@ Compare if two strings are equal. If the strings are equal it returns >0 and the
 net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-583)
 
 Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345) · [mdns.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L341)
@@ -1374,8 +1402,6 @@ Internal functions
 net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-624)
 
 Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333) · [mdns.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L330)
@@ -1408,8 +1434,6 @@ static inline size_t mdns_string_find ( const char * str , size_t length , char 
 ```lm2
 net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-720)
 
@@ -1446,8 +1470,6 @@ static inline void * mdns_string_make ( void * buffer , size_t capacity , void *
 net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-738)
 
 Source: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
@@ -1479,8 +1501,6 @@ static inline void * mdns_string_make_ref ( void * data , size_t capacity , size
 ```lm2
 net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-731)
 
@@ -1514,8 +1534,6 @@ static inline int mdns_string_skip ( const void * buffer , size_t size , size_t 
 net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-563)
 
 Source: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
@@ -1544,8 +1562,6 @@ static inline void mdns_string_table_add ( mdns_string_table_t * string_table , 
 ```lm2
 net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-706)
 
@@ -1582,8 +1598,6 @@ static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table
 net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [mdns.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-662)
 
 Source: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
@@ -1617,8 +1631,6 @@ static inline int mdns_unicast_send ( int sock , const void * address , size_t a
 ```lm2
 net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-810)
 

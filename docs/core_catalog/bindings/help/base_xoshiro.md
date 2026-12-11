@@ -2,11 +2,30 @@
 
 Pinned source version: `author source snapshot 2026-11-25`. License: LicenseRef-Public-Domain-and-Permissive.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lmx_rng_next`
+
+Start the xoshiro generator with the four state words `[1, 2, 3, 4]`. Request the first value.
+
+```lm2
+FirstDraw:
+    @random\xoshiro\lmx_rng: generator
+    return: uint64_t
+    run:
+        return: random\xoshiro\lmx_rng_next(generator)
+```
+
+The result is 11520. The call advances the state, so repeating the sequence requires restoring all four words.
+
+[`lmx_rng_next`](#method-capi_7976a554554eb93e)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_f2f92e1e72142ad3"></a>
 ## `c99_gsl_rng_uniform`
@@ -32,8 +51,6 @@ Enabled by default in the complete mathematical target. This uses the current pe
 ```lm2
 random\xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34)
 
@@ -62,8 +79,6 @@ void lmx_rng_jump ( lmx_rng * rng )
 ```lm2
 random\xoshiro\lmx_rng_jump(input_rng)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [scientific_rng.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-61)
 
@@ -95,8 +110,6 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [scientific_rng.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-164)
 
 Source: [lmx_rng.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L14)
@@ -126,8 +139,6 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
 Source: [lmx_rng.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L15) · [scientific_rng.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/scientific_rng.c#L176)
@@ -155,8 +166,6 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 ```lm2
 random\xoshiro\lmx_rng_long_jump(input_rng)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [scientific_rng.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-93)
 
@@ -187,8 +196,6 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 ```lm2
 random\xoshiro\lmx_rng_next(input_rng)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [scientific_rng.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-38)
 
@@ -221,8 +228,6 @@ Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
 random\xoshiro\lmx_rng_seed(input_rng input_seed)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [scientific_rng.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-228)
 
 Source: [lmx_rng.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L9) · [lmx_rng.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L10)
@@ -254,8 +259,6 @@ Uniform dyadic double in [0, 1), using the high 53 bits.
 ```lm2
 random\xoshiro\lmx_rng_uniform(input_rng)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [scientific_rng.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-232)
 

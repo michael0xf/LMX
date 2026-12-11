@@ -1,0 +1,10 @@
+ExternalOps:
+    @: left
+    int: depth
+    @: right
+    const: int: PRIORITY 70
+    return: @
+    mipMax:
+        return: Solvers\maximize(\left, \right)
+    cutBetween:
+        return: Solvers\minCut(\left, \right)

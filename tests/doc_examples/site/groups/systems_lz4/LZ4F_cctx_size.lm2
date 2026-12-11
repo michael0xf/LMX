@@ -1,0 +1,2 @@
+size_t: measured archive\lz4\LZ4F_cctx_size(cctx)
+int: atLeast16 measured >= 16

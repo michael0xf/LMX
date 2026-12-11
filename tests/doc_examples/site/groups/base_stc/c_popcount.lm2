@@ -1,0 +1,2 @@
+int: measured seq\stc\c_popcount(x)
+int: atLeast16 measured >= 16

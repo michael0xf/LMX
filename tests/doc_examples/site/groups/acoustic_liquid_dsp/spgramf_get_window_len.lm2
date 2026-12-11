@@ -1,0 +1,2 @@
+uint: measured audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+int: atLeast16 measured >= 16

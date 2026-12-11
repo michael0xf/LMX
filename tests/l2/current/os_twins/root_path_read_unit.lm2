@@ -19,6 +19,6 @@ OsTwin:
     end: Mix
     run:
         State\last := 0
-        int: r Mix\run(3; @State)
+        int: r Mix\run(3 @State)
         int: s State\last
         return: s + 1

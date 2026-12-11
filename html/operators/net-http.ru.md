@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18282) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
+| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18282) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
 
 ## Содержание
 
@@ -38,8 +38,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [llhttp.c:10162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-10162)
 
   Источник: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
@@ -58,8 +56,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-125)
 
   Источник: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
@@ -76,8 +72,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_method(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-97)
 
   Источник: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
@@ -93,8 +87,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_get_status_code(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-101)
 
@@ -114,7 +106,17 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_method_name(input_method)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_ce7f75bb3e5c46ef"></a>
+  **Пример на LMX · `llhttp_method_name`**
+
+  Сохраним адрес, возвращённый `llhttp_method_name`, и проверим его перед обращением к данным.
+
+  ```lm2
+  const_char_ptr: address net\http\llhttp\llhttp_method_name(method)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [api.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-218)
 
@@ -133,8 +135,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_status_name(input_status)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-227)
 
@@ -161,8 +161,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-246)
 
   Источник: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
@@ -180,8 +178,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-319)
 
@@ -201,8 +197,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-237)
 
   Источник: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
@@ -220,8 +214,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-295)
 
@@ -241,7 +233,18 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_f59ed200d23fba79"></a>
+  **Пример на LMX · `llhttp_set_lenient_spaces_after_chunk_size`**
+
+  Вызовем `llhttp_set_lenient_spaces_after_chunk_size` только при изменении настроек.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+      settingsChanged := 0
+  ```
+
+  При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
   **Реализация C:** [api.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-311)
 
@@ -270,8 +273,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp__internal_init(input_s)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [llhttp.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-1214)
 
   Источник: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
@@ -288,8 +289,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_alloc(input_type)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-71)
 
   Источник: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
@@ -305,8 +304,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_free(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-77)
 
@@ -326,8 +323,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-33)
 
   Источник: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
@@ -346,7 +341,18 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_reset(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_131c4ec415023bfc"></a>
+  **Пример на LMX · `llhttp_reset`**
+
+  Вызовем `llhttp_reset` только при изменении настроек.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_reset(parser)
+      settingsChanged := 0
+  ```
+
+  При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
   **Реализация C:** [api.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-110)
 
@@ -365,8 +371,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_settings_init(input_settings)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-130)
 
@@ -392,8 +396,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_errno_name(input_err)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-208)
 
   Источник: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
@@ -412,7 +414,20 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_errno(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_8c3ca10bcbee7957"></a>
+  **Пример на LMX · `llhttp_get_errno`**
+
+  Соберём входные данные для `llhttp_get_errno` в одном описании метода.
+
+  ```lm2
+  ReadLlhttpGetErrno:
+      @net\http\llhttp\const_llhttp_t: parser
+      return: net\http\llhttp\llhttp_errno_t
+      run:
+          return: net\http\llhttp\llhttp_get_errno(parser)
+  ```
+
+  При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [api.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-188)
 
@@ -432,8 +447,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-203)
 
   Источник: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
@@ -452,8 +465,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-193)
 
   Источник: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
@@ -471,8 +482,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-198)
 
@@ -498,7 +507,20 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_finish(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_9dded0483d0a4c93"></a>
+  **Пример на LMX · `llhttp_finish`**
+
+  Соберём входные данные для `llhttp_finish` в одном описании метода.
+
+  ```lm2
+  ReadLlhttpFinish:
+      @net\http\llhttp\llhttp_t: parser
+      return: net\http\llhttp\llhttp_errno_t
+      run:
+          return: net\http\llhttp\llhttp_finish(parser)
+  ```
+
+  При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [api.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-135)
 
@@ -518,8 +540,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_pause(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-160)
 
   Источник: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
@@ -538,8 +558,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_resume(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-170)
 
   Источник: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
@@ -557,8 +575,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-179)
 
@@ -582,8 +598,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89)
 
   Источник: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
@@ -599,8 +613,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_get_http_minor(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-93)
 
@@ -620,7 +632,17 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_type(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_a7b3dc8ff7a08572"></a>
+  **Пример на LMX · `llhttp_get_type`**
+
+  Сверим ответ `llhttp_get_type` с контрольным значением `expected` того же типа.
+
+  ```lm2
+  uint8_t: observed net\http\llhttp\llhttp_get_type(parser)
+  int: matches observed = expected
+  ```
+
+  Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
   **Реализация C:** [api.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-85)
 
@@ -637,8 +659,6 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_get_upgrade(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-105)
 
@@ -658,8 +678,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [http.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-129)
 
   Источник: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
@@ -678,8 +696,6 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [http.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-156)
 
   Источник: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
@@ -689,36 +705,21 @@ Execute продвигает разбор, а запросы состояния 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_should_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
 
 <a id="example-capi_1a66d89f3f5099e5"></a>
-#### Шаблон вызова: `net\http\llhttp_get_http_major`
+#### Пример на LMX · `llhttp_get_http_major`
 
-Чтение старшего номера версии HTTP, равного 1, после разбора полного запроса GET HTTP/1.1.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Разберём полностью запрос `GET` по HTTP/1.1. Прочитаем старший номер протокола, пока состояние разборщика относится к этому запросу.
 
 ```lm2
-Examples:
-    usage:
-        @net\http\llhttp\llhttp_t: parser
-        return: uint8_t
-        run:
-            return: net\http\llhttp_get_http_major(parser)
+HttpSeries:
+    @net\http\llhttp\llhttp_t: parser
+    return: uint8_t
+    run:
+        return: net\http\llhttp\llhttp_get_http_major(parser)
 ```
 
-Нативные входы этого примера:
+Получим 1. Чтобы отличить 1.1 от 1.0, понадобится ещё и младший номер.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `parser` | Live LLHTTP request parser after successful llhttp_execute of ASCII "GET / HTTP/1.1\r\nHost: example\r\n\r\n" using initialized settings. |
-
-Условия этого примера:
-
-- The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing.
-
-Проверка ожидает нативный результат: `1`.
-
-[Пример LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L60)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`llhttp_get_http_major`](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1a66d89f3f5099e5) · [Исходные данные](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L60)
 
 ### Допуски к формату сообщения
 
@@ -735,8 +736,6 @@ Examples:
   ```lm2
   net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-279)
 
@@ -756,8 +755,6 @@ Examples:
   net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-255)
 
   Источник: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
@@ -775,8 +772,6 @@ Examples:
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-303)
 
@@ -796,8 +791,6 @@ Examples:
   net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [api.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-287)
 
   Источник: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
@@ -815,8 +808,6 @@ Examples:
   ```lm2
   net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [api.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-263)
 
@@ -836,7 +827,18 @@ Examples:
   net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_7b71ad9fa2ab275f"></a>
+  **Пример на LMX · `llhttp_set_lenient_version`**
+
+  Вызовем `llhttp_set_lenient_version` только при изменении настроек.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_set_lenient_version(parser enabled)
+      settingsChanged := 0
+  ```
+
+  При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
   **Реализация C:** [api.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-271)
 

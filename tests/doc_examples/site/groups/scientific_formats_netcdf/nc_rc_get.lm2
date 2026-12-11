@@ -1,0 +1,2 @@
+@char: address document\netcdf\netcdf\nc_rc_get(key)
+int: hasAddress address != 0

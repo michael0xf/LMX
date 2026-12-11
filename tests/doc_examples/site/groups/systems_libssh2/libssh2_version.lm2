@@ -1,0 +1,2 @@
+const_char_ptr: address net\ssh\libssh2\version(req_version_num)
+int: hasAddress address != 0

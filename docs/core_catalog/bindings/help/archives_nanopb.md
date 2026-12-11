@@ -2,11 +2,35 @@
 
 Pinned source version: `nanopb-0.4.9.3`. License: Zlib.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `pb_encode_varint`
+
+Encode counter 150 as a Protocol Buffers variable-length integer. Create `stream` over two writable bytes with `pb_ostream_from_buffer`.
+
+```lm2
+WriteCounter:
+    @document\binary\nanopb\pb_ostream_t: stream
+    return: native_bool
+    run:
+        uint64_t: counter 150
+        return: document\binary\nanopb\pb_encode_varint(stream counter)
+```
+
+On success the buffer contains hexadecimal `96 01`. The high bit of the first byte signals that another byte follows.
+
+[`pb_encode_varint`](#method-capi_c147d1fb808842eb)
+
+## Function examples
+
+[`pb_decode_bool`](#worked-capi_d09f8c7bad46bb3c) · [`pb_skip_field`](#worked-capi_ce05218773a74065) · [`pb_validate_utf8`](#worked-capi_a91b7bd7b30e865e)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_1695c2b640333caa"></a>
 ## `pb_close_string_substream`
@@ -31,8 +55,6 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 ```lm2
 document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-386)
 
@@ -78,8 +100,6 @@ pb_decode(&stream, MyMessage_fields, &msg);
 document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1280)
 
 Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
@@ -115,7 +135,19 @@ Field decoders
 document\binary\nanopb\pb_decode_bool(input_stream input_dest)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_d09f8c7bad46bb3c"></a>
+**LMX example · `pb_decode_bool`**
+
+Record the answer from `pb_decode_bool` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag document\binary\nanopb\pb_decode_bool(stream dest)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1450)
 
@@ -149,8 +181,6 @@ Decode a double value into float variable.
 ```lm2
 document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1767)
 
@@ -207,8 +237,6 @@ Multiple flags can be combined with bitwise or (| operator)
 document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1252)
 
 Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
@@ -241,8 +269,6 @@ Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byt
 ```lm2
 document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1474)
 
@@ -277,8 +303,6 @@ Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-by
 document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1497)
 
 Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
@@ -311,8 +335,6 @@ Decode an integer in the zig-zagged svarint format. This works for sint32 and si
 ```lm2
 document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1460)
 
@@ -349,8 +371,6 @@ Decode the tag for the next field in the stream. Gives the wire type and field t
 document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-294)
 
 Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L163) · [pb_decode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
@@ -383,8 +403,6 @@ Decode an integer in the varint format. This works for enum, int32, int64, uint3
 ```lm2
 document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-246)
 
@@ -419,8 +437,6 @@ Decode an integer in the varint format. This works for enum, int32, and uint32 f
 document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-240)
 
 Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
@@ -452,8 +468,6 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 ```lm2
 document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_common.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-300)
 
@@ -502,8 +516,6 @@ Encode all fields *
 document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-521)
 
 Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.c#L517) · [pb_encode.h:63](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L63) · [pb_encode.h:77](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L77)
@@ -548,8 +560,6 @@ is a better option for compatibility.
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-545)
 
 Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L79) · [pb_encode.h:93](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L93)
@@ -582,8 +592,6 @@ Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byt
 ```lm2
 document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-646)
 
@@ -618,8 +626,6 @@ Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-by
 document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-663)
 
 Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L173) · [pb_encode.h:175](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L175)
@@ -652,8 +658,6 @@ Encode a float value so that it appears like a double in the encoded message.
 ```lm2
 document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-964)
 
@@ -689,8 +693,6 @@ Encode a string or bytes type field. For strings, pass strlen(s) as size.
 document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-725)
 
 Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L165) · [pb_encode.h:166](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L166)
@@ -725,8 +727,6 @@ Encode a submessage field. You need to pass the pb_field_t array and pointer to 
 document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-733)
 
 Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L184) · [pb_encode.h:189](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L189)
@@ -759,8 +759,6 @@ Encode an integer in the zig-zagged svarint format. This works for sint32 and si
 ```lm2
 document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-634)
 
@@ -796,8 +794,6 @@ Encode field header by manually specifying wire type. You need to use this if yo
 document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-684)
 
 Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L145) · [pb_encode.h:147](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
@@ -831,8 +827,6 @@ Encode field header based on type and field number defined in the field structur
 document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-690)
 
 Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L141) · [pb_encode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L143)
@@ -865,8 +859,6 @@ Encode an integer in the varint format. This works for bool, enum, int32, int64,
 ```lm2
 document\binary\nanopb\pb_encode_varint(input_stream input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616)
 
@@ -902,8 +894,6 @@ Initialize the field iterator structure to beginning. Returns false if the messa
 document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_common.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-156)
 
 Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L14) · [pb_common.h:16](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
@@ -938,8 +928,6 @@ Same as pb_field_iter_begin(), but for const message pointer. Note that the poin
 document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_common.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-290)
 
 Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L21) · [pb_common.h:24](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
@@ -973,8 +961,6 @@ Get a field iterator for extension field.
 document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_common.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-166)
 
 Source: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L18) · [pb_common.h:19](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
@@ -1005,8 +991,6 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-295)
 
@@ -1041,8 +1025,6 @@ Advance the iterator until it points at a field with the given tag. Returns fals
 document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_common.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-195)
 
 Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L31) · [pb_common.h:33](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
@@ -1075,8 +1057,6 @@ Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There c
 document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_common.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-246)
 
 Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L35) · [pb_common.h:37](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
@@ -1108,8 +1088,6 @@ Advance the iterator to the next field. Returns false when the iterator wraps ba
 ```lm2
 document\binary\nanopb\pb_field_iter_next(input_iter)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_common.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-188)
 
@@ -1144,8 +1122,6 @@ Encode the message to get the size of the encoded data, but do not store the dat
 ```lm2
 document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-566)
 
@@ -1186,8 +1162,6 @@ a file or a network socket.
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-143)
 
 Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
@@ -1223,8 +1197,6 @@ Remember to close the substream using pb_close_string_substream().
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-365)
 
@@ -1262,8 +1234,6 @@ a file or a network socket.
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-72)
 
 Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L107) · [pb_encode.h:114](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L114)
@@ -1298,8 +1268,6 @@ Function to read from a pb_istream_t. You can use this if you need to read some 
 document\binary\nanopb\pb_read(input_stream input_buf input_count)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pb_decode.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-82)
 
 Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L153) · [pb_decode.h:156](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
@@ -1330,8 +1298,6 @@ Release any allocated pointer fields. If you use dynamic allocation, you should 
 ```lm2
 document\binary\nanopb\pb_release(input_fields input_dest_struct)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation — source variants:** [pb_decode.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1424) · [pb_decode.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1440)
 
@@ -1366,7 +1332,19 @@ Skip the field payload data, given the wire type.
 document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ce05218773a74065"></a>
+**LMX example · `pb_skip_field`**
+
+Record the answer from `pb_skip_field` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag document\binary\nanopb\pb_skip_field(stream wire_type)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pb_decode.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-311)
 
@@ -1400,7 +1378,19 @@ Validate UTF-8 text string
 document\binary\nanopb\pb_validate_utf8(input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a91b7bd7b30e865e"></a>
+**LMX example · `pb_validate_utf8`**
+
+Record the answer from `pb_validate_utf8` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag document\binary\nanopb\pb_validate_utf8(s)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pb_common.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-334)
 
@@ -1435,8 +1425,6 @@ Function to write into a pb_ostream_t stream. You can use this if you need to ap
 ```lm2
 document\binary\nanopb\pb_write(input_stream input_buf input_count)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pb_encode.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-93)
 

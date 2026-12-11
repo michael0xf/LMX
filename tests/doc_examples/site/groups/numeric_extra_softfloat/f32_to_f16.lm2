@@ -1,0 +1,5 @@
+ReadF32ToF16:
+    number\float\softfloat\float32_t: inputFloat32T1
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\f32_to_f16(inputFloat32T1)

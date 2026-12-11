@@ -1,0 +1,2 @@
+size_t: observed archive\zstd\findFrameCompressedSize(src srcSize)
+int: matches observed = expected

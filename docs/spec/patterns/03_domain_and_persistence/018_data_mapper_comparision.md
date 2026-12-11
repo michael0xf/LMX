@@ -1,14 +1,14 @@
 # 018. Data Mapper
 
-Перевод между схемой строки и независимым доменным представлением.
+Строка таблицы и объект программы могут быть устроены по-разному. Отдельный преобразователь переводит данные из одной формы в другую.
 
-## Общий сценарий
+## Пример
 
 В БД строка [7,1250]; доменный объект имеет именованные поля id и cents. Загрузить его, затем сохранить cents=1300.
 
-**Ожидаемое наблюдение:** После load: id=7,cents=1250. После save в rowStore записана строка [7,1300]. Доменный объект не содержит ссылку на БД.
+**Результат** — после load: id=7,cents=1250. После save в rowStore записана строка [7,1300]. Доменный объект не содержит ссылку на БД.
 
-**Граница сравнения:** Ядро сценария. Пример одной таблицы и двух целых колонок. Nullability, миграции схемы, отношения и SQL-драйвер требуют отдельного адаптера.
+Пример одной таблицы и двух целых колонок. Nullability, миграции схемы, отношения и SQL-драйвер требуют отдельного адаптера.
 
 ## LMX
 
@@ -55,8 +55,6 @@ class Mapper:
         return account
 ```
 
-Пример одной таблицы и двух целых колонок. Nullability, миграции схемы, отношения и SQL-драйвер требуют отдельного адаптера.
-
 [Отдельный листинг](examples/python/018_data_mapper.py)
 
 ## C#
@@ -79,19 +77,13 @@ public sealed class Mapper(IRows rows) {
 }
 ```
 
-Пример одной таблицы и двух целых колонок. Nullability, миграции схемы, отношения и SQL-драйвер требуют отдельного адаптера.
-
 [Отдельный листинг](examples/csharp/018_data_mapper.cs)
-
-## Разбор LMX
-
-rowStore.read(id) возвращает массив из двух int; write(id,cents) сохраняет такую строку. AccountData — independent-шаблон готовых примитивных полей. load копирует его и явно записывает id/cents в слоты результата; доменный объект не содержит rowStore.
 
 ## Сопоставление
 
 Маппинг находится в отдельном компоненте во всех языках. Создание record/dataclass в контролях соответствует созданию обычной Structure LMX.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -99,36 +91,10 @@ rowStore.read(id) возвращает массив из двух int; write(id,
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Map stored rows to a persistence-independent domain representation.
-
-**Scenario.** Load row [7,1250], then save a domain account with cents=1300.
-
-**Expected observation.** load yields id=7,cents=1250; save writes [7,1300]. The domain object holds no database reference.
-
-**LMX.** rowStore.read(id) returns two ints; write(id,cents) persists the row. AccountData is an independent template of ready primitive fields. load copies it and explicitly replaces result slots with id/cents; the domain object has no rowStore reference.
-
-**Comparison.** Every version separates mapping from the domain object. Records/dataclasses correspond to the ordinary LMX Structure.
-
-**Scope and limitations.** One table and two integer columns only. Nulls, schema changes, relationships and the SQL driver need an adapter.
-
-### Dependencies and execution boundaries
-
-- **LMX:** rowStore.read(id) returns two ints; write(id,cents) persists the row. AccountData is an independent template of ready primitive fields. load copies it and explicitly replaces result slots with id/cents; the domain object has no rowStore reference.
-- **Python:** One table and two integer columns only. Nulls, schema changes, relationships and the SQL driver need an adapter.
-- **C#:** One table and two integer columns only. Nulls, schema changes, relationships and the SQL driver need an adapter.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Data Mapper](https://martinfowler.com/eaaCatalog/dataMapper.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glInsertComponentEXT(res src num)
+    calls += 1

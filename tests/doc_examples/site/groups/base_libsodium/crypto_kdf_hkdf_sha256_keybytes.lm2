@@ -1,0 +1,2 @@
+size_t: bytes crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+size_t: hexDigits bytes * 2

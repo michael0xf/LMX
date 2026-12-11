@@ -2,11 +2,11 @@
 
 Generic acquire/action/release: the resource, useful result, and additional arguments are not tied to int.
 
-## Common scenario
+## Example
 
 Fully implement the bracket contract for one resource: acquire once, call action once, and, after successful acquisition, release once on success, an allowed error, or normal stopping; preserve an arbitrary result/void. LMX preallocates cleanup arguments, saves the successful acquire result in a prepared cell, and registers finally before preparing action; Haskell uses mask/restore; Scala retains both exceptions under priority and suppression rules, as Using does.
 
-**Expected:** Success: log 123 and the action result. Action error: log 123 and error propagation. Acquire error: log 1 without release. The adjacent client encodes these cases as 42123, −123, −1.
+**Result** — Success: log 123 and the action result. Action error: log 123 and error propagation. Acquire error: log 1 without release. The adjacent client encodes these cases as 42123, −123, −1.
 
 Clients: [084. Execute Around](084_execute_around_comparision.en.md). One core body serves both forms.
 
@@ -100,8 +100,6 @@ object Around {
 }
 ```
 
-A standalone, complete implementation of the API declared below for comparison with LMX; the client does not import it. This is not a copy of the entire standard library.
-
 [Source](examples/scala/098_execute_around_implementation.scala)
 
 ## Complete text count
@@ -112,9 +110,7 @@ A standalone, complete implementation of the API declared below for comparison w
 | Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 
-The two LMX forms are compared independently. The complete text includes all declarations, local helpers, and Throws; headers and error lists are not subtracted. Shared core bodies are counted once in separate comparisons. The minimum in a comparable row is underlined in green in PDF and XLSX; all winners are marked in a tie.
-
-Explicit Throws and copying a called method's list preserve the precise visible failure contract. The procedural form contains no hidden traversals through map/filter/fold/unique/pipe/bind or elementwise Array arithmetic.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Semantic boundaries
 
@@ -122,23 +118,7 @@ The API is limited to one resource, three callbacks, and an arbitrary result: th
 
 [Failures and Message/post](FAILURE_BOUNDARIES.md). [Shared dependencies](IMPLEMENTATION_DEPENDENCIES.md).
 
-## English explanation
-
-Generic acquire/action/release: the resource, payload result and extra arguments are not tied to int.
-
-**Scenario.** Implement the complete single-resource bracket contract: acquire once; action once; release once after successful acquisition on success, declared failure or supported orderly interruption; preserve arbitrary result/void. LMX preallocates cleanup actuals, stores the successful acquisition in the ready cell and registers finally before preparing the action. Haskell uses mask/restore; Scala preserves dual failures using Using-style severity and suppression.
-
-**Expected.** Success: log 123 and the action result. Body failure: log 123 and propagation. Acquisition failure: log 1 and no release. The adjacent client encodes these cases as 42123, −123 and −1.
-
-**Limits.** Scoped API: one resource, three callbacks, arbitrary result. This is not a reimplementation of all Using.Manager or every resource combinator. Haskell masked cleanup can still be interrupted at interruptible operations, as in standard bracket. Scala interruption follows JVM exceptions, not Haskell masking. LMX post sends the whole owner operation; returning from an action after merely posting work ends the local bracket lifetime. No language handler can guarantee cleanup after abrupt process termination. Runtime call/allocator failure during cleanup remains a kernel failure, not confirmed external release.
-
-Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
-
 ## Sources
 
 - [GHC masking and bracket](https://downloads.haskell.org/ghc/9.6.7.20250131/docs/libraries/base-4.18.3.0/Control-Exception.html)
 - [Scala Using exception severity](https://www.scala-lang.org/api/2.13.16/scala/util/Using$.html)
-
-## Validation
-
-[Publication validation](VALIDATION_2026-11-30.md) checks both forms and their mirrors. [Acceptance cases](acceptance_cases.json) specify expected observations; they are not an LMX execution receipt.

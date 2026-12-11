@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glPixelZoom(xfactor yfactor)
+    calls += 1

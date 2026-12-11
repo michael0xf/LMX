@@ -1,0 +1,2 @@
+int: versionCode image\libwebp\WebPGetDemuxVersion()
+int: sameVersion versionCode = expectedVersion

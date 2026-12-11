@@ -1,0 +1,3 @@
+if: settingsChanged
+    archive\lzma_sdk\Bcj2Enc_Init(p)
+    settingsChanged := 0

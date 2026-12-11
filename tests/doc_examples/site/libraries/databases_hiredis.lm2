@@ -1,0 +1,8 @@
+PingLength:
+    @db\redis\hiredis\sds: command
+    const_char_ptr_ptr: words
+    const_size_t_ptr: lengths
+    return: longlong
+    run:
+        int: count 1
+        return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)

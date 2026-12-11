@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag fs\sdl\CopyFile(oldpath newpath)
+if: flag
+    matches += 1

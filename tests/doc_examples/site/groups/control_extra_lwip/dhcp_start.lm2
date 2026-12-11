@@ -1,0 +1,2 @@
+net\lwip\err_t: observed net\lwip\dhcp_start(netif)
+int: matched observed = expectedStatus

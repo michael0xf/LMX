@@ -1,0 +1,3 @@
+if: hasItem
+    number\float\softfloat\softfloat_raiseFlags(inputUintFast8T1)
+    calls += 1

@@ -1,0 +1,2 @@
+int: observed text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+int: matches observed = expected

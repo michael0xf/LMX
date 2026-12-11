@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag net\can\libcanard\canard_set_node_id(self node_id)
+if: flag
+    matches += 1

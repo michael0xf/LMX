@@ -12,8 +12,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2879) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2016) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_cmpfit.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2879) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2016) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
@@ -41,8 +41,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:294](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0bc0c6425b59a728).
@@ -56,8 +54,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   ```lm2
   math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cminpack.h:302](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
@@ -73,8 +69,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:233](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7369ca7ac0515fd8).
@@ -88,8 +82,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   ```lm2
   math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cminpack.h:241](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
@@ -105,7 +97,17 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2ba09feffb6cabc4"></a>
+  **LMX example · `hybrd1`**
+
+  Compare the result of `hybrd1` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   Source: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
@@ -121,8 +123,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:223](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ac25b6f8d8f3096c).
@@ -136,8 +136,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   ```lm2
   math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cminpack.h:282](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
@@ -153,8 +151,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:273](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_426e4f1dc54bb345).
@@ -169,8 +165,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:261](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ebba22cf594ca118).
@@ -184,8 +178,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   ```lm2
   math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [cminpack.h:252](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
@@ -203,8 +195,6 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mpfit.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 
   Source: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171)
@@ -214,50 +204,28 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 
 <a id="example-capi_093ab4309a828439"></a>
-### Call template: `math\fit\mpfit`
+### LMX example · `mpfit`
 
-Check the explicit missing-callback error before a fit can start.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Fitting one parameter to one observation requires a function that computes the difference from the model. Supply a null C callback as `residual`. The remaining pointers are also null in this case.
 
 ```lm2
-Examples:
-    usage:
-        math\fit\cmpfit\mp_func: funct
-        int: m
-        int: npar
-        @double: xall
-        @math\fit\cmpfit\mp_par: pars
-        @math\fit\cmpfit\mp_config: config
-        @: private_data
-        @math\fit\cmpfit\mp_result: result
-        return: int
-        run:
-            return: math\fit\mpfit(funct m npar xall pars config private_data result)
+MissingResidualFunction:
+    math\fit\cmpfit\mp_func: residual
+    @double: parameters
+    @math\fit\cmpfit\mp_par: limits
+    @math\fit\cmpfit\mp_config: options
+    @: userData
+    @math\fit\cmpfit\mp_result: report
+    return: int
+    run:
+        int: samples 1
+        int: parameterCount 1
+        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
-Native inputs of this example:
+The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `funct` | `0` — A native null callback; this deliberately exercises MP_ERR_FUNC. |
-| `m` | `1` — One residual slot, unused because callback validation fails first. |
-| `npar` | `1` — One parameter slot, unused because callback validation fails first. |
-| `xall` | `0` — Native null, unused on this early error path. |
-| `pars` | `0` — Native null parameter constraints. |
-| `config` | `0` — Native null configuration selects defaults. |
-| `private_data` | `0` — Native null user data. |
-| `result` | `0` — Native null result output. |
-
-Conditions of this example:
-
-- Admit an optional native null function pointer; do not substitute an asynchronous Message handler for a C return-value callback.
-
-The check expects the native result: `-17`.
-
-[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
-
-Test execution status: `NOT_RUN`.
+[`mpfit`](../../docs/core_catalog/bindings/help/base_cmpfit.md#method-capi_093ab4309a828439) · [Reference inputs](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [Call check](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
 
 <a id="purpose-configuration"></a>
 ## Parameters and workspace
@@ -280,8 +248,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [chkder.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=en#line-11)
 
   Source: [cminpack.h:311](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
@@ -297,8 +263,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   ```lm2
   math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [covar.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=en#line-6)
 
@@ -316,8 +280,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [covar1.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=en#line-12)
 
   Source: [cminpack.h:354](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
@@ -333,8 +295,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   ```lm2
   math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dogleg.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=en#line-13)
 
@@ -352,7 +312,17 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\dpmpar(input_i)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_aa549ecdc1e6355d"></a>
+  **LMX example · `dpmpar`**
+
+  Find the gap from one to the next larger machine number.
+
+  ```lm2
+  int: parameter 1
+  double: epsilon math\fit\cminpack\dpmpar(parameter)
+  ```
+
+  For standard double precision it is about 2.22 × 10⁻¹⁶.
 
   **C implementation:** [dpmpar.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdpmpar.c&lang=en#line-9)
 
@@ -370,8 +340,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\enorm(input_n input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [enorm.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98)
 
   Source: [cminpack.h:319](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
@@ -388,8 +356,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:334](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0938c6c6897a4a61).
@@ -404,8 +370,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_6597ddabd45c6292).
@@ -419,8 +383,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   ```lm2
   math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [lmpar.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=en#line-11)
 
@@ -438,8 +400,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [qform.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=en#line-10)
 
   Source: [cminpack.h:371](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
@@ -455,8 +415,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   ```lm2
   math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrfac.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=en#line-12)
 
@@ -474,8 +432,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [qrsolv.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=en#line-6)
 
   Source: [cminpack.h:367](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
@@ -491,8 +447,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   ```lm2
   math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [r1mpyq.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=en#line-11)
 
@@ -510,8 +464,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [r1updt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=en#line-11)
 
   Source: [cminpack.h:374](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
@@ -528,8 +480,6 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [rwupdt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=en#line-11)
 
   Source: [cminpack.h:385](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)
@@ -539,36 +489,19 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: rwupdt](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
-### Call template: `math\fit\enorm`
+### LMX example · `enorm`
 
-Measure the Euclidean norm of the double-precision residual vector [3,4].
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Two model residuals are 3 and 4. Store them in a contiguous array of doubles and find the vector length.
 
 ```lm2
-Examples:
-    usage:
-        int: n
-        const_double_ptr: x
-        return: double
-        run:
-            return: math\fit\enorm(n x)
+ResidualLength:
+    const_double_ptr: residuals
+    return: double
+    run:
+        int: count 2
+        return: math\fit\cminpack\enorm(count residuals)
 ```
 
-Native inputs of this example:
+The squared residuals sum to 25, giving Euclidean norm 5.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `n` | `2` — Number of vector elements. |
-| `x` | An admitted contiguous array of two native doubles, 3.0 and 4.0. |
-
-Conditions of this example:
-
-- Use the double-precision CMINPACK profile matching the catalog declaration.
-- The input vector is borrowed read-only for the duration of the call.
-
-The check expects the native result: `5.0`.
-
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)
-
-Test execution status: `NOT_RUN`.
+[`enorm`](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)

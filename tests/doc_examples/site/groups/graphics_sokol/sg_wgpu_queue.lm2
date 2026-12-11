@@ -1,0 +1,2 @@
+const_void_ptr: address image\gpu\sokol\sg_wgpu_queue()
+int: hasAddress address != 0

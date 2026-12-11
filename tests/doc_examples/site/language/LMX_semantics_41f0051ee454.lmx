@@ -1,0 +1,19 @@
+CoordinateModel:
+    int: x
+    int: y
+
+Scrambled:
+    int: y 7
+    int: extra 91
+    int: x 4
+
+CoordinateProbe:
+    return: int
+    run:
+        # view refers to Scrambled under the CoordinateModel requirement.
+        @CoordinateModel: view @Scrambled
+        # x = 4, y = 7, so before = 47.
+        int: before view\x * 10 + view\y
+        # Change x in Scrambled.
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y

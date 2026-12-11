@@ -1,39 +1,12 @@
 # 15. Builder: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 10–18.
+Builder lets a caller specify the properties of an object in stages.
 
-## Task
+## How the example works
 
-Two steps set width and height; finish produces an independent rectangle. The first 3×4 product is retained while the same builder constructs the second 5×2 product. Their areas sum to 22.
+Set the width to 3 and height to 4. `finish` produces a rectangle of area 12. Use the same builder to create a second rectangle with sides 5 and 2. Its area is 10.
 
-**External LMX invocation:** `Rectangle\demo()`. **Expected result: 22.**
-
-One product kind, two steps, builder reuse, and independent results. A separate Director and a family of different representations are outside the example. Dimensions are ordinary ints; no language adds geometric constraint validation.
-
-## LMX architecture
-
-Python separates Rectangle from Builder, which stores a workpiece and returns a copy. In LMX, Rectangle is the workpiece, and the builder operations are nested beside area and demo. builder has its own DATA for value and the Rectangle result; node\width and node\height select the workpiece's lexical fields. finish obtains the copied field stream of the already written graph through `merge(@Rectangle, ())` and returns one Structure, explicitly grouped as `(merge(@Rectangle, ()))`. [Field streams and grouping][S]
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 355 | 569 | 24 | 1.00× |
-| Python | 499 | 680 | 32 | 1.41× |
-| Java | 574 | 922 | 39 | 1.62× |
-| C++ | 436 | 617 | 34 | 1.23× |
-| C# | 581 | 925 | 40 | 1.64× |
-| TypeScript | 514 | 704 | 35 | 1.45× |
-| Go | 543 | 685 | 36 | 1.53× |
-| Rust | 565 | 767 | 41 | 1.59× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `Rectangle\demo()` returns **22**.
 
 ## 1. LMX
 
@@ -63,11 +36,10 @@ Rectangle:
         @: second builder\finish()
         return: first\area() + second\area()
 ```
-External invocation: `Rectangle\demo()`. It is excluded from the measurement.
-
-After the first two steps, first has dimensions 3 and 4. Changing the workpiece to 5 and 2 does not change first: finish creates a separate graph. second has an area of 10 and first an area of 12. Every demo sets both dimensions before the first finish, so a repeated run also returns 22.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 from copy import copy
@@ -103,9 +75,10 @@ def demo():
     second = builder.finish()
     return first.area() + second.area()
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -148,9 +121,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Rectangle {
@@ -188,9 +162,10 @@ int demo() {
     return first.area() + second.area();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -234,9 +209,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Rectangle {
@@ -275,9 +251,10 @@ function demo(): number {
     return first.area() + second.area();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -317,9 +294,10 @@ func demo() int {
     return first.area() + second.area()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 #[derive(Clone, Default)]
@@ -364,20 +342,33 @@ pub fn demo() -> i32 {
     first.area() + second.area()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+The combined area is still 22. Each call to `finish` creates an independent result, so reconfiguring the builder leaves the earlier rectangle intact.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 355 | 569 | 24 | 1.00× |
+| Python | 499 | 680 | 32 | 1.41× |
+| Java | 574 | 922 | 39 | 1.62× |
+| C++ | 436 | 617 | 34 | 1.23× |
+| C# | 581 | 925 | 40 | 1.64× |
+| TypeScript | 514 | 704 | 35 | 1.45× |
+| Go | 543 | 685 | 36 | 1.53× |
+| Rust | 565 | 767 | 41 | 1.59× |
+
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
+
+[Collecting fields into a single object](../LMX_semantics.en.md#merge-two-forms)
 
 - [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder)
 - [Refactoring.Guru — Builder in Python](https://refactoring.guru/design-patterns/builder/python/example)
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms

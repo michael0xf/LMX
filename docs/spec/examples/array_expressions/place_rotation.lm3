@@ -1,7 +1,6 @@
 # The RHS values are captured before the first write to a real left place.
 # The returned Structure has values 2,3,1. The same algorithm accepts other
 # admitted value types; int only makes this small fixture easy to read.
-# Production parser/runtime: NOT_RUN.
 
 Rotation:
     return: @

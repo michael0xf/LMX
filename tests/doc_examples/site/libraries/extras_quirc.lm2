@@ -1,0 +1,6 @@
+FoundQr:
+    @image\code\quirc\const_struct_quirc: decoder
+    return: int
+    run:
+        int: count image\code\quirc\quirc_count(decoder)
+        return: count > 0

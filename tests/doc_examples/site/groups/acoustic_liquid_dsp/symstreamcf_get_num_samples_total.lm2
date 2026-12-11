@@ -1,0 +1,2 @@
+ulonglong: measured audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+int: atLeast16 measured >= 16

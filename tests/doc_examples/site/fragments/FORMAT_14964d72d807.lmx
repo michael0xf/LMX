@@ -1,0 +1,13 @@
+Help:
+    []char: language "en"
+    Brief:
+        []char: title "JSON values"
+        []char: summary "Parse, build and serialize JSON."
+        []char: operation "Compare the library version."
+        []char: nativeSymbol "jansson_version_cmp"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Значения JSON"
+            []char: summary "Разбор, создание и сериализация JSON."
+            []char: operation "Сравнение версии библиотеки."

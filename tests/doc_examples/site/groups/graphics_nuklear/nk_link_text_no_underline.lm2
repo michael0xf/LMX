@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+if: flag
+    matches += 1

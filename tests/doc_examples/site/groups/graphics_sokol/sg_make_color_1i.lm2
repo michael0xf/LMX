@@ -1,0 +1,5 @@
+ReadSgMakeColor1i:
+    uint32_t: rgba
+    return: image\gpu\sokol\sg_color
+    run:
+        return: image\gpu\sokol\sg_make_color_1i(rgba)

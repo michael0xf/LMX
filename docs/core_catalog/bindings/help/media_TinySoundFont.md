@@ -2,11 +2,35 @@
 
 Pinned source version: `header v0.9; pinned commit`. License: MIT (TinySoundFont); Zlib (TinyMidiLoader, embedded in tml.h).
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `tml_load_memory`
+
+Playback needs a list of MIDI events. Ask TinyMidiLoader to read one from a buffer of 14 zero bytes.
+
+```lm2
+ReadMidiHeader:
+    const_void_ptr: data
+    return: @audio\TinySoundFont\TMLDEF_tml_message
+    run:
+        int: length 14
+        return: audio\TinySoundFont\tml_load_memory(data length)
+```
+
+The initial `MThd` marker is missing, so the loader returns a null pointer. There are no events to play.
+
+[`tml_load_memory`](#method-capi_8f224458342e90f4)
+
+## Function examples
+
+[`tml_load_filename`](#worked-capi_c493c7a42dd2b68f) · [`tsf_get_presetcount`](#worked-capi_1c8aa7870cef8a56)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
@@ -32,8 +56,6 @@ Free all the memory of the linked message list (can also call free() manually)
 ```lm2
 audio\TinySoundFont\tml_free(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tml.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-522)
 
@@ -72,8 +94,6 @@ Get infos about this loaded MIDI file, returns the note count NULL can be passed
 audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tml.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-491)
 
 Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L127) · [tml.h:135](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L135)
@@ -105,8 +125,6 @@ Read the tempo (microseconds per quarter note) value from a message with the typ
 ```lm2
 audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tml.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-514)
 
@@ -140,8 +158,6 @@ Generic Midi loading method using the stream structure above
 audio\TinySoundFont\tml_load(input_stream)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tml.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-384)
 
 Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L153) · [tml.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L154)
@@ -174,7 +190,17 @@ Directly load a MIDI file from a .mid file path
 audio\TinySoundFont\tml_load_filename(input_filename)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_c493c7a42dd2b68f"></a>
+**LMX example · `tml_load_filename`**
+
+Save the address returned by `tml_load_filename` and check it before accessing the data.
+
+```lm2
+@audio\TinySoundFont\TMLDEF_tml_message: address audio\TinySoundFont\tml_load_filename(filename)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [tml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-210)
 
@@ -209,8 +235,6 @@ Load a MIDI file from a block of memory
 audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tml.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-229)
 
 Source: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L124) · [tml.h:125](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L125)
@@ -240,8 +264,6 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 ```lm2
 audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tml.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-486)
 
@@ -274,8 +296,6 @@ Returns the number of active voices
 ```lm2
 audio\TinySoundFont\tsf_active_voice_count(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1702)
 
@@ -311,8 +331,6 @@ Returns the name of a preset by bank and preset number
 audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1523)
 
 Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L113) · [tsf.h:114](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L114)
@@ -345,8 +363,6 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 ```lm2
 audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1687)
 
@@ -382,8 +398,6 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1660)
 
 Source: [tsf.h:176](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L176)
@@ -414,8 +428,6 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2050)
 
@@ -448,8 +460,6 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2065)
 
 Source: [tsf.h:244](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L244)
@@ -481,8 +491,6 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2060)
 
 Source: [tsf.h:243](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L243)
@@ -513,8 +521,6 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2040)
 
@@ -549,8 +555,6 @@ Get current values set on the channels
 audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:2035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2035)
 
 Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L237) · [tsf.h:238](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L238)
@@ -581,8 +585,6 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2045)
 
@@ -615,8 +617,6 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2070)
 
 Source: [tsf.h:245](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L245)
@@ -647,8 +647,6 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2055)
 
@@ -683,8 +681,6 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1985)
 
 Source: [tsf.h:235](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L235)
@@ -717,8 +713,6 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1943)
 
 Source: [tsf.h:229](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L229)
@@ -749,8 +743,6 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1968)
 
@@ -787,8 +779,6 @@ Start or stop playing notes on a channel (needs channel preset to be set) (tsf_c
 audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1931)
 
 Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L223) · [tsf.h:228](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L228)
@@ -820,8 +810,6 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 ```lm2
 audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1834)
 
@@ -856,8 +844,6 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1842)
 
 Source: [tsf.h:215](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L215)
@@ -889,8 +875,6 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1854)
 
@@ -924,8 +908,6 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1895)
 
 Source: [tsf.h:219](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L219)
@@ -957,8 +939,6 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1885)
 
@@ -994,8 +974,6 @@ Higher level channel based functions, set up channel parameters preset_number: p
 audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1804)
 
 Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L198) · [tsf.h:212](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L212)
@@ -1029,8 +1007,6 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1812)
 
 Source: [tsf.h:213](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L213)
@@ -1062,8 +1038,6 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 ```lm2
 audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1915)
 
@@ -1097,8 +1071,6 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1905)
 
 Source: [tsf.h:220](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L220)
@@ -1131,8 +1103,6 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1871)
 
 Source: [tsf.h:217](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L217)
@@ -1163,8 +1133,6 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 ```lm2
 audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1977)
 
@@ -1198,8 +1166,6 @@ Free the memory related to this tsf instance
 audio\TinySoundFont\tsf_close(input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1478)
 
 Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L98) · [tsf.h:99](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L99)
@@ -1231,8 +1197,6 @@ Copy a tsf instance from an existing one, use tsf_close to close it as well. All
 ```lm2
 audio\TinySoundFont\tsf_copy(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1458)
 
@@ -1266,7 +1230,20 @@ Returns the number of presets in the loaded SoundFont
 audio\TinySoundFont\tsf_get_presetcount(input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_1c8aa7870cef8a56"></a>
+**LMX example · `tsf_get_presetcount`**
+
+Collect the inputs of `tsf_get_presetcount` in one method description.
+
+```lm2
+ReadTsfGetPresetcount:
+    @audio\TinySoundFont\const_tsf: f
+    return: audio\TinySoundFont\TSFDEF_int
+    run:
+        return: audio\TinySoundFont\tsf_get_presetcount(f)
+```
+
+Calling `run` yields a `TSFDEF_int` value that another method of the same input type can receive.
 
 **Implementation in header:** [tsf.h:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1513)
 
@@ -1302,8 +1279,6 @@ Returns the preset index from a bank and preset number, or -1 if it does not exi
 audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1503)
 
 Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L104) · [tsf.h:105](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L105)
@@ -1337,8 +1312,6 @@ Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1518)
 
 Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L110) · [tsf.h:111](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L111)
@@ -1370,8 +1343,6 @@ Generic SoundFont loading method using the stream structure above
 ```lm2
 audio\TinySoundFont\tsf_load(input_stream)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1361)
 
@@ -1405,8 +1376,6 @@ Directly load a SoundFont from a .sf2 file path
 audio\TinySoundFont\tsf_load_filename(input_filename)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-351)
 
 Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L69) · [tsf.h:70](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L70)
@@ -1439,8 +1408,6 @@ Load a SoundFont from a block of memory
 ```lm2
 audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-375)
 
@@ -1476,8 +1443,6 @@ Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise
 audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1667)
 
 Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L178) · [tsf.h:180](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L180)
@@ -1509,8 +1474,6 @@ Stop playing all notes (end with sustain and release)
 ```lm2
 audio\TinySoundFont\tsf_note_off_all(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1695)
 
@@ -1547,8 +1510,6 @@ Start playing a note bank: instrument bank number (alternative to preset_index) 
 audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1553)
 
 Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L167) · [tsf.h:175](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L175)
@@ -1581,8 +1542,6 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 ```lm2
 audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1738)
 
@@ -1619,8 +1578,6 @@ Render output samples into a buffer You can either render as signed 16-bit value
 audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1710)
 
 Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L189) · [tsf.h:195](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L195)
@@ -1652,8 +1609,6 @@ Stop all playing notes immediately and reset all channel parameters
 ```lm2
 audio\TinySoundFont\tsf_reset(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1494)
 
@@ -1687,8 +1642,6 @@ Set the maximum number of voices to play simultaneously Depending on the soundfo
 ```lm2
 audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1540)
 
@@ -1749,8 +1702,6 @@ global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [tsf.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1528)
 
 Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L127) · [tsf.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L154)
@@ -1783,8 +1734,6 @@ Set the global gain as a volume factor
 ```lm2
 audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tsf.h:1535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1535)
 

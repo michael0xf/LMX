@@ -1,10 +1,6 @@
 # Objects, dependencies, and composition
 
-Revision of December 1, 2026. Complete listing sizes.
-
-## Objects, dependencies, and composition
-
-### Comparisons
+Each number counts the non-whitespace characters in one solution. Read across a row to compare solutions to the same task. The smallest count is underlined in green.
 
 | ID | Pattern | LMX | Java | Python | Boundary |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -23,8 +19,4 @@ Java shows nominal interfaces, classes, and explicit object contracts; Python sh
 
 All ten original patterns are retained and reviewed for the usefulness of operands and a separate library. Fluent Interface now shows an actual chain through OPERANDS_TEMPLATE; the other examples retain direct named operations where a new wrapper would only add machinery. The examples run under a single sequential owner; shared mutable state in LMX belongs to Message.
 
-All non-whitespace Unicode characters in the complete listing shown are counted, including declarations, local helper methods, comments, and Throws. Error lists are copied from called methods where this preserves the contract; the copy text and all additional failures are included in the size. Green underlining marks the smallest number in a comparable row; ties highlight all winners.
-
-LMX parser/runtime: NOT_RUN for modified listings. Source and publication checks do not constitute execution of the language. Code size does not measure speed or memory usage.
-
-The same numerical data is used in Markdown, PDF, and XLSX. The machine-readable source is PUBLICATION_DATA.json at the root of the patterns directory; the generator is tools/build_publication_data.py.
+[How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

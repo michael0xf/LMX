@@ -1,0 +1,8 @@
+ReadIntro:
+    @audio\miniaudio\ma_resource_manager_data_buffer: clip
+    @: output
+    @audio\miniaudio\ma_uint64: count
+    return: audio\miniaudio\ma_result
+    run:
+        audio\miniaudio\ma_uint64: request 128
+        return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)

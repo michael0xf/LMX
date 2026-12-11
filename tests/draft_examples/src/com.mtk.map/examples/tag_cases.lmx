@@ -1,4 +1,3 @@
-# DRAFT executable cases. Production parser/typechecker/runtime: NOT_RUN.
 # Load every src/*.lmx in the README order, then call MapTagCases\run().
 
 MapExampleDocument:
@@ -7,10 +6,10 @@ MapExampleDocument:
     create:
         throws: copy(@MapThrows)
         @: document MapTree\create(3)
-        MapTree\begin(document; 1)
+        MapTree\begin(document 1)
         int: i 0
         while: i < amount
-            MapTree\insert(document; i; (65 record))
+            MapTree\insert(document, i, (65 record))
             i += 1
         MapTree\commit(document)
         return: document
@@ -20,33 +19,33 @@ MapTagCases:
     overlapsAndValues:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
-        @: color MapKeys\intern(document; "color")
-        @: red MapTag\create(document; color; 1; 7; "red")
-        @: green MapTag\create(document; color; 4; 10; "green")
-        @: overlaps MapQuery\range(document; color; 5; 6; relation := 2)
-        if: length(overlaps) != 2 || MapScope\inside(red; green; overlap := 1) = 0
+        @: color MapKeys\intern(document "color")
+        @: red MapTag\create(document color 1 7 "red")
+        @: green MapTag\create(document color 4 10 "green")
+        @: overlaps MapQuery\range(document, color, 5, 6, relation := 2)
+        if: length(overlaps) != 2 || MapScope\inside(red, green, overlap := 1) = 0
             throw: MapFailure("crossing intervals lost")
-        @: size MapKeys\intern(document; "size")
-        @: local MapTag\setAttribute(red; size; (42 record); local := 1)
-        if: MapItem\integer(local) != 42 || MapTag\getAttribute(red; size) != local
+        @: size MapKeys\intern(document "size")
+        @: local MapTag\setAttribute(red, size, (42 record), local := 1)
+        if: MapItem\integer(local) != 42 || MapTag\getAttribute(red, size) != local
             throw: MapFailure("local integer attribute")
-        if: length(MapQuery\range(document; size; 0; 12)) != 0
+        if: length(MapQuery\range(document, size, 0, 12)) != 0
             throw: MapFailure("local attribute leaked into outer index")
-        MapDictionary\setIndexed(color\dictionary; 1)
-        MapTag\rename(red; MapKeys\intern(document; "style"))
-        if: MapVector\contains(color\dictionary\values; red) != 0
+        MapDictionary\setIndexed(color\dictionary 1)
+        MapTag\rename(red, MapKeys\intern(document "style"))
+        if: MapVector\contains(color\dictionary\values red) != 0
             throw: MapFailure("renamed value stayed in old index")
         return: 1
     crossingAnchors:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
-        @: color MapKeys\intern(document; "color")
-        @: red MapKeys\intern(document; "red")
-        @: green MapKeys\intern(document; "green")
-        @: a MapAnchors\create(document; 1; 1; headKey := color; closeKey := red; payload := "red")
-        @: b MapAnchors\create(document; 3; 1; headKey := color; closeKey := green; payload := "green")
-        @: c MapAnchors\create(document; 6; 2; closeKey := red)
-        @: d MapAnchors\create(document; 9; 2; closeKey := green)
+        @: color MapKeys\intern(document "color")
+        @: red MapKeys\intern(document "red")
+        @: green MapKeys\intern(document "green")
+        @: a MapAnchors\create(document, 1, 1, headKey := color, closeKey := red, payload := "red")
+        @: b MapAnchors\create(document, 3, 1, headKey := color, closeKey := green, payload := "green")
+        @: c MapAnchors\create(document, 6, 2, closeKey := red)
+        @: d MapAnchors\create(document, 9, 2, closeKey := green)
         int: revision document\revision
         @: result MapAnchors\scan(document)
         if: length(result\intervals) != 2 || a\partner != c || b\partner != d
@@ -59,11 +58,11 @@ MapTagCases:
     latestValueAndUnnamedClose:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(9)
-        @: red MapKeys\intern(document; "red")
-        @: a MapAnchors\create(document; 1; 1; headKey := MapKeys\intern(document; "style"); closeKey := red)
-        @: b MapAnchors\create(document; 2; 1; headKey := MapKeys\intern(document; "color"); closeKey := red)
-        @: c MapAnchors\create(document; 5; 2; closeKey := red)
-        @: d MapAnchors\create(document; 7; 2)
+        @: red MapKeys\intern(document "red")
+        @: a MapAnchors\create(document, 1, 1, headKey := MapKeys\intern(document "style"), closeKey := red)
+        @: b MapAnchors\create(document, 2, 1, headKey := MapKeys\intern(document "color"), closeKey := red)
+        @: c MapAnchors\create(document, 5, 2, closeKey := red)
+        @: d MapAnchors\create(document 7 2)
         MapAnchors\scan(document)
         if: b\partner != c || a\partner != d
             throw: MapFailure("closing value ignores head and unnamed close uses latest active")
@@ -71,25 +70,25 @@ MapTagCases:
     isolatedChildAndSnapshot:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
-        @: child MapSpan\create(document; 3; 9)
-        @: red MapKeys\intern(document; "red")
-        @: host MapAnchors\create(document; 2; 3; childDocument := child; sourceTokenChar := 4; rawByteOffset := 6; coordinateKind := 1)
+        @: child MapSpan\create(document 3 9)
+        @: red MapKeys\intern(document "red")
+        @: host MapAnchors\create(document, 2, 3, childDocument := child, sourceTokenChar := 4, rawByteOffset := 6, coordinateKind := 1)
         child\anchor := host
-        @: outer MapAnchors\create(document; 1; 1; closeKey := red)
-        @: inner MapAnchors\create(document; 4; 1; closeKey := red; scope := child)
-        @: close MapAnchors\create(document; 7; 2; closeKey := red; scope := child)
-        @: a MapAnchors\scan(document; scope := child)
+        @: outer MapAnchors\create(document, 1, 1, closeKey := red)
+        @: inner MapAnchors\create(document, 4, 1, closeKey := red, scope := child)
+        @: close MapAnchors\create(document, 7, 2, closeKey := red, scope := child)
+        @: a MapAnchors\scan(document, scope := child)
         @: b MapAnchors\scan(document)
         if: inner\partner != close || outer\partner != MapNil || length(b\unclosed) != 1
             throw: MapFailure("child MIX pairing escaped scope")
         if: host\sourceTokenChar != 4 || host\rawByteOffset != 6
             throw: MapFailure("source-token scalar index confused with bytes")
-        @: snapshot MapSnapshot\export(document; end := 12)
+        @: snapshot MapSnapshot\export(document, end := 12)
         @: target MapTree\create(2)
-        @: mapping MapSnapshot\import(target; 0; sys\fromLmx(sys\toLmx(snapshot)))
-        @: imported MapTable\getInt(mapping; inner\id)
-        @: importedClose MapTable\getInt(mapping; close\id)
-        @: importedHost MapTable\getInt(mapping; host\id)
+        @: mapping MapSnapshot\import(target, 0, sys\fromLmx(sys\toLmx(snapshot)))
+        @: imported MapTable\getInt(mapping inner\id)
+        @: importedClose MapTable\getInt(mapping close\id)
+        @: importedHost MapTable\getInt(mapping host\id)
         if: imported\partner != importedClose || imported\scope != importedHost\childDocument
             throw: MapFailure("snapshot Var/pair/scope reconstruction")
         if: importedHost\childDocument\document != target
@@ -98,13 +97,13 @@ MapTagCases:
     collapsedHalfOpenSpan:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(6)
-        @: tag MapTag\create(document; MapKeys\intern(document; "p0"); 2; 4; beginBias := 1; endBias := 0)
+        @: tag MapTag\create(document, MapKeys\intern(document "p0"), 2, 4, beginBias := 1, endBias := 0)
         @: begin tag\cursor
         @: end tag\tail
         MapTree\begin(document)
-        MapTree\erase(document; 2; 4)
+        MapTree\erase(document 2 4)
         MapTag\normalize(document)
-        MapTree\insert(document; 2; (66 record))
+        MapTree\insert(document, 2, (66 record))
         MapTree\commit(document)
         if: tag\cursor != begin || tag\tail != end || MapCursor\position(begin) != MapCursor\position(end)
             throw: MapFailure("collapsed interval inverted or lost endpoint identity")
@@ -112,34 +111,34 @@ MapTagCases:
     sameDocumentClone:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(9)
-        @: target MapTag\create(document; MapKeys\intern(document; "target"); 0; 1)
-        @: source MapTag\create(document; MapKeys\intern(document; "source"); 2; 5)
-        @: attr MapTag\setAttribute(source; MapKeys\intern(document; "ref"); MapNil)
-        MapItem\setValue(attr; target; 2)
-        @: copied MapTag\cloneTo(source; document; 9)
-        @: copiedAttr MapTag\getAttribute(copied; attr\key)
+        @: target MapTag\create(document, MapKeys\intern(document "target"), 0, 1)
+        @: source MapTag\create(document, MapKeys\intern(document "source"), 2, 5)
+        @: attr MapTag\setAttribute(source, MapKeys\intern(document "ref"), MapNil)
+        MapItem\setValue(attr target 2)
+        @: copied MapTag\cloneTo(source document 9)
+        @: copiedAttr MapTag\getAttribute(copied attr\key)
         if: copied = source || copiedAttr = attr || copiedAttr\value != target
             throw: MapFailure("same-document clone external Item reference")
         return: 1
     nativeP0Omitted:
         throws: copy(@MapThrows)
         @: document MapExampleDocument\create(12)
-        @: native (merge(@MapExampleNativeNode; ()))
+        @: native (merge(@MapExampleNativeNode, ()))
         native\context := document
-        @: source MapTag\create(document; MapKeys\intern(document; "p0.source"); 0; 12; native)
+        @: source MapTag\create(document, MapKeys\intern(document "p0.source"), 0, 12, native)
         source\cursor\parserNode := native
         source\tail\parserNode := native
-        @: child MapSpan\create(document; 3; 7)
+        @: child MapSpan\create(document 3 7)
         child\p0Root := native
-        @: mark MapAnchors\create(document; 2; 3; payload := "pure mark DATA"; childDocument := child)
+        @: mark MapAnchors\create(document, 2, 3, payload := "pure mark DATA", childDocument := child)
         child\anchor := mark
         mark\cursor\parserNode := native
-        @: snapshot MapSnapshot\export(document; end := 12)
+        @: snapshot MapSnapshot\export(document, end := 12)
         if: length(snapshot\items) != 0 || length(snapshot\anchors) != 1 || length(snapshot\scopes) != 1
             throw: MapFailure("native P0 annotations entered snapshot or real mark was lost")
         @: target MapTree\create()
-        @: mapping MapSnapshot\import(target; 0; sys\fromLmx(sys\toLmx(snapshot)))
-        @: restored MapTable\getInt(mapping; mark\id)
+        @: mapping MapSnapshot\import(target, 0, sys\fromLmx(sys\toLmx(snapshot)))
+        @: restored MapTable\getInt(mapping mark\id)
         if: restored\childDocument\p0Root != MapNil || MapTree\length(target) != 12
             throw: MapFailure("snapshot restored frozen native P0 state")
         return: 1

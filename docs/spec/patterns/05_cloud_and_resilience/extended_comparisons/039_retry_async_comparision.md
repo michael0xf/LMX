@@ -85,5 +85,3 @@ public static class Example {
 Настоящий Polly.Core8 Retry;2 означает повтора после первой попытки, всего3. Цепочка await не блокирует поток таймером.
 
 [Полная async-реализация](097_retry_library_implementation_generalized_comparision.md). [Основной синхронный клиент](../039_retry_comparision.md).
-
-Ни LMX, ни внешние runtime в этой редакции не запускались.

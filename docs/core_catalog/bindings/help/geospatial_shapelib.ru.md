@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `1.6.3`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `DBFGetFieldCount`
+
+В открытой таблице атрибутов DBF есть текстовое поле `NAME` и числовое поле `VALUE`. Узнаем число столбцов до чтения строк.
+
+```lm2
+ColumnCount:
+    geo\shapelib\const_DBFHandle: dbf
+    return: int
+    run:
+        return: geo\shapelib\DBFGetFieldCount(dbf)
+```
+
+Функция возвращает 2. Добавление записей в таблицу не меняет число полей.
+
+[`DBFGetFieldCount`](#method-capi_cf7b23ed3f7790a9)
+
+## Примеры вызовов
+
+[`DBFGetRecordCount`](#worked-capi_f8c7fffdff3fb2f1) · [`SHPCheckBoundsOverlap`](#worked-capi_37a064636768b6f6) · [`SHPOpen`](#worked-capi_b18d30bf83dba872)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_e62ed04d199d72a8"></a>
 ## `DBFAddField`
@@ -47,15 +70,13 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFAddField`](../geo.lm2#L4741):**
 
 ```lm2
 geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-786)
 
@@ -90,8 +111,6 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 ```lm2
 geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-831)
 
@@ -128,8 +147,6 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2191)
 
 Источник: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
@@ -160,8 +177,6 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 ```lm2
 geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1747)
 
@@ -203,15 +218,13 @@ SHPDate date;
 char boolean;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFClose`](../geo.lm2#L4476):**
 
 ```lm2
 geo\shapelib\DBFClose(input_hDBF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-594)
 
@@ -255,15 +268,13 @@ if (hDBF == NULL)
 // Loop over the field definitions adding new fields.
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFCreate`](../geo.lm2#L4711):**
 
 ```lm2
 geo\shapelib\DBFCreate(input_pszDBFFile)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-643)
 
@@ -295,8 +306,6 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 ```lm2
 geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-654)
 
@@ -330,8 +339,6 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-670)
 
 Источник: [shapefil.h:499](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
@@ -362,8 +369,6 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 ```lm2
 geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1917)
 
@@ -431,15 +436,13 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4603):**
 
 ```lm2
 geo\shapelib\DBFGetFieldCount(input_psDBF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304)
 
@@ -471,8 +474,6 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 ```lm2
 geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1824)
 
@@ -520,15 +521,13 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
             DBFWriteDateAttribute(hDBF, iRecord, i, &date);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L5101):**
 
 ```lm2
 geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1328)
 
@@ -573,15 +572,13 @@ if (bHeader)
         else if (eType == FTInteger)
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L5058):**
 
 ```lm2
 geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1808)
 
@@ -625,7 +622,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4608):**
 
@@ -633,7 +630,17 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 geo\shapelib\DBFGetRecordCount(input_psDBF)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f8c7fffdff3fb2f1"></a>
+**Пример на LMX · `DBFGetRecordCount`**
+
+Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
+
+```lm2
+int: measured geo\shapelib\DBFGetRecordCount(psDBF)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [dbfopen.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1315)
 
@@ -679,15 +686,13 @@ if (!bRaw)
         printf(szFormat, "(NULL)");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L5083):**
 
 ```lm2
 geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1286)
 
@@ -732,15 +737,13 @@ DBFClose(hDBF);
 free(panWidth);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L5069):**
 
 ```lm2
 geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1845)
 
@@ -773,8 +776,6 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 ```lm2
 geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1869)
 
@@ -821,15 +822,13 @@ if (hDBF == NULL)
 // Do we have the correct number of arguments?
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFOpen`](../geo.lm2#L4691):**
 
 ```lm2
 geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-304)
 
@@ -863,8 +862,6 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-337)
 
 Источник: [shapefil.h:493](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
@@ -896,8 +893,6 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 ```lm2
 geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1195)
 
@@ -943,15 +938,13 @@ case FTLogical:
     break;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4854):**
 
 ```lm2
 geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1151)
 
@@ -997,15 +990,13 @@ case FTDouble:
     break;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4867):**
 
 ```lm2
 geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1133)
 
@@ -1051,7 +1042,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [dbfopen.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1183)
 
@@ -1097,7 +1088,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
         break;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [dbfopen.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1170)
 
@@ -1155,8 +1146,6 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2045)
 
 Источник: [shapefil.h:514](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
@@ -1188,8 +1177,6 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-290)
 
 Источник: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
@@ -1219,8 +1206,6 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2464)
 
 Источник: [shapefil.h:578](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
@@ -1248,8 +1233,6 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 ```lm2
 geo\shapelib\DBFUpdateHeader(input_hDBF)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-256)
 
@@ -1283,8 +1266,6 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 ```lm2
 geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1516)
 
@@ -1331,15 +1312,13 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
         DBFWriteLogicalAttribute(hDBF, iRecord, i, boolean);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4997):**
 
 ```lm2
 geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1653)
 
@@ -1385,15 +1364,13 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4951):**
 
 ```lm2
 geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1586)
 
@@ -1427,8 +1404,6 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 ```lm2
 geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1599)
 
@@ -1475,15 +1450,13 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4903):**
 
 ```lm2
 geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1639)
 
@@ -1529,15 +1502,13 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
         {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4874):**
 
 ```lm2
 geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1628)
 
@@ -1584,15 +1555,13 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
         }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4919):**
 
 ```lm2
 geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dbfopen.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1614)
 
@@ -1626,8 +1595,6 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dbfopen.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1677)
 
 Источник: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
@@ -1655,8 +1622,6 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 ```lm2
 geo\shapelib\SASetupDefaultHooks(input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [safileio.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-91)
 
@@ -1686,8 +1651,6 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [safileio.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-172)
 
 Источник: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
@@ -1715,8 +1678,6 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 ```lm2
 geo\shapelib\SBNCloseDiskTree(input_hSBN)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sbnsearch.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-498)
 
@@ -1748,8 +1709,6 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 ```lm2
 geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sbnsearch.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-123)
 
@@ -1835,8 +1794,6 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sbnsearch.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-1015)
 
 Источник: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
@@ -1871,7 +1828,17 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_37a064636768b6f6"></a>
+**Пример на LMX · `SHPCheckBoundsOverlap`**
+
+Сверим ответ `SHPCheckBoundsOverlap` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
 
@@ -1913,15 +1880,13 @@ if (hSHPOut == NULL)
 /* -------------------------------------------------------------------- */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPClose`](../geo.lm2#L4539):**
 
 ```lm2
 geo\shapelib\SHPClose(input_hSHP)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-896)
 
@@ -1951,8 +1916,6 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [shptree.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-704)
 
 Источник: [shapefil.h:386](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
@@ -1980,8 +1943,6 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 ```lm2
 geo\shapelib\SHPComputeExtents(input_psObject)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1203)
 
@@ -2026,15 +1987,13 @@ if (hSHPOut == NULL)
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPCreate`](../geo.lm2#L5211):**
 
 ```lm2
 geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-992)
 
@@ -2067,8 +2026,6 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 ```lm2
 geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1008)
 
@@ -2121,7 +2078,7 @@ SHPClose(hSHP);
 free(panParts);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [shpopen.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1238)
 
@@ -2219,15 +2176,13 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPDestroyObject`](../geo.lm2#L5332):**
 
 ```lm2
 geo\shapelib\SHPDestroyObject(input_psObject)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2859)
 
@@ -2256,8 +2211,6 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 ```lm2
 geo\shapelib\SHPDestroyTree(input_hTree)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shptree.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-227)
 
@@ -2303,15 +2256,13 @@ SHPHandle hSHPOut = SHPCreate(argv[2], nShapeType);
 if (hSHPOut == NULL)
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPGetInfo`](../geo.lm2#L5130):**
 
 ```lm2
 geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-963)
 
@@ -2358,7 +2309,7 @@ if (hSHP == NULL)
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPOpen`](../geo.lm2#L4723):**
 
@@ -2366,7 +2317,21 @@ if (hSHP == NULL)
 geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b18d30bf83dba872"></a>
+**Пример на LMX · `SHPOpen`**
+
+Соберём входные данные для `SHPOpen` в одном описании метода.
+
+```lm2
+ReadSHPOpen:
+    const_char_ptr: pszShapeFile
+    const_char_ptr: pszAccess
+    return: geo\shapelib\SHPHandle
+    run:
+        return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)
+```
+
+При вызове `run` получим значение типа `SHPHandle`. Его можно передать следующему методу с таким же типом входа.
 
 **Реализация C:** [shpopen.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-225)
 
@@ -2398,8 +2363,6 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 ```lm2
 geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shptree.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-674)
 
@@ -2433,8 +2396,6 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [shpopen.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-259)
 
 Источник: [shapefil.h:275](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
@@ -2467,8 +2428,6 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 ```lm2
 geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-630)
 
@@ -2512,7 +2471,7 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
         pszPlus = "+";
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [shpopen.c:2828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2828)
 
@@ -2557,7 +2516,7 @@ for (int i = 0; i < nEntities; i++)
 SHPClose(hSHP);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [shpopen.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1963)
 
@@ -2590,8 +2549,6 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 ```lm2
 geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-653)
 
@@ -2636,15 +2593,13 @@ SHPClose(hSHP);
 SHPClose(hSHPOut);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPRewindObject`](../geo.lm2#L5113):**
 
 ```lm2
 geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2999)
 
@@ -2731,8 +2686,6 @@ type. Запрещено освобождать под рукой любой и�
 geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [shpopen.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-942)
 
 Источник: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shpopen.c#L941) · [shapefil.h:289](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L289) · [shapefil.h:290](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
@@ -2763,8 +2716,6 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 ```lm2
 geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shptree.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-488)
 
@@ -2821,8 +2772,6 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [shptree.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-659)
 
 Источник: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
@@ -2865,7 +2814,7 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
        adfMaxBound[0], nPrecision, adfMaxBound[1], nPrecision,
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Реализация C:** [shpopen.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2773)
 
@@ -2894,8 +2843,6 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 ```lm2
 geo\shapelib\SHPWriteHeader(input_hSHP)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-62)
 
@@ -2941,15 +2888,13 @@ SHPClose(hSHPOut);
 printf("%d objects rewound.\n", nInvalidCount);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Имена и поля или координаты задаются аргументами; тестовые файлы SHP/DBF не включены.
+Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
 **Форма вызова [`SHPWriteObject`](../geo.lm2#L5023):**
 
 ```lm2
 geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shpopen.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1390)
 
@@ -2982,8 +2927,6 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [shptree.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1042)
 
 Источник: [shapefil.h:365](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
@@ -3015,8 +2958,6 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 ```lm2
 geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [shptree.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1055)
 

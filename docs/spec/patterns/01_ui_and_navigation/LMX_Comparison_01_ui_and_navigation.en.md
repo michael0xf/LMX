@@ -1,10 +1,6 @@
 # UI and navigation
 
-December 1, 2026 revision. Full listing sizes.
-
-## UI and navigation
-
-### Comparisons
+Each number counts the non-whitespace characters in one solution. Read across a row to compare solutions to the same task. The smallest count is underlined in green.
 
 | ID | Pattern | LMX | TypeScript | C# | Scope |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -18,10 +14,6 @@ December 1, 2026 revision. Full listing sizes.
 
 TypeScript shows a typical browser style with functions and objects; C# shows explicit contracts and standard .NET notifications. Both languages support UI without tying the comparison to a specific toolkit.
 
-The seven original items are retained: MVC, MVP, MVVM, and Redux differ in the direction of state updates; Front/Page/Application Controller differ in their scope of responsibility. The HTTP examples use LMX's existing transport profile and compare the receiving core, rather than a complete web host.
+MVC, MVP, MVVM, and Redux differ in the direction of state updates; Front/Page/Application Controller differ in their scope of responsibility. The HTTP examples use LMX's existing transport profile and compare the receiving core, rather than a complete web host.
 
-All non-whitespace Unicode characters in the full displayed listing are counted, including declarations, local helper methods, comments, and Throws. Error lists are copied from called methods wherever this preserves the contract; the copy text and all additional failures are included in the size. The minimum value in each comparable row is underlined in green; ties highlight all winners.
-
-LMX parser/runtime: NOT_RUN for modified listings. Source and publication checks do not constitute language execution. Code size does not measure speed or memory consumption.
-
-The same numeric data is used in Markdown, PDF, and XLSX. The machine-readable source is PUBLICATION_DATA.json at the root of the patterns directory; the generator is tools/build_publication_data.py.
+[How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

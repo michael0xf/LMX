@@ -1,0 +1,5 @@
+f :: (int -> (int int))
+fFlat :: int -> (int int)
+f3 :: int -> (int int int)
+fNested :: int -> (int -> int)
+f0 :: (return: int)

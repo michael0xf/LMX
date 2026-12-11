@@ -1,0 +1,2 @@
+int: observed db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+int: matches observed = expected

@@ -10,7 +10,7 @@ Group: `document\matrix`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68943) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
+| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68943) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
 
 ## Contents
 
@@ -39,8 +39,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-131)
 
   Source: [matvar_struct.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L119) · [matio.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L304)
@@ -58,8 +56,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [mat.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1202)
 
@@ -88,15 +84,11 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
       vars[3*2*nfields]   = NULL;
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1308)
 
@@ -118,8 +110,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-91)
 
   Source: [matvar_struct.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L80) · [matio.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L290)
@@ -139,8 +129,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [matvar_struct.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-107)
 
@@ -162,8 +150,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarDelete(input_mat input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1597)
 
   Source: [mat.c:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1589) · [matio.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L295)
@@ -184,8 +170,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1749)
 
   Source: [mat.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1736) · [matio.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L296)
@@ -203,8 +187,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarFree(input_matvar)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1984)
 
@@ -226,8 +208,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_cell.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-23)
 
   Source: [matvar_cell.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L13) · [matio.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L298)
@@ -247,8 +227,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [matvar_cell.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-62)
 
@@ -270,8 +248,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_cell.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-147)
 
   Source: [matvar_cell.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L132) · [matio.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L301)
@@ -291,8 +267,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarGetClassName(input_matvar)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2649)
 
@@ -314,8 +288,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-192)
 
   Source: [matvar_struct.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L184) · [matio.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L303)
@@ -336,7 +308,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetSize(input_matvar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_566426dd470ad09a"></a>
+  **LMX example · `Mat_VarGetSize`**
+
+  Collect the inputs of `Mat_VarGetSize` in one method description.
+
+  ```lm2
+  ReadMatVarGetSize:
+      @document\matrix\matio\const_matvar_t: matvar
+      return: document\matrix\matio\EXTERN_size_t
+      run:
+          return: document\matrix\matio\Mat_VarGetSize(matvar)
+  ```
+
+  Calling `run` yields a `EXTERN_size_t` value that another method of the same input type can receive.
 
   **C implementation:** [mat.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2346)
 
@@ -358,8 +343,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-325)
 
   Source: [matvar_struct.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L311) · [matio.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L310)
@@ -379,8 +362,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [matvar_struct.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-235)
 
@@ -402,8 +383,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-275)
 
   Source: [matvar_struct.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L265) · [matio.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L308)
@@ -423,8 +402,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [matvar_struct.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-214)
 
@@ -446,8 +423,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-374)
 
   Source: [matvar_struct.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L352) · [matio.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L312)
@@ -468,8 +443,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-499)
 
   Source: [matvar_struct.c:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L482) · [matio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L314)
@@ -487,8 +460,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2481)
 
@@ -511,8 +482,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarRead(input_mat input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2941)
 
   Source: [mat.c:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2931) · [matio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L318)
@@ -532,8 +501,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2675)
 
@@ -555,8 +522,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2727)
 
   Source: [mat.c:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2718) · [matio.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L321)
@@ -576,8 +541,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2753)
 
@@ -600,8 +563,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2875)
 
   Source: [mat.c:2863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2863) · [matio.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L324)
@@ -622,8 +583,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarReadNext(input_mat)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2989)
 
@@ -646,8 +605,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarReadNextInfo(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2806)
 
   Source: [mat.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2795) · [matio.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L327)
@@ -668,8 +625,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2826)
 
@@ -692,8 +647,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3006)
 
   Source: [mat.c:2994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2994) · [matio.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L326)
@@ -715,8 +668,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_cell.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-181)
 
   Source: [matvar_cell.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L170) · [matio.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L330)
@@ -736,8 +687,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [matvar_struct.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-569)
 
@@ -759,8 +708,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [matvar_struct.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-609)
 
   Source: [matvar_struct.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L597) · [matio.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L333)
@@ -780,8 +727,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3101)
 
@@ -803,8 +748,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:3198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3198)
 
   Source: [mat.c:3183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3183) · [matio.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L336)
@@ -825,8 +768,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3078)
 
   Source: [mat.c:3062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3062) · [matio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L339)
@@ -846,8 +787,6 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   ```lm2
   document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3053)
 
@@ -881,8 +820,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2180)
 
   Source: [mat.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2163) · [matio.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L342)
@@ -902,8 +839,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2229)
 
@@ -925,8 +860,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2272)
 
   Source: [mat.c:2253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2253) · [matio.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L346)
@@ -946,8 +879,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2314)
 
@@ -969,8 +900,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_Close(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-927)
 
   Source: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L919) · [matio.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L276)
@@ -991,8 +920,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-683)
 
@@ -1050,8 +977,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_GetDir(input_mat input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1046)
 
   Source: [mat.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1037) · [matio.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L282)
@@ -1071,8 +996,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_GetFileAccessMode(input_mat)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-981)
 
@@ -1094,8 +1017,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_GetFilename(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-997)
 
   Source: [mat.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L989) · [matio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L279)
@@ -1116,8 +1037,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_GetHeader(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1013)
 
   Source: [mat.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1005) · [matio.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L280)
@@ -1135,8 +1054,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-657)
 
@@ -1158,8 +1075,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_GetVersion(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1029)
 
   Source: [mat.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1021) · [matio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L281)
@@ -1179,15 +1094,11 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Mat_Help(helpstr);
   ```
 
-  Example included in the pinned source documentation; not executed here.
-
   **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094):**
 
   ```lm2
   document\matrix\matio\Mat_Help(input_helpstr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [io.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-420)
 
@@ -1206,8 +1117,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_LogClose()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [io.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-434)
 
@@ -1229,8 +1138,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_LogInit(input_prog_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [io.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-450)
 
   Source: [io.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L443) · [matio.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L261)
@@ -1250,8 +1157,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [io.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-471)
 
@@ -1286,8 +1191,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_Open(input_matname input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-719)
 
   Source: [mat.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L709) · [matio.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L277)
@@ -1308,8 +1211,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_Rewind(input_mat)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mat.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1128)
 
   Source: [mat.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1120) · [matio.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L283)
@@ -1328,8 +1229,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_SetDebug(input_d)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [io.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-293)
 
   Source: [io.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L285) · [matio.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L256)
@@ -1347,8 +1246,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_SetVerbose(input_verb input_s)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [io.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-277)
 
@@ -1370,7 +1267,20 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   document\matrix\matio\Mat_SizeOf(input_data_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3ded817195ca9354"></a>
+  **LMX example · `Mat_SizeOf`**
+
+  Collect the inputs of `Mat_SizeOf` in one method description.
+
+  ```lm2
+  ReadMatSizeOf:
+      document\matrix\matio\enum_matio_types: data_type
+      return: document\matrix\matio\EXTERN_size_t
+      run:
+          return: document\matrix\matio\Mat_SizeOf(data_type)
+  ```
+
+  Calling `run` yields a `EXTERN_size_t` value that another method of the same input type can receive.
 
   **C implementation:** [io.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-507)
 
@@ -1391,8 +1301,6 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   ```lm2
   document\matrix\matio\Mat_SizeOfClass(input_class_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mat.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1156)
 
@@ -1427,33 +1335,20 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 <a id="example-capi_4b7870784a51d670"></a>
-### Call template: `document\matrix\Mat_CalcSingleSubscript`
+### LMX example · `Mat_CalcSingleSubscript`
 
-Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+A matrix has two rows and three columns. Pass dimensions `[2, 3]` and one-based indices `[2, 3]` for the final element.
 
 ```lm2
-Examples:
-    usage:
-        int: rank
-        const_int_ptr: dims
-        const_int_ptr: subs
-        return: document\matrix\matio\EXTERN_int
-        run:
-            return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
+LastMatrixOffset:
+    const_int_ptr: dimensions
+    const_int_ptr: indices
+    return: document\matrix\matio\EXTERN_int
+    run:
+        int: rank 2
+        return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 
-Native inputs of this example:
+The linear offset starts at zero, so the sixth element has offset 5.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `rank` | `2` — Number of dimensions. |
-| `dims` | Readable native int array [2,3]. |
-| `subs` | Readable native int array [2,3], using MATIO one-based multidimensional subscripts. |
-
-The check expects the native result: `5`.
-
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L70)
-
-Test execution status: `NOT_RUN`.
+[`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L55) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L70)

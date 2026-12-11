@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sdl\SetRenderTarget(renderer texture)
+if: flag
+    matches += 1

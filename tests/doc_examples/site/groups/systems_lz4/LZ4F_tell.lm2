@@ -1,0 +1,2 @@
+ulonglong: observed archive\lz4\LZ4F_tell(lz4fRead)
+int: matches observed = expected

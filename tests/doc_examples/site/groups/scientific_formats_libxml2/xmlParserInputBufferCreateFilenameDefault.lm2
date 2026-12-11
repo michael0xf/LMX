@@ -1,0 +1,5 @@
+ReadXmlParserInputBufferCreateFilenameDefault:
+    document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc: func
+    return: document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+    run:
+        return: document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)

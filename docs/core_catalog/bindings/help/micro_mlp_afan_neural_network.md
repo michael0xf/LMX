@@ -2,11 +2,35 @@
 
 Pinned source version: `pinned snapshot 2024-07-05`. License: NOASSERTION.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `compute_error`
+
+A network predicted 3 when the expected output was 1. Measure the loss as half the squared difference.
+
+```lm2
+PredictionLoss:
+    return: double
+    run:
+        double: prediction 3.0
+        double: target 1.0
+        return: ml\afan_neural_network\compute_error(prediction target)
+```
+
+The difference is 2 and half its square is also 2. An exact prediction would give zero loss.
+
+[`compute_error`](#method-capi_c55981e6d1e00d43)
+
+## Function examples
+
+[`compute_loss_derivative`](#worked-capi_abaccd0c59cda47f) · [`load_network`](#worked-capi_6dd628d2b2abb103)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_4740df7b22b29d1d"></a>
 ## `activation_function`
@@ -31,8 +55,6 @@ double activation_function ( double x , ActivationFunction func )
 ```lm2
 ml\afan_neural_network\activation_function(input_x input_func)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-65)
 
@@ -65,8 +87,6 @@ double activation_function_derivative ( double x , ActivationFunction func )
 ml\afan_neural_network\activation_function_derivative(input_x input_func)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-82)
 
 Source: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
@@ -96,8 +116,6 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-160)
 
@@ -130,15 +148,13 @@ double compute_error ( double output , double expected_output )
 ml\afan_neural_network\compute_error(3.0 1.0)
 ```
 
-Source-grounded example from the component help. Expected result: 2.0. Execution: NOT_RUN.
+Expected result — `2.0`.
 
 **Call shape [`compute_error`](../ml.lm2#L60):**
 
 ```lm2
 ml\afan_neural_network\compute_error(input_output input_expected_output)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-141)
 
@@ -173,8 +189,6 @@ double compute_loss ( double * output , double * expected_output , int length , 
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-99)
 
 Source: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54) · [neural_network.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L99)
@@ -207,7 +221,17 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_abaccd0c59cda47f"></a>
+**LMX example · `compute_loss_derivative`**
+
+Measure how far the result of `compute_loss_derivative` lies from `reference`.
+
+```lm2
+double: observed ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+double: difference observed - reference
+```
+
+The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [neural_network.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-127)
 
@@ -244,8 +268,6 @@ Created by afan on 2024/7/6.
 ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-7)
 
 Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
@@ -275,8 +297,6 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 ml\afan_neural_network\forward_propagation(input_network input_input)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-145)
 
 Source: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
@@ -304,8 +324,6 @@ void free_network ( NeuralNetwork * network )
 ```lm2
 ml\afan_neural_network\free_network(input_network)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-188)
 
@@ -337,8 +355,6 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-47)
 
 Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
@@ -369,7 +385,17 @@ NeuralNetwork * load_network ( const char * filename )
 ml\afan_neural_network\load_network(input_filename)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_6dd628d2b2abb103"></a>
+**LMX example · `load_network`**
+
+Save the address returned by `load_network` and check it before accessing the data.
+
+```lm2
+@ml\afan_neural_network\NeuralNetwork: address ml\afan_neural_network\load_network(filename)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [neural_network.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-231)
 
@@ -399,8 +425,6 @@ void save_network ( NeuralNetwork * network , const char * filename )
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-201)
 

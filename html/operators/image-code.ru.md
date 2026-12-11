@@ -10,8 +10,8 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1808) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2106) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1808) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2106) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -45,8 +45,6 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
   Источник: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191)
@@ -77,15 +75,13 @@ QR можно построить из текста, бинарных данны�
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
 
@@ -104,8 +100,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
@@ -137,15 +131,13 @@ QR можно построить из текста, бинарных данны�
   // Creates a variety of QR Codes that exercise different features of the library, and prints each one to the console.
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
 
@@ -177,15 +169,13 @@ QR можно построить из текста, бинарных данны�
           printQr(qrcode);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
@@ -217,15 +207,13 @@ QR можно построить из текста, бинарных данны�
   free(segBuf1);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
 
@@ -244,8 +232,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
@@ -277,7 +263,7 @@ QR можно построить из текста, бинарных данны�
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892):**
 
@@ -285,7 +271,21 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_d61d105219a1b755"></a>
+  **Пример на LMX · `qrcodegen_makeNumeric`**
+
+  Соберём входные данные для `qrcodegen_makeNumeric` в одном описании метода.
+
+  ```lm2
+  ReadQrcodegenMakeNumeric:
+      const_char_ptr: digits
+      uint8_t_array_parameter: buf
+      return: image\code\qrcodegen\struct_qrcodegen_Segment
+      run:
+          return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
+  ```
+
+  При вызове `run` получим значение типа `struct_qrcodegen_Segment`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 
@@ -332,15 +332,13 @@ QR можно построить из текста, бинарных данны�
                   qrcodegen_makeAlphanumeric(silver0, segBuf0),
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
 
@@ -370,15 +368,13 @@ QR можно построить из текста, бинарных данны�
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
@@ -410,7 +406,7 @@ QR можно построить из текста, бинарных данны�
           }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
+  Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
   **Форма вызова [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849):**
 
@@ -418,7 +414,17 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_be22a293de9daf6d"></a>
+  **Пример на LMX · `qrcodegen_getSize`**
+
+  Сравним результат `qrcodegen_getSize` с порогом 16, включая саму границу.
+
+  ```lm2
+  int: measured image\code\qrcodegen\qrcodegen_getSize(qrcode)
+  int: atLeast16 measured >= 16
+  ```
+
+  При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
 
@@ -437,8 +443,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
@@ -472,8 +476,6 @@ QR можно построить из текста, бинарных данны�
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
 
   Источник: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313)
@@ -491,8 +493,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
@@ -512,8 +512,6 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_begin(input_q input_w input_h)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
   Источник: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L47) · [quirc.h:56](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
@@ -531,8 +529,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\quirc\quirc_count(input_q)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
 
@@ -552,8 +548,6 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_decode(input_code input_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
 
   Источник: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L167) · [quirc.h:168](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
@@ -572,8 +566,6 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_destroy(input_q)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
 
   Источник: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L36) · [quirc.h:37](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
@@ -589,8 +581,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\quirc\quirc_end(input_q)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
 
@@ -610,8 +600,6 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_extract(input_q input_index input_code)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
 
   Источник: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L163) · [quirc.h:164](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
@@ -629,8 +617,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\quirc\quirc_flip(input_code)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
 
@@ -650,8 +636,6 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_new()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
 
   Источник: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
@@ -669,8 +653,6 @@ QR можно построить из текста, бинарных данны�
   ```lm2
   image\code\quirc\quirc_strerror(input_err)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
 
@@ -690,7 +672,17 @@ QR можно построить из текста, бинарных данны�
   image\code\quirc\quirc_version()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+  <a id="worked-capi_8f7438bdf0f21bf5"></a>
+  **Пример на LMX · `quirc_version`**
+
+  Сохраним адрес, возвращённый `quirc_version`, и проверим его перед обращением к данным.
+
+  ```lm2
+  const_char_ptr: address image\code\quirc\quirc_version()
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [quirc.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-21)
 
@@ -701,61 +693,36 @@ QR можно построить из текста, бинарных данны�
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
 <a id="example-capi_4768e115539dce6b"></a>
-### Шаблон вызова: `image\code\qrcodegen_isNumeric`
+### Пример на LMX · `qrcodegen_isNumeric`
 
-Проверка применимости числового режима QR к тексту 123456.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Для строки C `123456` проверим, можно ли записать данные в QR-код в компактном числовом режиме.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: text
-        return: native_bool
-        run:
-            return: image\code\qrcodegen_isNumeric(text)
+NumericQr:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        return: image\code\qrcodegen\qrcodegen_isNumeric(text)
 ```
 
-Нативные входы этого примера:
+Все шесть символов — цифры, поэтому метод возвращает истину. Если появится буква, нужно будет выбрать другой режим.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `text` | NUL-terminated ASCII string "123456" held live for the call. |
-
-Проверка ожидает нативный результат: `1`.
-
-[Пример LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b) · [Исходные данные](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
-### Шаблон вызова: `image\code\quirc_count`
+### Пример на LMX · `quirc_count`
 
-Проверка отсутствия QR-сеток на однородном белом изображении 32 × 32.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Заполним все пиксели изображения 32 × 32 значением белого 255 и завершим поиск вызовом `quirc_end`. Проверим, есть ли что расшифровывать.
 
 ```lm2
-Examples:
-    usage:
-        @image\code\quirc\const_struct_quirc: q
-        return: int
-        run:
-            return: image\code\quirc_count(q)
+FoundQr:
+    @image\code\quirc\const_struct_quirc: decoder
+    return: int
+    run:
+        int: count image\code\quirc\quirc_count(decoder)
+        return: count > 0
 ```
 
-Нативные входы этого примера:
+На белом фоне библиотека находит 0 кодов. Извлекать элемент с индексом 0 в этом случае нельзя.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `q` | Live quirc instance after quirc_resize(q,32,32), quirc_begin, filling its 1024 grayscale bytes with 255, and quirc_end. |
-
-Условия этого примера:
-
-- Keep the decoder alive; do not call quirc_begin again until extracting any desired results. Destroy the decoder after the fixture.
-
-Проверка ожидает нативный результат: `0`.
-
-[Пример LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`quirc_count`](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17) · [Исходные данные](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)

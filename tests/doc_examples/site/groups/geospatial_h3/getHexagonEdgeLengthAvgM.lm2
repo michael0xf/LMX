@@ -1,0 +1,6 @@
+ReadGetHexagonEdgeLengthAvgM:
+    int: res
+    @double: givenOut
+    return: geo\h3\H3Error
+    run:
+        return: geo\h3\getHexagonEdgeLengthAvgM(res givenOut)

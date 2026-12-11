@@ -1,0 +1,2 @@
+@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+int: hasAddress address != 0

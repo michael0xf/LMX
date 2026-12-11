@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-configuration"></a>
 ## Настройка и диагностика
@@ -37,7 +37,17 @@
   crypto\apr_util\crypto_cleanup(input_f)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_d6bb21ee3e862880"></a>
+  **Пример на LMX · `apr_crypto_cleanup`**
+
+  Вызовем `crypto_cleanup` один раз и сравним код с ожидаемым для этого случая.
+
+  ```lm2
+  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_cleanup(f)
+  int: matched observed = expectedStatus
+  ```
+
+  Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
   **Реализация C:** [apr_crypto.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-646)
 
@@ -58,8 +68,6 @@
   ```lm2
   crypto\apr_util\crypto_shutdown(input_driver)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [apr_crypto.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-657)
 
@@ -92,8 +100,6 @@
   crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [apr_crypto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-131)
 
   Источник: [apr_crypto.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L180) · [apr_crypto.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L187)
@@ -113,8 +119,6 @@
   ```lm2
   crypto\apr_util\crypto_error(input_result input_f)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [apr_crypto.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-366)
 
@@ -136,8 +140,6 @@
   crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [apr_crypto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-387)
 
   Источник: [apr_crypto.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L253) · [apr_crypto.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L269)
@@ -155,8 +157,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [error.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142)
 
@@ -178,8 +178,6 @@
   crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [error.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-174)
 
   Источник: [error.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L167) · [error.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L180)
@@ -200,7 +198,17 @@
   crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_55436e5495f22bfd"></a>
+  **Пример на LMX · `mbedtls_low_level_strerr`**
+
+  Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
+
+  ```lm2
+  const_char_ptr: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [error.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-537)
 
@@ -222,8 +230,6 @@
   crypto\mbedtls\mbedtls_ms_time()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C — варианты исходников:** [platform_util.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-223) · [platform_util.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-245)
 
   Источник: [platform_time.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_time.h#L38) · [platform_time.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_time.h#L51)
@@ -244,8 +250,6 @@
   crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform_util.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-173)
 
   Источник: [platform_util.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L213) · [platform_util.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L239)
@@ -264,8 +268,6 @@
   crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-293)
 
   Источник: [platform.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L290) · [platform.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L427)
@@ -281,8 +283,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [platform.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-315)
 
@@ -301,8 +301,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [platform.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-396)
 
@@ -336,8 +334,6 @@
   crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-115)
 
   Источник: [platform.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L270) · [platform.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L271)
@@ -355,8 +351,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [error.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-792) · [error.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-867)
 
@@ -387,8 +381,6 @@
   crypto\mbedtls\psa_register_se_driver(input_location input_methods)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [psa_crypto_se.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_se.c&lang=ru#line-291)
 
   Источник: [crypto_se_driver.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_se_driver.h#L1321) · [crypto_se_driver.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_se_driver.h#L1373)
@@ -404,8 +396,6 @@
   ```lm2
   crypto\libsodium\misuse()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [core.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-192)
 
@@ -439,8 +429,6 @@
   crypto\apr_util\crypto_driver_name(input_driver)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [apr_crypto.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-353)
 
   Источник: [apr_crypto.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L234) · [apr_crypto.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L240)
@@ -460,8 +448,6 @@
   ```lm2
   crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [apr_crypto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-241)
 
@@ -484,8 +470,6 @@
   crypto\mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [timing.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-121)
 
   Источник: [timing.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L118) · [timing.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L65)
@@ -505,8 +489,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [timing.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-146)
 
@@ -528,8 +510,6 @@
   crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [timing.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-64) · [timing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-84)
 
   Источник: [timing.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L43) · [timing.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L46)
@@ -550,7 +530,18 @@
   crypto\mbedtls\mbedtls_version_check_feature(input_feature)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_13985606d745bab4"></a>
+  **Пример на LMX · `mbedtls_version_check_feature`**
+
+  Узнаем, включена ли в сборку возможность, имя которой передано в `feature`, например `MBEDTLS_AES_C`.
+
+  ```lm2
+  int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
+  int: present status = 0
+  int: checkUnavailable status = -2
+  ```
+
+  Ноль подтверждает наличие возможности. Код −1 означает, что её нет. При −2 сама проверка не входит в сборку.
 
   **Реализация C:** [version_features.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion_features.c&lang=ru#line-829)
 
@@ -572,15 +563,13 @@
   crypto\mbedtls\mbedtls_version_get_number()
   ```
 
-  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 50726656. Пример не запускался (NOT_RUN).
+  Ожидаемый результат — `50726656`.
 
   **Форма вызова [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L23363):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_number()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [version.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-15)
 
@@ -600,8 +589,6 @@
   crypto\mbedtls\mbedtls_version_get_string(input_string)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-20)
 
   Источник: [version.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L34) · [version.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L40)
@@ -619,8 +606,6 @@
   ```lm2
   crypto\mbedtls\mbedtls_version_get_string_full(input_string)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [version.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-26)
 
@@ -642,8 +627,6 @@
   crypto\mbedtls\psa_interruptible_get_max_ops()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [psa_crypto.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3590)
 
   Источник: [crypto.h:4509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4509) · [crypto.h:4526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4526)
@@ -659,8 +642,6 @@
   ```lm2
   crypto\libsodium\runtime_has_armcrypto()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [runtime.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-337)
 
@@ -678,8 +659,6 @@
   crypto\libsodium\runtime_has_avx()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-367)
 
   Источник: [runtime.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L30)
@@ -695,8 +674,6 @@
   ```lm2
   crypto\libsodium\runtime_has_avx2()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [runtime.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-373)
 
@@ -714,8 +691,6 @@
   crypto\libsodium\runtime_has_avx512f()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-379)
 
   Источник: [runtime.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L36)
@@ -731,8 +706,6 @@
   ```lm2
   crypto\libsodium\runtime_has_neon()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [runtime.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-331)
 
@@ -750,8 +723,6 @@
   crypto\libsodium\runtime_has_pclmul()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-385)
 
   Источник: [runtime.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L39)
@@ -767,8 +738,6 @@
   ```lm2
   crypto\libsodium\runtime_has_rdrand()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [runtime.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-397)
 
@@ -786,8 +755,6 @@
   crypto\libsodium\runtime_has_sse2()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-343)
 
   Источник: [runtime.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L18)
@@ -803,8 +770,6 @@
   ```lm2
   crypto\libsodium\runtime_has_sse3()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [runtime.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-349)
 
@@ -822,8 +787,6 @@
   crypto\libsodium\runtime_has_sse41()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-361)
 
   Источник: [runtime.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L27)
@@ -840,8 +803,6 @@
   crypto\libsodium\runtime_has_ssse3()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [runtime.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-355)
 
   Источник: [runtime.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L24)
@@ -851,29 +812,21 @@
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
 <a id="example-capi_b30b8cb798a1ae9c"></a>
-#### Пример: `crypto\mbedtls_version_get_number`
+#### Пример на LMX · `mbedtls_version_get_number`
 
-Чтение номера версии Mbed TLS в числовом формате.
-
-```lm2
-Examples:
-    usage:
-        return: uint
-        run:
-            return: crypto\mbedtls_version_get_number()
-```
-
-С этими начальными значениями вызов в CODE:
+Номер версии Mbed TLS занимает четыре байта. Для выпуска 3.6.7 он равен `0x03060700`.
 
 ```lm2
-C99Help_base_mbedtls\Examples\usage\run()
+MbedMajorVersion:
+    return: uint
+    run:
+        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        return: version >> 24
 ```
 
-Проверка ожидает нативный результат: `50726656`.
+Сдвиг на 24 разряда оставляет число 3. Оно указывает основную версию библиотеки.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`mbedtls_version_get_number`](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b30b8cb798a1ae9c) · [Исходные данные](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
 
 ### Подготовка и сброс состояния
 
@@ -893,7 +846,17 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\apr_util\crypto_init(input_pool)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_9fc638f157ca79a3"></a>
+  **Пример на LMX · `apr_crypto_init`**
+
+  Вызовем `crypto_init` один раз и сравним код с ожидаемым для этого случая.
+
+  ```lm2
+  crypto\apr_util\apr_status_t: observed crypto\apr_util\crypto_init(pool)
+  int: matched observed = expectedStatus
+  ```
+
+  Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
   **Реализация C:** [apr_crypto.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-94)
 
@@ -936,15 +899,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+  Лицензия примера — Apache-2.0.
 
   **Форма вызова [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L23299):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_init()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [psa_crypto.c:8611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8611)
 
@@ -961,8 +922,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\libsodium\init()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [core.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-28)
 
@@ -995,8 +954,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [debug.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdebug.c&lang=ru#line-36)
 
   Источник: [debug.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/debug.h#L135) · [debug.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/debug.h#L150)
@@ -1017,7 +974,17 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_0e5afdb261fc146b"></a>
+  **Пример на LMX · `mbedtls_platform_set_exit`**
+
+  Проверим, успешно ли завершился вызов `mbedtls_platform_set_exit`.
+
+  ```lm2
+  int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+  int: succeeded status = 0
+  ```
+
+  При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
   **Реализация C:** [platform.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-254)
 
@@ -1039,8 +1006,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-210)
 
   Источник: [platform.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L178) · [platform.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L187)
@@ -1060,8 +1025,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [platform.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-371)
 
@@ -1083,8 +1046,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-185)
 
   Источник: [platform.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L204) · [platform.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L213)
@@ -1104,8 +1065,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [platform.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-232)
 
@@ -1127,8 +1086,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-104)
 
   Источник: [platform.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L240) · [platform.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L248)
@@ -1148,8 +1105,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [platform.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-279)
 
@@ -1171,8 +1126,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-160)
 
   Источник: [platform.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L278) · [platform.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L285)
@@ -1193,8 +1146,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [platform.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-386)
 
   Источник: [platform.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L383) · [platform.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L480)
@@ -1212,8 +1163,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [threading.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=ru#line-133)
 
@@ -1233,8 +1182,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [timing.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-106)
 
   Источник: [timing.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L103) · [timing.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L49)
@@ -1253,8 +1200,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [psa_crypto.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3585)
 
   Источник: [crypto.h:4435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4435) · [crypto.h:4507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4507)
@@ -1272,8 +1217,6 @@ C99Help_base_mbedtls\Examples\usage\run()
   ```lm2
   crypto\libsodium\set_misuse_handler(input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [core.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-209)
 

@@ -1,0 +1,2 @@
+int: observed archive\miniz\mz_deflateEnd(pStream)
+int: matches observed = expected

@@ -2,11 +2,41 @@
 
 Pinned source version: `1.1.0`. License: MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `ic_char_is_digit`
+
+Pass a single ASCII byte containing `7` to Isocline. Test whether it is a digit.
+
+```lm2
+IsDigit:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        long: length 1
+        return: ui\terminal\isocline\ic_char_is_digit(text length)
+```
+
+The result is true. Subtracting the code of character `0` would give numeric value 7.
+
+[`ic_char_is_digit`](#method-capi_431c8368cb0a34c1)
+
+## Function examples
+
+[`ic_char_is_white`](#worked-capi_d8ef1e0e6a226db6) · [`ic_enable_color`](#worked-capi_24d07236d0cdd56d) · [`ic_enable_hint`](#worked-capi_2322d43fc14d4e73) · [`ic_enable_history_duplicates`](#worked-capi_a2e86ada4ec39d1c)
+
+[`ic_free`](#worked-capi_687bed36b02f2175) · [`ic_has_completions`](#worked-capi_997c2493e3e5d4c7) · [`ic_malloc`](#worked-capi_5e2f6139bac65a1b) · [`ic_prev_char`](#worked-capi_7bf81d9788fd6f6e)
+
+[`ic_println`](#worked-capi_8622c71372dcb45a) · [`ic_readline`](#worked-capi_209ce23533dedb8d) · [`ic_stop_completing`](#worked-capi_5c9430ea973b3a65) · [`ic_style_close`](#worked-capi_38e0ba10921e93bd)
+
+[`ic_style_open`](#worked-capi_b111cd99f579832a)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_21b85d747195a51c"></a>
 ## `ic_add_completion`
@@ -36,8 +66,6 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [completions.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
@@ -76,8 +104,6 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [completions.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
@@ -118,8 +144,6 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [completions.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
@@ -162,8 +186,6 @@ Completer functions
 ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [completions.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
 Source: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/completions.c#L261) · [isocline.h:191](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L191) · [isocline.h:197](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L197)
@@ -193,8 +215,6 @@ bool ic_async_stop ( void )
 ```lm2
 ui\terminal\isocline\ic_async_stop()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
 
@@ -228,8 +248,6 @@ Convenience: character class for digits (`[0-9]`).
 ```lm2
 ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [stringbuf.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
 
@@ -266,8 +284,6 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
 Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1004) · [isocline.h:488](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L488) · [isocline.h:489](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L489)
@@ -300,8 +316,6 @@ Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 ```lm2
 ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [stringbuf.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
 
@@ -336,8 +350,6 @@ Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any uni
 ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
 
 Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L997) · [isocline.h:485](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L485) · [isocline.h:486](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L486)
@@ -370,8 +382,6 @@ Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
 ```lm2
 ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [stringbuf.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
 
@@ -406,8 +416,6 @@ Convenience: character class for non-separators.
 ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
 
 Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L970) · [isocline.h:473](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L473) · [isocline.h:474](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L474)
@@ -440,8 +448,6 @@ Convenience: character class for non-whitespace `[^ \t\r\n]`.
 ```lm2
 ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [stringbuf.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
 
@@ -478,8 +484,6 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
 Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L963) · [isocline.h:468](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L468) · [isocline.h:471](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L471)
@@ -513,7 +517,19 @@ Convenience: character class for whitespace `[ \t\r\n]`.
 ui\terminal\isocline\ic_char_is_white(input_s input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_d8ef1e0e6a226db6"></a>
+**LMX example · `ic_char_is_white`**
+
+Record the answer from `ic_char_is_white` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [stringbuf.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-952)
 
@@ -549,8 +565,6 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [completers.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
 Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L199) · [isocline.h:213](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L213)
@@ -585,8 +599,6 @@ see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [completers.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
@@ -625,8 +637,6 @@ see: ic_complete_word() which uses the default values for `non_word_chars`, `quo
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_complete_qword_ex](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
@@ -660,8 +670,6 @@ see: ic_complete_qword() for completing quoted and escaped tokens.
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [completers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
 Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L222) · [isocline.h:231](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L231)
@@ -693,8 +701,6 @@ Get the completion argument passed to `ic_set_completer`.
 ```lm2
 ui\terminal\isocline\ic_completion_arg(input_cenv)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [completions.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
 
@@ -753,8 +759,6 @@ Disable or enable automatic tab completion after a completion to expand as far a
 ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
 
 Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L350) · [isocline.h:353](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L353)
@@ -786,8 +790,6 @@ Disable or enable sound (enabled by default). A beep is used when tab cannot fin
 ```lm2
 ui\terminal\isocline\ic_enable_beep(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
 
@@ -821,8 +823,6 @@ Enable automatic brace insertion (enabled by default).
 ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
 
 Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L395) · [isocline.h:396](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L396)
@@ -854,8 +854,6 @@ Enable highlighting of matching braces (and error highlight unmatched braces).`
 ```lm2
 ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
 
@@ -889,7 +887,19 @@ Disable or enable color output (enabled by default). Returns the previous settin
 ui\terminal\isocline\ic_enable_color(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_24d07236d0cdd56d"></a>
+**LMX example · `ic_enable_color`**
+
+Record the answer from `ic_enable_color` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_enable_color(enable)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-195)
 
@@ -923,8 +933,6 @@ Disable or enable preview of a completion selection (enabled by default) Returns
 ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
 
 Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L355) · [isocline.h:357](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L357)
@@ -956,8 +964,6 @@ Disable or enable syntax highlighting (enabled by default). This applies regardl
 ```lm2
 ui\terminal\isocline\ic_enable_highlight(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
 
@@ -991,7 +997,19 @@ Disable or enable hinting (enabled by default) Shows a hint inline when there is
 ui\terminal\isocline\ic_enable_hint(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_2322d43fc14d4e73"></a>
+**LMX example · `ic_enable_hint`**
+
+Record the answer from `ic_enable_hint` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_enable_hint(enable)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-246)
 
@@ -1025,7 +1043,19 @@ Disable or enable duplicate entries in the history (disabled by default). Return
 ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a2e86ada4ec39d1c"></a>
+**LMX example · `ic_enable_history_duplicates`**
+
+Record the answer from `ic_enable_history_duplicates` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-200)
 
@@ -1059,8 +1089,6 @@ Disable or enable display of short help messages for history search etc. (full h
 ui\terminal\isocline\ic_enable_inline_help(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
 
 Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L364) · [isocline.h:367](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L367)
@@ -1092,8 +1120,6 @@ Disable or enable multi-line input (enabled by default). Returns the previous se
 ```lm2
 ui\terminal\isocline\ic_enable_multiline(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
 
@@ -1127,8 +1153,6 @@ Disable or enable automatic identation of continuation lines in multiline input 
 ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
 
 Source: [isocline.h:359](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L359) · [isocline.h:362](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L362)
@@ -1159,7 +1183,18 @@ Free a potentially custom alloc'd pointer (in particular, the result returned fr
 ui\terminal\isocline\ic_free(input_p)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_687bed36b02f2175"></a>
+**LMX example · `ic_free`**
+
+Finish using the resource once, even when control reaches this code repeatedly.
+
+```lm2
+if: releasePending
+    ui\terminal\isocline\ic_free(p)
+    releasePending := 0
+```
+
+The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ic_free`.
 
 **C implementation:** [isocline.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-334)
 
@@ -1191,8 +1226,6 @@ Get the current continuation prompt marker.
 ui\terminal\isocline\ic_get_continuation_prompt_marker()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [isocline.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
 
 Source: [isocline.h:330](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L330) · [isocline.h:331](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L331)
@@ -1222,8 +1255,6 @@ Get the current prompt marker.
 ```lm2
 ui\terminal\isocline\ic_get_prompt_marker()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
 
@@ -1257,7 +1288,19 @@ Do we have already some completions?
 ui\terminal\isocline\ic_has_completions(input_cenv)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_997c2493e3e5d4c7"></a>
+**LMX example · `ic_has_completions`**
+
+Record the answer from `ic_has_completions` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_has_completions(cenv)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-161)
 
@@ -1292,8 +1335,6 @@ Set the style of characters starting at position `pos`.
 ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [highlight.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
 
 Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L283) · [isocline.h:284](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L284)
@@ -1326,8 +1367,6 @@ Experimental: Convenience function for highlighting with bbcodes. Can be called 
 ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [highlight.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
 
 Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L290) · [isocline.h:294](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L294)
@@ -1358,8 +1397,6 @@ Add an entry to the history
 ui\terminal\isocline\ic_history_add(input_entry)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
 
 Source: [isocline.h:140](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L140) · [isocline.h:141](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L141)
@@ -1388,8 +1425,6 @@ Clear the history.
 ui\terminal\isocline\ic_history_clear()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [isocline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
 
 Source: [isocline.h:137](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L137) · [isocline.h:138](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L138)
@@ -1417,8 +1452,6 @@ Remove the last entry in the history. The last returned input from ic_readline()
 ```lm2
 ui\terminal\isocline\ic_history_remove_last()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
 
@@ -1482,8 +1515,6 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
 Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1011) · [isocline.h:492](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L492) · [isocline.h:493](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L493)
@@ -1517,8 +1548,6 @@ Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) cas
 ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [common.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
 
 Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L458) · [isocline.h:459](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L459)
@@ -1551,7 +1580,17 @@ Allocate using the current memory allocator.
 ui\terminal\isocline\ic_malloc(input_sz)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_5e2f6139bac65a1b"></a>
+**LMX example · `ic_malloc`**
+
+Save the address returned by `ic_malloc` and check it before accessing the data.
+
+```lm2
+@: address ui\terminal\isocline\ic_malloc(sz)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [isocline.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-339)
 
@@ -1593,8 +1632,6 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
 Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1041) · [isocline.h:502](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L502) · [isocline.h:506](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L506)
@@ -1634,8 +1671,6 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [stringbuf.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
 Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1027) · [isocline.h:495](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L495) · [isocline.h:499](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L499)
@@ -1668,8 +1703,6 @@ Convenience: return the position of the next code point in a UTF-8 string `s` fr
 ```lm2
 ui\terminal\isocline\ic_next_char(input_s input_pos)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [stringbuf.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
 
@@ -1704,7 +1737,17 @@ long ic_prev_char ( const char * s , long pos )
 ui\terminal\isocline\ic_prev_char(input_s input_pos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_7bf81d9788fd6f6e"></a>
+**LMX example · `ic_prev_char`**
+
+Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
+
+```lm2
+long: observed ui\terminal\isocline\ic_prev_char(s pos)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [stringbuf.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-918)
 
@@ -1733,8 +1776,6 @@ void ic_print ( const char * s )
 ```lm2
 ui\terminal\isocline\ic_print(input_s)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
 
@@ -1799,7 +1840,18 @@ see: ic_print()
 ui\terminal\isocline\ic_println(input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_8622c71372dcb45a"></a>
+**LMX example · `ic_println`**
+
+Count calls to `ic_println` while processing the next item.
+
+```lm2
+if: hasItem
+    ui\terminal\isocline\ic_println(s)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [isocline.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
@@ -1842,7 +1894,17 @@ see: ic_set_prompt_marker(), ic_style_def()
 ui\terminal\isocline\ic_readline(input_prompt_text)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_209ce23533dedb8d"></a>
+**LMX example · `ic_readline`**
+
+Save the address returned by `ic_readline` and check it before accessing the data.
+
+```lm2
+@char: address ui\terminal\isocline\ic_readline(prompt_text)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [isocline.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
@@ -1880,8 +1942,6 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
 
 Source: [isocline.c:455](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/isocline.c#L455) · [isocline.h:309](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L309)
@@ -1913,8 +1973,6 @@ Set the default completion handler.
 ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [completions.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
 
 Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L167) · [isocline.h:172](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L172)
@@ -1945,8 +2003,6 @@ Set a syntax highlighter. There can only be one highlight function, setting it a
 ```lm2
 ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
 
@@ -1980,8 +2036,6 @@ Set millisecond delay before a hint is displayed. Can be zero. (500ms by default
 ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
 
 Source: [isocline.h:374](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L374) · [isocline.h:375](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L375)
@@ -2010,8 +2064,6 @@ void ic_set_history ( const char * fname , long max_entries )
 ```lm2
 ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
 
@@ -2043,8 +2095,6 @@ Set matching brace pairs for automatic insertion. Pass `NULL` for the default `(
 ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
 
 Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L398) · [isocline.h:400](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L400)
@@ -2075,8 +2125,6 @@ Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
 ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
 
 Source: [isocline.h:391](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L391) · [isocline.h:393](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L393)
@@ -2105,8 +2153,6 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 ```lm2
 ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
 
@@ -2138,8 +2184,6 @@ Set millisecond delay for reading escape sequences in order to distinguish a lon
 ```lm2
 ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
 
@@ -2178,8 +2222,6 @@ String matching
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [common.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 
 Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/common.c#L76) · [isocline.h:455](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L455) · [isocline.h:456](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L456)
@@ -2212,7 +2254,19 @@ Do we already have enough completions and should we return if possible? (for imp
 ui\terminal\isocline\ic_stop_completing(input_cenv)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_5c9430ea973b3a65"></a>
+**LMX example · `ic_stop_completing`**
+
+Record the answer from `ic_stop_completing` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_stop_completing(cenv)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-165)
 
@@ -2246,8 +2300,6 @@ Duplicate a string using the current memory allocator.
 ui\terminal\isocline\ic_strdup(input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
 
 Source: [isocline.h:618](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L618) · [isocline.h:619](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L619)
@@ -2276,7 +2328,18 @@ End a global style.
 ui\terminal\isocline\ic_style_close()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_38e0ba10921e93bd"></a>
+**LMX example · `ic_style_close`**
+
+Finish using the resource once, even when control reaches this code repeatedly.
+
+```lm2
+if: releasePending
+    ui\terminal\isocline\ic_style_close()
+    releasePending := 0
+```
+
+The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ic_style_close`.
 
 **C implementation:** [isocline.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-143)
 
@@ -2309,8 +2372,6 @@ Define or redefine a style.
 ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
 
 Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L106) · [isocline.h:111](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L111)
@@ -2341,7 +2402,18 @@ Start a global style that is only reset when calling a matching ic_style_close()
 ui\terminal\isocline\ic_style_open(input_fmt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_b111cd99f579832a"></a>
+**LMX example · `ic_style_open`**
+
+Count calls to `ic_style_open` while processing the next item.
+
+```lm2
+if: hasItem
+    ui\terminal\isocline\ic_style_open(fmt)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [isocline.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-138)
 
@@ -2372,8 +2444,6 @@ Set text attribute to bold.
 ```lm2
 ui\terminal\isocline\ic_term_bold(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
 
@@ -2406,8 +2476,6 @@ Set text attribute to ansi color palette index between 0 and 255 (or 256 for the
 ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
 
 Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L560) · [isocline.h:562](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L562)
@@ -2439,8 +2507,6 @@ Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (aut
 ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
 
 Source: [isocline.h:564](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L564) · [isocline.h:566](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L566)
@@ -2469,8 +2535,6 @@ Call this when done with the terminal functions.
 ui\terminal\isocline\ic_term_done()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [isocline.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
 
 Source: [isocline.h:524](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L524) · [isocline.h:525](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L525)
@@ -2498,8 +2562,6 @@ Flush the terminal output. (happens automatically on newline characters ('\n') a
 ```lm2
 ui\terminal\isocline\ic_term_flush()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
 
@@ -2537,8 +2599,6 @@ Get the palette used by the terminal: This is usually initialized from the COLOR
 ui\terminal\isocline\ic_term_get_color_bits()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [isocline.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
 Source: [isocline.h:571](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L571) · [isocline.h:580](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L580)
@@ -2566,8 +2626,6 @@ void ic_term_init ( void )
 ```lm2
 ui\terminal\isocline\ic_term_init()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
 
@@ -2599,8 +2657,6 @@ Set text attribute to italic.
 ui\terminal\isocline\ic_term_italic(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
 
 Source: [isocline.h:554](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L554) · [isocline.h:555](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L555)
@@ -2628,8 +2684,6 @@ Reset the text attributes.
 ```lm2
 ui\terminal\isocline\ic_term_reset()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [isocline.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
 
@@ -2661,8 +2715,6 @@ Set text attribute to reverse video.
 ui\terminal\isocline\ic_term_reverse(input_enable)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
 
 Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L557) · [isocline.h:558](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L558)
@@ -2693,8 +2745,6 @@ Set text attributes from a style.
 ui\terminal\isocline\ic_term_style(input_style)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
 
 Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L545) · [isocline.h:546](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L546)
@@ -2724,8 +2774,6 @@ Set text attribute to underline.
 ```lm2
 ui\terminal\isocline\ic_term_underline(input_enable)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
 
@@ -2758,8 +2806,6 @@ Write a formatted string to the console.
 ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
 
 Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L542) · [isocline.h:543](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L543)
@@ -2789,8 +2835,6 @@ Write a string to the console (and process CSI escape sequences).
 ```lm2
 ui\terminal\isocline\ic_term_write(input_s)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
 
@@ -2851,8 +2895,6 @@ Write a string to the console and end with a newline (and process CSI escape seq
 ui\terminal\isocline\ic_term_writeln(input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [isocline.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
 
 Source: [isocline.h:534](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L534) · [isocline.h:536](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L536)
@@ -2885,8 +2927,6 @@ see: ic_print
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [isocline.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 

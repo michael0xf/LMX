@@ -1,0 +1,79 @@
+include: "ares.h"
+include: "libssh2.h"
+
+net:
+    dns:
+        cares:
+            dns_query_args:
+                const_char_ptr: name
+                int: dnsclass
+                int: recordType
+                ushort: id
+                int: rd
+                @@uchar: buf
+                @int: buflen
+                int: max_udp_size
+                return: int
+                # Encodes a DNS query for the given name and record type, returning the packet buffer and its length in bytes.
+                # Usage and sources: ../help/network_extra_cares.md#method-capi_d3385e7b78e22336
+                ares_create_query:
+                    return: c.ares_create_query(name dnsclass recordType id rd buf buflen max_udp_size)
+            ---
+            cares_dns_query_args :: net\dns\cares\dns_query_args
+            @cares_dns_query_args: ares_create_query net\dns\cares\dns_query_args\ares_create_query
+    ---
+    ssh:
+        libssh2:
+            LIBSSH2_ALLOC_FUNC:
+                []char: lmxType "LIBSSH2_ALLOC_FUNC"
+                []char: cType "void * ( * ) ( size_t count , void * * abstract )"
+                []char: cRole "parameter"
+                []char: header "libssh2.h"
+                []char: binding "native_alias"
+                []char: component "systems:libssh2"
+                []char: target "LMX::libssh2"
+                []char: source "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            LIBSSH2_FREE_FUNC:
+                []char: lmxType "LIBSSH2_FREE_FUNC"
+                []char: cType "void ( * ) ( void * ptr , void * * abstract )"
+                []char: cRole "parameter"
+                []char: header "libssh2.h"
+                []char: binding "native_alias"
+                []char: component "systems:libssh2"
+                []char: target "LMX::libssh2"
+                []char: source "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            LIBSSH2_REALLOC_FUNC:
+                []char: lmxType "LIBSSH2_REALLOC_FUNC"
+                []char: cType "void * ( * ) ( void * ptr , size_t count , void * * abstract )"
+                []char: cRole "parameter"
+                []char: header "libssh2.h"
+                []char: binding "native_alias"
+                []char: component "systems:libssh2"
+                []char: target "LMX::libssh2"
+                []char: source "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            LIBSSH2_SESSION:
+                []char: lmxType "LIBSSH2_SESSION"
+                []char: cType "LIBSSH2_SESSION"
+                []char: cRole "any"
+                []char: header "libssh2.h|libssh2_publickey.h|libssh2_sftp.h"
+                []char: binding "native_alias"
+                []char: component "systems:libssh2"
+                []char: target "LMX::libssh2"
+                []char: source "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h|third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_publickey.h|third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            session_allocator_args:
+                LIBSSH2_ALLOC_FUNC: my_alloc
+                LIBSSH2_FREE_FUNC: my_free
+                LIBSSH2_REALLOC_FUNC: my_realloc
+                @: abstract
+                return: @LIBSSH2_SESSION
+                # Allocates an SSH session with optional allocation, release and reallocation callbacks and their shared context.
+                # Usage and sources: ../help/systems_libssh2.md#method-capi_1db83bfcf9a7d16e
+                session_init_ex:
+                    return: c.libssh2_session_init_ex(my_alloc my_free my_realloc abstract)
+            ---
+            libssh2_session_allocator_args :: net\ssh\libssh2\session_allocator_args
+            @libssh2_session_allocator_args: session_init_ex net\ssh\libssh2\session_allocator_args\session_init_ex

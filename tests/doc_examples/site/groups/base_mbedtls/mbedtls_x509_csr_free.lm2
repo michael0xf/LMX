@@ -1,0 +1,3 @@
+if: releasePending
+    crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr)
+    releasePending := 0

@@ -1,0 +1,2 @@
+int: observed db\redis\hiredis\redisBufferWrite(c done)
+int: matches observed = expected

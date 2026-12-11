@@ -1,0 +1,2 @@
+document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+int: failed status < 0

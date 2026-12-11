@@ -1,0 +1,4 @@
+int: matches 0
+int: flag document\xpath\libxml2\xmlXPathIsInf(val)
+if: flag
+    matches += 1

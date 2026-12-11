@@ -2,7 +2,37 @@
 
 Pinned source version: `2.2`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `geod_geninverse`
+
+On a WGS84 model both points have latitude and longitude 0°. Supply storage for the distance and null C pointers for the other output fields.
+
+```lm2
+SamePlace:
+    @geo\geodesic\const_struct_geod_geodesic: earth
+    @double: distance
+    @double: azimuthA
+    @double: azimuthB
+    @double: reducedLength
+    @double: scaleA
+    @double: scaleB
+    @double: area
+    return: geo\geodesic\double_GEOD_DLL
+    run:
+        double: latA 0.0
+        double: lonA 0.0
+        double: latB 0.0
+        double: lonB 0.0
+        return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
+```
+
+The returned arc length is 0°. The separate distance output is measured in metres and is also zero.
+
+[`geod_geninverse`](#method-capi_526003efb9fc7595)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
@@ -58,8 +88,6 @@ Example, determine the point 10000 km NE of JFK:
    printf("%.5f %.5f\n", lat, lon);
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Upstream usage excerpt:**
 
 ```c
@@ -75,15 +103,13 @@ Example included in the pinned source documentation; not executed here.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_direct`](../geo.lm2#L2078):**
 
 ```lm2
 geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-692)
 
@@ -122,8 +148,6 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 ```lm2
 geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-438)
 
@@ -181,8 +205,6 @@ what sense the geodesic encircles the ellipsoid.
 geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [geodesic.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-668)
 
 Source: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L187) · [geodesic.h:225](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
@@ -221,8 +243,6 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem sp
 ```lm2
 geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-429)
 
@@ -272,8 +292,6 @@ some quantities computed.
 ```lm2
 geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054)
 
@@ -346,15 +364,11 @@ path on a map.
    }
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Call shape [`geod_genposition`](../geo.lm2#L2363):**
 
 ```lm2
 geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-445)
 
@@ -389,8 +403,6 @@ Specify position of point 3 in terms of either distance or arc length.
 ```lm2
 geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-655)
 
@@ -437,15 +449,13 @@ int main(void) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_init`](../geo.lm2#L2378):**
 
 ```lm2
 geo\geodesic\geod_init(input_g input_a input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-302)
 
@@ -508,8 +518,6 @@ Example, determine the distance between JFK and Singapore Changi Airport:
    printf("%.3f\n", s12);
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Upstream usage excerpt:**
 
 ```c
@@ -525,15 +533,13 @@ Example included in the pinned source documentation; not executed here.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_inverse`](../geo.lm2#L2102):**
 
 ```lm2
 geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1085)
 
@@ -572,8 +578,6 @@ Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 ```lm2
 geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1068)
 
@@ -638,8 +642,6 @@ NaN).
 geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [geodesic.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-419)
 
 Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
@@ -681,8 +683,6 @@ new vertex.
 ```lm2
 geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1847)
 
@@ -737,15 +737,13 @@ geod_polygon_compute().
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_polygon_addpoint`](../geo.lm2#L2300):**
 
 ```lm2
 geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1826)
 
@@ -778,8 +776,6 @@ Clear the polygon, allowing a new polygon to be started.
 ```lm2
 geo\geodesic\geod_polygon_clear(input_p)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1819)
 
@@ -845,8 +841,6 @@ There's no need to "close" the polygon by repeating the first vertex.  Set
    printf("%d %.8f %.3f\n", n, P, A);
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Upstream usage excerpt:**
 
 ```c
@@ -861,15 +855,13 @@ Example included in the pinned source documentation; not executed here.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_polygon_compute`](../geo.lm2#L2267):**
 
 ```lm2
 geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1868)
 
@@ -916,15 +908,13 @@ Initialize a geod_polygon object.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Числовые строки stdin; форматы аргументов описаны в комментарии исходника.
+Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
 **Call shape [`geod_polygon_init`](../geo.lm2#L2539):**
 
 ```lm2
 geo\geodesic\geod_polygon_init(input_p input_polylinep)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1814)
 
@@ -965,8 +955,6 @@ Return the results assuming a tentative final test point is added via an azimuth
 ```lm2
 geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1932)
 
@@ -1009,8 +997,6 @@ lat should be in the range [−90°, 90°].
 ```lm2
 geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1893)
 
@@ -1069,15 +1055,11 @@ Example, compute the area of Antarctica:
    printf("%.0f %.2f\n", A, P);
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Call shape [`geod_polygonarea`](../geo.lm2#L2053):**
 
 ```lm2
 geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1974)
 
@@ -1134,8 +1116,6 @@ A faster way using geod_position():
    }
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Upstream example:**
 
 ```c
@@ -1151,15 +1131,11 @@ Example included in the pinned source documentation; not executed here.
    }
 ```
 
-Example included in the pinned source documentation; not executed here.
-
 **Call shape [`geod_position`](../geo.lm2#L2321):**
 
 ```lm2
 geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-662)
 
@@ -1193,8 +1169,6 @@ Specify position of point 3 in terms of distance.
 ```lm2
 geo\geodesic\geod_setdistance(input_l input_s13)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [geodesic.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-643)
 

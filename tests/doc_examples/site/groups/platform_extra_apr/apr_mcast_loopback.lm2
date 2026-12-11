@@ -1,0 +1,2 @@
+net\apr\apr_status_t: observed net\apr\mcast_loopback(sock opt)
+int: matched observed = expectedStatus

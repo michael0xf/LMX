@@ -1,0 +1,5 @@
+ReadGetAssertionHandler:
+    @@: puserdata
+    return: ui\sdl\SDL_AssertionHandler
+    run:
+        return: ui\sdl\GetAssertionHandler(puserdata)

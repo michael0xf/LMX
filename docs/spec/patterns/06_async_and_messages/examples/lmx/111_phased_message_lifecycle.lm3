@@ -1,4 +1,4 @@
-# DRAFT. A live parent drains, requests child close, then closes itself.
+# A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
     i64: epoch

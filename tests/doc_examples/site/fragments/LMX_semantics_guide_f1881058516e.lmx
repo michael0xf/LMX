@@ -1,0 +1,7 @@
+@: D (
+    return: int
+    int: v 1
+    int: v 2
+    Run(return: v)
+)
+int: result D\Run()

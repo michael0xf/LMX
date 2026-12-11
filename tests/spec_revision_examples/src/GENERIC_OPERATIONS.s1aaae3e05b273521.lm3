@@ -1,0 +1,46 @@
+FxUnaryPredicate:
+    @: operation
+    return: @
+    check:
+        throws: copy(@FxThrows\selection) FxArity
+        @: shape FxKernel\signature(operation)
+        if: length(shape\inputTypes) != 1
+            throw: FxArity()
+        if: shape\hasResult = 0
+            throw: FxTypeToken()
+        @: integerType FxKernel\normalizeType(
+            FxAllOfTypeToken\integer[0]
+        )
+        if: \shape\resultType != \integerType
+            throw: FxTypeToken()
+        return: operation
+
+RxSatisfy:
+    @: predicate
+    return: @
+    satisfy:
+        throws: copy(@FxThrows\pattern)
+        return: RxPrimitiveMake\make(
+            @RxPredicateProbe\probe,
+            FxUnaryPredicate\check(predicate)
+        )
+
+RxPredicateProbe:
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
+    return: int
+    probe:
+        throws: copy(@FxThrows\pattern)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        if: heldPosition = length(heldSource\units)
+            return: -1
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        @: accepted FxApply\apply(heldPayload, FxOne\make(item))
+        if: FxSeqPredicate\truth(accepted) = 0
+            return: -1
+        return: heldPosition + 1

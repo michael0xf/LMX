@@ -1,0 +1,4 @@
+int: matches 0
+int: flag image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+if: flag
+    matches += 1

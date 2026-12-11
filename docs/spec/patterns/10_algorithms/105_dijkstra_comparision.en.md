@@ -24,8 +24,6 @@ heapq and priority_queue are neither imported nor replaced by a nonexistent LMX 
 
 DijkstraPick and DijkstraRelax are shared. The procedural form contains explicit passes over steps, vertices, and edges. The functional form uses foldl for selection and relaxation, and collect for the sequence of settled vertices until Stop. The -1 sentinel is not confused with a reachable zero distance. LMX bigint avoids artificially narrowing its arithmetic to match the reference C++ type.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `Dijkstra\run(graph start DijkstraProcedural\run)` |
@@ -218,12 +216,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `dijkstra_zero_parallel` | `{"graph":[[[0,0],[1,7],[1,0]],[[2,0]],[[1,0]]],"start":0}` | `[0,0,0]` |
 | `dijkstra_large` | `{"graph":[[[1,1000000000000]],[[2,1000000000000]],[]],"start":0}` | `[0,1000000000000,2000000000000]` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -233,4 +225,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

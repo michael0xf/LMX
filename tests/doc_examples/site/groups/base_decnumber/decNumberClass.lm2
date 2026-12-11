@@ -1,0 +1,6 @@
+ReadDecNumberClass:
+    @number\decimal\decnumber\const_decNumber: inputDecNumber1
+    @number\decimal\decnumber\decContext: inputDecContext2
+    return: number\decimal\decnumber\enum_decClass
+    run:
+        return: number\decimal\decnumber\decNumberClass(inputDecNumber1 inputDecContext2)

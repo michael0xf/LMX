@@ -1,0 +1,8 @@
+UnpackLetters:
+    @: block
+    @: letters
+    return: int
+    run:
+        int: packedBytes 8
+        int: capacity 3
+        return: image\cute_png\cp_inflate(block packedBytes letters capacity)

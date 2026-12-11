@@ -12,7 +12,7 @@ Modbus accesses device bits and registers by address and function code. Select t
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| nanoMODBUS | [Help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26776) | Modbus RTU/TCP client and server operations with application-supplied transport callbacks. |
+| nanoMODBUS | [Help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26776) | Modbus RTU/TCP client and server operations with application-supplied transport callbacks. |
 
 ## Contents
 
@@ -45,8 +45,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1989)
 
   Source: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L352) · [nanomodbus.h:360](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L360)
@@ -67,8 +65,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2357)
 
   Source: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L510) · [nanomodbus.h:518](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L518)
@@ -88,8 +84,6 @@ Specify a starting address and element count; the response returns values from t
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2249)
 
@@ -112,8 +106,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2321)
 
   Source: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L494) · [nanomodbus.h:506](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L506)
@@ -133,8 +125,6 @@ Specify a starting address and element count; the response returns values from t
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2285)
 
@@ -156,8 +146,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1994)
 
   Source: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L362) · [nanomodbus.h:370](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L370)
@@ -177,8 +165,6 @@ Specify a starting address and element count; the response returns values from t
   ```lm2
   net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2141)
 
@@ -200,8 +186,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2021)
 
   Source: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L372) · [nanomodbus.h:380](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L380)
@@ -221,8 +205,6 @@ Specify a starting address and element count; the response returns values from t
   ```lm2
   net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2026)
 
@@ -244,8 +226,6 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2206)
 
   Source: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L454) · [nanomodbus.h:465](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L465)
@@ -266,7 +246,22 @@ Specify a starting address and element count; the response returns values from t
   net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c6ee27c00e06ebbe"></a>
+  **LMX example · `nmbs_receive_raw_pdu_response`**
+
+  Collect the inputs of `nmbs_receive_raw_pdu_response` in one method description.
+
+  ```lm2
+  ReadNmbsReceiveRawPduResponse:
+      @net\modbus\nanomodbus\nmbs_t: nmbs
+      @uint8_t: data_out
+      uint8_t: data_out_len
+      return: net\modbus\nanomodbus\nmbs_error
+      run:
+          return: net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
+  ```
+
+  Calling `run` yields a `nmbs_error` value that another method of the same input type can receive.
 
   **C implementation:** [nanomodbus.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2390)
 
@@ -285,8 +280,6 @@ Specify a starting address and element count; the response returns values from t
   ```lm2
   net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-252)
 
@@ -318,8 +311,6 @@ Writing supplies a destination address and one value or a range of values.
   net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2376)
 
   Source: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L520) · [nanomodbus.h:529](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L529)
@@ -339,8 +330,6 @@ Writing supplies a destination address and one value or a range of values.
   ```lm2
   net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2171)
 
@@ -362,8 +351,6 @@ Writing supplies a destination address and one value or a range of values.
   net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2073)
 
   Source: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L410) · [nanomodbus.h:418](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L418)
@@ -383,8 +370,6 @@ Writing supplies a destination address and one value or a range of values.
   ```lm2
   net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2107)
 
@@ -406,7 +391,22 @@ Writing supplies a destination address and one value or a range of values.
   net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_429f92611ca5076b"></a>
+  **LMX example · `nmbs_write_single_coil`**
+
+  Collect the inputs of `nmbs_write_single_coil` in one method description.
+
+  ```lm2
+  ReadNmbsWriteSingleCoil:
+      @net\modbus\nanomodbus\nmbs_t: nmbs
+      uint16_t: address
+      native_bool: givenValue
+      return: net\modbus\nanomodbus\nmbs_error
+      run:
+          return: net\modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
+  ```
+
+  Calling `run` yields a `nmbs_error` value that another method of the same input type can receive.
 
   **C implementation:** [nanomodbus.c:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2031)
 
@@ -427,8 +427,6 @@ Writing supplies a destination address and one value or a range of values.
   ```lm2
   net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2053)
 
@@ -459,8 +457,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1895)
 
   Source: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L305) · [nanomodbus.h:308](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L308)
@@ -481,8 +477,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1961)
 
   Source: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L338) · [nanomodbus.h:344](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L344)
@@ -501,8 +495,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-281)
 
   Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L541) · [nanomodbus.h:546](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
@@ -520,8 +512,6 @@ The context connects transport callbacks, the node address and timeout settings.
   ```lm2
   net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-262)
 
@@ -543,8 +533,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1901)
 
   Source: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L310) · [nanomodbus.h:318](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L318)
@@ -565,8 +553,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1920)
 
   Source: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L321) · [nanomodbus.h:328](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L328)
@@ -584,8 +570,6 @@ The context connects transport callbacks, the node address and timeout settings.
   ```lm2
   net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-257)
 
@@ -605,8 +589,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1954)
 
   Source: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L330) · [nanomodbus.h:334](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L334)
@@ -625,8 +607,6 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanomodbus.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-271)
 
   Source: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L346) · [nanomodbus.h:350](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L350)
@@ -644,8 +624,6 @@ The context connects transport callbacks, the node address and timeout settings.
   ```lm2
   net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nanomodbus.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-276)
 
@@ -667,7 +645,17 @@ The context connects transport callbacks, the node address and timeout settings.
   net\modbus\nanomodbus\nmbs_strerror(input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3ba89788dff69a56"></a>
+  **LMX example · `nmbs_strerror`**
+
+  Save the address returned by `nmbs_strerror` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\modbus\nanomodbus\nmbs_strerror(givenError)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [nanomodbus.c:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2418)
 
@@ -678,33 +666,20 @@ The context connects transport callbacks, the node address and timeout settings.
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_strerror](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L554)
 
 <a id="example-capi_bce7824b23c58671"></a>
-### Call template: `net\modbus\nmbs_crc_calc`
+### LMX example · `nmbs_crc_calc`
 
-Compute the library wire-order CRC of the ASCII bytes 123456789.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Compute the Modbus checksum of the nine ASCII bytes `123456789`. Supply a null C pointer for the unused context.
 
 ```lm2
-Examples:
-    usage:
-        const_uint8_t_ptr: data
-        uint32_t: length
-        @: arg
-        return: uint16_t
-        run:
-            return: net\modbus\nmbs_crc_calc(data length arg)
+ModbusChecksum:
+    const_uint8_t_ptr: digits
+    @: context
+    return: uint16_t
+    run:
+        uint32_t: length 9
+        return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)
 ```
 
-Native inputs of this example:
+The result is 14155 in this library’s byte order. Use the same byte order when comparing implementations.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `data` | `"123456789"` — A readable nine-byte ASCII input buffer. |
-| `length` | `9` — Input byte length, excluding a terminator. |
-| `arg` | `0` — Unused native user-data pointer. |
-
-The check expects the native result: `14155`.
-
-[LMX example](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L72)
-
-Test execution status: `NOT_RUN`.
+[`nmbs_crc_calc`](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L72)

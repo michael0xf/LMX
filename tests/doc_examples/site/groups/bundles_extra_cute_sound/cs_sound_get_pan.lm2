@@ -1,0 +1,2 @@
+float: observed audio\cute_sound\cs_sound_get_pan(sound)
+float: difference observed - reference

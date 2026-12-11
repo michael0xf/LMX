@@ -1,0 +1,2 @@
+uint: observed audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+int: matches observed = expected

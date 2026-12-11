@@ -1,0 +1,3 @@
+if: hasItem
+    os\gb\exit(code)
+    calls += 1

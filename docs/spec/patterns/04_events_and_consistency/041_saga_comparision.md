@@ -1,14 +1,14 @@
 # 041. Saga
 
-Координировать локальные действия и явную компенсацию при отказе.
+Длинная операция состоит из локальных шагов. Если один из них завершается неудачей, уже выполненные действия по возможности компенсируют.
 
-## Общий сценарий
+## Пример
 
 Заказ посылает Reserve, получает Reserved(true), посылает Charge, получает Charged(false), посылает Release и получает Released(true). Повторить каждый ответ.
 
-**Ожидаемое наблюдение:** Состояния 0→1→2→3→4; действия reserve,charge,release,failed выполняются по одному разу. Дубликаты уже обработанных фаз не порождают действия. Успешный Charge переводит в 5 и даёт done.
+**Результат** — состояния 0→1→2→3→4; действия reserve,charge,release,failed выполняются по одному разу. Дубликаты уже обработанных фаз не порождают действия. Успешный Charge переводит в 5 и даёт done.
 
-**Граница сравнения:** Протокол и порты. Показан детерминированный протокольный core без сбоев процесса. Для production состояние и outgoing action сохраняются атомарно, участники идемпотентны, таймауты/повторы/ошибка компенсации требуют политики. HTTP-профиль переносит те же Messages.
+Показан детерминированный протокольный core без сбоев процесса. Для production состояние и outgoing action сохраняются атомарно, участники идемпотентны, таймауты/повторы/ошибка компенсации требуют политики. HTTP-профиль переносит те же Messages.
 
 ## LMX
 
@@ -68,8 +68,6 @@ final class Saga {
 }
 ```
 
-Показан детерминированный протокольный core без сбоев процесса. Для production состояние и outgoing action сохраняются атомарно, участники идемпотентны, таймауты/повторы/ошибка компенсации требуют политики. HTTP-профиль переносит те же Messages.
-
 [Отдельный листинг](examples/java/041_saga.java)
 
 ## Go
@@ -91,27 +89,13 @@ func (s *Saga) Handle(kind int,ok bool) {
 }
 ```
 
-Показан детерминированный протокольный core без сбоев процесса. Для production состояние и outgoing action сохраняются атомарно, участники идемпотентны, таймауты/повторы/ошибка компенсации требуют политики. HTTP-профиль переносит те же Messages.
-
 [Отдельный листинг](examples/go/041_saga.go)
-
-## Разбор LMX
-
-SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
 
 ## Сопоставление
 
 Во всех трёх листингах одинаковый конечный автомат, работающий в последовательной полосе владельца. Компенсация — отдельное бизнес-действие, а не автоматический rollback графа или distributed transaction.
 
-### Небольшие варианты записи
-
-Позиционные аргументы можно записать именованными, булев return — через if/return. Такие местные изменения записи и вызовов уже показанных leaf-методов не повторяются целыми листингами.
-
-### Асинхронная граница
-
-Прикладной протокол выполняется обычными turns Message. post уже обеспечивает адресованный вызов, корреляцию и доставку обработчиков; второй scheduler не требуется. post не реализует очередь, транзакцию, barrier отмены или внешний I/O provider этого протокола: явно объявленные порты сохраняют свои договоры.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -119,38 +103,10 @@ SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 c
 | Java | 452 | 18 |
 | Go | 359 | 14 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Coordinate local actions and an explicit compensating action.
-
-**Scenario.** Start, Reserved(true), Charged(false), Released(true), duplicating each reply. A separate successful charge path is also tested.
-
-**Expected observation.** States are 0→1→2→3→4 and actions reserve,charge,release,failed each occur once. Duplicates produce no action. Successful charge reaches state 5 and emits done.
-
-**LMX.** SagaMessage is one owner. kind 0/1/2/3 means start/reserved/charged/released; ok is 0/1. The explicit transport port sends a Message containing saga-id and action: 1 reserve,2 charge,3 release,4 failed,5 done.
-
-**Comparison.** All listings implement the same serial finite-state machine. Compensation is a separate business action, not graph rollback or a distributed transaction.
-
-**Scope and limitations.** This deterministic protocol core excludes process crashes. Production requires atomic persistence of state/outgoing action, idempotent participants, retry/timeouts and compensation-failure policy. The existing HTTP profile carries the same Messages.
-
-The shown application protocol runs on existing Message turns. post already supplies addressed invocation, reply correlation and handler delivery; it needs no second scheduler here. It does not supply this protocol’s queue, transaction, cancellation barrier or external I/O provider. Those explicitly declared ports retain their stated contracts; this listing is not a hidden implementation of an entire networking/storage library.
-
-### Dependencies and execution boundaries
-
-- **LMX:** SagaMessage is one owner. kind 0/1/2/3 means start/reserved/charged/released; ok is 0/1. The explicit transport port sends a Message containing saga-id and action: 1 reserve,2 charge,3 release,4 failed,5 done.
-- **Java:** This deterministic protocol core excludes process crashes. Production requires atomic persistence of state/outgoing action, idempotent participants, retry/timeouts and compensation-failure policy. The existing HTTP profile carries the same Messages.
-- **Go:** This deterministic protocol core excludes process crashes. Production requires atomic persistence of state/outgoing action, idempotent participants, retry/timeouts and compensation-failure policy. The existing HTTP profile carries the same Messages.
-
-## Источники / Sources
+## Источники
 
 - [Chris Richardson — Saga](https://microservices.io/patterns/data/saga.html) — Определение, механизм и границы гарантий.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

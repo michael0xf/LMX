@@ -1,0 +1,2 @@
+int: measured ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+int: atLeast16 measured >= 16

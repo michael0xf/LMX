@@ -1,0 +1,6 @@
+ReadMpIntSqrt:
+    number\bigint\imath\mp_int: a
+    number\bigint\imath\mp_int: c
+    return: number\bigint\imath\mp_result
+    run:
+        return: number\bigint\imath\mp_int_sqrt(a c)

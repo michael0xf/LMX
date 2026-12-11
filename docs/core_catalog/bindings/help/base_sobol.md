@@ -2,11 +2,34 @@
 
 Pinned source version: `upstream-snapshot-2026-11-25`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lmx_sobol_i4_bit_hi1`
+
+How many binary digits are needed for 1024? Positions start at 1 for the least significant bit.
+
+```lm2
+BitWidth:
+    return: int
+    run:
+        int: number 1024
+        return: random\sobol\lmx_sobol_i4_bit_hi1(number)
+```
+
+Since 1024 is two to the tenth power, the highest set bit is in position 11. Zero gives 0.
+
+[`lmx_sobol_i4_bit_hi1`](#method-capi_e2f2b23ce8df5e52)
+
+## Function examples
+
+[`lmx_sobol_i4_sobol_generate`](#worked-capi_eaecd999e5c8238f)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_e2f2b23ce8df5e52"></a>
 ## `lmx_sobol_i4_bit_hi1`
@@ -31,15 +54,13 @@ int lmx_sobol_i4_bit_hi1 ( int n )
 random\sobol\lmx_sobol_i4_bit_hi1(1024)
 ```
 
-Source-grounded example from the component help. Expected result: 11. Execution: NOT_RUN.
+Expected result — `11`.
 
 **Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3291):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_hi1(input_n)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36)
 
@@ -71,8 +92,6 @@ int lmx_sobol_i4_bit_lo0 ( int n )
 random\sobol\lmx_sobol_i4_bit_lo0(input_n)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-105)
 
 Source: [lmx_sobol.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L9) · [sobol_c99.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L153)
@@ -102,8 +121,6 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 ```lm2
 random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:28523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28523)
 
@@ -137,7 +154,17 @@ float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_eaecd999e5c8238f"></a>
+**LMX example · `lmx_sobol_i4_sobol_generate`**
+
+Save the address returned by `lmx_sobol_i4_sobol_generate` and check it before accessing the data.
+
+```lm2
+@float: address random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [sobol_c99.c:28537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28537)
 
@@ -171,8 +198,6 @@ int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:13893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13893)
 
 Source: [lmx_sobol.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L12) · [sobol_c99.c:13944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13944) · [sobol_c99.c:13946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L13946)
@@ -203,8 +228,6 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:13991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13991)
 
 Source: [lmx_sobol.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L14)
@@ -234,8 +257,6 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 ```lm2
 random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:14060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-14060)
 
@@ -268,8 +289,6 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:27858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27858)
 
 Source: [lmx_sobol.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L16)
@@ -301,8 +320,6 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:27897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27897)
 
 Source: [lmx_sobol.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L17)
@@ -332,8 +349,6 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:28530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28530)
 
@@ -367,8 +382,6 @@ double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:28546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28546)
 
 Source: [lmx_sobol.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L19)
@@ -401,8 +414,6 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:27936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27936)
 
 Source: [lmx_sobol.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L20) · [sobol_c99.c:27989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L27989)
@@ -432,8 +443,6 @@ int lmx_sobol_r4_nint ( float x )
 ```lm2
 random\sobol\lmx_sobol_r4_nint(input_x)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:28034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28034)
 
@@ -465,8 +474,6 @@ float lmx_sobol_r4_uniform_01 ( int * seed )
 random\sobol\lmx_sobol_r4_uniform_01(input_seed)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:28089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28089)
 
 Source: [lmx_sobol.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L23) · [sobol_c99.c:28154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28154)
@@ -497,8 +504,6 @@ int lmx_sobol_r8_nint ( double x )
 random\sobol\lmx_sobol_r8_nint(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:28190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28190)
 
 Source: [lmx_sobol.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L25) · [sobol_c99.c:28225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28225)
@@ -528,8 +533,6 @@ double lmx_sobol_r8_uniform_01 ( int * seed )
 ```lm2
 random\sobol\lmx_sobol_r8_uniform_01(input_seed)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:28245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28245)
 
@@ -562,8 +565,6 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [sobol_c99.c:28346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28346)
 
 Source: [lmx_sobol.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L28) · [sobol_c99.c:28374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28374) · [sobol_c99.c:28376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28376) · [sobol_c99.c:28372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28372) · [sobol_c99.c:28378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/src/quadrature/sobol_c99.c#L28378)
@@ -593,8 +594,6 @@ int lmx_sobol_tau_sobol ( int dim_num )
 ```lm2
 random\sobol\lmx_sobol_tau_sobol(input_dim_num)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sobol_c99.c:28398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28398)
 

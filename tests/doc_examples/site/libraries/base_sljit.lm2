@@ -1,0 +1,6 @@
+ReadyToCompile:
+    @code\jit\sljit\struct_sljit_compiler: compiler
+    return: int
+    run:
+        code\jit\sljit\sljit_s32: status code\jit\sljit\sljit_get_compiler_error(compiler)
+        return: status = 0

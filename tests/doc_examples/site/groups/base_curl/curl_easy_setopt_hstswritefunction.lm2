@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+int: writerReady status = 0

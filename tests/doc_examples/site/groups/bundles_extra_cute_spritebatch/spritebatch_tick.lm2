@@ -1,0 +1,3 @@
+if: hasItem
+    image\sprite\cute_spritebatch\spritebatch_tick(sb)
+    calls += 1

@@ -1,0 +1,2 @@
+int: observed image\barcode\libdmtx\dmtxImageGetProp(img prop)
+int: matches observed = expected

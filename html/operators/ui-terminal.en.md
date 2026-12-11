@@ -12,8 +12,8 @@ A terminal combines a byte stream, screen cells and keyboard events. A line edit
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libvterm | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L12373) | A virtual-terminal parser consumes byte sequences without requiring a real terminal window. |
-| Isocline | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L11334) | Interactive line editing exposes small character predicates for completion and syntax classification. |
+| libvterm | [Help](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_libvterm.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L12373) | A virtual-terminal parser consumes byte sequences without requiring a real terminal window. |
+| Isocline | [Help](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L11334) | Interactive line editing exposes small character predicates for completion and syntax classification. |
 
 ## Contents
 
@@ -56,8 +56,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [completions.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
   Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L175) · [isocline.h:180](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L180)
@@ -75,8 +73,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completions.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
@@ -96,8 +92,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [completions.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
   Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L427) · [isocline.h:436](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L436)
@@ -115,8 +109,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completions.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
@@ -136,8 +128,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [completers.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
   Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L199) · [isocline.h:213](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L213)
@@ -155,8 +145,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completers.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
@@ -176,8 +164,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_348e806bef8cd59e).
@@ -193,8 +179,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completers.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
@@ -213,8 +197,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_completion_arg(input_cenv)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completions.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
 
@@ -244,8 +226,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_history_add(input_entry)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
 
   Source: [isocline.h:140](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L140) · [isocline.h:141](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L141)
@@ -263,8 +243,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_history_clear()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [isocline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
 
@@ -284,8 +262,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_history_remove_last()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
 
   Source: [isocline.h:133](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L133) · [isocline.h:135](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L135)
@@ -303,8 +279,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
@@ -333,7 +307,17 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_readline(input_prompt_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_209ce23533dedb8d"></a>
+  **LMX example · `ic_readline`**
+
+  Save the address returned by `ic_readline` and check it before accessing the data.
+
+  ```lm2
+  @char: address ui\terminal\isocline\ic_readline(prompt_text)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [isocline.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
@@ -352,8 +336,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
 
@@ -383,7 +365,19 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a2e86ada4ec39d1c"></a>
+  **LMX example · `ic_enable_history_duplicates`**
+
+  Record the answer from `ic_enable_history_duplicates` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [isocline.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-200)
 
@@ -403,8 +397,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
 
   Source: [isocline.h:374](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L374) · [isocline.h:375](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L375)
@@ -420,8 +412,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
 
@@ -456,7 +446,19 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_color(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_24d07236d0cdd56d"></a>
+  **LMX example · `ic_enable_color`**
+
+  Record the answer from `ic_enable_color` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_enable_color(enable)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [isocline.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-195)
 
@@ -476,8 +478,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1172)
 
   Source: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L608) · [vterm.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L612)
@@ -494,8 +494,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pen.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-242)
 
   Source: [vterm.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L469)
@@ -511,8 +509,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pen.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-257)
 
@@ -538,7 +534,18 @@ No arguments. Closes the style region opened by ic_style_open and restores the p
   ui\terminal\isocline\ic_style_close()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_38e0ba10921e93bd"></a>
+  **LMX example · `ic_style_close`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      ui\terminal\isocline\ic_style_close()
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ic_style_close`.
 
   **C implementation:** [isocline.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-143)
 
@@ -569,8 +576,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
 
   Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L106) · [isocline.h:111](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L111)
@@ -589,7 +594,18 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_style_open(input_fmt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b111cd99f579832a"></a>
+  **LMX example · `ic_style_open`**
+
+  Count calls to `ic_style_open` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      ui\terminal\isocline\ic_style_open(fmt)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [isocline.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-138)
 
@@ -609,8 +625,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
 
   Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L560) · [isocline.h:562](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L562)
@@ -628,8 +642,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
 
@@ -649,8 +661,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_style(input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
 
   Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L545) · [isocline.h:546](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L546)
@@ -668,8 +678,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199)
 
@@ -689,8 +697,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186)
 
   Source: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L183) · [vterm.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L186)
@@ -709,8 +715,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1155)
 
   Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L602) · [vterm.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L606)
@@ -728,8 +732,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-263)
 
@@ -761,8 +763,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\isocline\ic_term_get_color_bits()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
   Source: [isocline.h:571](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L571) · [isocline.h:580](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L580)
@@ -781,7 +781,19 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_227a9c57f3389ea0"></a>
+  **LMX example · `vterm_color_is_equal`**
+
+  Record the answer from `vterm_color_is_equal` and count true results.
+
+  ```lm2
+  int: matches 0
+  int: flag ui\terminal\libvterm\vterm_color_is_equal(a b)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [pen.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-211)
 
@@ -799,8 +811,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\libvterm\vterm_get_attr_type(input_attr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-266)
 
   Source: [vterm.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618)
@@ -816,8 +826,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [screen.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1127)
 
@@ -835,8 +843,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-231)
 
   Source: [vterm.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L467)
@@ -853,8 +859,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pen.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-237)
 
   Source: [vterm.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L468)
@@ -870,8 +874,6 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ```lm2
   ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pen.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-551)
 
@@ -907,8 +909,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_digit(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
 
   Source: [stringbuf.c:976](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L976) · [isocline.h:479](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L479)
@@ -926,8 +926,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
@@ -947,8 +945,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
 
   Source: [stringbuf.c:983](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L983) · [isocline.h:482](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L482)
@@ -966,8 +962,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
 
@@ -987,8 +981,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_letter(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
 
   Source: [stringbuf.c:990](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L990) · [isocline.h:476](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L476)
@@ -1006,8 +998,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
 
@@ -1027,8 +1017,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
 
   Source: [stringbuf.c:958](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L958) · [isocline.h:465](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L465)
@@ -1046,8 +1034,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
@@ -1067,7 +1053,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_white(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_d8ef1e0e6a226db6"></a>
+  **LMX example · `ic_char_is_white`**
+
+  Record the answer from `ic_char_is_white` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [stringbuf.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-952)
 
@@ -1087,8 +1085,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
   Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1011) · [isocline.h:492](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L492)
@@ -1104,8 +1100,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_get_utf8(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-128)
 
@@ -1125,8 +1119,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-960)
 
   Source: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L575) · [vterm.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L576)
@@ -1143,8 +1135,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-965)
 
   Source: [vterm.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L577)
@@ -1154,39 +1144,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="example-capi_431c8368cb0a34c1"></a>
-#### Call template: `ui\terminal\ic_char_is_digit`
+#### LMX example · `ic_char_is_digit`
 
-Classify the one-byte character 7 as an ASCII digit.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Pass a single ASCII byte containing `7` to Isocline. Test whether it is a digit.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: s
-        long: len
-        return: native_bool
-        run:
-            return: ui\terminal\ic_char_is_digit(s len)
+IsDigit:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        long: length 1
+        return: ui\terminal\isocline\ic_char_is_digit(text length)
 ```
 
-Native inputs of this example:
+The result is true. Subtracting the code of character `0` would give numeric value 7.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `s` | A readable one-byte character span beginning with ASCII 7. |
-| `len` | `1` — Byte length of the character span. |
-
-Conditions of this example:
-
-- The predicate expects exactly one byte for its ASCII digit class; it is not a general Unicode numeric-category query.
-- The input is borrowed only for this call. No terminal initialization or line-read operation is needed.
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L67)
-
-Test execution status: `NOT_RUN`.
+[`ic_char_is_digit`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L67)
 
 ### Operations on working state
 
@@ -1208,8 +1181,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stringbuf.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
   Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1027) · [isocline.h:495](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L495)
@@ -1227,8 +1198,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_next_char(input_s input_pos)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stringbuf.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
 
@@ -1248,7 +1217,17 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_prev_char(input_s input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7bf81d9788fd6f6e"></a>
+  **LMX example · `ic_prev_char`**
+
+  Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
+
+  ```lm2
+  long: observed ui\terminal\isocline\ic_prev_char(s pos)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [stringbuf.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-918)
 
@@ -1265,8 +1244,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [keyboard.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-7)
 
@@ -1302,7 +1279,7 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
     vterm_input_write(vt, buffer, len);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13082):**
 
@@ -1310,7 +1287,18 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
   ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ca8bfde612dab884"></a>
+  **LMX example · `vterm_set_utf8`**
+
+  Call `vterm_set_utf8` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      ui\terminal\libvterm\vterm_set_utf8(vt is_utf8)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [vterm.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-133)
 
@@ -1344,8 +1332,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_print(input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
 
   Source: [isocline.h:92](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L92)
@@ -1378,7 +1364,18 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_println(input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8622c71372dcb45a"></a>
+  **LMX example · `ic_println`**
+
+  Count calls to `ic_println` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      ui\terminal\isocline\ic_println(s)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [isocline.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
@@ -1398,8 +1395,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_flush()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
 
   Source: [isocline.h:527](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L527) · [isocline.h:529](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L529)
@@ -1418,8 +1413,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
 
   Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L542) · [isocline.h:543](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L543)
@@ -1437,8 +1430,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_term_write(input_s)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
 
@@ -1472,8 +1463,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_writeln(input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
 
   Source: [isocline.h:534](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L534) · [isocline.h:536](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L536)
@@ -1492,8 +1481,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 
   Source: [isocline.h:102](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L102) · [isocline.h:104](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L104)
@@ -1509,8 +1496,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-374)
 
@@ -1540,15 +1525,13 @@ The following methods operate on the selected family’s state and data.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L13071):**
 
   ```lm2
   ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-111)
 
@@ -1568,8 +1551,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-251)
 
   Source: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L365) · [vterm.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L366)
@@ -1586,8 +1567,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1074)
 
   Source: [vterm.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L570)
@@ -1597,48 +1576,23 @@ The following methods operate on the selected family’s state and data.
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="example-capi_1c04d5e5b12cc7e6"></a>
-#### Call template: `ui\terminal\vterm_input_write`
+#### LMX example · `vterm_input_write`
 
-Feed the three ASCII bytes ABC to a new 2-by-4 virtual terminal and check that all three bytes were consumed.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Write the three bytes `ABC` to a blank two-row, four-column terminal with the cursor at the start of the first row.
 
 ```lm2
-Examples:
-    usage:
-        @ui\terminal\libvterm\VTerm: vt
-        const_char_ptr: bytes
-        size_t: len
-        return: size_t
-        run:
-            return: ui\terminal\vterm_input_write(vt bytes len)
+WriteCaption:
+    @ui\terminal\libvterm\VTerm: terminal
+    const_char_ptr: bytes
+    return: size_t
+    run:
+        size_t: length 3
+        return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
-Native inputs of this example:
+All 3 bytes are consumed. One position remains free on the first row.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `vt` | A valid VTerm created with two rows and four columns, with its state obtained and hard-reset so the cursor begins at row zero, column zero. |
-| `bytes` | A readable buffer containing the bytes A, B, C. |
-| `len` | `3` — Input byte count. |
-
-Conditions of this example:
-
-- Any installed parser/state callbacks complete synchronously and consume their supplied text; this fixture can use the library's normal state layer.
-- The fixture owns the VTerm and frees it with vterm_free. The input buffer is borrowed only during the call.
-
-The check expects the native result: `3`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| The state-layer cursor remains on the first row. | `0` |
-| The state-layer cursor advances once per printable ASCII character; this also verifies parsing effects. | `3` |
-
-[LMX example](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L63) · [LMX test](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L90)
-
-Test execution status: `NOT_RUN`.
+[`vterm_input_write`](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6) · [Reference inputs](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L90)
 
 ### State and parameter queries
 
@@ -1657,8 +1611,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-241)
 
   Source: [vterm.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L362)
@@ -1674,8 +1626,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-246)
 
@@ -1695,7 +1645,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_4189fea112c1b213"></a>
+  **LMX example · `vterm_output_get_buffer_size`**
+
+  Compare the result of `vterm_output_get_buffer_size` with a threshold of 16, including the boundary.
+
+  ```lm2
+  size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [vterm.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-236)
 
@@ -1714,8 +1674,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [screen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-971)
 
@@ -1742,7 +1700,18 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_fcb66b4b84a3f48b"></a>
+  **LMX example · `vterm_output_set_callback`**
+
+  Call `vterm_output_set_callback` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      ui\terminal\libvterm\vterm_output_set_callback(vt func user)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [vterm.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-138)
 
@@ -1772,7 +1741,18 @@ The input stream is parsed into keys, events and control sequences.
   ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_90536870260477b1"></a>
+  **LMX example · `vterm_keyboard_end_paste`**
+
+  Count calls to `vterm_keyboard_end_paste` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      ui\terminal\libvterm\vterm_keyboard_end_paste(vt)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [keyboard.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-222)
 
@@ -1790,8 +1770,6 @@ The input stream is parsed into keys, events and control sequences.
   ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [keyboard.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-128)
 
   Source: [vterm.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369)
@@ -1807,8 +1785,6 @@ The input stream is parsed into keys, events and control sequences.
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [keyboard.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-216)
 
@@ -1826,8 +1802,6 @@ The input stream is parsed into keys, events and control sequences.
   ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [mouse.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-73)
 
   Source: [vterm.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L375)
@@ -1843,8 +1817,6 @@ The input stream is parsed into keys, events and control sequences.
   ```lm2
   ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [mouse.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-54)
 
@@ -1875,8 +1847,6 @@ The cursor defines the current position; movement operations respect line or scr
   ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58)
 
   Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L57) · [vterm.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L58)
@@ -1892,8 +1862,6 @@ The cursor defines the current position; movement operations respect line or scr
   ```lm2
   ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-305)
 
@@ -1911,7 +1879,18 @@ The cursor defines the current position; movement operations respect line or scr
   ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_34ca528ffcc31c4e"></a>
+  **LMX example · `vterm_state_get_cursorpos`**
+
+  Count calls to `vterm_state_get_cursorpos` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      ui\terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [state.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2139)
 
@@ -1951,8 +1930,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_async_stop()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
 
   Source: [isocline.c:149](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/isocline.c#L149) · [isocline.h:595](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L595)
@@ -1970,8 +1947,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [highlight.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
 
@@ -1991,8 +1966,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [highlight.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
 
   Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L290) · [isocline.h:294](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L294)
@@ -2010,8 +1983,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [common.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
 
@@ -2031,8 +2002,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 
   Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/common.c#L76) · [isocline.h:455](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L455)
@@ -2051,7 +2020,19 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_stop_completing(input_cenv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5c9430ea973b3a65"></a>
+  **LMX example · `ic_stop_completing`**
+
+  Record the answer from `ic_stop_completing` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_stop_completing(cenv)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [completions.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-165)
 
@@ -2071,8 +2052,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_strdup(input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
 
   Source: [isocline.h:618](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L618) · [isocline.h:619](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L619)
@@ -2090,8 +2069,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_term_bold(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
 
@@ -2111,8 +2088,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_done()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
 
   Source: [isocline.h:524](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L524) · [isocline.h:525](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L525)
@@ -2130,8 +2105,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_term_italic(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
 
@@ -2151,8 +2124,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_term_reverse(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
 
   Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L557) · [isocline.h:558](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L558)
@@ -2170,8 +2141,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_term_underline(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
 
@@ -2191,8 +2160,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_build(input_builder)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-51)
 
   Source: [vterm.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/src/vterm.c#L48) · [vterm.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L338)
@@ -2209,8 +2176,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_obtain_screen(input_vt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1021)
 
   Source: [vterm.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L546)
@@ -2226,8 +2191,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_obtain_state(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2059)
 
@@ -2247,8 +2210,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38)
 
   Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L37) · [vterm.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L38)
@@ -2267,8 +2228,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51)
 
   Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L50) · [vterm.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L51)
@@ -2284,8 +2243,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_state_focus_in(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2239)
 
@@ -2303,8 +2260,6 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\libvterm\vterm_state_focus_out(input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [state.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2245)
 
   Source: [vterm.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L475)
@@ -2320,8 +2275,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2268)
 
@@ -2357,8 +2310,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_auto_tab(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
 
   Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L350) · [isocline.h:353](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L353)
@@ -2376,8 +2327,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_enable_beep(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
 
@@ -2397,8 +2346,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
 
   Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L395) · [isocline.h:396](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L396)
@@ -2416,8 +2363,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_enable_brace_matching(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
 
@@ -2437,8 +2382,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_completion_preview(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
 
   Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L355) · [isocline.h:357](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L357)
@@ -2456,8 +2399,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_enable_highlight(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
 
@@ -2479,7 +2420,19 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_hint(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2322d43fc14d4e73"></a>
+  **LMX example · `ic_enable_hint`**
+
+  Record the answer from `ic_enable_hint` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_enable_hint(enable)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [isocline.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-246)
 
@@ -2501,8 +2454,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_inline_help(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
 
   Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L364) · [isocline.h:367](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L367)
@@ -2520,8 +2471,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_enable_multiline(input_enable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
 
@@ -2541,8 +2490,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
 
   Source: [isocline.h:359](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L359) · [isocline.h:362](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L362)
@@ -2560,8 +2507,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [completions.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
 
@@ -2581,8 +2526,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
 
   Source: [isocline.h:279](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L279) · [isocline.h:281](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L281)
@@ -2600,8 +2543,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
 
@@ -2621,8 +2562,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isocline.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
 
   Source: [isocline.h:391](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L391) · [isocline.h:393](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L393)
@@ -2638,8 +2577,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
 
@@ -2658,8 +2595,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isocline.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
 
@@ -2689,15 +2624,13 @@ Settings control subsequent work; a callback connects an event to an application
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13179):**
 
   ```lm2
   ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-388)
 
@@ -2729,15 +2662,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L13138):**
 
   ```lm2
   ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-399)
 
@@ -2757,8 +2688,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1043)
 
   Source: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L556) · [vterm.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L559)
@@ -2774,8 +2703,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [screen.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1032)
 
@@ -2793,8 +2720,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1053)
 
   Source: [vterm.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L548)
@@ -2810,8 +2735,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [screen.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1091)
 
@@ -2829,8 +2752,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1064)
 
   Source: [vterm.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L551)
@@ -2846,8 +2767,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pen.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-271)
 
@@ -2865,8 +2784,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [state.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2144)
 
   Source: [vterm.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L459)
@@ -2882,8 +2799,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2256)
 
@@ -2901,8 +2816,6 @@ Settings control subsequent work; a callback connects an event to an application
   ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [state.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2181)
 
   Source: [vterm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L473)
@@ -2918,8 +2831,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2164)
 
@@ -2945,7 +2856,18 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
   ui\terminal\isocline\ic_free(input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_687bed36b02f2175"></a>
+  **LMX example · `ic_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      ui\terminal\isocline\ic_free(p)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ic_free`.
 
   **C implementation:** [isocline.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-334)
 
@@ -2971,15 +2893,13 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L13405):**
 
   ```lm2
   ui\terminal\libvterm\vterm_free(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-84)
 
@@ -3012,8 +2932,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_get_continuation_prompt_marker()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
 
   Source: [isocline.h:330](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L330) · [isocline.h:331](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L331)
@@ -3031,8 +2949,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_get_prompt_marker()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [isocline.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
 
@@ -3052,7 +2968,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_has_completions(input_cenv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_997c2493e3e5d4c7"></a>
+  **LMX example · `ic_has_completions`**
+
+  Record the answer from `ic_has_completions` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag ui\terminal\isocline\ic_has_completions(cenv)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [completions.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-161)
 
@@ -3070,8 +2998,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_check_version(input_major input_minor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-415)
 
   Source: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L323)
@@ -3087,8 +3013,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_get_prop_type(input_prop)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-287)
 
@@ -3106,8 +3030,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-108)
 
   Source: [vterm.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347)
@@ -3123,8 +3045,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-394)
 
@@ -3142,8 +3062,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1059)
 
   Source: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L549)
@@ -3159,8 +3077,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [screen.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1069)
 
@@ -3178,8 +3094,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1009)
 
   Source: [vterm.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600)
@@ -3195,8 +3109,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-116)
 
@@ -3214,8 +3126,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [state.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2159)
 
   Source: [vterm.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460)
@@ -3232,8 +3142,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [state.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2251)
 
   Source: [vterm.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L476)
@@ -3249,8 +3157,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2176)
 
@@ -3295,7 +3201,17 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ui\terminal\isocline\ic_malloc(input_sz)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5e2f6139bac65a1b"></a>
+  **LMX example · `ic_malloc`**
+
+  Save the address returned by `ic_malloc` and check it before accessing the data.
+
+  ```lm2
+  @: address ui\terminal\isocline\ic_malloc(sz)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [isocline.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-339)
 
@@ -3315,8 +3231,6 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ui\terminal\isocline\ic_term_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [isocline.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
 
   Source: [isocline.c:355](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/isocline.c#L355) · [isocline.h:522](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L522)
@@ -3334,8 +3248,6 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ```lm2
   ui\terminal\isocline\ic_term_reset()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [isocline.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
 
@@ -3367,15 +3279,13 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   while((len = read(fd, buffer, sizeof(buffer))) > 0) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+  Read text with escape sequences from a file or standard input. Example license — MIT.
 
   **Call shape [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12737):**
 
   ```lm2
   ui\terminal\libvterm\vterm_new(input_rows input_cols)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [vterm.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-30)
 
@@ -3395,8 +3305,6 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vterm.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-38)
 
   Source: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L342) · [vterm.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L343)
@@ -3413,8 +3321,6 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [screen.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-902)
 
   Source: [vterm.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L573)
@@ -3430,8 +3336,6 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   ```lm2
   ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [state.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2072)
 

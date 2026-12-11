@@ -20,9 +20,9 @@
 
 | Назначение | Путь относительно spec |
 | --- | --- |
-| Семантика языка | `LMX_semantics.en.md` |
-| Грамматика | `LMX_grammar.en.md` |
-| Общее руководство | `LMX_semantics_guide.en.md` |
+| Семантика языка | `LMX_semantics.ru.md` |
+| Грамматика | `LMX_grammar.ru.md` |
+| Общее руководство | `LMX_semantics_guide.ru.md` |
 | Последовательности и Pattern | `CORE_SEQUENCES_REGEX.en.md` |
 | Каталог текущих операций | `patterns/LMX_Fn_Receivers/catalog.json` |
 | Исходники существующего ядра | `patterns/LMX_Fn_Receivers/src/` |
@@ -51,5 +51,3 @@ host-support helpers в этом пакете не определены, ком�
 **NOT_RUN**. Старый бинарный артефакт удалён. Для текущих проверок источников
 используйте `python3 tools/validate.py --skip-artifacts`; `refresh_manifest.py`
 обновляет манифест и сам по себе не подтверждает его проверку.
-
-

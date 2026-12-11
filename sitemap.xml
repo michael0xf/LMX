@@ -5551,6 +5551,46 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F090_map_reduce_comparision.md&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F109_request_response_ask_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F110_become_selective_stash_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F111_phased_message_lifecycle_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F06_async_and_messages%2F112_external_blocking_adapter_comparision.md&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F07_state_coordination%2FLMX_Comparison_07_state_coordination.en.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F07_state_coordination%2FLMX_Comparison_07_state_coordination.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=docs%2Fspec%2Fpatterns%2F07_state_coordination%2FLMX_Comparison_07_state_coordination.md&amp;lang=ru" />

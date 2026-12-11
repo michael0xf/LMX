@@ -12,7 +12,7 @@ Encoding adds redundancy that lets a decoder detect and correct transmission err
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcorrect | [Help](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L7) | Convolutional and Reed-Solomon error-correcting codes plus compatibility helpers. |
+| libcorrect | [Help](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2) · [Example](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L7) | Convolutional and Reed-Solomon error-correcting codes plus compatibility helpers. |
 
 ## Contents
 
@@ -42,8 +42,6 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [encode.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-14)
 
   Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/encode.c#L9) · [correct.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L62)
@@ -62,7 +60,17 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7417b0b7eb49a01f"></a>
+  **LMX example · `correct_convolutional_encode_len`**
+
+  Compare the result of `correct_convolutional_encode_len` with a threshold of 16, including the boundary.
+
+  ```lm2
+  size_t: measured code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-3)
 
@@ -80,8 +88,6 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [correct-sse.h:20](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_dac08bc78825b8dd).
@@ -95,8 +101,6 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
@@ -114,8 +118,6 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=en#line-3)
 
   Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L203) · [correct.h:217](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L217)
@@ -131,8 +133,6 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   ```lm2
   code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-45)
 
@@ -152,15 +152,13 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\parity(7)
   ```
 
-  Source-grounded example from the component help. Expected result: 1. Execution: NOT_RUN.
+  Expected result — `1`.
 
   **Call shape [`parity`](../../docs/core_catalog/bindings/code.lm2#L553):**
 
   ```lm2
   code\channel\libcorrect\parity(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65)
 
@@ -171,37 +169,21 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: parity](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
-### Example: `code\channel\parity`
+### LMX example · `parity`
 
-Compute odd parity of the unsigned bit pattern 7.
-
-```lm2
-Examples:
-    usage:
-        uint: x 7
-        return: int
-        run:
-            return: code\channel\parity(x)
-```
-
-With these initialized values, the call in CODE is:
+The binary representation of 7 is `111`. Check whether the number of set bits is odd.
 
 ```lm2
-C99Help_channel_codes_libcorrect\Examples\usage\run()
+OddBitCount:
+    return: int
+    run:
+        uint: word 7
+        return: code\channel\libcorrect\parity(word)
 ```
 
-The check expects the native result: `1`.
+Three set bits give 1. The value 3 has two set bits and gives 0.
 
-[LMX example](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
-
-Test execution status: `NOT_RUN`.
-
-The source checks cover these cases:
-
-| Arguments | Result |
-| --- | --- |
-| `7` | `1` |
-| `3` | `0` |
+[`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c) · [Reference inputs](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
 <a id="purpose-decoding"></a>
 ## Decoding and error correction
@@ -227,8 +209,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-294)
 
   Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/decode.c#L292) · [correct.h:76](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L76)
@@ -247,8 +227,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [decode.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-309)
 
   Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L102) · [correct.h:123](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L123)
@@ -265,8 +243,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_62ba1c366a2693ac).
@@ -280,8 +256,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
@@ -299,7 +273,23 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_bb61b7190aef74af"></a>
+  **LMX example · `correct_reed_solomon_decode`**
+
+  Collect the inputs of `correct_reed_solomon_decode` in one method description.
+
+  ```lm2
+  ReadCorrectReedSolomonDecode:
+      @code\channel\libcorrect\correct_reed_solomon: rs
+      const_uint8_t_ptr: encoded
+      size_t: encoded_length
+      @uint8_t: msg
+      return: native_ssize_t
+      run:
+          return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
+  ```
+
+  Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
 
   **C implementation:** [decode.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-299)
 
@@ -319,8 +309,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [decode.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-381)
 
   Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L238) · [correct.h:265](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L265)
@@ -336,8 +324,6 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   ```lm2
   code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-51)
 
@@ -371,8 +357,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179)
 
   Source: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -388,8 +372,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203)
 
@@ -407,8 +389,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227)
 
   Source: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -424,8 +404,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
@@ -443,7 +421,18 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_6f40a0da46ff3025"></a>
+  **LMX example · `delete_viterbi27`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      code\channel\libcorrect\delete_viterbi27(vit)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `delete_viterbi27`.
 
   **C implementation:** [fec_shim.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-166)
 
@@ -461,8 +450,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-190)
 
   Source: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
@@ -478,8 +465,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   code\channel\libcorrect\delete_viterbi39(input_vit)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-214)
 
@@ -497,8 +482,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-238)
 
   Source: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
@@ -514,8 +497,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-173)
 
@@ -533,8 +514,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-197)
 
   Source: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
@@ -551,8 +530,6 @@ The following methods operate on the selected family’s state and data.
   code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-221)
 
   Source: [fec_shim.h:54](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
@@ -568,8 +545,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-245)
 
@@ -600,7 +575,17 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_054767d4a3f7c150"></a>
+  **LMX example · `create_viterbi27`**
+
+  Save the address returned by `create_viterbi27` and check it before accessing the data.
+
+  ```lm2
+  @: address code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [fec_shim.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-162)
 
@@ -620,8 +605,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-186)
 
   Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L185) · [fec_shim.h:46](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
@@ -639,8 +622,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-210)
 
@@ -660,8 +641,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-234)
 
   Source: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L233) · [fec_shim.h:58](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
@@ -680,8 +659,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-16)
 
   Source: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L8) · [fec_shim.h:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L9)
@@ -697,8 +674,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168)
 
@@ -716,8 +691,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192)
 
   Source: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -734,8 +707,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216)
 
   Source: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -751,8 +722,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fec_shim.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240)
 
@@ -772,8 +741,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [convolutional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-34)
 
   Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L36) · [correct.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
@@ -792,8 +759,6 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L8) · [correct-sse.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3679d2f31b1c9741).
@@ -809,8 +774,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [reed-solomon.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-14)
 
@@ -834,8 +797,6 @@ Completion operations close an exchange or release resources owned by an object.
   code\channel\libcorrect\free_rs_char(input_rs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fec_shim.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-37)
 
   Source: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
@@ -854,8 +815,6 @@ Completion operations close an exchange or release resources owned by an object.
   code\channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [convolutional.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-56)
 
   Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L47) · [correct.h:51](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L51)
@@ -871,8 +830,6 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
@@ -890,7 +847,18 @@ Completion operations close an exchange or release resources owned by an object.
   code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b72530ca8e8be5f3"></a>
+  **LMX example · `correct_reed_solomon_destroy`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `correct_reed_solomon_destroy`.
 
   **C implementation:** [reed-solomon.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-37)
 

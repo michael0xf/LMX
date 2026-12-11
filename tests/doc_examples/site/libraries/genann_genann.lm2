@@ -1,0 +1,6 @@
+LinearOutput:
+    @ml\genann\const_genann: network
+    return: double
+    run:
+        double: signal 3.25
+        return: ml\genann\genann_act_linear(network signal)

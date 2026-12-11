@@ -1,0 +1,5 @@
+RampRise:
+    return: double
+    run:
+        double: degrees 45.0
+        return: math\cephes\tandg(degrees) * 3.0

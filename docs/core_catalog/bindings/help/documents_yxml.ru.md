@@ -2,11 +2,31 @@
 
 Закреплённая версия исходников: `66507906673b`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `yxml_symlen`
+
+Остановим разбор XML на событии открытия `<root>`. В `elementName` передадим указатель `elem` из этого события.
+
+```lm2
+RootNameLength:
+    @document\markup\yxml\yxml_t: parser
+    const_char_ptr: elementName
+    return: size_t
+    run:
+        return: document\markup\yxml\yxml_symlen(parser elementName)
+```
+
+Имя `root` занимает 4 байта. Измерить его нужно до того, как разборщик перейдёт к следующему событию.
+
+[`yxml_symlen`](#method-capi_0a12629201f8dfec)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_23a6863cfadd7c26"></a>
 ## `yxml_eof`
@@ -32,8 +52,6 @@ yxml_ret_t yxml_eof ( yxml_t * )
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
@@ -65,8 +83,6 @@ void yxml_init ( yxml_t * , void * , size_t )
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
 Источник: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131) · [yxml.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L324)
@@ -97,8 +113,6 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
@@ -132,8 +146,6 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156)
 

@@ -1,0 +1,5 @@
+FlushEmptyBatch:
+    @image\sprite\cute_spritebatch\spritebatch_t: batch
+    return: int
+    run:
+        return: image\sprite\cute_spritebatch\spritebatch_flush(batch)

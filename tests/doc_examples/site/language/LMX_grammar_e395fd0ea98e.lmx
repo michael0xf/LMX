@@ -1,0 +1,5 @@
+int: value 5
+@int: p @value
+[]@int: pointers
+@[]int: arrayPtr
+[][3]int: matrix

@@ -1,0 +1,2 @@
+int: status net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+int: succeeded status = 0

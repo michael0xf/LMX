@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glTexCoord1d(s)
+    calls += 1

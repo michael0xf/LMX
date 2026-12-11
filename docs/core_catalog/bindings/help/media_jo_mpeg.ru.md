@@ -2,11 +2,33 @@
 
 Закреплённая версия исходников: `1.03 (2024-08-15)`. Лицензия: LicenseRef-Public-Domain-Jon-Olick.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `jo_write_mpeg`
+
+Откроем новый двоичный файл для записи. Для чёрного кадра 16 × 16 подготовим 1024 нулевых байта, по четыре байта на пиксель RGBX. Зададим 30 кадров в секунду.
+
+```lm2
+BlackVideoFrame:
+    @FILE: file
+    const_uchar_ptr: pixels
+    run:
+        int: width 16
+        int: height 16
+        int: fps 30
+        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
+```
+
+В файл попадает кадр MPEG. У функции нет возвращаемого значения, поэтому ошибки записи нужно проверять у самого потока.
+
+[`jo_write_mpeg`](#method-capi_4b1df25f0240a045)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_4b1df25f0240a045"></a>
 ## `jo_write_mpeg`
@@ -36,8 +58,6 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
 

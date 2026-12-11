@@ -1,0 +1,4 @@
+[]double: coefficients [-1.0, 0.0, 1.0]
+[2]double_complex: roots
+uint: count 3
+int: status audio\dsp\liquid_dsp\poly_findroots_durandkerner(@coefficients[0], count, @roots[0])

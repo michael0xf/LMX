@@ -2,11 +2,36 @@
 
 Pinned source version: `2.0 in upstream CMake; pinned upstream commit`. License: BSD-3-Clause.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `ccdGJKIntersect`
+
+Two axis-aligned cubes of side 2 are centred at (0, 0, 0) and (3, 0, 0). Set up `geometry` with functions that return the extreme point of each cube in a given direction.
+
+```lm2
+IntersectingCubes:
+    const_void_ptr: first
+    const_void_ptr: second
+    @geo\collision\libccd\const_ccd_t: geometry
+    return: int
+    run:
+        return: geo\collision\libccd\ccdGJKIntersect(first second geometry)
+```
+
+A gap of 1 separates the cubes along the first axis. The intersection test returns 0.
+
+[`ccdGJKIntersect`](#method-capi_6bc0a889cada71cd)
+
+## Function examples
+
+[`ccdGJKSeparate`](#worked-capi_0eed090aaae55860) · [`ccdQuatLen2`](#worked-capi_e203008ee5d99d0c)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_18caf5ebfbf9e9b5"></a>
 ## `ccdEq`
@@ -33,8 +58,6 @@ Returns true if a and b equal. *
 ```lm2
 geo\collision\libccd\ccdEq(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-221)
 
@@ -67,8 +90,6 @@ Default first direction.
 ```lm2
 geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [ccd.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-86)
 
@@ -103,8 +124,6 @@ Returns true if two given objects interest.
 ```lm2
 geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [ccd.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-91)
 
@@ -150,8 +169,6 @@ If memory allocation fails -2 is returned.
 geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [ccd.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-175)
 
 Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L110) · [ccd.h:124](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L124)
@@ -187,7 +204,17 @@ This function computes separation vector of two objects. Separation vector is mi
 geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_0eed090aaae55860"></a>
+**LMX example · `ccdGJKSeparate`**
+
+Check whether the second body needs to move to separate it from the first.
+
+```lm2
+int: status geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+int: hasDisplacement status = 0
+```
+
+On success, `displacement` holds the separation vector. A result of −1 means the bodies do not intersect. A result of −2 means allocation failed.
 
 **C implementation:** [ccd.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-97)
 
@@ -220,8 +247,6 @@ Returns true if val is zero. *
 ```lm2
 geo\collision\libccd\ccdIsZero(input_val)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-216)
 
@@ -256,8 +281,6 @@ Returns true if two given objects intersect - MPR algorithm is used.
 ```lm2
 geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [mpr.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=en#line-99)
 
@@ -301,8 +324,6 @@ Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
 geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [mpr.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=en#line-117)
 
 Source: [ccd.h:134](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L134) · [ccd.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L146)
@@ -333,8 +354,6 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 ```lm2
 geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [quat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-100)
 
@@ -368,8 +387,6 @@ Inverts quaternion. Returns 0 on success.
 geo\collision\libccd\ccdQuatInvert(input_q)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-179)
 
 Source: [quat.h:60](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L60) · [quat.h:64](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L64)
@@ -401,8 +418,6 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-194)
 
 Source: [quat.h:65](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
@@ -432,8 +447,6 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 ```lm2
 geo\collision\libccd\ccdQuatLen(input_q)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [quat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-87)
 
@@ -467,7 +480,20 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 geo\collision\libccd\ccdQuatLen2(input_q)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_e203008ee5d99d0c"></a>
+**LMX example · `ccdQuatLen2`**
+
+Collect the inputs of `ccdQuatLen2` in one method description.
+
+```lm2
+ReadCcdQuatLen2:
+    @geo\collision\libccd\const_ccd_quat_t: q
+    return: geo\collision\libccd\ccd_inline_ccd_real_t
+    run:
+        return: geo\collision\libccd\ccdQuatLen2(q)
+```
+
+Calling `run` yields a `ccd_inline_ccd_real_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [quat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-75)
 
@@ -501,8 +527,6 @@ q = q * q2
 ```lm2
 geo\collision\libccd\ccdQuatMul(input_q input_q2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [quat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-151)
 
@@ -538,8 +562,6 @@ q = a * b
 geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-158)
 
 Source: [quat.h:54](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L54) · [quat.h:57](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L57)
@@ -569,8 +591,6 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 ```lm2
 geo\collision\libccd\ccdQuatNormalize(input_q)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [quat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-106)
 
@@ -605,8 +625,6 @@ Rotate vector v by quaternion q.
 geo\collision\libccd\ccdQuatRotVec(input_v input_q)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-200)
 
 Source: [quat.h:68](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L68) · [quat.h:71](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L71)
@@ -637,8 +655,6 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 ```lm2
 geo\collision\libccd\ccdQuatScale(input_q input_k)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [quat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-144)
 
@@ -674,8 +690,6 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-92)
 
 Source: [quat.h:39](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
@@ -708,8 +722,6 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [quat.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-116)
 
 Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
@@ -741,8 +753,6 @@ Returns sign of value.
 ```lm2
 geo\collision\libccd\ccdSign(input_val)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-206)
 
@@ -777,8 +787,6 @@ Adds coordinates of vector w to vector v. v = v + w
 geo\collision\libccd\ccdVec3Add(input_v input_w)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-299)
 
 Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L151) · [vec3.h:154](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L154)
@@ -811,8 +819,6 @@ v = w
 ```lm2
 geo\collision\libccd\ccdVec3Copy(input_v input_w)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-281)
 
@@ -848,8 +854,6 @@ Cross product: d = a x b.
 geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-329)
 
 Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L177) · [vec3.h:180](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L180)
@@ -882,8 +886,6 @@ Returns distance between a and b.
 ```lm2
 geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-267)
 
@@ -918,8 +920,6 @@ Dot product of two vectors.
 geo\collision\libccd\ccdVec3Dot(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-319)
 
 Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L172) · [vec3.h:175](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L175)
@@ -953,8 +953,6 @@ Returns true if a and b equal.
 geo\collision\libccd\ccdVec3Eq(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-255)
 
 Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L123) · [vec3.h:126](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L126)
@@ -987,8 +985,6 @@ Returns squared length of vector.
 geo\collision\libccd\ccdVec3Len2(input_v)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-262)
 
 Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L128) · [vec3.h:131](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L131)
@@ -1020,8 +1016,6 @@ Normalizes given vector to unit length.
 ```lm2
 geo\collision\libccd\ccdVec3Normalize(input_d)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-313)
 
@@ -1057,8 +1051,6 @@ Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled
 ```lm2
 geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vec3.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-130)
 
@@ -1096,8 +1088,6 @@ Returns distance^2 of point P from triangle formed by triplet a, b, c. If witnes
 geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vec3.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-137)
 
 Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L193) · [vec3.h:198](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L198)
@@ -1130,8 +1120,6 @@ d = d * k;
 ```lm2
 geo\collision\libccd\ccdVec3Scale(input_d input_k)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-306)
 
@@ -1166,8 +1154,6 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-274)
 
 Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
@@ -1200,8 +1186,6 @@ Substracts coordinates of vector w from vector v. v = v - w
 ```lm2
 geo\collision\libccd\ccdVec3Sub(input_v input_w)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-286)
 
@@ -1237,8 +1221,6 @@ d = v - w
 geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-292)
 
 Source: [vec3.h:156](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L156) · [vec3.h:159](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L159)
@@ -1268,8 +1250,6 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 ```lm2
 geo\collision\libccd\ccdVec3X(input_v)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-240)
 
@@ -1301,8 +1281,6 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 geo\collision\libccd\ccdVec3Y(input_v)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vec3.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-245)
 
 Source: [vec3.h:120](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
@@ -1332,8 +1310,6 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 ```lm2
 geo\collision\libccd\ccdVec3Z(input_v)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vec3.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-250)
 

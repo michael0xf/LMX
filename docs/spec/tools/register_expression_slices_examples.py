@@ -50,9 +50,7 @@ def expected_files():
     readme_path = EXAMPLES / "README.md"
     readme = readme_path.read_text(encoding="utf-8").split(BEGIN)[0].rstrip()
     readme += ("\n\n" + BEGIN + "\n\n## Полные листинги\n\n"
-               "Блоки ниже синхронизированы с отдельными `.lm3`. "
-               "[Каталог в формате doc_examples](doc_examples/README.md) "
-               "сохраняет два места каждого текста и отдельный статус NOT_RUN.\n")
+               "[Указатель](doc_examples/README.md) связывает файлы с примерами ниже.\n")
     outputs, places, cases = {}, [], []
     index = [["#graph", "-", "-", "label=NOT_RUN", "-", "-", "-", "-",
               "No production Graph/parser/compiler/runtime was executed for this cohort"]]
@@ -82,27 +80,14 @@ def expected_files():
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = """# Дополнительная группа doc_examples: условные формы и срезы
+    outputs[CATALOG / "README.md"] = """# Условия и срезы
 
-Это отдельная группа из 10 текстов, обновлённая по текущей редакции 2 декабря
-2026. Она сохраняет собственные pending-ожидания; результаты прежних байтов
-на изменённые исходники не переносятся.
+В [разборе примеров](../README.md) рядом с каждым исходником приведён ожидаемый результат.
+В `src` находятся копии исходников. Для поиска примера по его коду используйте [указатель](places.tsv).
+В нём для каждого примера указаны файл и первая строка его текста в разборе.
 
-Формат соответствует прежнему каталогу: `src/<id>.lm3`, `index.tsv` и `places.tsv`.
-У текста два места: самостоятельный файл и полный блок README рядом с ним. Пути
-в places.tsv относительны каталогу, содержащему docs. Идентификаторы начинаются
-с `expression_slices__`; при слиянии они сохраняются. Нормализация ограничена
-CRLF/CR → LF и одним завершающим LF, остальные символы сохраняются.
-
-Колонки p0/build/run имеют `-`, класс — `не проверен`. Строка #graph говорит
-NOT_RUN, а не называет ранее испытанный Graph. Совпадение текстов и host-model
-PASS не являются результатом P0, трансляции или запуска этих LMX-программ.
-
-Повторная регистрация: `python spec/tools/register_expression_slices_examples.py`
-из docs; проверка без записи — та же команда с `--check`.
-Машиночитаемые ожидания и SHA-256: [текущий отчёт](../../../validation/expression_slices_examples_20261202_v5.json).
-[Прежняя сверка](../../../validation/expression_slices_examples_20261127.json)
-сохранена без изменения входных байтов.
+Обновить копии из каталога `docs` можно командой `python spec/tools/register_expression_slices_examples.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
 """
     outputs[SPEC / "validation/expression_slices_examples_20261202_v5.json"] = json.dumps(
         {"revision": "2026-12-02", "status": "SOURCE_MD_SYNC_PASS",

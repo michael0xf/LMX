@@ -1,0 +1,2 @@
+@audio\cute_sound\cs_audio_source_t: address audio\cute_sound\cs_load_ogg(path err)
+int: hasAddress address != 0

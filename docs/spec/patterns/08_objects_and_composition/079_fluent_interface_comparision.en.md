@@ -2,13 +2,13 @@
 
 API operations return a context for continuing a readable sequence.
 
-## Common scenario
+## Example
 
 In one expression, configure count=3 and price=7 through operands that return the same context, then obtain the product.
 
-**Expected observation:** 21; both setters return the original object.
+**Result** — 21; both setters return the original object.
 
-**Comparison boundary:** Scenario core. Exactly two binary setters and one sequential owner are compared. This is shared mutable configuration; a persistent builder and an arbitrary number of right-hand arguments are not promised. The example becomes more expressive even if the header increases the character count.
+Exactly two binary setters and one sequential owner are compared. This is shared mutable configuration; a persistent builder and an arbitrary number of right-hand arguments are not promised. The example becomes more expressive even if the header increases the character count.
 
 ## LMX
 
@@ -35,7 +35,7 @@ Demo:
         return: options\count * options\price
 ```
 
-Call Demo\run(). sys\OPERANDS_TEMPLATE is a supplied DATA fragment from the Interpreter example; the copy line is counted. Mode 0 passes the prepared target and number. Each setter uses exactly one right-hand argument and returns the same reference; parentheses explicitly specify left grouping.
+Call `Demo\run()`. sys\OPERANDS_TEMPLATE is a supplied DATA fragment from the Interpreter example; the copy line is counted. Mode 0 passes the prepared target and number. Each setter uses exactly one right-hand argument and returns the same reference; parentheses explicitly specify left grouping.
 
 [Standalone listing](examples/lmx/079_fluent_interface.lm3)
 
@@ -86,7 +86,7 @@ withCount and withPrice are ordinary methods with a shared DATA header obtained 
 
 LMX now shows the fluent chain itself in an expression; Java and Python use a method chain. All three mutate and return the same object instead of creating independent configuration variants. The shared operand header is counted through the copy line.
 
-## Size of the source shown
+## Source size
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
@@ -94,36 +94,10 @@ LMX now shows the fluent chain itself in an expression; Java and Python use a me
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 
-The count includes all code and comments shown; only whitespace characters are excluded. This measures listing size, not speed or the size of the complete system. [Methodology](../COMPARISON_METHODOLOGY.ru.md).
-
-The author considers explicit finite lists of failures and the shared Throws/copy(@Throws) an advantage of LMX: they make it clear which method produces which outcomes. The main sizes and ratios retain the entire text. All declarations, arguments, and references to the shared error bank are counted in full.
-
-## English explanation
-
-API operations return a context so the interaction can continue fluently.
-
-**Scenario.** Set count=3 and price=7 in one expression using operations that return the same context, then obtain the product.
-
-**Expected observation.** 21; both setters return the original object.
-
-**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
-
-**Comparison.** LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
-
-**Scope and limitations.** The comparison covers two binary setters and one serial owner. This is shared mutable configuration, not a persistent builder or an arbitrary variadic setter. The expression is more direct even if the header increases its character count.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). sys\OPERANDS_TEMPLATE is the supplied DATA fragment from Interpreter; its copy line is counted. Mode 0 supplies the prepared target and number. Each setter consumes exactly one right argument and returns the same reference; parentheses explicitly group the chain to the left.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
+Each count includes all non-whitespace characters, including comments. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Sources
 
 - [Martin Fowler — Fluent Interface](https://martinfowler.com/bliki/FluentInterface.html) — A readable DSL-like API and returned context.
 
-**LMX specification:** [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Validation
-
-The documentation archive does not contain the LMX runtime; execution is not claimed. Applicable standalone checks of the reference languages and source files are recorded in the [overall report](../VALIDATION.md).
+[Calls and binding](../../LMX_semantics.en.md#binding-places) · [Examples of LMX semantics](../../LMX_semantics_guide.en.md)

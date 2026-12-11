@@ -1,0 +1,5 @@
+D:
+    return: int
+    const:
+        Inner(return: 7)
+    Call(return: Inner())

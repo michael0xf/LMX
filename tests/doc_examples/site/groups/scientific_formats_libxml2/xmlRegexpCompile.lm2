@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlRegexp: address document\xml\libxml2\xmlRegexpCompile(regexp)
+int: hasAddress address != 0

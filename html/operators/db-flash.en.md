@@ -10,7 +10,7 @@ Group: `db\flash`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| FlashDB | [Help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L15927) | Embedded key/value and time-series storage with CRC protection for persisted records. |
+| FlashDB | [Help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L15927) | Embedded key/value and time-series storage with CRC protection for persisted records. |
 
 ## Contents
 
@@ -40,8 +40,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_blob_read(input_db input_blob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_utils.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-237)
 
   Source: [fdb_utils.c:229](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_utils.c#L229) · [flashdb.h:46](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L46)
@@ -61,8 +59,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   ```lm2
   db\flash\flashdb\fdb_kv_get(input_db input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_kvdb.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-792)
 
@@ -84,8 +80,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-761)
 
   Source: [fdb_kvdb.c:752](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L752) · [flashdb.h:52](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L52)
@@ -105,8 +99,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   ```lm2
   db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_kvdb.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-715)
 
@@ -128,7 +120,18 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2ad149b4b16779bc"></a>
+  **LMX example · `fdb_kv_iterate`**
+
+  Walk the database using an initialized iterator. Count one entry for every successful step.
+
+  ```lm2
+  size_t: count 0
+  while: db\flash\flashdb\fdb_kv_iterate(store iterator)
+      count += 1
+  ```
+
+  The function returns false once there are no more entries. For an empty database the count stays at zero.
 
   **C implementation:** [fdb_kvdb.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1946)
 
@@ -150,8 +153,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1924)
 
   Source: [fdb_kvdb.c:1916](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1916) · [flashdb.h:58](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L58)
@@ -169,8 +170,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   ```lm2
   db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-556)
 
@@ -190,8 +189,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-691)
 
   Source: [fdb_tsdb.c:682](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L682) · [flashdb.h:66](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L66)
@@ -209,8 +206,6 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   ```lm2
   db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-606)
 
@@ -243,8 +238,6 @@ Keys are updated with values or blobs. Log records have a separate status that c
   db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1431)
 
   Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1421) · [flashdb.h:48](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L48)
@@ -264,8 +257,6 @@ Keys are updated with values or blobs. Log records have a separate status that c
   ```lm2
   db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_kvdb.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1401)
 
@@ -287,7 +278,17 @@ Keys are updated with values or blobs. Log records have a separate status that c
   db\flash\flashdb\fdb_kv_set_default(input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_628fca2eb651acab"></a>
+  **LMX example · `fdb_kv_set_default`**
+
+  Restore the defaults in a test database after checking the settings. This operation replaces saved entries.
+
+  ```lm2
+  db\flash\flashdb\fdb_err_t: status db\flash\flashdb\fdb_kv_set_default(testStore)
+  int: restored status = 0
+  ```
+
+  A zero status confirms that the defaults were restored. The next test can then rely on the initial settings.
 
   **C implementation:** [fdb_kvdb.c:1494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1494)
 
@@ -309,8 +310,6 @@ Keys are updated with values or blobs. Log records have a separate status that c
   db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-838)
 
   Source: [fdb_tsdb.c:829](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L829) · [flashdb.h:69](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L69)
@@ -328,8 +327,6 @@ Keys are updated with values or blobs. Log records have a separate status that c
   ```lm2
   db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7)
 
@@ -362,8 +359,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_utils.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-221)
 
   Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_utils.c#L212) · [flashdb.h:44](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L44)
@@ -383,8 +378,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_utils.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77)
 
@@ -406,8 +399,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kv_del(input_db input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1337)
 
   Source: [fdb_kvdb.c:1329](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1329) · [flashdb.h:53](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L53)
@@ -425,8 +416,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_kv_print(input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_kvdb.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1553)
 
@@ -448,8 +437,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-743)
 
   Source: [fdb_kvdb.c:735](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L735) · [flashdb.h:55](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L55)
@@ -470,8 +457,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kvdb_check(input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-2003)
 
   Source: [fdb_kvdb.c:1996](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1996) · [flashdb.h:37](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L37)
@@ -489,8 +474,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_kvdb.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1743)
 
@@ -512,8 +495,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kvdb_deinit(input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1906)
 
   Source: [fdb_kvdb.c:1899](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1899) · [flashdb.h:38](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L38)
@@ -534,8 +515,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_kvdb.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1811)
 
   Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1800) · [flashdb.h:33](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L33)
@@ -553,8 +532,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-940)
 
@@ -576,8 +553,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsdb_deinit(input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1114)
 
   Source: [fdb_tsdb.c:1107](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L1107) · [flashdb.h:42](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L42)
@@ -597,8 +572,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1020)
 
@@ -620,8 +593,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsl_append(input_db input_blob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-509)
 
   Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L501) · [flashdb.h:61](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L61)
@@ -642,8 +613,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-533)
 
   Source: [fdb_tsdb.c:525](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L525) · [flashdb.h:63](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L63)
@@ -661,8 +630,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_tsl_clean(input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-926)
 
@@ -684,7 +651,18 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f546146fef060058"></a>
+  **LMX example · `fdb_tsl_max_blob_count`**
+
+  A log receives one reading per minute. Check whether its total capacity covers a day if each reading uses the maximum allowed space.
+
+  ```lm2
+  size_t: minutes 1440
+  size_t: capacity db\flash\flashdb\fdb_tsl_max_blob_count(logStore)
+  int: fullDay capacity >= minutes
+  ```
+
+  One day requires 1,440 entries. The capacity estimate covers the entire log, including space already in use.
 
   **C implementation:** [fdb_tsdb.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-814)
 
@@ -703,8 +681,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdb_tsdb.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-790)
 
@@ -726,8 +702,6 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdb_tsdb.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-857)
 
   Source: [fdb_tsdb.c:849](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L849) · [flashdb.h:71](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L71)
@@ -737,37 +711,20 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [Repository: flashdb: fdb_tsl_to_blob](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L71)
 
 <a id="example-capi_53cb14645e095a52"></a>
-### Call template: `db\flash\fdb_calc_crc32`
+### LMX example · `fdb_calc_crc32`
 
-Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Compute the FlashDB checksum of the nine ASCII bytes `123456789`. Start a new calculation at zero.
 
 ```lm2
-Examples:
-    usage:
-        uint32_t: crc
-        const_void_ptr: buf
-        size_t: size
-        return: uint32_t
-        run:
-            return: db\flash\fdb_calc_crc32(crc buf size)
+RecordChecksum:
+    const_void_ptr: bytes
+    return: uint32_t
+    run:
+        uint32_t: initial 0
+        size_t: count 9
+        return: db\flash\flashdb\fdb_calc_crc32(initial bytes count)
 ```
 
-Native inputs of this example:
+The result is `0xCBF43926`. Use the same nine bytes when comparing the record after a read.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `crc` | `0` — Initial CRC value for the first call. |
-| `buf` | An admitted readable nine-byte buffer containing ASCII 123456789. |
-| `size` | `9` — Byte count excluding the source terminator. |
-
-Conditions of this example:
-
-- The input is borrowed read-only; CRC calculation does not open or change a FlashDB database.
-
-The check expects the native result: `3421780262`.
-
-[LMX example](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L72)
-
-Test execution status: `NOT_RUN`.
+[`fdb_calc_crc32`](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53cb14645e095a52) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L72)

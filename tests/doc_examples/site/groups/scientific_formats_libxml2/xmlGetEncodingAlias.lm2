@@ -1,0 +1,2 @@
+@document\xml\libxml2\XML_DEPRECATED_const_char: address document\xml\libxml2\xmlGetEncodingAlias(alias)
+int: hasAddress address != 0

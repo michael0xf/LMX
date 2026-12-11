@@ -1,0 +1,2 @@
+uint64_t: measured image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+int: atLeast16 measured >= 16

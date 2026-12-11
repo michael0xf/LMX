@@ -1,0 +1,3 @@
+fs\spiffs\u32_t: byteCount 4096
+fs\spiffs\s32_t: entries fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+int: fits entries > 0 && entries <= 32

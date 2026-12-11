@@ -1,0 +1,8 @@
+ReadSljitEmitFcopy:
+    @code\jit\sljit\struct_sljit_compiler: compiler
+    code\jit\sljit\sljit_s32: op
+    code\jit\sljit\sljit_s32: freg
+    code\jit\sljit\sljit_s32: reg
+    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    run:
+        return: code\jit\sljit\sljit_emit_fcopy(compiler op freg reg)

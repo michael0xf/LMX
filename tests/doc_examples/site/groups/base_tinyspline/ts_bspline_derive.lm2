@@ -1,0 +1,9 @@
+ReadTsBsplineDerive:
+    @math\spline\tinyspline\const_tsBSpline: spline
+    size_t: n
+    math\spline\tinyspline\tsReal: epsilon
+    @math\spline\tinyspline\tsBSpline: deriv
+    @math\spline\tinyspline\tsStatus: status
+    return: math\spline\tinyspline\tsError
+    run:
+        return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)

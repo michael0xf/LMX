@@ -1,0 +1,5 @@
+[]int: arr [1 2 3]
+@: savedType typeof(arr)
+@: instanceFields sys\descriptor(arr)
+@: typeInfo sys\descriptor(savedType)
+@: sameTypeInfo sys\descriptor(typeof(arr))

@@ -1,0 +1,2 @@
+size_t: measured document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
+int: atLeast16 measured >= 16

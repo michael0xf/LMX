@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag ui\window\sdl\GL_GetSwapInterval(interval)
+if: flag
+    matches += 1

@@ -1,0 +1,5 @@
+ReadSyncReach:
+    @os\thread\gb\gbSync: s
+    return: os\thread\gb\i32
+    run:
+        return: os\thread\gb\sync_reach(s)

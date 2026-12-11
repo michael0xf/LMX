@@ -2,11 +2,43 @@
 
 Закреплённая версия исходников: `libssh2-1.11.1`. Лицензия: BSD-3-Clause.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `libssh2_session_get_blocking`
+
+Для новой сессии libssh2 отключим ожидание ввода-вывода через `libssh2_session_set_blocking` со значением 0. Проверим выбранный режим.
+
+```lm2
+IsNonblocking:
+    @net\ssh\libssh2\LIBSSH2_SESSION: session
+    return: int
+    run:
+        int: blocking net\ssh\libssh2\session_get_blocking(session)
+        return: blocking = 0
+```
+
+Нулевой флаг блокировки означает, что операция может сразу вернуть управление, если данных пока нет.
+
+[`libssh2_session_get_blocking`](#method-capi_a6a231b558cfc21e)
+
+## Примеры вызовов
+
+[`libssh2_agent_get_identity_path`](#worked-capi_6278d81e00628fa5) · [`libssh2_agent_init`](#worked-capi_227f387c01fc0796) · [`libssh2_agent_set_identity_path`](#worked-capi_ac1ee00684dbfb77) · [`libssh2_channel_eof`](#worked-capi_4bbed693c5d12453)
+
+[`libssh2_channel_free`](#worked-capi_f1699f30b1988a24) · [`libssh2_channel_set_blocking`](#worked-capi_076f159eff9774af) · [`libssh2_publickey_shutdown`](#worked-capi_4a312f4dbe0b3300) · [`libssh2_session_banner_get`](#worked-capi_6e6338cbe1ee54d4)
+
+[`libssh2_session_banner_set`](#worked-capi_d49326b6895bfa61) · [`libssh2_session_free`](#worked-capi_b648ae195fcbd073) · [`libssh2_session_handshake`](#worked-capi_0f77e79cdd32c328) · [`libssh2_sftp_get_channel`](#worked-capi_1f9eb3e647267e4f)
+
+[`libssh2_sftp_init`](#worked-capi_dcb0478dd26d6763) · [`libssh2_sftp_shutdown`](#worked-capi_366f8f706ec4ad61) · [`libssh2_sftp_tell`](#worked-capi_94d3e65703ee3026) · [`libssh2_userauth_authenticated`](#worked-capi_dcbe8b7dab6343f5)
+
+[`libssh2_version`](#worked-capi_9de08b4af9d25c94) · [`session_init_ex`](#worked-capi_1db83bfcf9a7d16e)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_f4a34fad7704030c"></a>
 ## `libssh2_agent_connect`
@@ -42,8 +74,6 @@ libssh2_agent_connect
 ```lm2
 net\ssh\libssh2\agent_connect(input_agent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [agent.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-816)
 
@@ -87,8 +117,6 @@ libssh2_agent_disconnect
 net\ssh\libssh2\agent_disconnect(input_agent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [agent.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-970)
 
 Источник: [agent.c:962](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L962) · [libssh2.h:1421](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1421) · [libssh2.h:1429](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1429)
@@ -124,8 +152,6 @@ libssh2_agent_free
 ```lm2
 net\ssh\libssh2\agent_free(input_agent)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [agent.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-984)
 
@@ -168,8 +194,6 @@ libssh2_agent_get_identity
 net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [agent.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-857)
 
 Источник: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375) · [libssh2.h:1388](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1388) · [agent.c:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/agent.c#L844) · [libssh2.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1375)
@@ -208,7 +232,17 @@ libssh2_agent_get_identity_path
 net\ssh\libssh2\agent_get_identity_path(input_agent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6278d81e00628fa5"></a>
+**Пример на LMX · `libssh2_agent_get_identity_path`**
+
+Сохраним адрес, возвращённый `agent_get_identity_path`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address net\ssh\libssh2\agent_get_identity_path(agent)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [agent.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1029)
 
@@ -248,7 +282,17 @@ libssh2_agent_init
 net\ssh\libssh2\agent_init(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_227f387c01fc0796"></a>
+**Пример на LMX · `libssh2_agent_init`**
+
+Сохраним адрес, возвращённый `agent_init`, и проверим его перед обращением к данным.
+
+```lm2
+@net\ssh\libssh2\LIBSSH2_AGENT: address net\ssh\libssh2\agent_init(session)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [agent.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-784)
 
@@ -292,8 +336,6 @@ libssh2_agent_list_identities
 net\ssh\libssh2\agent_list_identities(input_agent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [agent.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-836)
 
 Источник: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365) · [libssh2.h:1373](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1373)
@@ -331,7 +373,18 @@ libssh2_agent_set_identity_path
 net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ac1ee00684dbfb77"></a>
+**Пример на LMX · `libssh2_agent_set_identity_path`**
+
+Вызовем `agent_set_identity_path` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    net\ssh\libssh2\agent_set_identity_path(agent path)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [agent.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1005)
 
@@ -382,8 +435,6 @@ libssh2_agent_sign
 net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [agent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-919)
 
 Источник: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404) · [libssh2.h:1412](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1412) · [agent.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/agent.c#L911) · [libssh2.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1404)
@@ -427,8 +478,6 @@ libssh2_agent_userauth
 ```lm2
 net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [agent.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-889)
 
@@ -497,8 +546,6 @@ libssh2_base64_decode
 net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [misc.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-361)
 
 Источник: [misc.c:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L356) · [libssh2.h:1070](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1070) · [libssh2.h:1071](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1071)
@@ -545,15 +592,13 @@ if(rc == 0) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_channel_close`](../net.lm2#L31588):**
 
 ```lm2
 net\ssh\libssh2\channel_close(input_channel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2735)
 
@@ -591,8 +636,6 @@ libssh2_channel_direct_streamlocal_ex
 ```lm2
 net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-521)
 
@@ -632,8 +675,6 @@ libssh2_channel_direct_tcpip_ex
 net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-443)
 
 Источник: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850) · [channel.c:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L437)
@@ -668,7 +709,17 @@ libssh2_channel_eof
 net\ssh\libssh2\channel_eof(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4bbed693c5d12453"></a>
+**Пример на LMX · `libssh2_channel_eof`**
+
+Сверим ответ `channel_eof` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\channel_eof(channel)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [channel.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2544)
 
@@ -705,8 +756,6 @@ libssh2_channel_flush_ex
 net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1768)
 
 Источник: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028) · [channel.c:1761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1761)
@@ -740,8 +789,6 @@ libssh2_channel_forward_accept
 ```lm2
 net\ssh\libssh2\channel_forward_accept(input_listener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-865)
 
@@ -778,8 +825,6 @@ libssh2_channel_forward_cancel
 ```lm2
 net\ssh\libssh2\channel_forward_cancel(input_listener)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-809)
 
@@ -818,8 +863,6 @@ libssh2_channel_forward_listen_ex
 ```lm2
 net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-696)
 
@@ -869,7 +912,7 @@ shutdown:
         libssh2_session_free(session);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_channel_free`](../net.lm2#L31600):**
 
@@ -877,7 +920,17 @@ shutdown:
 net\ssh\libssh2\channel_free(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f1699f30b1988a24"></a>
+**Пример на LMX · `libssh2_channel_free`**
+
+Сверим ответ `channel_free` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\channel_free(channel)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [channel.c:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2902)
 
@@ -932,15 +985,13 @@ else
     fprintf(stderr, "\nEXIT: %d bytecount: %ld\n",
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_channel_get_exit_signal`](../net.lm2#L30380):**
 
 ```lm2
 net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1808)
 
@@ -988,15 +1039,13 @@ if(exitsignal)
 else
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_channel_get_exit_status`](../net.lm2#L31606):**
 
 ```lm2
 net\ssh\libssh2\channel_get_exit_status(input_channel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1789)
 
@@ -1063,8 +1112,6 @@ libssh2_channel_handle_extended_data2
 net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2028)
 
 Источник: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008) · [channel.c:2023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2023)
@@ -1107,8 +1154,6 @@ libssh2_channel_open_ex
 net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-358)
 
 Источник: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835) · [libssh2.h:839](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L839) · [channel.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L352) · [libssh2.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L835)
@@ -1146,8 +1191,6 @@ libssh2_channel_process_startup
 ```lm2
 net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1634)
 
@@ -1190,8 +1233,6 @@ libssh2_channel_read_ex
 ```lm2
 net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2242)
 
@@ -1267,8 +1308,6 @@ libssh2_channel_receive_window_adjust2
 net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1979)
 
 Источник: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966) · [channel.c:1967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1967)
@@ -1302,8 +1341,6 @@ libssh2_channel_request_auth_agent
 ```lm2
 net\ssh\libssh2\channel_request_auth_agent(input_channel)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1222)
 
@@ -1345,8 +1382,6 @@ libssh2_channel_request_pty_ex Да... Запросить PTY
 net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1272)
 
 Источник: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885) · [channel.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1267)
@@ -1380,8 +1415,6 @@ LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel 
 ```lm2
 net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1348)
 
@@ -1417,8 +1450,6 @@ libssh2_channel_send_eof
 net\ssh\libssh2\channel_send_eof(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2527)
 
 Источник: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
@@ -1452,7 +1483,18 @@ libssh2_channel_set_blocking
 net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_076f159eff9774af"></a>
+**Пример на LMX · `libssh2_channel_set_blocking`**
+
+Вызовем `channel_set_blocking` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    net\ssh\libssh2\channel_set_blocking(channel blocking)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [channel.c:1657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1657)
 
@@ -1492,8 +1534,6 @@ libssh2_channel_setenv_ex
 net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-992)
 
 Источник: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872) · [channel.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L986)
@@ -1525,8 +1565,6 @@ LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const ch
 ```lm2
 net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-3063)
 
@@ -1562,8 +1600,6 @@ libssh2_channel_wait_closed
 net\ssh\libssh2\channel_wait_closed(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2796)
 
 Источник: [channel.c:2790](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2790) · [libssh2.h:1046](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1046)
@@ -1598,8 +1634,6 @@ libssh2_channel_wait_eof
 net\ssh\libssh2\channel_wait_eof(input_channel)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:2635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2635)
 
 Источник: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2629) · [libssh2.h:1044](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1044)
@@ -1631,8 +1665,6 @@ LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * cha
 ```lm2
 net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2922)
 
@@ -1668,8 +1700,6 @@ libssh2_channel_window_write_ex
 ```lm2
 net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [channel.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2978)
 
@@ -1708,8 +1738,6 @@ libssh2_channel_write_ex
 net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2476)
 
 Источник: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971) · [channel.c:2470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L2470)
@@ -1746,8 +1774,6 @@ libssh2_channel_x11_req_ex Переадресация запроса X11
 net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [channel.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1504)
 
 Источник: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908) · [channel.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1499)
@@ -1776,13 +1802,9 @@ LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )
 net\ssh\libssh2\crypto_engine()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [version.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-51)
 
 Источник: [libssh2.h:1088](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1088)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_crypto_engine](https://libssh2.org/libssh2_crypto_engine.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
@@ -1822,15 +1844,13 @@ libssh2_exit()
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_exit`](../net.lm2#L31535):**
 
 ```lm2
 net\ssh\libssh2\exit()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [global.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-60)
 
@@ -1866,8 +1886,6 @@ libssh2_free()
 ```lm2
 net\ssh\libssh2\free(input_session input_ptr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [misc.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-512)
 
@@ -1916,15 +1934,13 @@ fprintf(stderr, "\n");
 /* check what authentication methods are available */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_hostkey_hash`](../net.lm2#L30974):**
 
 ```lm2
 net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hostkey.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1392)
 
@@ -1978,15 +1994,13 @@ if(rc) {
  * The application code is responsible for creating the socket
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_init`](../net.lm2#L30003):**
 
 ```lm2
 net\ssh\libssh2\init(input_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [global.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-47)
 
@@ -2026,8 +2040,6 @@ libssh2_keepalive_config()
 net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [keepalive.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-46)
 
 Источник: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459) · [libssh2.h:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1472) · [keepalive.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1459)
@@ -2062,8 +2074,6 @@ libssh2_keepalive_send()
 ```lm2
 net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [keepalive.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-58)
 
@@ -2115,8 +2125,6 @@ parameter keylen можно опустить (ноль), если ключ пр�
 ```lm2
 net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-284)
 
@@ -2191,8 +2199,6 @@ parameter keylen можно опустить (ноль), если ключ пр�
 net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [knownhost.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-322)
 
 Источник: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164) · [libssh2.h:1192](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1192) · [knownhost.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1164)
@@ -2253,8 +2259,6 @@ LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 ```lm2
 net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-518)
 
@@ -2321,15 +2325,13 @@ if(fingerprint) {
             (check <= LIBSSH2_KNOWNHOST_CHECK_MISMATCH) ?
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_knownhost_checkp`](../net.lm2#L30546):**
 
 ```lm2
 net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-551)
 
@@ -2369,8 +2371,6 @@ Remove хоста из коллекции известных хостов.
 ```lm2
 net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-569)
 
@@ -2420,15 +2420,13 @@ if(strlen(password) != 0) {
         fprintf(stderr, "Authentication by password failed.\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_knownhost_free`](../net.lm2#L31640):**
 
 ```lm2
 net\ssh\libssh2\knownhost_free(input_hosts)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-602)
 
@@ -2470,8 +2468,6 @@ libssh2_knownhost_get
 ```lm2
 net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:1257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1257)
 
@@ -2523,15 +2519,13 @@ if(!nh) {
 libssh2_knownhost_readfile(nh, "known_hosts",
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_knownhost_init`](../net.lm2#L31754):**
 
 ```lm2
 net\ssh\libssh2\knownhost_init(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-94)
 
@@ -2591,15 +2585,13 @@ libssh2_knownhost_writefile(nh, "dumpfile",
 fingerprint = libssh2_session_hostkey(session, &len, &type);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_knownhost_readfile`](../net.lm2#L30512):**
 
 ```lm2
 net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-960)
 
@@ -2664,8 +2656,6 @@ Format строки OpenSSH:
 net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [knownhost.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-879)
 
 Источник: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258) · [libssh2.h:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1267) · [knownhost.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1258)
@@ -2720,15 +2710,13 @@ if(fingerprint) {
                                          fingerprint, len,
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_knownhost_writefile`](../net.lm2#L30520):**
 
 ```lm2
 net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [knownhost.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1200)
 
@@ -2773,8 +2761,6 @@ libssh2_knownhost_writeline()
 net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [knownhost.c:1177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1177)
 
 Источник: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300) · [libssh2.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1287) · [libssh2.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1303)
@@ -2811,8 +2797,6 @@ libssh2_poll
 net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1596)
 
 Источник: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820) · [session.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1590)
@@ -2847,8 +2831,6 @@ libssh2_poll_channel_read
 ```lm2
 net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1532)
 
@@ -2891,8 +2873,6 @@ libssh2_publickey_add_ex
 net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [publickey.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-589)
 
 Источник: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90) · [publickey.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L583)
@@ -2929,8 +2909,6 @@ libssh2_publickey_init
 net\ssh\libssh2\publickey_init(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [publickey.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-572)
 
 Источник: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L566) · [libssh2_publickey.h:85](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L85) · [libssh2_publickey.h:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L87)
@@ -2965,8 +2943,6 @@ libssh2_publickey_list_fetch Получить список поддержива�
 net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [publickey.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-822)
 
 Источник: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115) · [publickey.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L818)
@@ -2997,8 +2973,6 @@ libssh2_publickey_list_free Освободить ранее полученный
 ```lm2
 net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [publickey.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1222)
 
@@ -3036,8 +3010,6 @@ libssh2_publickey_remove_ex Удалите существующий открыт
 net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [publickey.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-737)
 
 Источник: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104) · [publickey.c:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/publickey.c#L732)
@@ -3070,7 +3042,17 @@ libssh2_publickey_shutdown Завершите работу подсистемы 
 net\ssh\libssh2\publickey_shutdown(input_pkey)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4a312f4dbe0b3300"></a>
+**Пример на LMX · `libssh2_publickey_shutdown`**
+
+Сверим ответ `publickey_shutdown` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\publickey_shutdown(pkey)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [publickey.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1248)
 
@@ -3142,8 +3124,6 @@ libssh2_scp_recv2
 net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [scp.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-842)
 
 Источник: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055) · [libssh2.h:1056](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1056) · [scp.c:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L834) · [libssh2.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1055)
@@ -3182,8 +3162,6 @@ libssh2_scp_send64
 ```lm2
 net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [scp.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1178)
 
@@ -3224,8 +3202,6 @@ libssh2_scp_send_ex
 net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [scp.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1162)
 
 Источник: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059) · [scp.c:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/scp.c#L1156)
@@ -3257,8 +3233,6 @@ libssh2_session_abstract Получить pointer на абстрактное с
 ```lm2
 net\ssh\libssh2\session_abstract(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1327)
 
@@ -3292,7 +3266,17 @@ libssh2_session_banner_get Получить удаленный баннер (str
 net\ssh\libssh2\session_banner_get(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6e6338cbe1ee54d4"></a>
+**Пример на LMX · `libssh2_session_banner_get`**
+
+Сохраним адрес, возвращённый `session_banner_get`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address net\ssh\libssh2\session_banner_get(session)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [session.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1948)
 
@@ -3327,7 +3311,17 @@ libssh2_session_banner_set Установите локальный баннер,
 net\ssh\libssh2\session_banner_set(input_session input_banner)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_d49326b6895bfa61"></a>
+**Пример на LMX · `libssh2_session_banner_set`**
+
+Сверим ответ `session_banner_set` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\session_banner_set(session banner)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [session.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-390)
 
@@ -3375,15 +3369,13 @@ libssh2_session_block_directions
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_block_directions`](../net.lm2#L31693):**
 
 ```lm2
 net\ssh\libssh2\session_block_directions(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1938)
 
@@ -3449,8 +3441,6 @@ libssh2_session_callback_set2
 net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-492)
 
 Источник: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656) · [session.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L485)
@@ -3485,8 +3475,6 @@ libssh2_session_disconnect_ex
 ```lm2
 net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1244)
 
@@ -3525,8 +3513,6 @@ libssh2_session_flag
 ```lm2
 net\ssh\libssh2\session_flag(input_session input_flag input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1421)
 
@@ -3574,7 +3560,7 @@ shutdown:
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_free`](../net.lm2#L31699):**
 
@@ -3582,7 +3568,17 @@ shutdown:
 net\ssh\libssh2\session_free(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b648ae195fcbd073"></a>
+**Пример на LMX · `libssh2_session_free`**
+
+Сверим ответ `session_free` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\session_free(session)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [session.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1176)
 
@@ -3618,8 +3614,6 @@ libssh2_session_get_blocking
 net\ssh\libssh2\session_get_blocking(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474)
 
 Источник: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
@@ -3654,8 +3648,6 @@ libssh2_session_get_read_timeout
 net\ssh\libssh2\session_get_read_timeout(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1520)
 
 Источник: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
@@ -3689,8 +3681,6 @@ libssh2_session_get_timeout
 ```lm2
 net\ssh\libssh2\session_get_timeout(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1496)
 
@@ -3737,7 +3727,7 @@ if(rc) {
  * is check the hostkey's fingerprint against our known hosts Your app
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_handshake`](../net.lm2#L31105):**
 
@@ -3745,7 +3735,17 @@ if(rc) {
 net\ssh\libssh2\session_handshake(input_session input_sock)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0f77e79cdd32c328"></a>
+**Пример на LMX · `libssh2_session_handshake`**
+
+Проверим, успешно ли завершился вызов `session_handshake`.
+
+```lm2
+int: status net\ssh\libssh2\session_handshake(session sock)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [session.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-874)
 
@@ -3795,7 +3795,7 @@ if(fingerprint) {
                                          &host);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_hostkey`](../net.lm2#L31247):**
 
@@ -3803,48 +3803,11 @@ if(fingerprint) {
 net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hostkey.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1479)
 
 Источник: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687) · [ssh2_exec.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L175) · [hostkey.c:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/hostkey.c#L1472)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_hostkey](https://libssh2.org/libssh2_session_hostkey.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
-
-
-<a id="method-capi_1db83bfcf9a7d16e"></a>
-## `libssh2_session_init_ex`
-
-### Аргументы
-
-| Имя | Тип LMX | Назначение |
-|---|---|---|
-| `my_alloc` | `LIBSSH2_ALLOC_FUNC` | Прикладной обработчик выделения, освобождения или перевыделения памяти SSH-сеанса. † |
-| `my_free` | `LIBSSH2_FREE_FUNC` | Прикладной обработчик выделения, освобождения или перевыделения памяти SSH-сеанса. † |
-| `my_realloc` | `LIBSSH2_REALLOC_FUNC` | Прикладной обработчик выделения, освобождения или перевыделения памяти SSH-сеанса. † |
-| `abstract` | `@` | Контекст приложения, сохраняемый SSH-сеансом и передаваемый обработчикам памяти и сеанса. † |
-
-**Тип результата LMX:** `@LIBSSH2_SESSION`.
-
-```c
-LIBSSH2_API LIBSSH2_SESSION * libssh2_session_init_ex ( LIBSSH2_ALLOC_FUNC ( ( * my_alloc ) ) , LIBSSH2_FREE_FUNC ( ( * my_free ) ) , LIBSSH2_REALLOC_FUNC ( ( * my_realloc ) ) , void * abstract )
-```
-
-Сеанс API
-
-libssh2_session_init_ex
-
-Выделите и инициализируйте structure сеанса libssh2. Разрешает callback malloc в случае, если у вызывающей программы есть собственный менеджер memory. Допустимо (но не рекомендуется) определять некоторые, но не все callback malloc. Дополнительное значение pointer может быть дополнительно передано для отправки в callback (чтобы они знали, кто запрашивает).
-
-**Нативный результат:** `LIBSSH2_SESSION *`.
-
-**Форма вызова `libssh2_session_init_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
-
-**Реализация C:** [session.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-442)
-
-Источник: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644) · [libssh2.h:646](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L646) · [session.c:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L432) · [libssh2.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L644)
-
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_init_ex](https://libssh2.org/libssh2_session_init_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_3ec512da8f82916d"></a>
@@ -3886,15 +3849,13 @@ do {
         }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_last_errno`](../net.lm2#L31711):**
 
 ```lm2
 net\ssh\libssh2\session_last_errno(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1392)
 
@@ -3945,15 +3906,13 @@ if(!channel) {
     exit(1);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_last_error`](../net.lm2#L31193):**
 
 ```lm2
 net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1339)
 
@@ -3988,8 +3947,6 @@ libssh2_session_method_pref Установить предпочтительны�
 ```lm2
 net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [kex.c:4192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4192)
 
@@ -4027,8 +3984,6 @@ libssh2_session_methods
 ```lm2
 net\ssh\libssh2\session_methods(input_session input_method_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1264)
 
@@ -4075,15 +4030,13 @@ if(rc) {
     fprintf(stderr, "Failure establishing SSH session: %d\n", rc);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_session_set_blocking`](../net.lm2#L30962):**
 
 ```lm2
 net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1464)
 
@@ -4123,8 +4076,6 @@ libssh2_session_set_last_error
 net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1406)
 
 Источник: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699) · [session.c:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1397)
@@ -4158,8 +4109,6 @@ libssh2_session_set_read_timeout
 net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [session.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1507)
 
 Источник: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999) · [session.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1501) · [session.c:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1503)
@@ -4192,8 +4141,6 @@ libssh2_session_set_timeout
 ```lm2
 net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [session.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1486)
 
@@ -4264,8 +4211,6 @@ libssh2_session_supported_algs возвращает количество воз�
 net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [kex.c:4331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4331)
 
 Источник: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630) · [libssh2.h:640](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L640) · [kex.c:4325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/kex.c#L4325) · [libssh2.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L630)
@@ -4299,8 +4244,6 @@ libssh2_sftp_close_handle
 ```lm2
 net\ssh\libssh2\sftp_close_handle(input_handle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2766)
 
@@ -4336,8 +4279,6 @@ libssh2_sftp_fstat_ex Получить или установить статис�
 net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2527)
 
 Источник: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283) · [sftp.c:2523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2523)
@@ -4371,8 +4312,6 @@ libssh2_sftp_fstatvfs Получить пространство файловой
 net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3277)
 
 Источник: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321) · [sftp.c:3272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3272)
@@ -4404,8 +4343,6 @@ libssh2_sftp_fsync Зафиксировать данные handle на диск�
 ```lm2
 net\ssh\libssh2\sftp_fsync(input_handle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:2403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2403)
 
@@ -4439,7 +4376,17 @@ libssh2_sftp_get_channel Верните канал sftp, тогда вызыва
 net\ssh\libssh2\sftp_get_channel(input_sftp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_1f9eb3e647267e4f"></a>
+**Пример на LMX · `libssh2_sftp_get_channel`**
+
+Сохраним адрес, возвращённый `sftp_get_channel`, и проверим его перед обращением к данным.
+
+```lm2
+@net\ssh\libssh2\LIBSSH2_CHANNEL: address net\ssh\libssh2\sftp_get_channel(sftp)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [sftp.c:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3968)
 
@@ -4487,7 +4434,7 @@ if(!sftp_session) {
 fprintf(stderr, "libssh2_sftp_open().\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_sftp_init`](../net.lm2#L31774):**
 
@@ -4495,7 +4442,17 @@ fprintf(stderr, "libssh2_sftp_open().\n");
 net\ssh\libssh2\sftp_init(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_dcb0478dd26d6763"></a>
+**Пример на LMX · `libssh2_sftp_init`**
+
+Сохраним адрес, возвращённый `sftp_init`, и проверим его перед обращением к данным.
+
+```lm2
+@net\ssh\libssh2\LIBSSH2_SFTP: address net\ssh\libssh2\sftp_init(session)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [sftp.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1034)
 
@@ -4541,15 +4498,13 @@ do {
     ssize_t nread;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_sftp_last_error`](../net.lm2#L31815):**
 
 ```lm2
 net\ssh\libssh2\sftp_last_error(input_sftp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:3956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3956)
 
@@ -4585,8 +4540,6 @@ libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 ```lm2
 net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3532)
 
@@ -4627,8 +4580,6 @@ libssh2_sftp_open_ex
 net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1364)
 
 Источник: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228) · [libssh2_sftp.h:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230) · [sftp.c:1361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h#L228)
@@ -4667,8 +4618,6 @@ libssh2_sftp_open_ex_r
 net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:1382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1382)
 
 Источник: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244) · [sftp.c:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1379) · [sftp.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L1163)
@@ -4704,8 +4653,6 @@ libssh2_sftp_posix_rename_ex Переименуйте файл на удален
 ```lm2
 net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:3137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3137)
 
@@ -4753,15 +4700,13 @@ libssh2_sftp_read Чтение из file handle SFTP.
 } while(1);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_sftp_read`](../net.lm2#L31318):**
 
 ```lm2
 net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1797)
 
@@ -4833,8 +4778,6 @@ libssh2_sftp_rename_ex Переименование файла на удален
 net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3007)
 
 Источник: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291) · [libssh2_sftp.h:292](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292) · [sftp.c:3003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2_sftp.h#L291)
@@ -4869,8 +4812,6 @@ libssh2_sftp_rmdir_ex Удалить каталог
 net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3636)
 
 Источник: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3632) · [libssh2_sftp.h:335](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
@@ -4902,8 +4843,6 @@ libssh2_sftp_seek Установить pointer чтения/записи в пр
 net\ssh\libssh2\sftp_seek(input_handle input_offset)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2569)
 
 Источник: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275) · [sftp.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L2565)
@@ -4934,8 +4873,6 @@ libssh2_sftp_seek64 Установить pointer чтения/записи в п
 ```lm2
 net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2543)
 
@@ -4981,7 +4918,7 @@ shutdown:
     }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_sftp_shutdown`](../net.lm2#L31795):**
 
@@ -4989,7 +4926,17 @@ shutdown:
 net\ssh\libssh2\sftp_shutdown(input_sftp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_366f8f706ec4ad61"></a>
+**Пример на LMX · `libssh2_sftp_shutdown`**
+
+Сверим ответ `sftp_shutdown` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\sftp_shutdown(sftp)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [sftp.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1129)
 
@@ -5027,8 +4974,6 @@ libssh2_sftp_stat_ex Статус файла или символической �
 net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:3777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3777)
 
 Источник: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341) · [sftp.c:3773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3773)
@@ -5063,8 +5008,6 @@ libssh2_sftp_statvfs_ex Получить пространство файлово
 ```lm2
 net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:3412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3412)
 
@@ -5103,8 +5046,6 @@ libssh2_sftp_symlink_ex Чтение или установка символич�
 net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:3939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3939)
 
 Источник: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356) · [sftp.c:3935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/sftp.c#L3935)
@@ -5137,7 +5078,17 @@ libssh2_sftp_tell Возвращает текущее offset pointer чтени�
 net\ssh\libssh2\sftp_tell(input_handle)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_94d3e65703ee3026"></a>
+**Пример на LMX · `libssh2_sftp_tell`**
+
+Сверим ответ `sftp_tell` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed net\ssh\libssh2\sftp_tell(handle)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [sftp.c:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2578)
 
@@ -5170,8 +5121,6 @@ libssh2_sftp_tell64 Возвращает текущее offset pointer чтен�
 ```lm2
 net\ssh\libssh2\sftp_tell64(input_handle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2593)
 
@@ -5207,8 +5156,6 @@ libssh2_sftp_unlink_ex Удалить файл с удаленного серв�
 net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sftp.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2868)
 
 Источник: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2864) · [libssh2_sftp.h:315](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
@@ -5242,8 +5189,6 @@ libssh2_sftp_write Запись данных в file handle.
 ```lm2
 net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sftp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2298)
 
@@ -5279,8 +5224,6 @@ int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t
 ```lm2
 net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [userauth.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-903)
 
@@ -5327,15 +5270,13 @@ LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
             if(libssh2_session_last_errno(session) == LIBSSH2_ERROR_EAGAIN) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_trace`](../net.lm2#L30951):**
 
 ```lm2
 net\ssh\libssh2\trace(input_session input_bitmask)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C — варианты исходников:** [misc.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-521) · [misc.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-603)
 
@@ -5369,8 +5310,6 @@ LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * co
 net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C — варианты исходников:** [misc.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-528) · [misc.c:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-611)
 
 Источник: [libssh2.h:1506](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1506)
@@ -5403,7 +5342,17 @@ libssh2_userauth_authenticated
 net\ssh\libssh2\userauth_authenticated(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_dcbe8b7dab6343f5"></a>
+**Пример на LMX · `libssh2_userauth_authenticated`**
+
+Сверим ответ `userauth_authenticated` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\ssh\libssh2\userauth_authenticated(session)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [userauth.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-278)
 
@@ -5440,8 +5389,6 @@ libssh2_userauth_banner
 ```lm2
 net\ssh\libssh2\userauth_banner(input_session input_banner)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [userauth.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-254)
 
@@ -5483,8 +5430,6 @@ libssh2_userauth_hostbased_fromfile_ex Аутентификация с испо�
 ```lm2
 net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [userauth.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1239)
 
@@ -5571,15 +5516,13 @@ if(userauthlist) {
     if(strstr(userauthlist, "keyboard-interactive")) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
+Используйте свой сервер SSH и допустимые для него данные входа. Проверьте команды и пути в исходнике и аргументах. Лицензия примера — BSD-3-Clause.
 
 **Форма вызова [`libssh2_userauth_list`](../net.lm2#L30865):**
 
 ```lm2
 net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [userauth.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-238)
 
@@ -5686,8 +5629,6 @@ libssh2_userauth_publickey_fromfile_ex Аутентификация с испо�
 net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [userauth.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2047)
 
 Источник: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732) · [userauth.c:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/userauth.c#L2043)
@@ -5726,8 +5667,6 @@ libssh2_userauth_publickey_frommemory Аутентификация с испол
 ```lm2
 net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [userauth.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2017)
 
@@ -5798,10 +5737,63 @@ LIBSSH2_API const char * libssh2_version ( int req_version_num )
 net\ssh\libssh2\version(input_req_version_num)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9de08b4af9d25c94"></a>
+**Пример на LMX · `libssh2_version`**
+
+Сохраним адрес, возвращённый `version`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address net\ssh\libssh2\version(req_version_num)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [version.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-43)
 
 Источник: [libssh2.h:1076](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1076)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_version](https://libssh2.org/libssh2_version.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
+
+<a id="method-capi_1db83bfcf9a7d16e"></a>
+## `session_init_ex`
+
+Создаёт сеанс SSH. Можно передать согласованный набор функций выделения, освобождения и изменения размера памяти и их общий контекст.
+
+### Аргументы
+
+| Имя | Тип LMX | Назначение |
+|---|---|---|
+| `my_alloc` | `LIBSSH2_ALLOC_FUNC` | Функция выделения памяти. |
+| `my_free` | `LIBSSH2_FREE_FUNC` | Функция освобождения памяти. |
+| `my_realloc` | `LIBSSH2_REALLOC_FUNC` | Функция изменения размера выделенного блока. |
+| `abstract` | `@` | Данные приложения, передаваемые обработчикам сеанса. |
+
+**Тип результата LMX:** `@LIBSSH2_SESSION`.
+
+```c
+libssh2_session_init_ex(my_alloc, my_free, my_realloc, abstract);
+```
+
+**Форма вызова [`session_init_ex`](../typed/net.lm2#L75):**
+
+```lm2
+net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
+```
+
+<a id="worked-capi_1db83bfcf9a7d16e"></a>
+**Пример на LMX · `session_init_ex`**
+
+После инициализации libssh2 создадим сеанс SSH со стандартным распределителем памяти. Для этого передадим три нулевых указателя на функции и пустой контекст.
+
+```lm2
+@net\ssh\libssh2\LIBSSH2_SESSION: session net\ssh\libssh2\session_init_ex(0 0 0 0)
+int: created session != 0
+```
+
+Ненулевой адрес означает, что объект создан. Подключение к серверу выполняется отдельно. По окончании вызовите session_free.
+
+**Реализация C** [session.c:442 (libssh2_session_init_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-442)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_init_ex](https://libssh2.org/libssh2_session_init_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)

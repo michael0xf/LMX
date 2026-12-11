@@ -1,0 +1,3 @@
+if: settingsChanged
+    document\sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
+    settingsChanged := 0

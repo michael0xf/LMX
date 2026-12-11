@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+if: flag
+    matches += 1

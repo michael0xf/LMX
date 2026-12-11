@@ -1,0 +1,3 @@
+double: x 4.0
+int: degree 2
+double: value math\cephes\p1evl(x coefficients degree)

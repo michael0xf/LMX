@@ -1,0 +1,2 @@
+net\curl\CURLMcode: status net\curl\curl_multi_setopt_pushfunction(multi onPush)
+int: pushReady status = 0

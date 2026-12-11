@@ -1,0 +1,2 @@
+result := fuse(A * B + C)
+values[:] .: fuse(values * scale + bias)

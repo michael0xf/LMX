@@ -1,0 +1,2 @@
+@number\decimal\decnumber\decQuad: address number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+int: hasAddress address != 0

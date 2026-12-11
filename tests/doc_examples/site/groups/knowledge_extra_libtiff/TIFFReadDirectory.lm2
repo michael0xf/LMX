@@ -1,0 +1,2 @@
+int: observed image\tiff\libtiff\TIFFReadDirectory(tif)
+int: matches observed = expected

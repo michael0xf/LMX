@@ -12,7 +12,7 @@ Associate an asynchronous resolver with an event base, configure DNS servers and
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) · [Example](../../docs/core_catalog/bindings/help/network_extra_libevent.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
 
 <a id="purpose-dns"></a>
 ## Name resolution
@@ -40,8 +40,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bufferevent_sock.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-535)
 
   Source: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L245) · [bufferevent.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L254)
@@ -59,8 +57,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_clear_host_addresses(input_base)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4173)
 
@@ -82,8 +78,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2416)
 
   Source: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2414) · [dns.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L325)
@@ -103,8 +97,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:3928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
@@ -126,7 +118,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_count_nameservers(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_34eb19bbe7fc2b7f"></a>
+  **LMX example · `evdns_base_count_nameservers`**
+
+  Compare the result of `evdns_base_count_nameservers` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured net\event\libevent\evdns_base_count_nameservers(base)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [evdns.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2390)
 
@@ -145,8 +147,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:4166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4166)
 
@@ -170,8 +170,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2691)
 
   Source: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L731) · [dns.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L744)
@@ -189,8 +187,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:4289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4289)
 
@@ -212,8 +208,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2605)
 
   Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2603) · [dns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L295)
@@ -234,8 +228,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2650)
 
   Source: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2648) · [dns.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L351)
@@ -253,8 +245,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2679)
 
@@ -275,8 +265,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3966)
 
@@ -299,8 +287,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3632)
 
   Source: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3630) · [dns.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L473)
@@ -321,8 +307,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_resume(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2489)
 
   Source: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2487) · [dns.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L338)
@@ -340,8 +324,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_search_add(input_base input_domain)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3175)
 
@@ -361,8 +343,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_search_clear(input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3123)
 
   Source: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3121) · [dns.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L531)
@@ -380,8 +360,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3187)
 
@@ -403,8 +381,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3461)
 
   Source: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3459) · [dns.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L452)
@@ -425,8 +401,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_clear_nameservers_and_suspend()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evdns.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2481)
 
   Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L137) · [dns_compat.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L150)
@@ -445,8 +419,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_close_server_port(input_port)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1764)
 
   Source: [evdns.c:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1762) · [dns.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L656)
@@ -462,8 +434,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_config_windows_nameservers()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [evdns.c:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3954)
 
@@ -485,8 +455,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_count_nameservers()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evdns.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2409)
 
   Source: [dns_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L119) · [dns_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L135)
@@ -507,8 +475,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_err_to_string(input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4067)
 
   Source: [dns.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L285) · [dns.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L292)
@@ -526,8 +492,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_get_global_base()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [evdns.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-383)
 
@@ -549,8 +513,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_init()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evdns.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4055)
 
   Source: [dns_compat.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L54) · [dns_compat.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L71)
@@ -571,8 +533,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_nameserver_add(input_address)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2620)
 
   Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L102) · [dns_compat.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L117)
@@ -592,8 +552,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2672)
 
@@ -616,8 +574,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3728)
 
   Source: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L270) · [dns_compat.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L296)
@@ -638,8 +594,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_resume()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evdns.c:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2499)
 
   Source: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L152) · [dns_compat.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L166)
@@ -657,8 +611,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_search_add(input_domain)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3181)
 
@@ -678,8 +630,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_search_clear()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [evdns.c:3131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3131)
 
   Source: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L298) · [dns_compat.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L306)
@@ -698,8 +648,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_search_ndots_set(input_ndots)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3195)
 
   Source: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L320) · [dns_compat.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L333)
@@ -717,8 +665,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_set_log_fn(input_fn)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-439)
 
@@ -740,8 +686,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3576)
 
   Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L251) · [dns_compat.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L268)
@@ -759,8 +703,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1327)
 
@@ -780,8 +722,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_set_transaction_id_fn(input_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1322)
 
   Source: [dns.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L577) · [dns.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L588)
@@ -800,8 +740,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_shutdown(input_fail_requests)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4185)
 
   Source: [dns_compat.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L84) · [dns_compat.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L100)
@@ -819,8 +757,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evutil_freeaddrinfo(input_ai)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1577)
 
@@ -851,8 +787,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1757)
 
   Source: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L335) · [dns_compat.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L345)
@@ -874,8 +808,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1726)
 
   Source: [evdns.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1724) · [dns.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L643)
@@ -893,8 +825,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1851)
 
@@ -914,8 +844,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1860)
 
   Source: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1858) · [dns.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L673)
@@ -933,8 +861,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1893)
 
@@ -954,8 +880,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1869)
 
   Source: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1867) · [dns.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L675)
@@ -973,8 +897,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1778)
 
@@ -994,7 +916,17 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_drop(input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ac091d22e584d78b"></a>
+  **LMX example · `evdns_server_request_drop`**
+
+  Compare the result of `evdns_server_request_drop` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed net\event\libevent\evdns_server_request_drop(req)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [evdns.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2156)
 
@@ -1014,8 +946,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2165)
 
   Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2163) · [dns.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L690)
@@ -1034,8 +964,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2008)
 
   Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2006) · [dns.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L679)
@@ -1053,8 +981,6 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1902)
 
@@ -1085,8 +1011,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2918)
 
   Source: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2916) · [dns.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L382)
@@ -1106,8 +1030,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2955)
 
@@ -1129,8 +1051,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2990)
 
   Source: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L413) · [dns.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L425)
@@ -1151,8 +1071,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3024)
 
   Source: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L428) · [dns.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L440)
@@ -1170,8 +1088,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_cancel_request(input_base input_req)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:2882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2882)
 
@@ -1191,8 +1107,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:4704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4704)
 
   Source: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L701) · [dns.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L719)
@@ -1211,7 +1125,18 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_getaddrinfo_cancel(input_req)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3b87e7b31e4110b3"></a>
+  **LMX example · `evdns_getaddrinfo_cancel`**
+
+  Count calls to `evdns_getaddrinfo_cancel` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      net\event\libevent\evdns_getaddrinfo_cancel(req)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [evdns.c:4836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4836)
 
@@ -1233,8 +1158,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2945)
 
   Source: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L184) · [dns_compat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L199)
@@ -1254,8 +1177,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evdns.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2983)
 
@@ -1277,8 +1198,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3018)
 
   Source: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L217) · [dns_compat.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L232)
@@ -1299,8 +1218,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [evdns.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3058)
 
   Source: [dns_compat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L234) · [dns_compat.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L249)
@@ -1318,8 +1235,6 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [evutil.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1386)
 

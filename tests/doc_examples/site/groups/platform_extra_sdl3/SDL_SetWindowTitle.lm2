@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag ui\window\sdl\SetWindowTitle(window title)
+if: flag
+    matches += 1

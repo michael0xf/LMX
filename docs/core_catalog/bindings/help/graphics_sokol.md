@@ -2,11 +2,53 @@
 
 Pinned source version: `09558a100857`. License: zlib.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `sargs_num_args`
+
+Initialize the Sokol argument parser with two options, `alpha=1` and `beta=2`, after the program name.
+
+```lm2
+OptionCount:
+    return: int
+    run:
+        return: image\gpu\sokol\sargs_num_args()
+```
+
+The count is 2. The program name is excluded.
+
+[`sargs_num_args`](#method-capi_e48bd3f1f2923583)
+
+## Function examples
+
+[`sapp_frame_duration`](#worked-capi_a6411ebad487be8d) · [`sapp_gl_is_gles`](#worked-capi_e07b2847eda459da) · [`sapp_heightf`](#worked-capi_92c9b5f64733519e) · [`sapp_html5_get_dropped_file_size`](#worked-capi_083771a9cc950cc0)
+
+[`sapp_show_mouse`](#worked-capi_84398679bc19841f) · [`sapp_widthf`](#worked-capi_f96bdd372983d3d9) · [`sapp_win32_get_hwnd`](#worked-capi_25d842952495a37f) · [`sapp_x11_get_window`](#worked-capi_e2b0c3a3732168e4)
+
+[`sargs_isvalid`](#worked-capi_222b6bf6e6ff7fc2) · [`scb_reset`](#worked-capi_f70805c15cb5d53d) · [`scb_submit`](#worked-capi_9473501d55c3ffb2) · [`sdtx_get_cleared_fmt_buffer`](#worked-capi_f5daf4dc9ed8cedf)
+
+[`sfb_make_framebuffer`](#worked-capi_4bb429fb25b09e58) · [`sfb_resize`](#worked-capi_52e8da7ad0fd667e) · [`sfetch_handle_valid`](#worked-capi_a423a31cacd78c04) · [`sg_add_commit_listener`](#worked-capi_b1cea3acbd560b9f)
+
+[`sg_dispatch_indirect`](#worked-capi_a79e48141c6eb60e) · [`sg_draw_indirect`](#worked-capi_9224b9376933d079) · [`sg_install_trace_hooks`](#worked-capi_fc707a7d40365aa3) · [`sg_isvalid`](#worked-capi_5ba9f62d7d2ec7ef)
+
+[`sg_make_color_1i`](#worked-capi_847faeaf4c70010c) · [`sg_make_image`](#worked-capi_cce7d56c35ad349b) · [`sg_make_shader`](#worked-capi_85ba67e1db2b469a) · [`sg_query_buffer_size`](#worked-capi_5c8f02a8b41b6479)
+
+[`sg_remove_commit_listener`](#worked-capi_31aaf36b0a60203d) · [`sg_seal_image`](#worked-capi_1f2fd7aa907fe1c5) · [`sg_stats_enabled`](#worked-capi_51fd64087da44d49) · [`sg_wgpu_queue`](#worked-capi_c0bac260a452ffbb)
+
+[`sg_write_buffer_transient`](#worked-capi_e4308525245de0b6) · [`sgl_c1i`](#worked-capi_f47f52aeae8533b4) · [`sgl_deg`](#worked-capi_1b1e43f67d853d6d) · [`sgl_make_context`](#worked-capi_2424232952d893dd)
+
+[`sgl_make_pipeline`](#worked-capi_4e0c25d81ab4eef2) · [`sgl_matrix_mode_texture`](#worked-capi_fe1209c2f68adfdf) · [`sgl_num_vertices`](#worked-capi_1f329286b6de9c34) · [`sgl_point_size`](#worked-capi_ef167be65ddc6c34)
+
+[`sgl_t2f`](#worked-capi_73998d482e47d47d) · [`sgl_texture`](#worked-capi_63736a25f4896659) · [`sgl_v2f`](#worked-capi_ee0973f9dfade5ca) · [`smemtrack_info`](#worked-capi_10e912279224607b)
+
+[`sokol_main`](#worked-capi_88f4db49a709e7eb) · [`sshape_vertex_size`](#worked-capi_a85b158b48f1748e) · [`stm_round_to_common_refresh_rate`](#worked-capi_9f09852af8c33a50)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_d8a3397a06caea26"></a>
 ## `lmx_sokol_compiled_backend`
@@ -30,8 +72,6 @@ The compiled API, queryable before the host creates a context/device. Upstream s
 ```lm2
 image\gpu\sokol\lmx_sokol_compiled_backend()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [sokol_renderer.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Fsrc%2Fsokol_renderer.c&lang=en#line-9)
 
@@ -63,8 +103,6 @@ acquire swapchain info for the next swapchain render pass, call exactly once per
 image\gpu\sokol\sapp_acquire_swapchain()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15066)
 
 Source: [sokol_app.h:2200](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2200) · [sokol_app.h:2201](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2201)
@@ -95,8 +133,6 @@ Android: get native activity handle
 image\gpu\sokol\sapp_android_get_native_activity()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15221)
 
 Source: [sokol_app.h:2316](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2316) · [sokol_app.h:2317](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2317)
@@ -126,8 +162,6 @@ Android: get native window handle
 ```lm2
 image\gpu\sokol\sapp_android_get_native_window()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:15231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15231)
 
@@ -162,8 +196,6 @@ associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14823)
 
 Source: [sokol_app.h:2243](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2243) · [sokol_app.h:2244](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2244) · [sokol_app.h:2244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2244)
@@ -191,8 +223,6 @@ cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 ```lm2
 image\gpu\sokol\sapp_cancel_quit()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14882)
 
@@ -224,8 +254,6 @@ get default framebuffer color pixel format
 image\gpu\sokol\sapp_color_format()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14632)
 
 Source: [sokol_app.h:2213](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2213) · [sokol_app.h:2214](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2214)
@@ -253,8 +281,6 @@ call from inside event callback to consume the current event (don't forward to p
 ```lm2
 image\gpu\sokol\sapp_consume_event()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14890)
 
@@ -286,8 +312,6 @@ D3D11: get pointer to IDXGISwapChain object
 image\gpu\sokol\sapp_d3d11_get_swap_chain()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15161)
 
 Source: [sokol_app.h:2298](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2298) · [sokol_app.h:2299](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2299)
@@ -317,8 +341,6 @@ get default framebuffer depth pixel format
 ```lm2
 image\gpu\sokol\sapp_depth_format()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14701)
 
@@ -350,8 +372,6 @@ returns the dpi scaling factor (window pixels to framebuffer pixels)
 image\gpu\sokol\sapp_dpi_scale()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14713)
 
 Source: [sokol_app.h:2221](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2221) · [sokol_app.h:2222](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2222)
@@ -381,8 +401,6 @@ EGL: get EGLContext object
 ```lm2
 image\gpu\sokol\sapp_egl_get_context()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14728)
 
@@ -414,8 +432,6 @@ EGL: get EGLDisplay object
 image\gpu\sokol\sapp_egl_get_display()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14717)
 
 Source: [sokol_app.h:2281](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2281) · [sokol_app.h:2282](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2282)
@@ -445,8 +461,6 @@ get the current frame counter (for comparison with sapp_event.frame_count)
 ```lm2
 image\gpu\sokol\sapp_frame_count()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14591)
 
@@ -478,7 +492,17 @@ get an averaged/smoothed frame duration in seconds
 image\gpu\sokol\sapp_frame_duration()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_a6411ebad487be8d"></a>
+**LMX example · `sapp_frame_duration`**
+
+Convert average frame duration from seconds to milliseconds.
+
+```lm2
+double: seconds image\gpu\sokol\sapp_frame_duration()
+double: milliseconds seconds * 1000.0
+```
+
+At 60 frames per second each frame takes about 16.67 ms.
 
 **Implementation in header:** [sokol_app.h:14595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14595)
 
@@ -510,8 +534,6 @@ get 'raw' unfiltered frame duration in seconds
 image\gpu\sokol\sapp_frame_duration_unfiltered()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14612)
 
 Source: [sokol_app.h:2263](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2263) · [sokol_app.h:2264](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2264)
@@ -541,8 +563,6 @@ read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 ```lm2
 image\gpu\sokol\sapp_get_clipboard_string()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14914)
 
@@ -576,8 +596,6 @@ gets the dropped file paths
 image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14979)
 
 Source: [sokol_app.h:2275](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2275) · [sokol_app.h:2276](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2276) · [sokol_app.h:2276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2276)
@@ -607,8 +625,6 @@ get runtime environment information
 ```lm2
 image\gpu\sokol\sapp_get_environment()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:15040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15040)
 
@@ -640,8 +656,6 @@ get current mouse cursor type
 image\gpu\sokol\sapp_get_mouse_cursor()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14819)
 
 Source: [sokol_app.h:2241](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2241) · [sokol_app.h:2242](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2242)
@@ -671,8 +685,6 @@ gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED ev
 ```lm2
 image\gpu\sokol\sapp_get_num_dropped_files()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14972)
 
@@ -704,8 +716,6 @@ GL: get major version
 image\gpu\sokol\sapp_gl_get_major_version()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15179)
 
 Source: [sokol_app.h:2304](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2304) · [sokol_app.h:2305](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2305)
@@ -735,8 +745,6 @@ GL: get minor version
 ```lm2
 image\gpu\sokol\sapp_gl_get_minor_version()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:15188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15188)
 
@@ -768,7 +776,19 @@ GL: return true if the context is GLES
 image\gpu\sokol\sapp_gl_is_gles()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_e07b2847eda459da"></a>
+**LMX example · `sapp_gl_is_gles`**
+
+Record the answer from `sapp_gl_is_gles` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_app.h:15197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15197)
 
@@ -800,8 +820,6 @@ returns the current framebuffer height in pixels
 image\gpu\sokol\sapp_height()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14624)
 
 Source: [sokol_app.h:2209](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2209) · [sokol_app.h:2210](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2210)
@@ -832,7 +850,17 @@ same as sapp_height(), but returns float
 image\gpu\sokol\sapp_heightf()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_92c9b5f64733519e"></a>
+**LMX example · `sapp_heightf`**
+
+Divide the screen horizontally between two players.
+
+```lm2
+float: height image\gpu\sokol\sapp_heightf()
+float: halfHeight height / 2.0
+```
+
+At 1080 pixels high, each view gets 540 pixels.
 
 **Implementation in header:** [sokol_app.h:14628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14628)
 
@@ -864,8 +892,6 @@ returns true when high_dpi was requested and actually running in a high-dpi scen
 image\gpu\sokol\sapp_high_dpi()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14709)
 
 Source: [sokol_app.h:2219](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2219) · [sokol_app.h:2220](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2220)
@@ -896,8 +922,6 @@ HTML5: enable or disable the hardwired "Leave Site?" dialog box
 image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:15239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15239)
 
 Source: [sokol_app.h:2286](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2286) · [sokol_app.h:2287](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2287) · [sokol_app.h:2287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2287)
@@ -927,8 +951,6 @@ HTML5: asynchronously load the content of a dropped file
 ```lm2
 image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_app.h:15004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15004)
 
@@ -962,7 +984,17 @@ HTML5: get byte size of a dropped file
 image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_083771a9cc950cc0"></a>
+**LMX example · `sapp_html5_get_dropped_file_size`**
+
+Compare the result of `sapp_html5_get_dropped_file_size` with a threshold of 16, including the boundary.
+
+```lm2
+uint32_t: measured image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [sokol_app.h:14991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14991)
 
@@ -994,8 +1026,6 @@ iOS: get bridged pointer to iOS UIWindow
 image\gpu\sokol\sapp_ios_get_window()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15151)
 
 Source: [sokol_app.h:2295](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2295) · [sokol_app.h:2296](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2296)
@@ -1025,8 +1055,6 @@ query fullscreen mode
 ```lm2
 image\gpu\sokol\sapp_is_fullscreen()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14753)
 
@@ -1058,8 +1086,6 @@ returns true after sokol-app has been initialized
 image\gpu\sokol\sapp_isvalid()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14579)
 
 Source: [sokol_app.h:2203](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2203) · [sokol_app.h:2204](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2204)
@@ -1089,8 +1115,6 @@ return true if the mobile device onscreen keyboard is currently shown
 ```lm2
 image\gpu\sokol\sapp_keyboard_shown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14749)
 
@@ -1122,8 +1146,6 @@ enable/disable mouse-pointer-lock mode
 image\gpu\sokol\sapp_lock_mouse(input_lock)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14794)
 
 Source: [sokol_app.h:2235](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2235) · [sokol_app.h:2236](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2236) · [sokol_app.h:2236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2236)
@@ -1153,8 +1175,6 @@ macOS: get bridged pointer to macOS NSWindow
 ```lm2
 image\gpu\sokol\sapp_macos_get_window()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:15141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15141)
 
@@ -1186,8 +1206,6 @@ return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 image\gpu\sokol\sapp_mouse_locked()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14808)
 
 Source: [sokol_app.h:2237](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2237) · [sokol_app.h:2238](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2238)
@@ -1217,8 +1235,6 @@ show or hide the mouse cursor
 ```lm2
 image\gpu\sokol\sapp_mouse_shown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14790)
 
@@ -1250,8 +1266,6 @@ return a copy of the sapp_desc structure
 image\gpu\sokol\sapp_query_desc()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14587)
 
 Source: [sokol_app.h:2249](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2249) · [sokol_app.h:2250](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2250)
@@ -1280,8 +1294,6 @@ initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQ
 image\gpu\sokol\sapp_quit()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14886)
 
 Source: [sokol_app.h:2255](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2255) · [sokol_app.h:2256](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2256)
@@ -1309,8 +1321,6 @@ initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 ```lm2
 image\gpu\sokol\sapp_request_quit()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14878)
 
@@ -1342,8 +1352,6 @@ special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 image\gpu\sokol\sapp_run(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header — source variants:** [sokol_app.h:14548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14548) · [sokol_app.h:14574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14574)
 
 Source: [sokol_app.h:2278](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2278) · [sokol_app.h:2279](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2279)
@@ -1373,8 +1381,6 @@ get default framebuffer sample count
 ```lm2
 image\gpu\sokol\sapp_sample_count()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14705)
 
@@ -1406,8 +1412,6 @@ write string into clipboard
 image\gpu\sokol\sapp_set_clipboard_string(input_str)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14895)
 
 Source: [sokol_app.h:2265](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2265) · [sokol_app.h:2266](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2266)
@@ -1437,8 +1441,6 @@ set the window icon (only on Windows and Linux)
 ```lm2
 image\gpu\sokol\sapp_set_icon(input_icon_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_app.h:14944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14944)
 
@@ -1470,8 +1472,6 @@ set mouse cursor type
 image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14812)
 
 Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2239) · [sokol_app.h:2240](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2240) · [sokol_app.h:2240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2240)
@@ -1501,8 +1501,6 @@ set the window title (only on desktop platforms)
 ```lm2
 image\gpu\sokol\sapp_set_window_title(input_str)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_app.h:14932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14932)
 
@@ -1534,8 +1532,6 @@ show or hide the mobile device onscreen keyboard
 image\gpu\sokol\sapp_show_keyboard(input_show)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14739)
 
 Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2223) · [sokol_app.h:2224](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2224) · [sokol_app.h:2224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2224)
@@ -1566,7 +1562,18 @@ show or hide the mouse cursor
 image\gpu\sokol\sapp_show_mouse(input_show)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_84398679bc19841f"></a>
+**LMX example · `sapp_show_mouse`**
+
+Count calls to `sapp_show_mouse` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sapp_show_mouse(show)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_app.h:14784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14784)
 
@@ -1595,8 +1602,6 @@ toggle fullscreen mode
 ```lm2
 image\gpu\sokol\sapp_toggle_fullscreen()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14757)
 
@@ -1628,8 +1633,6 @@ restore the sapp_mouse_cursor enum entry to it's default system appearance
 image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_app.h:14856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14856)
 
 Source: [sokol_app.h:2245](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2245) · [sokol_app.h:2246](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2246) · [sokol_app.h:2246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_app.h#L2246)
@@ -1659,8 +1662,6 @@ return the userdata pointer optionally provided in sapp_desc
 ```lm2
 image\gpu\sokol\sapp_userdata()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_app.h:14583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14583)
 
@@ -1692,8 +1693,6 @@ returns the current framebuffer width in pixels
 image\gpu\sokol\sapp_width()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:14616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14616)
 
 Source: [sokol_app.h:2205](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2205) · [sokol_app.h:2206](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2206)
@@ -1724,7 +1723,17 @@ same as sapp_width(), but returns float
 image\gpu\sokol\sapp_widthf()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_f96bdd372983d3d9"></a>
+**LMX example · `sapp_widthf`**
+
+Measure how far the result of `sapp_widthf` lies from `reference`.
+
+```lm2
+float: observed image\gpu\sokol\sapp_widthf()
+float: difference observed - reference
+```
+
+The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **Implementation in header:** [sokol_app.h:14620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14620)
 
@@ -1756,7 +1765,17 @@ Win32: get the HWND window handle
 image\gpu\sokol\sapp_win32_get_hwnd()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_25d842952495a37f"></a>
+**LMX example · `sapp_win32_get_hwnd`**
+
+Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
+
+```lm2
+const_void_ptr: address image\gpu\sokol\sapp_win32_get_hwnd()
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [sokol_app.h:15170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15170)
 
@@ -1788,8 +1807,6 @@ X11: get Display
 image\gpu\sokol\sapp_x11_get_display()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_app.h:15213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15213)
 
 Source: [sokol_app.h:2313](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2313) · [sokol_app.h:2314](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2314)
@@ -1820,7 +1837,17 @@ X11: get Window
 image\gpu\sokol\sapp_x11_get_window()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_e2b0c3a3732168e4"></a>
+**LMX example · `sapp_x11_get_window`**
+
+Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
+
+```lm2
+const_void_ptr: address image\gpu\sokol\sapp_x11_get_window()
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [sokol_app.h:15205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15205)
 
@@ -1853,8 +1880,6 @@ return true if key's value is "true", "yes", "on" or an existing key has no valu
 ```lm2
 image\gpu\sokol\sargs_boolean(input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_args.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-842)
 
@@ -1889,8 +1914,6 @@ return true if val arg matches the value associated with key
 image\gpu\sokol\sargs_equals(input_key input_val)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-837)
 
 Source: [sokol_args.h:348](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L348) · [sokol_args.h:349](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L349) · [sokol_args.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L349)
@@ -1922,8 +1945,6 @@ test if an argument exists by key name
 ```lm2
 image\gpu\sokol\sargs_exists(input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_args.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-811)
 
@@ -1957,8 +1978,6 @@ get index of arg by key name, return -1 if not exists
 image\gpu\sokol\sargs_find(input_key)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-776)
 
 Source: [sokol_args.h:352](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L352) · [sokol_args.h:353](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L353) · [sokol_args.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L353)
@@ -1989,7 +2008,19 @@ true between sargs_setup() and sargs_shutdown()
 image\gpu\sokol\sargs_isvalid()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_222b6bf6e6ff7fc2"></a>
+**LMX example · `sargs_isvalid`**
+
+Record the answer from `sargs_isvalid` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sargs_isvalid()
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_args.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-772)
 
@@ -2023,8 +2054,6 @@ get key name of argument at index, or empty string
 image\gpu\sokol\sargs_key_at(input_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-791)
 
 Source: [sokol_args.h:356](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L356) · [sokol_args.h:357](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L357) · [sokol_args.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L357)
@@ -2054,8 +2083,6 @@ get number of parsed arguments
 ```lm2
 image\gpu\sokol\sargs_num_args()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_args.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-786)
 
@@ -2087,8 +2114,6 @@ setup sokol-args
 image\gpu\sokol\sargs_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-737)
 
 Source: [sokol_args.h:336](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L336) · [sokol_args.h:337](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L337) · [sokol_args.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L337)
@@ -2116,8 +2141,6 @@ shutdown sokol-args
 ```lm2
 image\gpu\sokol\sargs_shutdown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_args.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-759)
 
@@ -2151,8 +2174,6 @@ get value by key name, return empty string if key doesn't exist or an existing k
 image\gpu\sokol\sargs_value(input_key)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-816)
 
 Source: [sokol_args.h:344](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L344) · [sokol_args.h:345](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L345) · [sokol_args.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L345)
@@ -2184,8 +2205,6 @@ get value string of argument at index, or empty string
 ```lm2
 image\gpu\sokol\sargs_value_at(input_index)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_args.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-801)
 
@@ -2220,8 +2239,6 @@ get value by key name, return provided default if key doesn't exist or has no va
 image\gpu\sokol\sargs_value_def(input_key input_def)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_args.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-821)
 
 Source: [sokol_args.h:346](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L346) · [sokol_args.h:347](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L347) · [sokol_args.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L347)
@@ -2253,8 +2270,6 @@ record apply bindings command
 image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1373)
 
 Source: [sokol_cmdbuf.h:427](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L427) · [sokol_cmdbuf.h:428](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L428)
@@ -2285,8 +2300,6 @@ record apply pipeline command
 ```lm2
 image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1363)
 
@@ -2323,8 +2336,6 @@ record apply-scissor-rect command (integer variant)
 image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1342)
 
 Source: [sokol_cmdbuf.h:421](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L421) · [sokol_cmdbuf.h:422](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L422)
@@ -2360,8 +2371,6 @@ record apply-scissor-rect command (float variant)
 image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1352)
 
 Source: [sokol_cmdbuf.h:423](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L423) · [sokol_cmdbuf.h:424](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L424)
@@ -2393,8 +2402,6 @@ record apply uniforms command
 ```lm2
 image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1384)
 
@@ -2431,8 +2438,6 @@ record apply-viewport command (integer variant)
 image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1321)
 
 Source: [sokol_cmdbuf.h:417](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L417) · [sokol_cmdbuf.h:418](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L418)
@@ -2468,8 +2473,6 @@ record apply-viewport command (float variant)
 image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1331)
 
 Source: [sokol_cmdbuf.h:419](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L419) · [sokol_cmdbuf.h:420](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L420)
@@ -2499,8 +2502,6 @@ destroy cmdbuf object
 ```lm2
 image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1284)
 
@@ -2535,8 +2536,6 @@ record dispatch command
 image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1425)
 
 Source: [sokol_cmdbuf.h:437](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L437) · [sokol_cmdbuf.h:438](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L438) · [sokol_cmdbuf.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_cmdbuf.h#L438)
@@ -2568,8 +2567,6 @@ record dispatch-indirect command
 ```lm2
 image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1435)
 
@@ -2603,8 +2600,6 @@ record draw command
 ```lm2
 image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1395)
 
@@ -2641,8 +2636,6 @@ record draw-ex command
 image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1405)
 
 Source: [sokol_cmdbuf.h:433](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L433) · [sokol_cmdbuf.h:434](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L434) · [sokol_cmdbuf.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_cmdbuf.h#L434)
@@ -2674,8 +2667,6 @@ record draw-indirect command
 ```lm2
 image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1415)
 
@@ -2709,8 +2700,6 @@ create a cmdbuf object
 image\gpu\sokol\scb_make_cmdbuf(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1270)
 
 Source: [sokol_cmdbuf.h:408](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L408) · [sokol_cmdbuf.h:409](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L409) · [sokol_cmdbuf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_cmdbuf.h#L409)
@@ -2742,8 +2731,6 @@ query current command buffer properties
 ```lm2
 image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_cmdbuf.h:1305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1305)
 
@@ -2777,8 +2764,6 @@ query command buffer resource state (valid, failed, invalid)
 image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1299)
 
 Source: [sokol_cmdbuf.h:442](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L442) · [sokol_cmdbuf.h:443](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L443)
@@ -2809,7 +2794,18 @@ reset a recorded command buffer, discarding its content
 image\gpu\sokol\scb_reset(input_cb)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f70805c15cb5d53d"></a>
+**LMX example · `scb_reset`**
+
+Call `scb_reset` only after a settings change.
+
+```lm2
+if: settingsChanged
+    image\gpu\sokol\scb_reset(cb)
+    settingsChanged := 0
+```
+
+The next pass skips the call. Set the flag again when the settings change.
 
 **Implementation in header:** [sokol_cmdbuf.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1512)
 
@@ -2841,8 +2837,6 @@ setup sokol-cmdbuf
 image\gpu\sokol\scb_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_cmdbuf.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1254)
 
 Source: [sokol_cmdbuf.h:403](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L403) · [sokol_cmdbuf.h:404](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_cmdbuf.h#L404) · [sokol_cmdbuf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_cmdbuf.h#L404)
@@ -2870,8 +2864,6 @@ shutdown sokol-cmdbuf
 ```lm2
 image\gpu\sokol\scb_shutdown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_cmdbuf.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1263)
 
@@ -2903,7 +2895,18 @@ submit command buffer to sokol-gfx and rewind the command buffer (call inside a 
 image\gpu\sokol\scb_submit(input_cb)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_9473501d55c3ffb2"></a>
+**LMX example · `scb_submit`**
+
+Count calls to `scb_submit` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\scb_submit(cb)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_cmdbuf.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1445)
 
@@ -2936,8 +2939,6 @@ set a new virtual canvas size in screen pixels
 image\gpu\sokol\sdtx_canvas(input_w input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4522)
 
 Source: [sokol_debugtext.h:727](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L727) · [sokol_debugtext.h:728](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L728)
@@ -2965,8 +2966,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
 ```lm2
 image\gpu\sokol\sdtx_color1i(input_rgba)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4649)
 
@@ -3000,8 +2999,6 @@ set the current text color
 image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4617)
 
 Source: [sokol_debugtext.h:743](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L743) · [sokol_debugtext.h:744](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L744)
@@ -3031,8 +3028,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
 ```lm2
 image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4625)
 
@@ -3065,8 +3060,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b ,
 image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4633)
 
 Source: [sokol_debugtext.h:746](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L746)
@@ -3098,8 +3091,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float
 image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4641)
 
 Source: [sokol_debugtext.h:747](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L747)
@@ -3127,8 +3118,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
 ```lm2
 image\gpu\sokol\sdtx_context_draw(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4731)
 
@@ -3159,8 +3148,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int l
 image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4747)
 
 Source: [sokol_debugtext.h:719](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L719) · [sokol_debugtext.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L719)
@@ -3187,13 +3174,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_crlf ( void )
 image\gpu\sokol\sdtx_crlf()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4608)
 
 Source: [sokol_debugtext.h:741](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L741)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3219,13 +3202,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_default_context ( void )
 image\gpu\sokol\sdtx_default_context()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4501)
 
 Source: [sokol_debugtext.h:713](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L713)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3250,8 +3229,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
 ```lm2
 image\gpu\sokol\sdtx_destroy_context(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4473)
 
@@ -3281,8 +3258,6 @@ drawing functions (call inside sokol-gfx render pass)
 image\gpu\sokol\sdtx_draw()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4723)
 
 Source: [sokol_debugtext.h:715](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L715) · [sokol_debugtext.h:716](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L716)
@@ -3310,8 +3285,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
 ```lm2
 image\gpu\sokol\sdtx_draw_layer(input_layer_id)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4739)
 
@@ -3343,8 +3316,6 @@ switch to a different font
 image\gpu\sokol\sdtx_font(input_font_index)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4513)
 
 Source: [sokol_debugtext.h:724](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L724) · [sokol_debugtext.h:725](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L725) · [sokol_debugtext.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L725)
@@ -3373,13 +3344,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_c64 ( void )
 image\gpu\sokol\sdtx_font_c64()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4451)
 
 Source: [sokol_debugtext.h:705](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L705)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3405,13 +3372,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_cpc ( void )
 image\gpu\sokol\sdtx_font_cpc()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4446)
 
 Source: [sokol_debugtext.h:704](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L704)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3438,8 +3401,6 @@ builtin font data (use to populate sdtx_desc.font[])
 ```lm2
 image\gpu\sokol\sdtx_font_kc853()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_debugtext.h:4431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4431)
 
@@ -3469,13 +3430,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc854 ( void )
 image\gpu\sokol\sdtx_font_kc854()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4436)
 
 Source: [sokol_debugtext.h:702](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L702)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3501,13 +3458,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_oric ( void )
 image\gpu\sokol\sdtx_font_oric()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4456)
 
 Source: [sokol_debugtext.h:706](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L706)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3533,13 +3486,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_z1013 ( void )
 image\gpu\sokol\sdtx_font_z1013()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4441)
 
 Source: [sokol_debugtext.h:703](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L703)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3567,7 +3516,19 @@ language bindings helper: get the internal printf format buffer
 image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_f5daf4dc9ed8cedf"></a>
+**LMX example · `sdtx_get_cleared_fmt_buffer`**
+
+Collect the inputs of `sdtx_get_cleared_fmt_buffer` in one method description.
+
+```lm2
+ReadSdtxGetClearedFmtBuffer:
+    return: image\gpu\sokol\sdtx_range
+    run:
+        return: image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
+```
+
+Calling `run` yields a `sdtx_range` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_debugtext.h:4713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4713)
 
@@ -3597,13 +3558,9 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_get_context ( void )
 image\gpu\sokol\sdtx_get_context()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4496)
 
 Source: [sokol_debugtext.h:712](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L712)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -3628,8 +3585,6 @@ cursor movement functions (relative to origin in character grid coordinates)
 ```lm2
 image\gpu\sokol\sdtx_home()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_debugtext.h:4549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4549)
 
@@ -3660,8 +3615,6 @@ switch render layer
 ```lm2
 image\gpu\sokol\sdtx_layer(input_layer_id)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4505)
 
@@ -3695,8 +3648,6 @@ context functions
 image\gpu\sokol\sdtx_make_context(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4461)
 
 Source: [sokol_debugtext.h:708](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L708) · [sokol_debugtext.h:709](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L709) · [sokol_debugtext.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L709)
@@ -3726,8 +3677,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
 image\gpu\sokol\sdtx_move(input_dx input_dy)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4583)
 
 Source: [sokol_debugtext.h:738](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L738) · [sokol_debugtext.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L738)
@@ -3756,8 +3705,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
 image\gpu\sokol\sdtx_move_x(input_dx)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4592)
 
 Source: [sokol_debugtext.h:739](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L739) · [sokol_debugtext.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L739)
@@ -3785,8 +3732,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
 ```lm2
 image\gpu\sokol\sdtx_move_y(input_dy)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4600)
 
@@ -3819,8 +3764,6 @@ set a new origin in character grid coordinates
 image\gpu\sokol\sdtx_origin(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4540)
 
 Source: [sokol_debugtext.h:730](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L730) · [sokol_debugtext.h:731](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L731)
@@ -3850,8 +3793,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
 image\gpu\sokol\sdtx_pos(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4558)
 
 Source: [sokol_debugtext.h:735](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L735)
@@ -3880,8 +3821,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
 image\gpu\sokol\sdtx_pos_x(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4567)
 
 Source: [sokol_debugtext.h:736](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L736)
@@ -3909,8 +3848,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
 ```lm2
 image\gpu\sokol\sdtx_pos_y(input_y)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4575)
 
@@ -3971,8 +3908,6 @@ text rendering
 image\gpu\sokol\sdtx_putc(input_c)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4657)
 
 Source: [sokol_debugtext.h:750](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L750) · [sokol_debugtext.h:751](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L751) · [sokol_debugtext.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L751)
@@ -4002,8 +3937,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
 image\gpu\sokol\sdtx_putr(input_str input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4676)
 
 Source: [sokol_debugtext.h:753](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L753) · [sokol_debugtext.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L753)
@@ -4032,8 +3965,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
 image\gpu\sokol\sdtx_puts(input_str)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4665)
 
 Source: [sokol_debugtext.h:752](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L752)
@@ -4061,8 +3992,6 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
 ```lm2
 image\gpu\sokol\sdtx_set_context(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4485)
 
@@ -4094,8 +4023,6 @@ initialization/shutdown
 image\gpu\sokol\sdtx_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_debugtext.h:4408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4408)
 
 Source: [sokol_debugtext.h:696](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L696) · [sokol_debugtext.h:697](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L697) · [sokol_debugtext.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_debugtext.h#L697)
@@ -4122,13 +4049,9 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_shutdown ( void )
 image\gpu\sokol\sdtx_shutdown()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_debugtext.h:4420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4420)
 
 Source: [sokol_debugtext.h:698](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_debugtext.h#L698)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -4156,8 +4079,6 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
 ```lm2
 image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_debugtext.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4690)
 
@@ -4188,8 +4109,6 @@ destroy framebuffer object
 ```lm2
 image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_framebuffer.h:5539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5539)
 
@@ -4223,7 +4142,20 @@ create a framebuffer object
 image\gpu\sokol\sfb_make_framebuffer(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4bb429fb25b09e58"></a>
+**LMX example · `sfb_make_framebuffer`**
+
+Collect the inputs of `sfb_make_framebuffer` in one method description.
+
+```lm2
+ReadSfbMakeFramebuffer:
+    @image\gpu\sokol\const_sfb_framebuffer_desc: desc
+    return: image\gpu\sokol\sfb_framebuffer
+    run:
+        return: image\gpu\sokol\sfb_make_framebuffer(desc)
+```
+
+Calling `run` yields a `sfb_framebuffer` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_framebuffer.h:5526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5526)
 
@@ -4257,8 +4189,6 @@ query the framebuffer desc, with default values patched in
 image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_framebuffer.h:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5594)
 
 Source: [sokol_framebuffer.h:553](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L553) · [sokol_framebuffer.h:554](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L554)
@@ -4290,8 +4220,6 @@ query current framebuffer properties
 ```lm2
 image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_framebuffer.h:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5560)
 
@@ -4325,8 +4253,6 @@ query framebuffer resource state (valid or failed)
 image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_framebuffer.h:5554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5554)
 
 Source: [sokol_framebuffer.h:549](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L549) · [sokol_framebuffer.h:550](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L550)
@@ -4356,8 +4282,6 @@ draw framebuffer content with default shader (must be called inside a sokol-gfx 
 ```lm2
 image\gpu\sokol\sfb_render(input_fb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_framebuffer.h:5708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5708)
 
@@ -4389,8 +4313,6 @@ draw framebuffer content with injected shader (must be called inside a sokol-gfx
 ```lm2
 image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_framebuffer.h:5714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5714)
 
@@ -4425,7 +4347,19 @@ resize internal images (no-op if resize isn't needed), return true when images h
 image\gpu\sokol\sfb_resize(input_fb input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_52e8da7ad0fd667e"></a>
+**LMX example · `sfb_resize`**
+
+Record the answer from `sfb_resize` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sfb_resize(fb desc)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_framebuffer.h:5612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5612)
 
@@ -4457,8 +4391,6 @@ setup sokol-framebuffer
 image\gpu\sokol\sfb_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_framebuffer.h:5506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5506)
 
 Source: [sokol_framebuffer.h:531](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L531) · [sokol_framebuffer.h:532](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L532) · [sokol_framebuffer.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_framebuffer.h#L532)
@@ -4486,8 +4418,6 @@ shutdown sokol-framebuffer
 ```lm2
 image\gpu\sokol\sfb_shutdown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_framebuffer.h:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5517)
 
@@ -4520,8 +4450,6 @@ update framebuffer and/or color palette content (must be called outside any soko
 image\gpu\sokol\sfb_update(input_fb input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_framebuffer.h:5648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5648)
 
 Source: [sokol_framebuffer.h:542](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L542) · [sokol_framebuffer.h:543](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_framebuffer.h#L543) · [sokol_framebuffer.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_framebuffer.h#L543)
@@ -4553,8 +4481,6 @@ bind a data buffer to a request (request must not currently have a buffer bound,
 image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_fetch.h:2748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2748)
 
 Source: [sokol_fetch.h:1105](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1105) · [sokol_fetch.h:1106](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1106) · [sokol_fetch.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_fetch.h#L1106)
@@ -4584,8 +4510,6 @@ cancel a request that's in flight (will call response callback with .cancelled +
 ```lm2
 image\gpu\sokol\sfetch_cancel(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_fetch.h:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2795)
 
@@ -4617,8 +4541,6 @@ continue a paused request
 image\gpu\sokol\sfetch_continue(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_fetch.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2785)
 
 Source: [sokol_fetch.h:1113](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1113) · [sokol_fetch.h:1114](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1114)
@@ -4649,8 +4571,6 @@ get the desc struct that was passed to sfetch_setup()
 image\gpu\sokol\sfetch_desc()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_fetch.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2679)
 
 Source: [sokol_fetch.h:1091](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1091) · [sokol_fetch.h:1092](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1092)
@@ -4678,8 +4598,6 @@ do per-frame work, moves requests into and out of IO threads, and invokes respon
 ```lm2
 image\gpu\sokol\sfetch_dowork()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_fetch.h:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2729)
 
@@ -4713,7 +4631,19 @@ return true if a handle is valid *and* the request is alive
 image\gpu\sokol\sfetch_handle_valid(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a423a31cacd78c04"></a>
+**LMX example · `sfetch_handle_valid`**
+
+Record the answer from `sfetch_handle_valid` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_fetch.h:2693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2693)
 
@@ -4745,8 +4675,6 @@ return the value of the SFETCH_MAX_PATH implementation config value
 image\gpu\sokol\sfetch_max_path()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_fetch.h:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2689)
 
 Source: [sokol_fetch.h:1095](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1095) · [sokol_fetch.h:1096](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1096)
@@ -4777,8 +4705,6 @@ return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * si
 image\gpu\sokol\sfetch_max_userdata_bytes()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_fetch.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2685)
 
 Source: [sokol_fetch.h:1093](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1093) · [sokol_fetch.h:1094](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1094)
@@ -4808,8 +4734,6 @@ pause a request (will call response callback each frame with .paused)
 ```lm2
 image\gpu\sokol\sfetch_pause(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_fetch.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2775)
 
@@ -4843,8 +4767,6 @@ send a fetch-request, get handle to request back
 image\gpu\sokol\sfetch_send(input_request)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_fetch.h:2703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2703)
 
 Source: [sokol_fetch.h:1098](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1098) · [sokol_fetch.h:1099](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1099) · [sokol_fetch.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_fetch.h#L1099)
@@ -4875,8 +4797,6 @@ setup sokol-fetch (can be called on multiple threads)
 image\gpu\sokol\sfetch_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_fetch.h:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2630)
 
 Source: [sokol_fetch.h:1085](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1085) · [sokol_fetch.h:1086](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1086) · [sokol_fetch.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_fetch.h#L1086)
@@ -4904,8 +4824,6 @@ discard a sokol-fetch context
 ```lm2
 image\gpu\sokol\sfetch_shutdown()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_fetch.h:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2658)
 
@@ -4939,8 +4857,6 @@ clear the 'buffer binding' of a request, returns previous buffer pointer (can be
 image\gpu\sokol\sfetch_unbind_buffer(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_fetch.h:2760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2760)
 
 Source: [sokol_fetch.h:1107](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1107) · [sokol_fetch.h:1108](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_fetch.h#L1108)
@@ -4970,8 +4886,6 @@ return true if sokol-fetch has been setup
 ```lm2
 image\gpu\sokol\sfetch_valid()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_fetch.h:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2674)
 
@@ -5003,7 +4917,19 @@ SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
 image\gpu\sokol\sg_add_commit_listener(input_listener)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_b1cea3acbd560b9f"></a>
+**LMX example · `sg_add_commit_listener`**
+
+Record the answer from `sg_add_commit_listener` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sg_add_commit_listener(listener)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_gfx.h:30119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30119)
 
@@ -5035,8 +4961,6 @@ separate resource allocation and initialization (for async setup)
 image\gpu\sokol\sg_alloc_buffer()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28915)
 
 Source: [sokol_gfx.h:6390](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6390) · [sokol_gfx.h:6391](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6391)
@@ -5065,13 +4989,9 @@ SOKOL_GFX_API_DECL sg_image sg_alloc_image ( void )
 image\gpu\sokol\sg_alloc_image()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28922)
 
 Source: [sokol_gfx.h:6392](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6392)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_image](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6392)
 
@@ -5097,13 +5017,9 @@ SOKOL_GFX_API_DECL sg_pipeline sg_alloc_pipeline ( void )
 image\gpu\sokol\sg_alloc_pipeline()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28943)
 
 Source: [sokol_gfx.h:6395](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6395)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6395)
 
@@ -5129,13 +5045,9 @@ SOKOL_GFX_API_DECL sg_sampler sg_alloc_sampler ( void )
 image\gpu\sokol\sg_alloc_sampler()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28929)
 
 Source: [sokol_gfx.h:6393](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6393)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_sampler](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6393)
 
@@ -5161,13 +5073,9 @@ SOKOL_GFX_API_DECL sg_shader sg_alloc_shader ( void )
 image\gpu\sokol\sg_alloc_shader()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28936)
 
 Source: [sokol_gfx.h:6394](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6394)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_shader](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6394)
 
@@ -5193,13 +5101,9 @@ SOKOL_GFX_API_DECL sg_view sg_alloc_view ( void )
 image\gpu\sokol\sg_alloc_view()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28950)
 
 Source: [sokol_gfx.h:6396](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6396)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6396)
 
@@ -5224,8 +5128,6 @@ SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
 ```lm2
 image\gpu\sokol\sg_apply_bindings(input_bindings)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29628)
 
@@ -5254,8 +5156,6 @@ SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_apply_pipeline(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29604)
 
@@ -5289,8 +5189,6 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int 
 image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29585)
 
 Source: [sokol_gfx.h:6314](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6314)
@@ -5323,8 +5221,6 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width
 image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29600)
 
 Source: [sokol_gfx.h:6315](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6315)
@@ -5353,8 +5249,6 @@ SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data 
 ```lm2
 image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29711)
 
@@ -5388,8 +5282,6 @@ SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int heig
 image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29566)
 
 Source: [sokol_gfx.h:6312](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6312)
@@ -5422,8 +5314,6 @@ SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , f
 image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29581)
 
 Source: [sokol_gfx.h:6313](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6313)
@@ -5453,8 +5343,6 @@ render and compute functions
 ```lm2
 image\gpu\sokol\sg_begin_pass(input_pass)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29521)
 
@@ -5488,8 +5376,6 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const s
 image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_color.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1114)
 
 Source: [sokol_color.h:157](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_color.h#L157) · [sokol_color.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_color.h#L157)
@@ -5522,8 +5408,6 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a ,
 image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_color.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1126)
 
 Source: [sokol_color.h:158](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_color.h#L158) · [sokol_color.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_color.h#L158)
@@ -5555,8 +5439,6 @@ SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float
 image\gpu\sokol\sg_color_multiply(input_color input_scale)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_color.h:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1138)
 
 Source: [sokol_color.h:159](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_color.h#L159) · [sokol_color.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_color.h#L159)
@@ -5583,13 +5465,9 @@ SOKOL_GFX_API_DECL void sg_commit ( void )
 image\gpu\sokol\sg_commit()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:29857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29857)
 
 Source: [sokol_gfx.h:6325](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6325)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_commit](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6325)
 
@@ -5614,8 +5492,6 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffe
 ```lm2
 image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30002)
 
@@ -5645,8 +5521,6 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_
 image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30031)
 
 Source: [sokol_gfx.h:6335](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6335)
@@ -5674,8 +5548,6 @@ SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_de
 ```lm2
 image\gpu\sokol\sg_copy_image_to_image(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30067)
 
@@ -5707,8 +5579,6 @@ D3D11: return ID3D11Device
 image\gpu\sokol\sg_d3d11_device()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30548)
 
 Source: [sokol_gfx.h:6546](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6546) · [sokol_gfx.h:6547](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6547)
@@ -5738,8 +5608,6 @@ D3D11: return ID3D11DeviceContext
 ```lm2
 image\gpu\sokol\sg_d3d11_device_context()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gfx.h:30556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30556)
 
@@ -5773,8 +5641,6 @@ D3D11: get internal buffer resource objects
 image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30564)
 
 Source: [sokol_gfx.h:6550](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6550) · [sokol_gfx.h:6551](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6551)
@@ -5806,8 +5672,6 @@ D3D11: get internal image resource objects
 ```lm2
 image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30578)
 
@@ -5841,8 +5705,6 @@ D3D11: get internal pipeline resource objects
 image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30626)
 
 Source: [sokol_gfx.h:6558](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6558) · [sokol_gfx.h:6559](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6559)
@@ -5874,8 +5736,6 @@ D3D11: get internal sampler resource objects
 ```lm2
 image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30594)
 
@@ -5909,8 +5769,6 @@ D3D11: get internal shader resource objects
 image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30608)
 
 Source: [sokol_gfx.h:6556](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6556) · [sokol_gfx.h:6557](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6557)
@@ -5943,8 +5801,6 @@ D3D11: get internal view resource objects
 image\gpu\sokol\sg_d3d11_query_view_info(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30643)
 
 Source: [sokol_gfx.h:6560](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6560) · [sokol_gfx.h:6561](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6561)
@@ -5972,8 +5828,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_dealloc_buffer(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:28957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28957)
 
@@ -6003,8 +5857,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
 image\gpu\sokol\sg_dealloc_image(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:28970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28970)
 
 Source: [sokol_gfx.h:6398](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6398)
@@ -6032,8 +5884,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_dealloc_pipeline(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29009)
 
@@ -6063,8 +5913,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
 image\gpu\sokol\sg_dealloc_sampler(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:28983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28983)
 
 Source: [sokol_gfx.h:6399](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6399)
@@ -6092,8 +5940,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
 ```lm2
 image\gpu\sokol\sg_dealloc_shader(input_shd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:28996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28996)
 
@@ -6123,8 +5969,6 @@ SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
 image\gpu\sokol\sg_dealloc_view(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29022)
 
 Source: [sokol_gfx.h:6402](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6402)
@@ -6152,8 +5996,6 @@ SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_destroy_buffer(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29425)
 
@@ -6183,8 +6025,6 @@ SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
 image\gpu\sokol\sg_destroy_image(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29441)
 
 Source: [sokol_gfx.h:6304](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6304)
@@ -6212,8 +6052,6 @@ SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_destroy_pipeline(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29489)
 
@@ -6243,8 +6081,6 @@ SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
 image\gpu\sokol\sg_destroy_sampler(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29457)
 
 Source: [sokol_gfx.h:6305](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6305)
@@ -6272,8 +6108,6 @@ SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
 ```lm2
 image\gpu\sokol\sg_destroy_shader(input_shd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29473)
 
@@ -6303,8 +6137,6 @@ SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
 image\gpu\sokol\sg_destroy_view(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29505)
 
 Source: [sokol_gfx.h:6308](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6308)
@@ -6331,13 +6163,9 @@ SOKOL_GFX_API_DECL void sg_disable_stats ( void )
 image\gpu\sokol\sg_disable_stats()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30134)
 
 Source: [sokol_gfx.h:6424](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6424)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_disable_stats](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6424)
 
@@ -6364,8 +6192,6 @@ SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int 
 ```lm2
 image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29798)
 
@@ -6396,7 +6222,18 @@ SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
 image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a79e48141c6eb60e"></a>
+**LMX example · `sg_dispatch_indirect`**
+
+Count calls to `sg_dispatch_indirect` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sg_dispatch_indirect(buf offset)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gfx.h:29817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29817)
 
@@ -6427,8 +6264,6 @@ SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_
 ```lm2
 image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29742)
 
@@ -6462,8 +6297,6 @@ SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int n
 image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29757)
 
 Source: [sokol_gfx.h:6320](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6320) · [sokol_gfx.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_gfx.h#L6320)
@@ -6493,7 +6326,18 @@ SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
 image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_9224b9376933d079"></a>
+**LMX example · `sg_draw_indirect`**
+
+Count calls to `sg_draw_indirect` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sg_draw_indirect(buf offset)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gfx.h:29772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29772)
 
@@ -6523,8 +6367,6 @@ frame and total stats
 image\gpu\sokol\sg_enable_stats()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30129)
 
 Source: [sokol_gfx.h:6422](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6422) · [sokol_gfx.h:6423](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6423)
@@ -6551,13 +6393,9 @@ SOKOL_GFX_API_DECL void sg_end_pass ( void )
 image\gpu\sokol\sg_end_pass()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:29843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29843)
 
 Source: [sokol_gfx.h:6324](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6324)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_end_pass](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6324)
 
@@ -6582,8 +6420,6 @@ SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_fail_buffer(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29215)
 
@@ -6613,8 +6449,6 @@ SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
 image\gpu\sokol\sg_fail_image(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29228)
 
 Source: [sokol_gfx.h:6416](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6416)
@@ -6642,8 +6476,6 @@ SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_fail_pipeline(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29267)
 
@@ -6673,8 +6505,6 @@ SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
 image\gpu\sokol\sg_fail_sampler(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29241)
 
 Source: [sokol_gfx.h:6417](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6417)
@@ -6703,8 +6533,6 @@ SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
 image\gpu\sokol\sg_fail_shader(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29254)
 
 Source: [sokol_gfx.h:6418](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6418)
@@ -6732,8 +6560,6 @@ SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
 ```lm2
 image\gpu\sokol\sg_fail_view(input_view)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29280)
 
@@ -6767,8 +6593,6 @@ GL: get internal buffer resource objects
 image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30937)
 
 Source: [sokol_gfx.h:6605](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6605) · [sokol_gfx.h:6606](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6606)
@@ -6800,8 +6624,6 @@ GL: get internal image resource objects
 ```lm2
 image\gpu\sokol\sg_gl_query_image_info(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30954)
 
@@ -6835,8 +6657,6 @@ GL: get internal sampler resource objects
 image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30972)
 
 Source: [sokol_gfx.h:6609](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6609) · [sokol_gfx.h:6610](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6610)
@@ -6868,8 +6688,6 @@ GL: get internal shader resource objects
 ```lm2
 image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30986)
 
@@ -6903,8 +6721,6 @@ GL: get internal view resource objects
 image\gpu\sokol\sg_gl_query_view_info(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:31000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-31000)
 
 Source: [sokol_gfx.h:6613](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6613) · [sokol_gfx.h:6614](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6614)
@@ -6933,8 +6749,6 @@ SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * 
 ```lm2
 image\gpu\sokol\sg_init_buffer(input_buf input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29035)
 
@@ -6965,8 +6779,6 @@ SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * des
 image\gpu\sokol\sg_init_image(input_img input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29051)
 
 Source: [sokol_gfx.h:6404](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6404)
@@ -6995,8 +6807,6 @@ SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_d
 ```lm2
 image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29099)
 
@@ -7027,8 +6837,6 @@ SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc
 image\gpu\sokol\sg_init_sampler(input_smg input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29067)
 
 Source: [sokol_gfx.h:6405](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6405)
@@ -7058,8 +6866,6 @@ SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * 
 image\gpu\sokol\sg_init_shader(input_shd input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29083)
 
 Source: [sokol_gfx.h:6406](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6406)
@@ -7088,8 +6894,6 @@ SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc 
 ```lm2
 image\gpu\sokol\sg_init_view(input_view input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29115)
 
@@ -7121,7 +6925,20 @@ SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks 
 image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_fc707a7d40365aa3"></a>
+**LMX example · `sg_install_trace_hooks`**
+
+Collect the inputs of `sg_install_trace_hooks` in one method description.
+
+```lm2
+ReadSgInstallTraceHooks:
+    @image\gpu\sokol\const_sg_trace_hooks: trace_hooks
+    return: image\gpu\sokol\sg_trace_hooks
+    run:
+        return: image\gpu\sokol\sg_install_trace_hooks(trace_hooks)
+```
+
+Calling `run` yields a `sg_trace_hooks` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_gfx.h:28901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28901)
 
@@ -7151,13 +6968,23 @@ SOKOL_GFX_API_DECL bool sg_isvalid ( void )
 image\gpu\sokol\sg_isvalid()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_5ba9f62d7d2ec7ef"></a>
+**LMX example · `sg_isvalid`**
+
+Record the answer from `sg_isvalid` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sg_isvalid()
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_gfx.h:28818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28818)
 
 Source: [sokol_gfx.h:6288](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6288)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_isvalid](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6288)
 
@@ -7186,8 +7013,6 @@ resource creation and destruction
 ```lm2
 image\gpu\sokol\sg_make_buffer(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29335)
 
@@ -7222,8 +7047,6 @@ inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_color.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1043)
 
 Source: [sokol_color.h:1043](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_color.h#L1043)
@@ -7254,7 +7077,20 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
 image\gpu\sokol\sg_make_color_1i(input_rgba)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_847faeaf4c70010c"></a>
+**LMX example · `sg_make_color_1i`**
+
+Collect the inputs of `sg_make_color_1i` in one method description.
+
+```lm2
+ReadSgMakeColor1i:
+    uint32_t: rgba
+    return: image\gpu\sokol\sg_color
+    run:
+        return: image\gpu\sokol\sg_make_color_1i(rgba)
+```
+
+Calling `run` yields a `sg_color` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_color.h:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1105)
 
@@ -7289,8 +7125,6 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t
 image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_color.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1096)
 
 Source: [sokol_color.h:155](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_color.h#L155)
@@ -7321,7 +7155,20 @@ SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
 image\gpu\sokol\sg_make_image(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_cce7d56c35ad349b"></a>
+**LMX example · `sg_make_image`**
+
+Collect the inputs of `sg_make_image` in one method description.
+
+```lm2
+ReadSgMakeImage:
+    @image\gpu\sokol\const_sg_image_desc: desc
+    return: image\gpu\sokol\sg_image
+    run:
+        return: image\gpu\sokol\sg_make_image(desc)
+```
+
+Calling `run` yields a `sg_image` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_gfx.h:29350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29350)
 
@@ -7353,8 +7200,6 @@ SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc 
 image\gpu\sokol\sg_make_pipeline(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29395)
 
 Source: [sokol_gfx.h:6301](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6301)
@@ -7384,8 +7229,6 @@ SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
 ```lm2
 image\gpu\sokol\sg_make_sampler(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29365)
 
@@ -7417,7 +7260,20 @@ SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
 image\gpu\sokol\sg_make_shader(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_85ba67e1db2b469a"></a>
+**LMX example · `sg_make_shader`**
+
+Collect the inputs of `sg_make_shader` in one method description.
+
+```lm2
+ReadSgMakeShader:
+    @image\gpu\sokol\const_sg_shader_desc: desc
+    return: image\gpu\sokol\sg_shader
+    run:
+        return: image\gpu\sokol\sg_make_shader(desc)
+```
+
+Calling `run` yields a `sg_shader` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_gfx.h:29380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29380)
 
@@ -7449,8 +7305,6 @@ SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
 image\gpu\sokol\sg_make_view(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29410)
 
 Source: [sokol_gfx.h:6302](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6302)
@@ -7480,8 +7334,6 @@ Metal: return __bridge-casted MTLCommandQueue
 ```lm2
 image\gpu\sokol\sg_mtl_command_queue()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gfx.h:30696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30696)
 
@@ -7513,8 +7365,6 @@ Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass 
 image\gpu\sokol\sg_mtl_compute_command_encoder()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30684)
 
 Source: [sokol_gfx.h:6567](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6567) · [sokol_gfx.h:6568](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6568)
@@ -7544,8 +7394,6 @@ Metal: return __bridge-casted MTLDevice
 ```lm2
 image\gpu\sokol\sg_mtl_device()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gfx.h:30660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30660)
 
@@ -7579,8 +7427,6 @@ Metal: get internal __bridge-casted buffer resource objects
 image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30708)
 
 Source: [sokol_gfx.h:6571](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6571) · [sokol_gfx.h:6572](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6572)
@@ -7612,8 +7458,6 @@ Metal: get internal __bridge-casted image resource objects
 ```lm2
 image\gpu\sokol\sg_mtl_query_image_info(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30727)
 
@@ -7647,8 +7491,6 @@ Metal: get internal __bridge-casted pipeline resource objects
 image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30791)
 
 Source: [sokol_gfx.h:6579](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6579) · [sokol_gfx.h:6580](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6580)
@@ -7680,8 +7522,6 @@ Metal: get internal __bridge-casted sampler resource objects
 ```lm2
 image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30746)
 
@@ -7715,8 +7555,6 @@ Metal: get internal __bridge-casted shader resource objects
 image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30762)
 
 Source: [sokol_gfx.h:6577](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6577) · [sokol_gfx.h:6578](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6578)
@@ -7747,8 +7585,6 @@ Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (o
 image\gpu\sokol\sg_mtl_render_command_encoder()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30672)
 
 Source: [sokol_gfx.h:6565](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6565) · [sokol_gfx.h:6566](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6566)
@@ -7775,13 +7611,9 @@ SOKOL_GFX_API_DECL void sg_pop_debug_group ( void )
 image\gpu\sokol\sg_pop_debug_group()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30113)
 
 Source: [sokol_gfx.h:6292](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6292)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_pop_debug_group](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6292)
 
@@ -7806,8 +7638,6 @@ SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
 ```lm2
 image\gpu\sokol\sg_push_debug_group(input_name)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30106)
 
@@ -7837,13 +7667,9 @@ SOKOL_GFX_API_DECL sg_backend sg_query_backend ( void )
 image\gpu\sokol\sg_query_backend()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28827)
 
 Source: [sokol_gfx.h:6340](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6340)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_query_backend](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6340)
 
@@ -7872,8 +7698,6 @@ get resource creation desc struct with their default values replaced
 ```lm2
 image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30518)
 
@@ -7907,8 +7731,6 @@ get desc structs matching a specific resource (NOTE that not all creation attrib
 image\gpu\sokol\sg_query_buffer_desc(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30229)
 
 Source: [sokol_gfx.h:6361](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6361) · [sokol_gfx.h:6362](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6362)
@@ -7940,8 +7762,6 @@ get runtime information about a resource
 ```lm2
 image\gpu\sokol\sg_query_buffer_info(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30143)
 
@@ -7975,7 +7795,17 @@ assorted query functions
 image\gpu\sokol\sg_query_buffer_size(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_5c8f02a8b41b6479"></a>
+**LMX example · `sg_query_buffer_size`**
+
+Compare the result of `sg_query_buffer_size` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [sokol_gfx.h:30240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30240)
 
@@ -8009,8 +7839,6 @@ get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 image\gpu\sokol\sg_query_buffer_state(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29293)
 
 Source: [sokol_gfx.h:6347](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6347) · [sokol_gfx.h:6348](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6348)
@@ -8040,8 +7868,6 @@ SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_query_buffer_usage(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30249)
 
@@ -8073,8 +7899,6 @@ getting information
 image\gpu\sokol\sg_query_desc()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28822)
 
 Source: [sokol_gfx.h:6338](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6338) · [sokol_gfx.h:6339](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6339)
@@ -8103,13 +7927,9 @@ SOKOL_GFX_API_DECL sg_features sg_query_features ( void )
 image\gpu\sokol\sg_query_features()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28832)
 
 Source: [sokol_gfx.h:6341](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6341)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_query_features](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6341)
 
@@ -8136,8 +7956,6 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc *
 ```lm2
 image\gpu\sokol\sg_query_image_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30523)
 
@@ -8169,8 +7987,6 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
 image\gpu\sokol\sg_query_image_desc(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30259)
 
 Source: [sokol_gfx.h:6363](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6363)
@@ -8200,8 +8016,6 @@ SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
 ```lm2
 image\gpu\sokol\sg_query_image_height(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30294)
 
@@ -8233,8 +8047,6 @@ SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
 image\gpu\sokol\sg_query_image_info(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30162)
 
 Source: [sokol_gfx.h:6356](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6356)
@@ -8264,8 +8076,6 @@ SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
 ```lm2
 image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30312)
 
@@ -8297,8 +8107,6 @@ SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
 image\gpu\sokol\sg_query_image_num_slices(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30303)
 
 Source: [sokol_gfx.h:6381](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6381)
@@ -8328,8 +8136,6 @@ SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
 ```lm2
 image\gpu\sokol\sg_query_image_pixelformat(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30321)
 
@@ -8361,8 +8167,6 @@ SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
 image\gpu\sokol\sg_query_image_sample_count(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30340)
 
 Source: [sokol_gfx.h:6385](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6385)
@@ -8392,8 +8196,6 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
 ```lm2
 image\gpu\sokol\sg_query_image_state(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29300)
 
@@ -8425,8 +8227,6 @@ SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
 image\gpu\sokol\sg_query_image_type(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30276)
 
 Source: [sokol_gfx.h:6378](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6378)
@@ -8456,8 +8256,6 @@ SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
 ```lm2
 image\gpu\sokol\sg_query_image_usage(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30330)
 
@@ -8489,8 +8287,6 @@ SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
 image\gpu\sokol\sg_query_image_width(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30285)
 
 Source: [sokol_gfx.h:6379](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6379)
@@ -8519,13 +8315,9 @@ SOKOL_GFX_API_DECL sg_limits sg_query_limits ( void )
 image\gpu\sokol\sg_query_limits()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28837)
 
 Source: [sokol_gfx.h:6342](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6342)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_query_limits](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6342)
 
@@ -8551,13 +8343,9 @@ SOKOL_GFX_API_DECL sg_pass_state sg_query_pass_state ( void )
 image\gpu\sokol\sg_query_pass_state()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28879)
 
 Source: [sokol_gfx.h:6346](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6346)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_query_pass_state](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6346)
 
@@ -8584,8 +8372,6 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeli
 ```lm2
 image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30538)
 
@@ -8617,8 +8403,6 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
 image\gpu\sokol\sg_query_pipeline_desc(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30449)
 
 Source: [sokol_gfx.h:6366](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6366)
@@ -8648,8 +8432,6 @@ SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_query_pipeline_info(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30205)
 
@@ -8681,8 +8463,6 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
 image\gpu\sokol\sg_query_pipeline_state(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29321)
 
 Source: [sokol_gfx.h:6352](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6352)
@@ -8712,8 +8492,6 @@ SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fm
 ```lm2
 image\gpu\sokol\sg_query_pixelformat(input_fmt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:28842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28842)
 
@@ -8747,8 +8525,6 @@ SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , in
 image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:28863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28863)
 
 Source: [sokol_gfx.h:6344](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6344) · [sokol_gfx.h:6344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_gfx.h#L6344)
@@ -8778,8 +8554,6 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_
 ```lm2
 image\gpu\sokol\sg_query_sampler_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30528)
 
@@ -8811,8 +8585,6 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
 image\gpu\sokol\sg_query_sampler_desc(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30381)
 
 Source: [sokol_gfx.h:6364](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6364)
@@ -8842,8 +8614,6 @@ SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
 ```lm2
 image\gpu\sokol\sg_query_sampler_info(input_smp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30181)
 
@@ -8875,8 +8645,6 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
 image\gpu\sokol\sg_query_sampler_state(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29307)
 
 Source: [sokol_gfx.h:6350](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6350)
@@ -8906,8 +8674,6 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_des
 ```lm2
 image\gpu\sokol\sg_query_shader_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30533)
 
@@ -8939,8 +8705,6 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
 image\gpu\sokol\sg_query_shader_desc(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30401)
 
 Source: [sokol_gfx.h:6365](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6365)
@@ -8970,8 +8734,6 @@ SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
 ```lm2
 image\gpu\sokol\sg_query_shader_info(input_shd)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30193)
 
@@ -9003,8 +8765,6 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
 image\gpu\sokol\sg_query_shader_state(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29314)
 
 Source: [sokol_gfx.h:6351](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6351)
@@ -9033,13 +8793,9 @@ SOKOL_GFX_API_DECL sg_stats sg_query_stats ( void )
 image\gpu\sokol\sg_query_stats()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28890)
 
 Source: [sokol_gfx.h:6426](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6426)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_query_stats](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6426)
 
@@ -9069,8 +8825,6 @@ SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width 
 ```lm2
 image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:28871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28871)
 
@@ -9102,8 +8856,6 @@ SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
 image\gpu\sokol\sg_query_view_buffer(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30371)
 
 Source: [sokol_gfx.h:6388](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6388)
@@ -9133,8 +8885,6 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * de
 ```lm2
 image\gpu\sokol\sg_query_view_defaults(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30543)
 
@@ -9166,8 +8916,6 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
 image\gpu\sokol\sg_query_view_desc(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30474)
 
 Source: [sokol_gfx.h:6367](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6367)
@@ -9197,8 +8945,6 @@ SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
 ```lm2
 image\gpu\sokol\sg_query_view_image(input_view)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30360)
 
@@ -9230,8 +8976,6 @@ SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
 image\gpu\sokol\sg_query_view_info(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30217)
 
 Source: [sokol_gfx.h:6360](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6360)
@@ -9261,8 +9005,6 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
 ```lm2
 image\gpu\sokol\sg_query_view_state(input_view)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29328)
 
@@ -9294,8 +9036,6 @@ SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
 image\gpu\sokol\sg_query_view_type(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30349)
 
 Source: [sokol_gfx.h:6386](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6386)
@@ -9326,7 +9066,19 @@ SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener 
 image\gpu\sokol\sg_remove_commit_listener(input_listener)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_31aaf36b0a60203d"></a>
+**LMX example · `sg_remove_commit_listener`**
+
+Record the answer from `sg_remove_commit_listener` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sg_remove_commit_listener(listener)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_gfx.h:30124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30124)
 
@@ -9354,13 +9106,9 @@ SOKOL_GFX_API_DECL void sg_reset_state_cache ( void )
 image\gpu\sokol\sg_reset_state_cache()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:29868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29868)
 
 Source: [sokol_gfx.h:6289](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6289)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_reset_state_cache](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6289)
 
@@ -9385,8 +9133,6 @@ SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_seal_buffer(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29972)
 
@@ -9416,7 +9162,18 @@ SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
 image\gpu\sokol\sg_seal_image(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_1f2fd7aa907fe1c5"></a>
+**LMX example · `sg_seal_image`**
+
+Count calls to `sg_seal_image` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sg_seal_image(img)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gfx.h:29987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29987)
 
@@ -9448,8 +9205,6 @@ setup and misc functions
 image\gpu\sokol\sg_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:28793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28793)
 
 Source: [sokol_gfx.h:6285](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6285) · [sokol_gfx.h:6286](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6286) · [sokol_gfx.h:6286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_gfx.h#L6286)
@@ -9476,13 +9231,9 @@ SOKOL_GFX_API_DECL void sg_shutdown ( void )
 image\gpu\sokol\sg_shutdown()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:28809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28809)
 
 Source: [sokol_gfx.h:6287](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6287)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_shutdown](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6287)
 
@@ -9508,13 +9259,23 @@ SOKOL_GFX_API_DECL bool sg_stats_enabled ( void )
 image\gpu\sokol\sg_stats_enabled()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_51fd64087da44d49"></a>
+**LMX example · `sg_stats_enabled`**
+
+Record the answer from `sg_stats_enabled` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\gpu\sokol\sg_stats_enabled()
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **Implementation in header:** [sokol_gfx.h:30139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30139)
 
 Source: [sokol_gfx.h:6425](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6425)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_stats_enabled](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6425)
 
@@ -9539,8 +9300,6 @@ SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
 ```lm2
 image\gpu\sokol\sg_uninit_buffer(input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29131)
 
@@ -9570,8 +9329,6 @@ SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
 image\gpu\sokol\sg_uninit_image(input_img)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29145)
 
 Source: [sokol_gfx.h:6410](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6410)
@@ -9599,8 +9356,6 @@ SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
 ```lm2
 image\gpu\sokol\sg_uninit_pipeline(input_pip)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29187)
 
@@ -9630,8 +9385,6 @@ SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
 image\gpu\sokol\sg_uninit_sampler(input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29159)
 
 Source: [sokol_gfx.h:6411](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6411)
@@ -9660,8 +9413,6 @@ SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
 image\gpu\sokol\sg_uninit_shader(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29173)
 
 Source: [sokol_gfx.h:6412](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6412)
@@ -9689,8 +9440,6 @@ SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
 ```lm2
 image\gpu\sokol\sg_uninit_view(input_view)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29201)
 
@@ -9722,8 +9471,6 @@ WebGPU: return this frame's WGPUCommandEncoder
 image\gpu\sokol\sg_wgpu_command_encoder()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30826)
 
 Source: [sokol_gfx.h:6586](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6586) · [sokol_gfx.h:6587](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6587)
@@ -9754,8 +9501,6 @@ WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pa
 image\gpu\sokol\sg_wgpu_compute_pass_encoder()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30842)
 
 Source: [sokol_gfx.h:6590](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6590) · [sokol_gfx.h:6591](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6591)
@@ -9785,8 +9530,6 @@ WebGPU: return WGPUDevice object
 ```lm2
 image\gpu\sokol\sg_wgpu_device()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gfx.h:30810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30810)
 
@@ -9820,8 +9563,6 @@ WebGPU: get internal buffer resource objects
 image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30850)
 
 Source: [sokol_gfx.h:6592](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6592) · [sokol_gfx.h:6593](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6593)
@@ -9853,8 +9594,6 @@ WebGPU: get internal image resource objects
 ```lm2
 image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30864)
 
@@ -9888,8 +9627,6 @@ WebGPU: get internal pipeline resource objects
 image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30908)
 
 Source: [sokol_gfx.h:6600](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6600) · [sokol_gfx.h:6601](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6601)
@@ -9921,8 +9658,6 @@ WebGPU: get internal sampler resource objects
 ```lm2
 image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:30878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30878)
 
@@ -9956,8 +9691,6 @@ WebGPU: get internal shader resource objects
 image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30892)
 
 Source: [sokol_gfx.h:6598](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6598) · [sokol_gfx.h:6599](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6599)
@@ -9990,8 +9723,6 @@ WebGPU: get internal view resource objects
 image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:30923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30923)
 
 Source: [sokol_gfx.h:6602](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6602) · [sokol_gfx.h:6603](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6603)
@@ -10022,7 +9753,17 @@ WebGPU: return WGPUQueue object
 image\gpu\sokol\sg_wgpu_queue()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_c0bac260a452ffbb"></a>
+**LMX example · `sg_wgpu_queue`**
+
+Save the address returned by `sg_wgpu_queue` and check it before accessing the data.
+
+```lm2
+const_void_ptr: address image\gpu\sokol\sg_wgpu_queue()
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [sokol_gfx.h:30818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30818)
 
@@ -10054,8 +9795,6 @@ WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pas
 image\gpu\sokol\sg_wgpu_render_pass_encoder()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gfx.h:30834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30834)
 
 Source: [sokol_gfx.h:6588](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6588) · [sokol_gfx.h:6589](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6589)
@@ -10086,7 +9825,18 @@ resource update functions (wip new resource update api)
 image\gpu\sokol\sg_write_buffer_transient(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_e4308525245de0b6"></a>
+**LMX example · `sg_write_buffer_transient`**
+
+Count calls to `sg_write_buffer_transient` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sg_write_buffer_transient(desc)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gfx.h:29874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29874)
 
@@ -10116,8 +9866,6 @@ SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * 
 image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29932)
 
 Source: [sokol_gfx.h:6330](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6330)
@@ -10145,8 +9893,6 @@ SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * d
 ```lm2
 image\gpu\sokol\sg_write_image_transient(input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gfx.h:29903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29903)
 
@@ -10176,8 +9922,6 @@ SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * de
 image\gpu\sokol\sg_write_image_unsealed(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gfx.h:29952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29952)
 
 Source: [sokol_gfx.h:6331](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6331)
@@ -10204,13 +9948,9 @@ SOKOL_GL_API_DECL void sgl_begin_line_strip ( void )
 image\gpu\sokol\sgl_begin_line_strip()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4006)
 
 Source: [sokol_gl.h:909](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L909)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_line_strip](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L909)
 
@@ -10234,13 +9974,9 @@ SOKOL_GL_API_DECL void sgl_begin_lines ( void )
 image\gpu\sokol\sgl_begin_lines()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3996)
 
 Source: [sokol_gl.h:908](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L908)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_lines](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L908)
 
@@ -10265,8 +10001,6 @@ define primitives, each begin/end is one draw command
 ```lm2
 image\gpu\sokol\sgl_begin_points()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gl.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3986)
 
@@ -10294,13 +10028,9 @@ SOKOL_GL_API_DECL void sgl_begin_quads ( void )
 image\gpu\sokol\sgl_begin_quads()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4036)
 
 Source: [sokol_gl.h:912](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L912)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_quads](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L912)
 
@@ -10324,13 +10054,9 @@ SOKOL_GL_API_DECL void sgl_begin_triangle_strip ( void )
 image\gpu\sokol\sgl_begin_triangle_strip()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4026)
 
 Source: [sokol_gl.h:911](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L911)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_triangle_strip](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L911)
 
@@ -10354,13 +10080,9 @@ SOKOL_GL_API_DECL void sgl_begin_triangles ( void )
 image\gpu\sokol\sgl_begin_triangles()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4016)
 
 Source: [sokol_gl.h:910](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L910)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_triangles](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L910)
 
@@ -10386,7 +10108,18 @@ SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
 image\gpu\sokol\sgl_c1i(input_rgba)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f47f52aeae8533b4"></a>
+**LMX example · `sgl_c1i`**
+
+Count calls to `sgl_c1i` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sgl_c1i(rgba)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gl.h:4153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4153)
 
@@ -10418,8 +10151,6 @@ SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
 image\gpu\sokol\sgl_c3b(input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4139)
 
 Source: [sokol_gl.h:901](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L901)
@@ -10449,8 +10180,6 @@ SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
 ```lm2
 image\gpu\sokol\sgl_c3f(input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4125)
 
@@ -10483,8 +10212,6 @@ SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4146)
 
 Source: [sokol_gl.h:902](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L902)
@@ -10516,8 +10243,6 @@ SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
 image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4132)
 
 Source: [sokol_gl.h:900](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L900)
@@ -10545,8 +10270,6 @@ SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
 ```lm2
 image\gpu\sokol\sgl_context_draw(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4526)
 
@@ -10577,8 +10300,6 @@ SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
 image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4534)
 
 Source: [sokol_gl.h:854](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L854) · [sokol_gl.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L854)
@@ -10608,8 +10329,6 @@ SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
 ```lm2
 image\gpu\sokol\sgl_context_error(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:3719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3719)
 
@@ -10642,8 +10361,6 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , con
 image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3806)
 
 Source: [sokol_gl.h:858](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L858)
@@ -10672,13 +10389,9 @@ SOKOL_GL_API_DECL sgl_context sgl_default_context ( void )
 image\gpu\sokol\sgl_default_context()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3772)
 
 Source: [sokol_gl.h:844](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L844)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_default_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L844)
 
@@ -10703,8 +10416,6 @@ render state functions
 ```lm2
 image\gpu\sokol\sgl_defaults()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gl.h:3870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3870)
 
@@ -10736,7 +10447,17 @@ SOKOL_GL_API_DECL float sgl_deg ( float rad )
 image\gpu\sokol\sgl_deg(input_rad)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_1b1e43f67d853d6d"></a>
+**LMX example · `sgl_deg`**
+
+Convert a camera’s half-turn to degrees.
+
+```lm2
+float: radians 3.14159265
+float: degrees image\gpu\sokol\sgl_deg(radians)
+```
+
+A half-turn gives 180°.
 
 **Implementation in header:** [sokol_gl.h:3735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3735)
 
@@ -10766,8 +10487,6 @@ SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
 image\gpu\sokol\sgl_destroy_context(input_ctx)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3744)
 
 Source: [sokol_gl.h:841](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L841)
@@ -10796,8 +10515,6 @@ SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
 image\gpu\sokol\sgl_destroy_pipeline(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3816)
 
 Source: [sokol_gl.h:859](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L859) · [sokol_gl.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L859)
@@ -10824,13 +10541,9 @@ SOKOL_GL_API_DECL void sgl_disable_texture ( void )
 image\gpu\sokol\sgl_disable_texture()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3957)
 
 Source: [sokol_gl.h:868](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L868)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_disable_texture](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L868)
 
@@ -10855,8 +10568,6 @@ draw recorded commands (call inside a sokol-gfx render pass)
 ```lm2
 image\gpu\sokol\sgl_draw()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **Implementation in header:** [sokol_gl.h:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4510)
 
@@ -10886,8 +10597,6 @@ SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
 image\gpu\sokol\sgl_draw_layer(input_layer_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4518)
 
 Source: [sokol_gl.h:853](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L853) · [sokol_gl.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L853)
@@ -10914,13 +10623,9 @@ SOKOL_GL_API_DECL void sgl_enable_texture ( void )
 image\gpu\sokol\sgl_enable_texture()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3947)
 
 Source: [sokol_gl.h:867](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L867)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_enable_texture](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L867)
 
@@ -10944,13 +10649,9 @@ SOKOL_GL_API_DECL void sgl_end ( void )
 image\gpu\sokol\sgl_end()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4046)
 
 Source: [sokol_gl.h:937](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L937)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_end](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L937)
 
@@ -10976,13 +10677,9 @@ SOKOL_GL_API_DECL sgl_error_t sgl_error ( void )
 image\gpu\sokol\sgl_error()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3707)
 
 Source: [sokol_gl.h:836](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L836)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_error](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L836)
 
@@ -11013,8 +10710,6 @@ SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , flo
 image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4435)
 
 Source: [sokol_gl.h:890](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L890)
@@ -11043,13 +10738,9 @@ SOKOL_GL_API_DECL sgl_context sgl_get_context ( void )
 image\gpu\sokol\sgl_get_context()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3767)
 
 Source: [sokol_gl.h:843](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L843)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_get_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L843)
 
@@ -11074,8 +10765,6 @@ SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
 ```lm2
 image\gpu\sokol\sgl_layer(input_layer_id)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:3891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3891)
 
@@ -11105,8 +10794,6 @@ pipeline stack functions
 image\gpu\sokol\sgl_load_default_pipeline()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3831)
 
 Source: [sokol_gl.h:872](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L872) · [sokol_gl.h:873](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L873)
@@ -11133,13 +10820,9 @@ SOKOL_GL_API_DECL void sgl_load_identity ( void )
 image\gpu\sokol\sgl_load_identity()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4352)
 
 Source: [sokol_gl.h:882](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L882)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_load_identity](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L882)
 
@@ -11164,8 +10847,6 @@ SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
 ```lm2
 image\gpu\sokol\sgl_load_matrix(input_m)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4362)
 
@@ -11195,8 +10876,6 @@ SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
 image\gpu\sokol\sgl_load_pipeline(input_pip)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3821)
 
 Source: [sokol_gl.h:874](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L874) · [sokol_gl.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L874)
@@ -11224,8 +10903,6 @@ SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
 ```lm2
 image\gpu\sokol\sgl_load_transpose_matrix(input_m)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4372)
 
@@ -11263,8 +10940,6 @@ SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , fl
 image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4465)
 
 Source: [sokol_gl.h:893](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L893) · [sokol_gl.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L893)
@@ -11297,7 +10972,20 @@ context functions
 image\gpu\sokol\sgl_make_context(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_2424232952d893dd"></a>
+**LMX example · `sgl_make_context`**
+
+Collect the inputs of `sgl_make_context` in one method description.
+
+```lm2
+ReadSglMakeContext:
+    @image\gpu\sokol\const_sgl_context_desc_t: desc
+    return: image\gpu\sokol\sgl_context
+    run:
+        return: image\gpu\sokol\sgl_make_context(desc)
+```
+
+Calling `run` yields a `sgl_context` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_gl.h:3739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3739)
 
@@ -11331,7 +11019,20 @@ create and destroy pipeline objects
 image\gpu\sokol\sgl_make_pipeline(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4e0c25d81ab4eef2"></a>
+**LMX example · `sgl_make_pipeline`**
+
+Collect the inputs of `sgl_make_pipeline` in one method description.
+
+```lm2
+ReadSglMakePipeline:
+    @image\gpu\sokol\const_sg_pipeline_desc: desc
+    return: image\gpu\sokol\sgl_pipeline
+    run:
+        return: image\gpu\sokol\sgl_make_pipeline(desc)
+```
+
+Calling `run` yields a `sgl_pipeline` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_gl.h:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3796)
 
@@ -11361,8 +11062,6 @@ matrix stack functions
 image\gpu\sokol\sgl_matrix_mode_modelview()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4328)
 
 Source: [sokol_gl.h:878](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L878) · [sokol_gl.h:879](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L879)
@@ -11389,13 +11088,9 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_projection ( void )
 image\gpu\sokol\sgl_matrix_mode_projection()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4336)
 
 Source: [sokol_gl.h:880](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L880)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_matrix_mode_projection](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L880)
 
@@ -11419,13 +11114,22 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_texture ( void )
 image\gpu\sokol\sgl_matrix_mode_texture()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_fe1209c2f68adfdf"></a>
+**LMX example · `sgl_matrix_mode_texture`**
+
+Call `sgl_matrix_mode_texture` only after a settings change.
+
+```lm2
+if: settingsChanged
+    image\gpu\sokol\sgl_matrix_mode_texture()
+    settingsChanged := 0
+```
+
+The next pass skips the call. Set the flag again when the settings change.
 
 **Implementation in header:** [sokol_gl.h:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4344)
 
 Source: [sokol_gl.h:881](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L881)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_matrix_mode_texture](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L881)
 
@@ -11450,8 +11154,6 @@ SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
 ```lm2
 image\gpu\sokol\sgl_mult_matrix(input_m)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4382)
 
@@ -11481,8 +11183,6 @@ SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
 image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4393)
 
 Source: [sokol_gl.h:886](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L886)
@@ -11511,13 +11211,9 @@ SOKOL_GL_API_DECL int sgl_num_commands ( void )
 image\gpu\sokol\sgl_num_commands()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3786)
 
 Source: [sokol_gl.h:848](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L848)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_num_commands](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L848)
 
@@ -11545,7 +11241,17 @@ get information about recorded vertices and commands in current context
 image\gpu\sokol\sgl_num_vertices()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_1f329286b6de9c34"></a>
+**LMX example · `sgl_num_vertices`**
+
+Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
+
+```lm2
+int: measured image\gpu\sokol\sgl_num_vertices()
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [sokol_gl.h:3776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3776)
 
@@ -11580,8 +11286,6 @@ SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float
 image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4445)
 
 Source: [sokol_gl.h:891](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L891)
@@ -11613,8 +11317,6 @@ SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_ne
 image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4455)
 
 Source: [sokol_gl.h:892](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L892) · [sokol_gl.h:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L892)
@@ -11643,7 +11345,18 @@ SOKOL_GL_API_DECL void sgl_point_size ( float s )
 image\gpu\sokol\sgl_point_size(input_s)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ef167be65ddc6c34"></a>
+**LMX example · `sgl_point_size`**
+
+Count calls to `sgl_point_size` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sgl_point_size(s)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gl.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4110)
 
@@ -11671,13 +11384,9 @@ SOKOL_GL_API_DECL void sgl_pop_matrix ( void )
 image\gpu\sokol\sgl_pop_matrix()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4494)
 
 Source: [sokol_gl.h:895](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L895)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_pop_matrix](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L895)
 
@@ -11701,13 +11410,9 @@ SOKOL_GL_API_DECL void sgl_pop_pipeline ( void )
 image\gpu\sokol\sgl_pop_pipeline()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3856)
 
 Source: [sokol_gl.h:876](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L876)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_pop_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L876)
 
@@ -11731,13 +11436,9 @@ SOKOL_GL_API_DECL void sgl_push_matrix ( void )
 image\gpu\sokol\sgl_push_matrix()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:4475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4475)
 
 Source: [sokol_gl.h:894](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L894)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_push_matrix](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L894)
 
@@ -11761,13 +11462,9 @@ SOKOL_GL_API_DECL void sgl_push_pipeline ( void )
 image\gpu\sokol\sgl_push_pipeline()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3841)
 
 Source: [sokol_gl.h:875](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L875)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_push_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L875)
 
@@ -11794,8 +11491,6 @@ SOKOL_GL_API_DECL float sgl_rad ( float deg )
 ```lm2
 image\gpu\sokol\sgl_rad(input_deg)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:3731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3731)
 
@@ -11828,8 +11523,6 @@ SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float 
 image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4405)
 
 Source: [sokol_gl.h:887](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L887) · [sokol_gl.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L887)
@@ -11859,8 +11552,6 @@ SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
 ```lm2
 image\gpu\sokol\sgl_scale(input_x input_y input_z)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4415)
 
@@ -11894,8 +11585,6 @@ SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool o
 image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3924)
 
 Source: [sokol_gl.h:865](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L865)
@@ -11928,8 +11617,6 @@ SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h
 image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3943)
 
 Source: [sokol_gl.h:866](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L866)
@@ -11957,8 +11644,6 @@ SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
 ```lm2
 image\gpu\sokol\sgl_set_context(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3756)
 
@@ -11990,8 +11675,6 @@ setup/shutdown/misc
 image\gpu\sokol\sgl_setup(input_desc)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3676)
 
 Source: [sokol_gl.h:831](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L831) · [sokol_gl.h:832](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L832) · [sokol_gl.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L832)
@@ -12018,13 +11701,9 @@ SOKOL_GL_API_DECL void sgl_shutdown ( void )
 image\gpu\sokol\sgl_shutdown()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_gl.h:3690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3690)
 
 Source: [sokol_gl.h:833](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L833)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_shutdown](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L833)
 
@@ -12053,7 +11732,18 @@ these functions only set the internal 'current texcoord / color / point size' (v
 image\gpu\sokol\sgl_t2f(input_u input_v)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_73998d482e47d47d"></a>
+**LMX example · `sgl_t2f`**
+
+Count calls to `sgl_t2f` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sgl_t2f(u v)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gl.h:4117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4117)
 
@@ -12084,7 +11774,18 @@ SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
 image\gpu\sokol\sgl_texture(input_tex_view input_smp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_63736a25f4896659"></a>
+**LMX example · `sgl_texture`**
+
+Count calls to `sgl_texture` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sgl_texture(tex_view smp)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gl.h:3967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3967)
 
@@ -12116,8 +11817,6 @@ SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
 image\gpu\sokol\sgl_translate(input_x input_y input_z)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4425)
 
 Source: [sokol_gl.h:889](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L889) · [sokol_gl.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L889)
@@ -12147,7 +11846,18 @@ SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
 image\gpu\sokol\sgl_v2f(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ee0973f9dfade5ca"></a>
+**LMX example · `sgl_v2f`**
+
+Count calls to `sgl_v2f` while processing the next item.
+
+```lm2
+if: hasItem
+    image\gpu\sokol\sgl_v2f(x y)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **Implementation in header:** [sokol_gl.h:4160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4160)
 
@@ -12178,8 +11888,6 @@ SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
 ```lm2
 image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4216)
 
@@ -12213,8 +11921,6 @@ SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g ,
 image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4195)
 
 Source: [sokol_gl.h:918](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L918) · [sokol_gl.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L918)
@@ -12246,8 +11952,6 @@ SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , flo
 ```lm2
 image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4188)
 
@@ -12282,8 +11986,6 @@ SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g ,
 image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4209)
 
 Source: [sokol_gl.h:920](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L920) · [sokol_gl.h:920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L920)
@@ -12317,8 +12019,6 @@ SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , flo
 image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4202)
 
 Source: [sokol_gl.h:919](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L919) · [sokol_gl.h:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L919)
@@ -12349,8 +12049,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4174)
 
@@ -12383,8 +12081,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v ,
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4286)
 
@@ -12420,8 +12116,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v ,
 image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4265)
 
 Source: [sokol_gl.h:928](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L928) · [sokol_gl.h:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L928)
@@ -12455,8 +12149,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v ,
 ```lm2
 image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4258)
 
@@ -12493,8 +12185,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v ,
 image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4279)
 
 Source: [sokol_gl.h:930](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L930) · [sokol_gl.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L930)
@@ -12530,8 +12220,6 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v ,
 image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4272)
 
 Source: [sokol_gl.h:929](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L929) · [sokol_gl.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L929)
@@ -12561,8 +12249,6 @@ SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
 ```lm2
 image\gpu\sokol\sgl_v3f(input_x input_y input_z)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4167)
 
@@ -12594,8 +12280,6 @@ SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba
 ```lm2
 image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4251)
 
@@ -12630,8 +12314,6 @@ SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , u
 image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4230)
 
 Source: [sokol_gl.h:923](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L923) · [sokol_gl.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L923)
@@ -12664,8 +12346,6 @@ SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , flo
 ```lm2
 image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4223)
 
@@ -12701,8 +12381,6 @@ SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , u
 image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4244)
 
 Source: [sokol_gl.h:925](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L925) · [sokol_gl.h:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L925)
@@ -12737,8 +12415,6 @@ SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , flo
 image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4237)
 
 Source: [sokol_gl.h:924](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L924) · [sokol_gl.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L924)
@@ -12770,8 +12446,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , flo
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4181)
 
@@ -12805,8 +12479,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u ,
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4321)
 
@@ -12843,8 +12515,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u ,
 image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4300)
 
 Source: [sokol_gl.h:933](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L933) · [sokol_gl.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L933)
@@ -12879,8 +12549,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u ,
 ```lm2
 image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4293)
 
@@ -12918,8 +12586,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u ,
 image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4314)
 
 Source: [sokol_gl.h:935](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L935) · [sokol_gl.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L935)
@@ -12956,8 +12622,6 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u ,
 image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:4307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4307)
 
 Source: [sokol_gl.h:934](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L934) · [sokol_gl.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_gl.h#L934)
@@ -12989,8 +12653,6 @@ SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origi
 ```lm2
 image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_gl.h:3901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3901)
 
@@ -13024,8 +12686,6 @@ SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , b
 image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_gl.h:3920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3920)
 
 Source: [sokol_gl.h:864](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L864)
@@ -13054,13 +12714,9 @@ SOKOL_GLUE_API_DECL sg_environment sglue_environment ( void )
 image\gpu\sokol\sglue_environment()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_glue.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-159)
 
 Source: [sokol_glue.h:106](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_glue.h#L106)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -13086,13 +12742,9 @@ SOKOL_GLUE_API_DECL sg_swapchain sglue_swapchain ( void )
 image\gpu\sokol\sglue_swapchain()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_glue.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-178)
 
 Source: [sokol_glue.h:107](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_glue.h#L107)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -13123,8 +12775,6 @@ compute viewport for 'letterboxing' fixed-aspect content in a variable-aspect fr
 ```lm2
 image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_letterbox.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=en#line-198)
 
@@ -13168,8 +12818,6 @@ saudio_setup(&(saudio_desc){
 image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=en#line-252)
 
 Source: [sokol_log.h:124](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L124) · [sokol_log.h:134](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L134) · [sokol_log.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_log.h#L134) · [sokol_log.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_log.h#L252)
@@ -13201,8 +12849,6 @@ SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data 
 image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-136)
 
 Source: [sokol_memtrack.h:99](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_memtrack.h#L99) · [sokol_memtrack.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_memtrack.h#L99) · [sokol_memtrack.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_memtrack.h#L136)
@@ -13232,8 +12878,6 @@ SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
 image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_memtrack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-152)
 
 Source: [sokol_memtrack.h:100](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_memtrack.h#L100) · [sokol_memtrack.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_memtrack.h#L100) · [sokol_memtrack.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_memtrack.h#L136)
@@ -13262,13 +12906,23 @@ SOKOL_MEMTRACK_API_DECL smemtrack_info_t smemtrack_info ( void )
 image\gpu\sokol\smemtrack_info()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_10e912279224607b"></a>
+**LMX example · `smemtrack_info`**
+
+Collect the inputs of `smemtrack_info` in one method description.
+
+```lm2
+ReadSmemtrackInfo:
+    return: image\gpu\sokol\smemtrack_info_t
+    run:
+        return: image\gpu\sokol\smemtrack_info()
+```
+
+Calling `run` yields a `smemtrack_info_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_memtrack.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-163)
 
 Source: [sokol_memtrack.h:98](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_memtrack.h#L98)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -13299,7 +12953,21 @@ this is just a stub so the linker doesn't complain
 image\gpu\sokol\sokol_main(input_argc input_argv)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_88f4db49a709e7eb"></a>
+**LMX example · `sokol_main`**
+
+Collect the inputs of `sokol_main` in one method description.
+
+```lm2
+ReadSokolMain:
+    int: argc
+    char_ptr_array_parameter: argv
+    return: image\gpu\sokol\sapp_desc
+    run:
+        return: image\gpu\sokol\sokol_main(argc argv)
+```
+
+Calling `run` yields a `sapp_desc` value that another method of the same input type can receive.
 
 **Implementation in header:** [sokol_app.h:14566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14566)
 
@@ -13332,8 +13000,6 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t v
 image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-961)
 
 Source: [sokol_shape.h:541](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L541) · [sokol_shape.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L541)
@@ -13363,8 +13029,6 @@ SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const ssha
 image\gpu\sokol\sshape_build_box(input_state input_params)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1068)
 
 Source: [sokol_shape.h:531](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L531) · [sokol_shape.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L531)
@@ -13393,8 +13057,6 @@ SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const
 ```lm2
 image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1297)
 
@@ -13427,8 +13089,6 @@ shape builder functions
 image\gpu\sokol\sshape_build_plane(input_state input_params)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1021)
 
 Source: [sokol_shape.h:529](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L529) · [sokol_shape.h:530](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L530) · [sokol_shape.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L530)
@@ -13458,8 +13118,6 @@ SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const s
 image\gpu\sokol\sshape_build_sphere(input_state input_params)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1182)
 
 Source: [sokol_shape.h:532](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L532) · [sokol_shape.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L532)
@@ -13488,8 +13146,6 @@ SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const ss
 ```lm2
 image\gpu\sokol\sshape_build_torus(input_state input_params)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1388)
 
@@ -13523,8 +13179,6 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t 
 image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-925)
 
 Source: [sokol_shape.h:560](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L560)
@@ -13556,8 +13210,6 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
 ```lm2
 image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-917)
 
@@ -13591,8 +13243,6 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t 
 ```lm2
 image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-921)
 
@@ -13629,8 +13279,6 @@ helper functions to build packed color value from floats or bytes
 image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-913)
 
 Source: [sokol_shape.h:556](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L556) · [sokol_shape.h:557](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L557)
@@ -13660,8 +13308,6 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const
 ```lm2
 image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1520)
 
@@ -13695,8 +13341,6 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , ui
 image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-983)
 
 Source: [sokol_shape.h:543](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L543) · [sokol_shape.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L543)
@@ -13729,8 +13373,6 @@ extract sokol-gfx desc structs and primitive ranges from build state
 image\gpu\sokol\sshape_element_range(input_state)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1472)
 
 Source: [sokol_shape.h:546](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L546) · [sokol_shape.h:547](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L547)
@@ -13760,8 +13402,6 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_stat
 ```lm2
 image\gpu\sokol\sshape_index_buffer_desc(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1461)
 
@@ -13795,8 +13435,6 @@ adapter function for filling matrix struct from generic float[16] array
 image\gpu\sokol\sshape_mat4(input_m)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-929)
 
 Source: [sokol_shape.h:562](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L562) · [sokol_shape.h:563](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L563) · [sokol_shape.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L563)
@@ -13827,8 +13465,6 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] 
 image\gpu\sokol\sshape_mat4_transpose(input_m)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-935)
 
 Source: [sokol_shape.h:564](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L564) · [sokol_shape.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L564)
@@ -13858,8 +13494,6 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( cons
 ```lm2
 image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1500)
 
@@ -13894,8 +13528,6 @@ query required vertex- and index-buffer sizes in bytes
 image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-950)
 
 Source: [sokol_shape.h:539](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L539) · [sokol_shape.h:540](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L540) · [sokol_shape.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L540)
@@ -13925,8 +13557,6 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( co
 ```lm2
 image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1492)
 
@@ -13960,8 +13590,6 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint
 image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-972)
 
 Source: [sokol_shape.h:542](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L542) · [sokol_shape.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L542)
@@ -13991,8 +13619,6 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( co
 ```lm2
 image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1510)
 
@@ -14026,8 +13652,6 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32
 image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-994)
 
 Source: [sokol_shape.h:544](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L544) · [sokol_shape.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/util/sokol_shape.h#L544)
@@ -14058,8 +13682,6 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_sta
 image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_shape.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1450)
 
 Source: [sokol_shape.h:548](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_shape.h#L548)
@@ -14089,8 +13711,6 @@ SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_s
 ```lm2
 image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_shape.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1485)
 
@@ -14124,7 +13744,17 @@ compute size of vertex given optional components
 image\gpu\sokol\sshape_vertex_size(input_components)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_a85b158b48f1748e"></a>
+**LMX example · `sshape_vertex_size`**
+
+Compare the result of `sshape_vertex_size` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured image\gpu\sokol\sshape_vertex_size(components)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [sokol_shape.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-945)
 
@@ -14157,8 +13787,6 @@ SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks 
 image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_time.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-250)
 
 Source: [sokol_time.h:130](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_time.h#L130) · [sokol_time.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_time.h#L130)
@@ -14188,8 +13816,6 @@ SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
 ```lm2
 image\gpu\sokol\stm_laptime(input_last_time)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_time.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-263)
 
@@ -14221,8 +13847,6 @@ SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
 image\gpu\sokol\stm_ms(input_ticks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_time.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-307)
 
 Source: [sokol_time.h:135](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_time.h#L135) · [sokol_time.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_time.h#L135)
@@ -14251,13 +13875,9 @@ SOKOL_TIME_API_DECL uint64_t stm_now ( void )
 image\gpu\sokol\stm_now()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_time.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-229)
 
 Source: [sokol_time.h:129](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_time.h#L129)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -14284,8 +13904,6 @@ SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
 ```lm2
 image\gpu\sokol\stm_ns(input_ticks)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_time.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-315)
 
@@ -14317,7 +13935,17 @@ SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_t
 image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_9f09852af8c33a50"></a>
+**LMX example · `stm_round_to_common_refresh_rate`**
+
+Compare the result of `stm_round_to_common_refresh_rate` with a threshold of 16, including the boundary.
+
+```lm2
+uint64_t: measured image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **Implementation in header:** [sokol_time.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-289)
 
@@ -14349,8 +13977,6 @@ SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
 image\gpu\sokol\stm_sec(input_ticks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [sokol_time.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-303)
 
 Source: [sokol_time.h:134](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_time.h#L134) · [sokol_time.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_time.h#L134)
@@ -14377,13 +14003,9 @@ SOKOL_TIME_API_DECL void stm_setup ( void )
 image\gpu\sokol\stm_setup()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **Implementation in header:** [sokol_time.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-211)
 
 Source: [sokol_time.h:128](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_time.h#L128)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
@@ -14410,8 +14032,6 @@ SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
 ```lm2
 image\gpu\sokol\stm_since(input_start_ticks)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_time.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-259)
 
@@ -14442,8 +14062,6 @@ SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
 ```lm2
 image\gpu\sokol\stm_us(input_ticks)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [sokol_time.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-311)
 

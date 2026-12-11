@@ -72,13 +72,14 @@ def expected_files(docs_only=False):
     outputs[HERE / "doc_examples/index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"],
         [["#graph", "-", "-", "label=NOT_RUN", "-", "-", "-", "-", "No production execution"], *rows])
-    outputs[HERE / "doc_examples/README.md"] = (
-        "# Зеркала DATA-frame examples\n\n"
-        f"{len(sources)} исходников, {len(places)} мест в документации. "
-        "Статусы production P0/build/runtime — NOT_RUN.\n\n"
-        "Канонический источник — файлы на уровень выше. Повторная синхронизация: "
-        "`python docs/spec/examples/data_frames/register.py --docs-only` из LMX; проверка без записи — `--check`. "
-        "Без `--docs-only` регистратор также готовит копии и pending-описания в tests.\n")
+    outputs[HERE / "doc_examples/README.md"] = """# Данные вызова
+
+В [разборе](../README.md) приведены исходники и результаты вызовов.
+Каталог `src` содержит копии исходников. [Указатель](places.tsv) связывает каждую копию с файлом и строкой в разборе.
+
+Для обновления из корня проекта выполните `python3 -B docs/spec/examples/data_frames/register.py --docs-only`.
+Параметр `--check` позволяет сравнить файлы без записи.
+"""
     common = {
         "schema": "lmx-data-frame-pending-v1", "revision": catalogue["revision"],
         "source_count": len(sources), "observation_count": observations,
@@ -87,8 +88,21 @@ def expected_files(docs_only=False):
         "canonical_catalogue": (HERE / "cases.json").relative_to(ROOT).as_posix(),
         "sources": sources,
     }
-    outputs[ROOT / "tests/parser/current/data_frames/pending.json"] = encoded({
+    pending = ROOT / "tests/parser/current/data_frames/pending.json"
+    parser_sources = [dict(row) for row in sources]
+    if not docs_only and pending.is_file():
+        # The parser review describes particular source bytes. Moving a Markdown
+        # block leaves it valid. Editing the example requires a fresh review.
+        previous = json.loads(pending.read_text(encoding="utf-8"))
+        reviews = {(s["id"], s["source_sha256"]): s["h27"]
+                   for s in previous["sources"] if "h27" in s}
+        for row in parser_sources:
+            key = (row["id"], row["source_sha256"])
+            if key in reviews:
+                row["h27"] = reviews[key]
+    outputs[pending] = encoded({
         **common, "kind": "pending_production_parser_inputs", "registered_in_current_expectations": False,
+        "sources": parser_sources,
         "required_checks": [
             "Parse the exact sources with production P0 and record actual trees or ordinary diagnostics.",
             "Preserve source graph DATA/CODE structure; no fn lowering or implicit CODE-local capture.",

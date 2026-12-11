@@ -1,10 +1,10 @@
 # 107. Dirty Flag
 
-Ленивое обновление производного максимума с объединением нескольких записей в один пересчёт.
+Специальный флаг отмечает, что сохранённый результат устарел. Чтобы не пересчитывать его после каждой записи, дождёмся следующего чтения.
 
 Dirty Flag помечает производные данные устаревшими при изменении исходных и обновляет их, когда результат понадобится. Все пути изменения должны устанавливать флаг. Это основной механизм в [главе Nystrom](https://github.com/munificent/game-programming-patterns/blob/master/book/dirty-flag.markdown).
 
-## Пара языков
+## Почему выбраны эти языки
 
 C++ характерен для кэшей производных данных в движке; JavaScript — для состояния интерфейса и браузерной визуализации. Сравнение использует стандартный поиск максимума и явно показывает границу инвалидирования кэша.
 
@@ -194,23 +194,13 @@ export class CachedMaximum {
 
 Вызовы, парсинг тестовых входов, assertions и сериализация результатов находятся в тестовых адаптерах. Они одинаково вынесены за границу сравниваемого механизма. Расходы памяти и системные ошибки выделения ресурсов не сравниваются по переносимому коду ошибки.
 
-## Проверка
-
-[Общие fixtures и ожидаемые результаты](tests/fixture_expectations.json), [исполняемый прогон](tests/validate.py), [отчёт](tests/validation_results.json). Контрольные реализации выполняются на указанных в отчёте версиях инструментов. Для новых LMX-листингов **parser: NOT_RUN; runtime: NOT_RUN**: парсер и runtime LMX в рабочем архиве не предоставлены. Совпадение исходников, Markdown и JSON проверяется отдельно и не объявляется синтаксической проверкой.
-
-## English explanation
-
-A cached maximum is invalidated by reset and every successful indexed write, including a same-value write. Reads recompute at most once between mutations. Empty input yields the scenario fallback zero. Invalid writes are atomic. Reset copies the caller input and preserves the lifetime rebuild count. Tests inspect cache state and rebuild counts, not only returned maxima.
-
-
-
 ## Источники
 
 - [Robert Nystrom — Dirty Flag, original author repository](https://github.com/munificent/game-programming-patterns/blob/master/book/dirty-flag.markdown) — Флаг устаревших производных данных и единая граница мутаций.
 - [C++ working draft — minimum and maximum](https://eel.is/c++draft/alg.min.max) — Контракт max_element и пустой диапазон.
 - [ECMAScript — Array.prototype.reduce](https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.reduce) — Последовательная свёртка элементов массива.
 
-Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
+Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.ru.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
 
 ## Размер полного исходника
 
@@ -221,4 +211,4 @@ A cached maximum is invalidated by reset and every successful indexed write, inc
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 
-Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.
+Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).

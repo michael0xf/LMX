@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\stb\stbrp_setup_heuristic(context heuristic)
+    settingsChanged := 0

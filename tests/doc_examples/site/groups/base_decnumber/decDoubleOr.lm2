@@ -1,0 +1,2 @@
+@number\decimal\decnumber\decDouble: address number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+int: hasAddress address != 0

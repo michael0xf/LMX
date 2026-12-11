@@ -1,0 +1,7 @@
+PositiveRemainder:
+    return: int
+    run:
+        int: dividend -7
+        int: divisor 3
+        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        return: dividend - quotient * divisor

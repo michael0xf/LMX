@@ -1,0 +1,4 @@
+int: matches 0
+int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+if: flag
+    matches += 1

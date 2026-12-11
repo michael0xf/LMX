@@ -9,6 +9,7 @@ and recorded execution columns follow that identity, never a fuzzy match.
 Usage:
   python -B merge_doc_examples.py ROOT --baseline IMMUTABLE_BASELINE
   python -B merge_doc_examples.py ROOT --baseline IMMUTABLE_BASELINE --check
+  python -B merge_doc_examples.py ROOT --site [--check]
 
 Optional --path-map JSON maps root-relative old file paths to current file paths.
 The default map, when present, is the Haskell migration from this editing run.
@@ -25,6 +26,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import tempfile
 from pathlib import Path
@@ -114,10 +116,11 @@ def heading_key(text: str) -> str:
     return match.group(0).rstrip('.: ') if match else text
 
 
-def scan_markdown(path: Path, root: Path, data: bytes):
+def scan_markdown(path: Path, root: Path, data: bytes, *, site=False):
     """CommonMark-style fences, same raw-body policy as the existing audit."""
     lines = data.replace(b'\r\n', b'\n').replace(b'\r', b'\n').splitlines(keepends=True)
     active = None
+    anchor = symbol = ''
     ordinal = 0
     headings = []
     section_counts = collections.Counter()
@@ -125,6 +128,12 @@ def scan_markdown(path: Path, root: Path, data: bytes):
     for number, line in enumerate(lines, 1):
         plain = line.rstrip(b'\n')
         if active is None:
+            if site and b'<a id="' in plain:
+                target = re.fullmatch(rb' *<a id="(example|(?:example|worked)-capi_\w+)"></a> *', plain)
+                anchor = target[1].decode() if target else ''
+                symbol = ''
+            elif anchor and not symbol and (name := re.search(rb'`(\w+)`', plain)):
+                symbol = name[1].decode()
             heading = re.match(rb'^ {0,3}(#{1,6})[ \t]+(.+?)\s*$', plain)
             if heading:
                 level = len(heading.group(1))
@@ -140,7 +149,8 @@ def scan_markdown(path: Path, root: Path, data: bytes):
             info = info.strip().decode('utf-8')
             language = info.split()[0].lower() if info else ''
             active = {'line': number + 1, 'char': marker[:1], 'width': len(marker),
-                      'is_lmx': language == 'lmx', 'body': [],
+                      'is_lmx': language == 'lmx' or (site and language in ('lm2', 'lm3')),
+                      'language': language, 'indent': indent, 'body': [],
                       'heading_path': [name for _, name in headings]}
         else:
             closing = re.fullmatch(rb' {0,3}(' + re.escape(active['char']) + rb'{'
@@ -156,8 +166,15 @@ def scan_markdown(path: Path, root: Path, data: bytes):
                                    'line': str(active['line']), 'data': code,
                                    'sha256': sha(code), 'heading_path': list(section),
                                    'section_ordinal': section_counts[section]})
+                    if site:
+                        places[-1].update(language=active['language'], anchor=anchor, symbol=symbol)
+                        anchor = symbol = ''
                 active = None
             else:
+                # A call in a Markdown list is indented with its fence.
+                # Keep the original patterns catalogue's raw-body convention.
+                if site and active['language'] == 'lm2':
+                    line = line.removeprefix(active['indent'])
                 active['body'].append(line)
     if active and active['is_lmx']:
         raise ValueError(f'Unclosed LMX fence: {path}:{active["line"] - 1}')
@@ -569,6 +586,8 @@ def merge(root: Path, baseline: Path, path_map, revision):
                'transition_policy':'Exact file path (including explicit migration map), or same Markdown heading path with equal block-slot counts. This records changed occurrence slots, not inferred semantic equivalence. No fuzzy matching.',
                'file_version_policy':'A changed file-only text whose path-derived ID is already reserved receives .v02, .v03, etc. Old IDs never change their code.'}
 
+    if prior_receipt_path == previous_receipt.get('previous_receipt') and 'previous_receipt_sha256' in previous_receipt:
+        receipt['previous_receipt_sha256'] = previous_receipt['previous_receipt_sha256']
     readme = refreshed_readme(directory/'README.md', summary, revision)
 
     # If another agent regenerated a source while discovery/planning ran, do not
@@ -608,15 +627,328 @@ def merge(root: Path, baseline: Path, path_map, revision):
     return dict(summary, new_ids_allocated_this_run=len(allocated)), result
 
 
+# Keep authored examples apart from the many generated single-call reference
+# entries. A call with real arguments is always an example, even on one line.
+HELP = Path('docs/core_catalog/bindings/help')
+OPERATORS = Path('html/operators')
+CALL_FORM = re.compile(rb'\w+(?:\\\w+)+\((?:input_\w+(?: input_\w+)*)?\)\n')
+SECTIONS = {
+    'libraries': 'Примеры библиотек',
+    'examples': 'Исходные файлы примеров',
+    'negative': 'Примеры из разделов с ожидаемым отказом',
+    'language': 'Грамматика, семантика и введение',
+    'fragments': 'Фрагменты спецификации и справочников',
+    'patterns': 'Шаблоны проектирования и примеры со стрелками',
+}
+
+
+def site_inputs(root):
+    """Read independent examples plus fenced listings, excluding project work logs."""
+    dirs = ['html', 'docs/spec', 'docs/short', 'docs/core_catalog',
+            'docs/runtime_server', 'docs/com.mtk.map', 'include_languages']
+    for folder in dirs:
+        if not (root / folder).is_dir():
+            raise ValueError('Missing documentation tree: ' + folder)
+    files = set(input_paths(root))
+    for directory in dirs:
+        for source in (root / directory).rglob('*'):
+            rel = source.relative_to(root)
+            if {'reviews', 'validation', 'vendor', 'java_original', 'tools'} & set(rel.parts):
+                continue
+            suffix = source.suffix.lower()
+            if suffix == '.md' or (suffix in ('.lmx', '.lm3', '.lm2') and 'examples' in rel.parts):
+                files.add(source)
+    files.add(root / 'docs/core_catalog/core/wrapper_examples.lm2')
+    files.update(root / 'docs/com.mtk.map/p0' / name for name in ('cases.lmx', 'example.lmx'))
+    # Prefer a complete source over an excerpt and a canonical file over a
+    # local documentation mirror. Repeated places get links, never new IDs.
+    return sorted(files, key=lambda p: (p.suffix.lower() == '.md', 'doc_examples' in p.parts,
+                                        p.parent != root / 'html', p))
+
+
+def site_section(source):
+    if 'negative' in source.parts:
+        return 'negative'
+    if source.is_relative_to('docs/spec/patterns') or source.name == 'ARROW_EXAMPLES.md':
+        return 'patterns'
+    if source.suffix.lower() != '.md':
+        return 'examples'
+    return 'language' if source.parent == Path('html') else 'fragments'
+
+
+def library_sources(root, places, anchors):
+    """Require the same worked example in the manifest and both translations."""
+    entries = json.loads((root / 'docs/core_catalog/help/library_examples.json').read_bytes())
+    names = {}
+    for key, example in entries.items():
+        slug = re.sub(r'[^A-Za-z0-9_]', '_', key)
+        data = normalized('\n'.join(example['code']).encode())
+        docs = {source for source, line, _ in places.get(data, ())
+                if anchors.get((source, line)) == ('example' if source.parent == HELP
+                                                   else 'example-' + example['method'])}
+        help_files = {HELP / (slug + ext) for ext in ('.md', '.ru.md')}
+        languages = {p.suffixes[-2] for p in docs if p.parent == OPERATORS and len(p.suffixes) >= 2}
+        if not help_files <= docs or not {'.ru', '.en'} <= languages:
+            raise ValueError('Worked example missing from translated help or operator pages: ' + key)
+        names.setdefault(data, slug)
+    return names
+
+
+def check_function_groups(root, examples):
+    """Each heading with method cards needs a worked call in both editions."""
+    marker = re.compile(r'^#{1,6} .+$|^  \[(?:Полная справка|Full method reference)\]'
+                        r'\([^)]*#method-(capi_\w+)\)', re.M)
+    def collect(language):
+        groups = {}
+        for page in sorted((root / OPERATORS).glob('*.' + language + '.md')):
+            title = page.stem
+            number = 0
+            for match in marker.finditer(page.read_text(encoding='utf-8')):
+                if match[1] is None:
+                    title = match[0]
+                    number += 1
+                else:
+                    groups.setdefault((page.name, number, title), []).append(match[1])
+        for group, methods in groups.items():
+            if not any(method in examples for method in methods):
+                raise ValueError('No worked call for ' + group[0] + ' ' + group[2])
+        return list(groups.values())
+
+    ru, en = collect('ru'), collect('en')
+    if not ru or ru != en:
+        raise ValueError('Function grouping differs between the two operator references')
+    return len(ru)
+
+
+def group_sources(root, rendered):
+    """Check the code under each method's anchor, even on pages with many examples."""
+    entries = json.loads((root / 'docs/core_catalog/help/group_examples.json').read_bytes())
+    if entries.keys() != rendered.keys():
+        raise ValueError('Missing or unknown group examples: ' + str(entries.keys() ^ rendered.keys()))
+    names = {}
+    for method, example in entries.items():
+        data = normalized('\n'.join(example['code']).encode())
+        pages = rendered[method]
+        if method != example['method'] or any(body != data for body, _ in pages.values()):
+            raise ValueError('Group example differs from its source: ' + method)
+        slugs = {p.stem.removesuffix('.ru') for p in pages if p.parent == HELP}
+        operators = {p.stem.rsplit('.', 1)[0] for p in pages if p.parent == OPERATORS}
+        if (len(slugs) != 1 or not operators
+                or any(HELP / (s + ext) not in pages for s in slugs for ext in ('.md', '.ru.md'))
+                or any(OPERATORS / (s + ext) not in pages for s in operators for ext in ('.ru.md', '.en.md'))):
+            raise ValueError('Group example missing from translated help or operator pages: ' + method)
+        symbols = {symbol for _, symbol in pages.values()}
+        if len(symbols) != 1 or '' in symbols:
+            raise ValueError('Missing or inconsistent function names for ' + method)
+        names.setdefault(data, (slugs.pop(), symbols.pop()))
+    return names, check_function_groups(root, entries)
+
+
+def example_index(title, parent, rows):
+    lines = ['# ' + title, '', f'[{parent}](../README.md)', '',
+             '| Тестовый исходник | Где встречается в документации |', '| --- | --- |']
+    return ('\n'.join(lines + rows) + '\n').encode()
+
+
+def pattern_locations(root):
+    """Refresh line references only when every pattern still has the same code.
+
+    Editing prose should not produce a second multi-megabyte copy of the
+    receipt. Keep moved coordinates in its history. Content changes still go
+    through the ordinary merge with an independent baseline.
+    """
+    directory = root / CATALOGUE
+    receipt = json.loads((directory / 'merge_receipt.json').read_bytes())
+    old = {place_key(p): p for p in receipt['active_place_anchors']}
+    entries, hashes = discover(root)
+    digest = snapshot_digest(hashes)
+    fresh = []
+    if len(entries) != len(old):
+        raise ValueError('Pattern inventory changed. Run the regular --baseline merge first.')
+    for entry in entries:
+        previous = old.get(place_key(entry))
+        if not previous or previous['sha256'] != entry['sha256']:
+            raise ValueError('Pattern source changed. Run the regular --baseline merge first: ' + entry['doc'])
+        current = {k: v for k, v in entry.items() if k != 'data'}
+        current.update(id=previous['id'], revision=previous['revision'])
+        if current != previous:
+            receipt['historical_place_anchors'].append(previous)
+            current['revision'] = 'locations:' + digest[:16]
+        fresh.append(current)
+    receipt.update(input_snapshot_sha256=digest, input_hashes=hashes, active_place_anchors=fresh)
+    return {directory / 'places.tsv': tsv_text(PLACE_FIELDS, fresh).encode(),
+            directory / 'merge_receipt.json': (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode()}
+
+
+def site_examples(root: Path, check_only: bool):
+    """Link identical examples to one active fixture, including existing suites."""
+    folder = root / CATALOGUE / 'site'
+    mirrors = {}
+    for directory in ['doc_examples/src', 'spec_revision_examples/src', 'draft_examples/src',
+                      'parser/current/dynamic_binding', 'l2/current/data_frames/src',
+                      'catch_groups/src', 'array_pointer_revision/src', 'lmx_link_revision/src']:
+        for path in sorted((root / 'tests' / directory).rglob('*')):
+            if path.suffix.lower() in ('.lmx', '.lm3', '.lm2'):
+                mirrors.setdefault(normalized(path.read_bytes()), path)
+    places = collections.defaultdict(list)
+    forms = {}
+    anchors = {}
+    rendered = collections.defaultdict(dict)
+    indexed = {}
+    for index in (root / 'docs/spec/examples').glob('*/doc_examples/places.tsv'):
+        for row in tsv_rows(index):
+            key = (Path(row['doc']), row['line'] if row['kind'] == 'block' else '')
+            indexed[key] = index.parent / 'src' / (row['id'] + '.lm3')
+    for path in site_inputs(root):
+        source = path.relative_to(root)
+        data = path.read_bytes()
+        if source.suffix.lower() != '.md':
+            places[normalized(data)].append((source, '', source.suffix))
+            continue
+        if not re.search(rb'(?im)^ {0,3}(?:`{3,}|~{3,})[ \t]*lm[x23]\b', data):
+            continue
+        entries = scan_markdown(path, root, data, site=True)
+        calls = []
+        for entry in entries:
+            body, lang = entry['data'], entry['language']
+            if source.parent in (HELP, OPERATORS) and lang == 'lm2':
+                if marker := entry['anchor']:
+                    anchors[(source, entry['line'])] = marker
+                    if marker.startswith('worked-'):
+                        pages = rendered[marker.removeprefix('worked-')]
+                        if source in pages:
+                            raise ValueError(f'Duplicate group example: {source}#{marker}')
+                        pages[source] = (body, entry['symbol'])
+                elif CALL_FORM.fullmatch(body):
+                    calls.append(body)
+                    continue
+            places[body].append((source, entry['line'], '.' + lang))
+        if calls:
+            forms[source] = (len(calls), sha(b''.join(calls)))
+    # A stale copy or a shifted listing in a chapter must not silently become
+    # a second independent example.
+    for data, sites in places.items():
+        for source, line, _ in sites:
+            mirror = indexed.pop((source, line), None)
+            if mirror and normalized(mirror.read_bytes()) != data:
+                raise ValueError('Documentation mirror differs: ' + str(mirror))
+    if indexed:
+        raise ValueError('Unresolved example links in chapter indexes: ' + str(list(indexed)))
+    links = collections.defaultdict(list)
+    by_library = collections.defaultdict(list)
+    outputs = pattern_locations(root)
+    libraries = library_sources(root, places, anchors)
+    groups, group_count = group_sources(root, rendered)
+    dynamic = Path('docs/spec/examples/dynamic_binding')
+    cases = json.loads((root / dynamic / 'cases.json').read_bytes())['cases']
+    refusals = {dynamic / c['source'] for c in cases if c['negative']}
+    refusals -= {dynamic / c['source'] for c in cases if not c['negative']}
+    for data, sites in places.items():
+        primary, _, suffix = sites[0]
+        if data in libraries:
+            section = 'libraries'
+            label = libraries[data]
+        elif data in groups:
+            section = 'groups'
+            slug, label = groups[data]
+        else:
+            section = 'negative' if primary in refusals else site_section(primary)
+            label = re.sub(r'\.(en|ru)$', '', primary.stem)
+            if primary.suffix.lower() == '.md':
+                label += '_' + sha(data)[:12]
+            else:
+                prefix = primary.parent if section != 'negative' else primary.parent.parent
+                label = (prefix.parent if prefix.name == 'examples' else prefix).name + '__' + label
+        home = folder / section
+        if section == 'groups':
+            home /= slug
+        fixture = mirrors.get(data)
+        if fixture is None:
+            if section == 'patterns' and 'LMX_Fn_Receivers' not in primary.parts:
+                raise ValueError('Missing active pattern fixture for ' + str(primary))
+            fixture = home / (label + suffix)
+            if fixture in outputs:
+                raise ValueError('Conflicting site fixture names: ' + str(fixture))
+            outputs[fixture] = data
+        refs = []
+        for source, line, _ in sites:
+            anchor = '#L' + line if line else ''
+            name = source.name
+            if marker := anchors.get((source, line)):
+                anchor = '#' + marker
+            if name == 'README.md' or source.parent in (Path('html'), Path('docs/spec')):
+                name = source.parent.name + '/' + name
+            relative = Path(os.path.relpath(root / source, home)).as_posix()
+            refs.append(f'[{name}{anchor if anchor.startswith("#L") else ""}]({relative}{anchor})')
+        if primary.is_relative_to('docs/spec/examples') and primary.suffix.lower() != '.md':
+            cases_path = Path(*primary.parts[:4]) / 'cases.json'
+            if (root / cases_path).is_file():
+                relative = Path(os.path.relpath(root / cases_path, home)).as_posix()
+                refs.append(f'[Ожидания]({relative})')
+        local = Path(os.path.relpath(fixture, home)).as_posix()
+        links[section].append(f'| [`{fixture.name}`]({local}) | {" · ".join(refs)} |')
+        if section == 'groups':
+            by_library[slug].append(links[section][-1])
+
+    for section, title in SECTIONS.items():
+        outputs[folder / section / 'README.md'] = example_index(title, 'Указатель примеров', links[section])
+    lines = ['# Примеры по группам функций', '', '[Указатель примеров](../README.md)', '',
+             'Выберите библиотеку, затем имя функции. Рядом с каждым примером есть ссылки '
+             'на полное описание и на раздел справочника, в котором его можно сравнить с другими функциями.', '',
+             '| Библиотека | Примеров |', '| --- | ---: |']
+    for slug, rows in sorted(by_library.items()):
+        lines.append(f'| [{slug}]({slug}/README.md) | {len(rows)} |')
+        outputs[folder / 'groups' / slug / 'README.md'] = example_index(
+            slug, 'Примеры по группам функций', sorted(rows, key=str.casefold))
+    outputs[folder / 'groups/README.md'] = ('\n'.join(lines) + '\n').encode()
+
+    # Match both languages independently. A prose change leaves the fingerprint
+    # untouched, while adding, dropping, reordering or editing a call changes it.
+    lines = ['# Формы вызова в справочнике', '', '[Указатель примеров](README.md)', '',
+             '| Раздел | RU | EN | Вызовов на страницу | SHA-256 форм в порядке документа |',
+             '| --- | --- | --- | ---: | --- |']
+    for source in sorted(forms):
+        name = re.sub(r'\.(en|ru)$', '', source.stem)
+        ru = source.with_name(name + '.ru.md')
+        en = source.with_name(name + ('.md' if source.parent == HELP else '.en.md'))
+        if forms.get(ru) != forms.get(en):
+            raise ValueError('Call forms differ between translations: ' + str(source))
+        if source == ru:
+            count, digest = forms[source]
+            lines.append(f'| {name} | [RU](../../../{ru.as_posix()}) | [EN](../../../{en.as_posix()}) | {count} | `{digest}` |')
+    outputs[folder / 'calls.md'] = ('\n'.join(lines) + '\n').encode()
+    extra = {path for path in folder.rglob('*') if path != folder / 'README.md'
+             and path.suffix in ('.lmx', '.lm3', '.lm2', '.md')} - outputs.keys()
+    changed = [p for p, data in outputs.items() if not p.exists() or p.read_bytes() != data]
+    if not check_only:
+        for path in changed:
+            write_if_changed(path, outputs[path])
+    return {'status': 'FAIL' if extra or (check_only and changed) else 'PASS',
+            'places': sum(map(len, places.values())), 'distinct': len(places),
+            'new_mirrors': len(places.keys() - mirrors.keys()), 'sections': {k: len(v) for k, v in links.items()},
+            'function_groups': group_count, 'group_examples': len(rendered), 'group_displays': sum(map(len, rendered.values())),
+            'call_forms': sum(count for count, _ in forms.values()), 'reference_pages': len(forms),
+            'changed': len(changed), 'differences': [str(p.relative_to(root)) for p in changed] if check_only else [],
+            'unreferenced': sorted(str(p.relative_to(root)) for p in extra)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
-    parser.add_argument('--baseline', type=Path, required=True)
+    parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--site', action='store_true',
+                        help='Synchronize the supplementary linked site examples with current docs')
     parser.add_argument('--revision', default='2026-12-01')
     parser.add_argument('--path-map', type=Path,
                         default=Path(__file__).parent/'haskell/path_mapping.json')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    if args.site:
+        report = site_examples(args.root.resolve(), args.check)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        raise SystemExit(0 if report['status'] == 'PASS' else 1)
+    if args.baseline is None:
+        parser.error('Expected --baseline unless using --site')
     root, baseline = args.root.resolve(), args.baseline.resolve()
     if root == baseline:
         parser.error('The immutable baseline must not be the writable working root')

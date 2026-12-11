@@ -1,0 +1,6 @@
+[2][2]int: A [1 1; 0 1]
+[2][2]int: B [1 0; 1 1]
+@: booleanProduct A [&: 1:0; reduce := `|`] B
+# [1 1; 1 1]
+@: gf2Product A [&: 1:0; reduce := `^`] B
+# [0 1; 1 1]

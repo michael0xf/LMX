@@ -1,14 +1,14 @@
 # 079. Fluent Interface
 
-Операции API возвращают контекст для продолжения читаемой последовательности.
+Чтобы связать несколько действий в цепочку, каждый метод возвращает объект, у которого можно вызвать следующий метод.
 
-## Общий сценарий
+## Пример
 
 Одним выражением настроить count=3 и price=7 через операнды, возвращающие тот же контекст, затем получить произведение.
 
-**Ожидаемое наблюдение:** 21; оба setter возвращают исходный объект.
+**Результат** — 21; оба setter возвращают исходный объект.
 
-**Граница сравнения:** Ядро сценария. Сравниваются ровно два бинарных setter и один последовательный владелец. Это разделяемая изменяемая конфигурация; persistent builder и произвольное число правых аргументов не обещаются. Пример становится выразительнее, даже если заголовок увеличивает число символов.
+Сравниваются ровно два бинарных setter и один последовательный владелец. Это разделяемая изменяемая конфигурация; persistent builder и произвольное число правых аргументов не обещаются. Пример становится выразительнее, даже если заголовок увеличивает число символов.
 
 ## LMX
 
@@ -35,7 +35,7 @@ Demo:
         return: options\count * options\price
 ```
 
-Вызов Demo\run(). sys\OPERANDS_TEMPLATE — предоставленный DATA-фрагмент из примера Interpreter; строка copy учитывается. Режим 0 передаёт подготовленные target и число. Каждый setter использует ровно один правый аргумент и возвращает ту же ссылку; скобки явно задают левую группировку.
+Вызов `Demo\run()`. sys\OPERANDS_TEMPLATE — предоставленный DATA-фрагмент из примера Interpreter; строка copy учитывается. Режим 0 передаёт подготовленные target и число. Каждый setter использует ровно один правый аргумент и возвращает ту же ссылку; скобки явно задают левую группировку.
 
 [Отдельный листинг](examples/lmx/079_fluent_interface.lm3)
 
@@ -53,7 +53,7 @@ class Example {
 }
 ```
 
-Внешний вызов Example.demo(); main и печать не считаются.
+Вызов `Example.demo()`.
 
 [Отдельный листинг](examples/java/079_fluent_interface.java)
 
@@ -74,7 +74,7 @@ def demo():
     return Options().with_count(3).with_price(7).total()
 ```
 
-Внешний вызов demo(); все показанные классы и функции входят в измерение.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/python/079_fluent_interface.py)
 
@@ -86,7 +86,7 @@ withCount и withPrice — обычные методы с общим DATA-заг
 
 LMX теперь показывает саму fluent-цепочку в expression; Java и Python используют цепочку методов. Все три изменяют и возвращают тот же объект, а не создают независимые варианты конфигурации. Общий заголовок операндов учтён строкой copy.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -94,36 +94,10 @@ LMX теперь показывает саму fluent-цепочку в expressi
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-API operations return a context so the interaction can continue fluently.
-
-**Scenario.** Set count=3 and price=7 in one expression using operations that return the same context, then obtain the product.
-
-**Expected observation.** 21; both setters return the original object.
-
-**LMX.** withCount and withPrice are ordinary methods whose shared DATA header comes from copy: sys\OPERANDS_TEMPLATE. \left obtains the Options reference and \right[0] the setting value. Returning target connects two actual operator applications; no special setter syntax or hidden settings library is introduced.
-
-**Comparison.** LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
-
-**Scope and limitations.** The comparison covers two binary setters and one serial owner. This is shared mutable configuration, not a persistent builder or an arbitrary variadic setter. The expression is more direct even if the header increases its character count.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). sys\OPERANDS_TEMPLATE is the supplied DATA fragment from Interpreter; its copy line is counted. Mode 0 supplies the prepared target and number. Each setter consumes exactly one right argument and returns the same reference; parentheses explicitly group the chain to the left.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Fluent Interface](https://martinfowler.com/bliki/FluentInterface.html) — Читаемый DSL-подобный API и возвращаемый контекст.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

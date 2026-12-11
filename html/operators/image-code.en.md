@@ -10,8 +10,8 @@ Group: `image\code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1808) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2106) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1808) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_quirc.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2106) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -45,8 +45,6 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-167)
 
   Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191)
@@ -77,15 +75,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-196)
 
@@ -104,8 +100,6 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-204)
 
@@ -137,15 +131,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   // Creates a variety of QR Codes that exercise different features of the library, and prints each one to the console.
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-129)
 
@@ -177,15 +169,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
           printQr(qrcode);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-925)
 
@@ -217,15 +207,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   free(segBuf1);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-876)
 
@@ -244,8 +232,6 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-959)
 
@@ -277,7 +263,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892):**
 
@@ -285,7 +271,21 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_d61d105219a1b755"></a>
+  **LMX example · `qrcodegen_makeNumeric`**
+
+  Collect the inputs of `qrcodegen_makeNumeric` in one method description.
+
+  ```lm2
+  ReadQrcodegenMakeNumeric:
+      const_char_ptr: digits
+      uint8_t_array_parameter: buf
+      return: image\code\qrcodegen\struct_qrcodegen_Segment
+      run:
+          return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
+  ```
+
+  Calling `run` yields a `struct_qrcodegen_Segment` value that another method of the same input type can receive.
 
   **C implementation:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-891)
 
@@ -332,15 +332,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
                   qrcodegen_makeAlphanumeric(silver0, segBuf0),
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-832)
 
@@ -370,15 +368,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-762)
 
@@ -410,7 +406,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
           }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+  The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
   **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849):**
 
@@ -418,7 +414,17 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_be22a293de9daf6d"></a>
+  **LMX example · `qrcodegen_getSize`**
+
+  Compare the result of `qrcodegen_getSize` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured image\code\qrcodegen\qrcodegen_getSize(qrcode)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-752)
 
@@ -437,8 +443,6 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-48)
 
@@ -472,8 +476,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-821)
 
   Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313)
@@ -491,8 +493,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810)
 
@@ -512,8 +512,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_begin(input_q input_w input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1090)
 
   Source: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L47) · [quirc.h:56](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
@@ -531,8 +529,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\quirc\quirc_count(input_q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-143)
 
@@ -552,8 +548,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_decode(input_code input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-883)
 
   Source: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L167) · [quirc.h:168](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
@@ -572,8 +566,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_destroy(input_q)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-37)
 
   Source: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L36) · [quirc.h:37](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
@@ -589,8 +581,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\quirc\quirc_end(input_q)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1104)
 
@@ -610,8 +600,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_extract(input_q input_index input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1118)
 
   Source: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L163) · [quirc.h:164](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
@@ -629,8 +617,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\quirc\quirc_flip(input_code)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-935)
 
@@ -650,8 +636,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_new()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-26)
 
   Source: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
@@ -669,8 +653,6 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\quirc\quirc_strerror(input_err)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-159)
 
@@ -690,7 +672,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\quirc\quirc_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_8f7438bdf0f21bf5"></a>
+  **LMX example · `quirc_version`**
+
+  Save the address returned by `quirc_version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address image\code\quirc\quirc_version()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [quirc.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-21)
 
@@ -701,61 +693,36 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
 <a id="example-capi_4768e115539dce6b"></a>
-### Call template: `image\code\qrcodegen_isNumeric`
+### LMX example · `qrcodegen_isNumeric`
 
-Confirm that the text 123456 can use QR numeric mode.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Check whether the C string `123456` fits the compact numeric mode of a QR code.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: text
-        return: native_bool
-        run:
-            return: image\code\qrcodegen_isNumeric(text)
+NumericQr:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        return: image\code\qrcodegen\qrcodegen_isNumeric(text)
 ```
 
-Native inputs of this example:
+All six characters are digits, so the result is true. Adding a letter would require another mode.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `text` | NUL-terminated ASCII string "123456" held live for the call. |
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
-
-Test execution status: `NOT_RUN`.
+[`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b) · [Reference inputs](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
-### Call template: `image\code\quirc_count`
+### LMX example · `quirc_count`
 
-Detect no QR grids in a uniform white 32 by 32 image.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Set all pixels of a 32 × 32 image to white (255) and finish detection with `quirc_end`. Check whether there is anything to decode.
 
 ```lm2
-Examples:
-    usage:
-        @image\code\quirc\const_struct_quirc: q
-        return: int
-        run:
-            return: image\code\quirc_count(q)
+FoundQr:
+    @image\code\quirc\const_struct_quirc: decoder
+    return: int
+    run:
+        int: count image\code\quirc\quirc_count(decoder)
+        return: count > 0
 ```
 
-Native inputs of this example:
+The image contains zero codes. There is no item at index 0 to extract.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `q` | Live quirc instance after quirc_resize(q,32,32), quirc_begin, filling its 1024 grayscale bytes with 255, and quirc_end. |
-
-Conditions of this example:
-
-- Keep the decoder alive; do not call quirc_begin again until extracting any desired results. Destroy the decoder after the fixture.
-
-The check expects the native result: `0`.
-
-[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
-
-Test execution status: `NOT_RUN`.
+[`quirc_count`](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17) · [Reference inputs](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)

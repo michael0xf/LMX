@@ -1,0 +1,2 @@
+@ui\sdl\SDL_TrayMenu: address ui\sdl\CreateTrayMenu(tray)
+int: hasAddress address != 0

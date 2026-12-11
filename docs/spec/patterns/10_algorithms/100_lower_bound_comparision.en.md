@@ -26,8 +26,6 @@ Both forms choose the same middle and produce the same sequence of less calls. T
 
 Before the callback, both forms explicitly save the required references and bounds in CODE-local fields: comparator reentry into the same DATA owner does not change the continuation of the outer search. An empty LowerBoundStep range returns the saved lower bound before reading items, needle, and less. The top-level run returns 0 for an empty Array before reading needle/less; this is an explicit demand boundary of this implementation, not automatic argument freezing.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `FxLowerBound\lowerBound(items needleRecord less)` |
@@ -38,10 +36,31 @@ The selected driver is part of the fixture, not a special entry point. The root 
 The complete [canonical core source](../LMX_Fn_Receivers/src/lowerBound.lmx) is shown below; the fixture alias under procedural is not itself the implementation being measured.
 
 ```lmx
-# The complete procedural implementation is the single core definition
-# FxLowerBound in ../../../../LMX_Fn_Receivers/src/lowerBound.lmx.
-# The comparison includes that complete definition, not this alias alone.
-@: lowerBound FxLowerBound\lowerBound
+FxLowerBound:
+    @: items
+    @: needle
+    @: less
+    return: int
+    lowerBound:
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: low 0
+        int: high length(sourceItems)
+        if: high = 0
+            return: 0
+        @: sought needle
+        @: compare less
+        while: low < high
+            int: middle low + (high - low) / 2
+            @: item FxSeqRead\read(sourceItems middle)
+            @: flag FxApply\apply(compare, FxTwo\make(item sought))
+            if: FxSeqPredicate\truth(flag) != 0
+                low := middle + 1
+            else:
+                high := middle
+        ---
+        return: low
 ```
 
 ## LMX — functional
@@ -139,12 +158,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `lb_before` | `{"items":[1,2,7],"needle":-5}` | `0` |
 | `lb_between` | `{"items":[1,4,7],"needle":5}` | `2` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -154,4 +167,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+int: clockReady status = 0

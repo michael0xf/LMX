@@ -1,0 +1,6 @@
+SameEndpoint:
+    net\cute_net\cn_endpoint_t: original
+    net\cute_net\cn_endpoint_t: copyOfEndpoint
+    return: int
+    run:
+        return: net\cute_net\cn_endpoint_equals(original copyOfEndpoint)

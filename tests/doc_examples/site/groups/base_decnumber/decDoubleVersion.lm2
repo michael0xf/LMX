@@ -1,0 +1,2 @@
+const_char_ptr: address number\decimal\decnumber\decDoubleVersion()
+int: hasAddress address != 0

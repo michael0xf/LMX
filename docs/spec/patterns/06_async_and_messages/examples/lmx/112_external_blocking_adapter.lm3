@@ -1,4 +1,4 @@
-# DRAFT. submit is nonblocking; the physical blocking call belongs to native L2.
+# Method submit is nonblocking. The physical blocking call belongs to native L2.
 BlockingClientMessage:
     int: value
     i64: token

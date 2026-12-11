@@ -1,0 +1,5 @@
+ReadCssRoundFixed:
+    document\css\libcss\css_fixed: givenValue
+    return: document\css\libcss\css_fixed
+    run:
+        return: document\css\libcss\css_round_fixed(givenValue)

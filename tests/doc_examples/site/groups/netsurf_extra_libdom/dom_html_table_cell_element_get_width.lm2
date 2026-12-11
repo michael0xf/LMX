@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+int: matched observed = expectedStatus

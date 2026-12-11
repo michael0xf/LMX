@@ -1,0 +1,6 @@
+CanMixPair:
+    @audio\miniaudio\const_ma_node: mixer
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: buses audio\miniaudio\ma_node_get_input_bus_count(mixer)
+        return: buses >= 2

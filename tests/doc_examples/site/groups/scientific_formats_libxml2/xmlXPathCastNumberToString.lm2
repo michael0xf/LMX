@@ -1,0 +1,2 @@
+@document\xpath\libxml2\xmlChar: address document\xpath\libxml2\xmlXPathCastNumberToString(val)
+int: hasAddress address != 0

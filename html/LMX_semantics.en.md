@@ -26,9 +26,9 @@ The [grammar](LMX_grammar.en.md) describes LMX notation, this book describes its
 <a id="scope"></a>
 ## 0. One notation for data and programs
 
-Lingvamyxa (LMX) uses one notation for data, executable expressions, descriptions, queries and messages. A **Structure** is an ordered collection of fields; a field is one item in that collection. Its value may be a primitive, such as a number, or a reference to another Structure. References connect the Structures into a graph.
+In LMX an address book entry and a method description both consist of fields. An ordered collection of fields is a **Structure**. A field can hold a simple value such as a house number or refer to another Structure such as a city record. The Structures and their links form a **graph**.
 
-A **method** is an operation with rules for using its arguments: read a value, introduce a name, inspect a description or execute a body. These rules are its **contract**. Storing a Structure in the graph does not execute it.
+How does a program tell an address from an instruction? That depends on what reads the fields. A **method** is an operation that takes arguments. Its rules, or **contract**, specify which argument to evaluate, where to read a name and which body to execute. Storing a record alone performs no action.
 
 ### 0.1. Structural data
 
@@ -44,7 +44,7 @@ The [grammar](LMX_grammar.en.md) illustrates these forms with a tree and a table
 
 A program uses the same Structures for calls, calculations, branches and stored state. Data and executable bodies are represented by arrays; every executable body is a complete expression.
 
-The lexical parent points to a Structure's immediate environment. Parent links form a forest, and other references connect it into a graph. Local objects use memory addresses; remote objects use composite addresses under the [placement rules](#worldwide).
+The **lexical parent** (`parent`) of a nested Structure is the Structure in which it is written. Parent links alone give a set of trees. Additional references connect them into a graph. The [addressing section](#worldwide) explains how to refer to objects in other processes or on other machines.
 
 <a id="program-representation"></a>
 <a id="no-working-graph"></a>
@@ -261,17 +261,30 @@ A blank physical line closes all open blocks and resets the level to 0, as `---`
 
 The parser determines a Structure's head, field boundaries and field order. Processing preserves these boundaries: an operation does not take neighboring fields from outside its form.
 
-Each operation uses its arguments according to its rules. In `int: x 5`, `x` names the variable and `5` supplies its initial value. In `x := calculate()`, the left side selects an existing place and the right side computes the value to assign. In `Signature :: description`, the left side names the signature and the right side supplies its description. A name inside `catch` identifies the failure to handle. Using a name in these positions does not call a same-named object.
+First identify the operation. It determines the role of each field.
+
+| Form | What the name means |
+| --- | --- |
+| `int: x 5` | Declare a variable `x` with initial value `5` |
+| `x := calculate()` | Select the existing place `x` and store the result of `calculate()` there |
+| `Signature :: description` | Name a description of inputs and result `Signature` |
+| `catch` with a failure name | Identify the failure to handle |
+
+A name in any of these positions does not itself call a method.
 
 <a id="receiver-context-invariance"></a>
-In CODE, `f(x + 1)` calls `f`. If the input accepts a value, `x + 1` is evaluated to provide it. In ordinary DATA, the same form retains Structure `f` with its written contents. Type descriptions, destination places and bodies for later execution are also supplied according to the receiving operation's rules; containing an expression does not by itself execute it. `return` describes a result in DATA and returns it in CODE.
+Consider `f(x + 1)`. In executable code (CODE) this calls `f`. If `f` expects a value, it receives the sum. If it expects a body to execute later, the expression can be kept. Ordinary data (DATA) likewise preserve the complete form `f(x + 1)`. Where does a call find the rules for `f`?
 
 <a id="data-code-roles"></a>
 ### 5.2. DATA and CODE at a call
 
-At a call, the selected Structure `C` is **CODE**, and its actual parent is **DATA**: `DATA = parent(C)`. DATA contains input declarations, defaults and the result description. A target without a parent has no DATA. Another path to the target, including one through a modifier, does not change its parent. DATA and CODE describe uses of Structures, not separate types or reserved names.
+**CODE** is the Structure `C` that we call. **DATA** is its immediate parent, so `DATA = parent(C)`. It describes inputs, defaults and the result. A target without a parent has no DATA.
 
-An **activation** is the working state of a call. Names in its namespace denote **places** for values; these places form the runtime **frame**. Several CODE calls can use shared active DATA places. CODE locals belong to an individual call. The runtime frame differs from the written Frame: assigning a local variable changes its working place. See the [call model](#method-parts).
+These are roles that Structures play in a call. Another path to the same method, even through a modifier, leaves its parent unchanged. Both paths therefore use the same declarations.
+
+Each call has a working state, its **activation**. A name identifies a **place** from which a value can be read or to which it can be written. Together these places form the **call frame**.
+
+Two calls can share active DATA places. Each has its own CODE locals. Writing a local variable changes its working place and leaves the original head-and-body form (Frame) intact. See the [call model](#method-parts).
 
 Compilation or execution checks the selected CODE and the DATA it uses. Other grammatically valid records can remain in the graph, including unknown atoms. Storing an invalid call does not prevent the graph from being constructed and inspected.
 
@@ -285,16 +298,22 @@ A primitive is stored directly as its type and value; an uninitialized primitive
 <a id="l3-receiver"></a>
 ### 5.4. Selecting an operation to call
 
-A simple head is resolved by name, and a compound head as an expression. This rule applies to user methods and system operations, including `for`, `=`, `**`, `::` and `merge`. A number or null pointer cannot be a call head. A bare name in a whole-value position reads its value or reference; explicit `S()` calls S. Using a call's result requires its description in DATA.
+Compare `S` with `S()`. In a value position the first reads a value or reference and the second calls `S`. To use the returned value, describe the result in DATA.
+
+A simple head is looked up by name. A composite head is evaluated as an expression. This selects both user methods and operations such as `for`, `=`, `**`, `::` and `merge`. A number or a null pointer cannot be a call target.
 
 Before execution, L3 checks whether it supports the selected operation. An unsupported operation fails; having a machine address does not switch execution to L2.
 
 <a id="receiver-structure-sequences"></a>
 #### 5.4.1. A whole object and a field sequence
 
-An operation that accepts a sequence of declarations reads the Structure's immediate fields in order. They can be supplied as an anonymous Structure or a reference to a Structure describing DATA. A nested model or structural result description remains a separate field. Field identities and lexical parents are preserved, and formal initializers are not executed. This is how `::` reads a signature description and modifiers read their declarations. An operation that accepts a whole TYPE, model or value receives the object as a whole.
+A method expecting one object receives it whole. A method expecting declarations reads the immediate fields of the supplied Structure in order. You can pass an anonymous Structure or a reference to DATA.
 
-`import(@A @B)` reads the sources' root constant declarations in the given order, including declarations under modifiers. Structures and named signatures are constant; ordinary variables are not imported. Declaration targets, contents and parents are preserved. Same-named occurrences are selected explicitly; duplicate variables are checked when preparing DATA and processing CODE. A nested import supplies its result to the enclosing operation. A computed source runs once when its result is needed.
+For example, `::` reads a signature this way. A nested model or result description occupies a single field. Each declaration keeps its parent, and initial values are computed only when needed. Modifiers read their declarations in the same way.
+
+For instance, `import(@A @B)` reads constant declarations at the root of `A` and then of `B`, including those under modifiers. This includes Structures and named signatures. Ordinary variables stay with their source. When a name repeats, select the occurrence explicitly.
+
+The declarations retain their contents, targets and parents. A nested `import` passes the fields to the enclosing operation. A computed source is evaluated once when needed. Duplicate variables are checked when preparing DATA and processing CODE.
 
 #### 5.4.2. An anonymous block
 
@@ -545,7 +564,11 @@ Grouping and reference transport retain the original `{type value}` records, the
 <a id="operation-depth"></a>
 #### 6.2.4. Depth modifier
 
-The modifier `.(expression)` gives the item immediately after it, an operation or a call, the named argument `depth` of type `int`: for example, `a .(d + 1)+ b`, `a .(2)[*] b` or `1 + .(2) myFunc(a b)`. It is an argument of that one occurrence: it leaves no `depth` variable in the frame, and a `depth` field visible in the context does not become a modifier. The depth expression is obtained once when the operation needs it; it does not run in an unselected branch. An operation has the field directly: its [operation template](#expression-structure-parent-guard) declares it, as `(@: left; int: depth; @: right)` does for a binary operation. Before an ordinary call the compiler checks that the method has a `depth` field and appends `depth := N` to the call’s arguments: `.(N) myFunc(a b)` is `myFunc(a b, depth := N)`. A method without such a field is refused like any unknown named argument.
+**Depth belongs to one operation or call.** In `1 + .(2) myFunc(a b)` it goes to `myFunc`. This is equivalent to `1 + myFunc(a b, depth := 2)`. The addition is unchanged. A method without a `depth` input rejects this call.
+
+The modifier `.(expression)` supplies an integer to the operation or method directly after it. In `a .(d + 1)+ b` it applies to addition, and in `a .(2)[*] b` to the matrix operation. Its expression is evaluated once on demand and skipped in an unused branch.
+
+A binary operation already has a `depth` input in its [template](#expression-structure-parent-guard) `(@: left; int: depth; @: right)`. The modifier creates no variable in the frame. A visible variable named `depth` has no automatic effect on traversal.
 
 For standard elementwise traversal, called **Map**, depth counts the Array’s traversed axes. Its total number of axes is its **rank**. On a rank-K Array, 0 selects all K axes; positive d selects the first d axes and supplies a cell of rank K − d. This traversal rejects d greater than K and negative depth. A custom method can give a negative int its own meaning without selecting standard Map; traversal restrictions do not apply to the integer value itself or to a stored graph record.
 
@@ -1163,20 +1186,20 @@ Four successive calls to `stream\next()` from the initial state shown return `5`
 <a id="completion-semantics"></a>
 ### 8.2. Block levels, return and end
 
-The source parser builds nesting from indentation and explicit structural boundaries. A decrease through any number of established levels completes the intervening blocks and places the next field under the indicated parent. This is sufficient in both DATA and CODE; an explicit closing word or fence is optional. `return`, `end` and `until` remain ordinary written occurrences at their source levels.
+Follow indentation to see which method returns. Returning to an earlier indentation closes all deeper blocks in both data and code. The words `return`, `end` and `until` do not alter indentation.
 
-In CODE, a return at the same body level as `if` and `else` is the next statement of the enclosing method. Both branches in the following valid body fragment reach the final return:
+Here `if`, `else` and `return` are at the same level. Follow each path to the last line.
 
 ```lmx
 @size_t: place reserve_query\find(arena item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
 ```
 
-A headed Structure in CODE is a call; Structure declarations belong to DATA. The following sibling return therefore acts in the enclosing callable. In DATA, a return field describes the result contract for methods using that DATA. To execute a return in a method, write it inside that method's CODE. The written context determines the role of each return occurrence.
+When `place = 0`, `\result` receives the length of the item. Otherwise it receives `\place`. Both branches reach the same `return: 0`. It ends the method containing the fragment. In DATA a `return` field would describe the result instead.
 
 The meaning of optional `end: head` depends on the complete head, source position and context of use. Stored data may retain end as an ordinary field; a Mix document applies the Mix rules to it. These cases use the same parser.
 
@@ -2382,7 +2405,9 @@ An adapter is a callable that arranges a call to another target F, for example b
 
 For unchanged positions the adapter keeps ordinary input behavior. `partial` applies it to residual positions after accepting its prefix. `flip` and permute move each declaration's policy with its type and position. Public labels belong to the adapter interface; implicit binding still uses the original candidate's names.
 
-The [ordinary precedence](#binding-autofill) remains: an explicit actual suppresses its initializer; omission preserves an own ready value or deferred default; an empty graph record does not cancel binding to active lexical DATA. Only a visible receiving dynamic declaration permits additional filling from another caller namespace. Without an admitted source, the place remains uninitialized. Incompatible explicit values are rejected rather than replaced by defaults. Omitting an argument differs from explicitly supplying zero, nil, a null pointer, an empty Structure, or an uninitialized value. An input required checks explicit supply on every call, even with an own default or ready DATA. Reached CODE required checks the same current call's input-supply fact; initialization or binding does not replace it.
+A wrapper follows the [usual binding order](#binding-autofill). An explicit argument overrides the initializer. An incompatible argument rejects the call. An omission preserves an existing value, a deferred default or a binding to active lexical DATA. An input marked `dynamic` may then obtain a value from the caller. With no source, the place stays uninitialized.
+
+Explicit zero, `nil`, a null pointer, an empty Structure and an uninitialized value all differ from omission. Thus `required` checks that an argument was actually supplied to this call. DATA checks on entry and CODE checks when execution reaches the operation.
 
 Building an adapter, reflecting its signature, checking satisfies, or preparing an unused branch does not run deferred defaults. A wrapper does not read an unused optional input merely to fill a universal vector. Default origin includes lexical references, node, actual DATA, and other places of the same target activation. For F(x, y), where y's default uses x, `partial(F, prefix := (5))` preserves x=5 in that target activation even though the residual public interface no longer lists x. The factory's same-named locals are irrelevant.
 
@@ -3068,7 +3093,7 @@ The interpreter executes the constructed LMX graph, not source text or L1. Each 
 
 Function and macro calls through `c.name` receive already evaluated L2 values. Arguments are evaluated once in ordinary LMX order, even when a C macro uses a parameter several times or does not read it at all. LMX source-expression text is not substituted into the macro body.
 
-`c.sizeof` is a C door like any `c.name`; in the kernel the `c.*` doors serve only as the cores of LMX wrappers, `sizeof` among them (the author, 9 Dec).
+The general `c.name` rule applies to `c.sizeof`.
 
 Primitive type names `int`, `char` and `size_t` are used without the `c.` prefix. A foreign symbol is requested explicitly; an unknown LMX name is not automatically sent to C. The separate method `C:` accepts an explicitly supplied string containing C text. Representation and machine contracts are covered by the [L2 machine-interface reference](../docs/spec/L2_spec_en.md#lowlevel-abi).
 
@@ -3370,11 +3395,15 @@ An explicit `node\x` write instead changes the source graph slot. A later indepe
 
 `required` requires **an explicitly supplied actual for the corresponding input on every call**. A DATA value or computed initializer, a retained active-frame value, lexical binding, dynamic filling, and a preceding assignment do not substitute for that supply. It constrains the origin of an input in this call; it is not an initialization or truthiness check on the current value. Explicit zero satisfies the supply requirement; ordinary type and value admission still applies separately.
 
-On an input DATA declaration, `required` is checked during the ordinary mapping of actuals to the selected target's inputs, before CODE runs. Explicit positional and named supply are equivalent. An absent actual rejects the call even when a ready default or an initialized shared DATA place exists. Every call checks its own supply afresh: an actual from a previous, nested, or suspended call does not count for the current call. DATA reuse preserves values by the ordinary rules, without turning a previous supply into the new call's actual. This check neither executes initializers nor searches for a source that could rescue an omitted required actual.
+**In DATA**, `required` demands an explicit argument by position or name. The check takes place before CODE starts. If the argument is missing the call fails immediately, without evaluating initializers.
 
-In reached CODE, `required: a` checks the same fact of explicit supply for the **current call's input**, resolved by ordinary visibility, when that line is reached. It does not check the actual of the service call to `required` itself. An assignment, reading a default, or permitted binding before this line does not substitute for supply. An omitted position fails even when its current value is initialized. An own CODE local receives no input actual of this call: its declaration, initializer, or assignment cannot satisfy `required`. Consequently `required` is not used as a local value-readiness check; there is no separate local-requiredness mode. Ordinary type admission detects invalid consumption of `uninit:T`.
+Suppose a previous call left a number in shared DATA. The number remains, yet the next call must supply its own argument. The same applies to nested and suspended calls.
 
-The forms `required: int: a`, `required: a`, and `required: a b` retain ordinary method composition and visibility. A DATA mark applies to the corresponding input; in CODE only a reached form is checked. Future local declarations and unreachable branches are not scanned ahead. A marked outer declaration does not impose hidden required actuals on every descendant that reads it as a free name. Forwarding through an ordinary adapter also follows actual supply at each call boundary; an adapter promising to preserve its source callable's contract does not replace an absent user actual with an invented value.
+**In CODE**, `required: a` checks the visible input `a` of this call only when execution reaches the line. Assignment, a default or a binding to another place cannot supply the missing argument.
+
+A CODE local has no incoming argument. The type check on use detects an uninitialized `uninit:T` value. Using `required` on a local cannot establish that it is ready to read.
+
+The forms `required: int: a`, `required: a` and `required: a b` follow normal visibility rules. Checking an outer input does not force every nested method to take an argument with that name. A wrapper preserving the method contract must also preserve an omission.
 
 ```lmx
 F:

@@ -1,14 +1,14 @@
 # 057. Claim Check
 
-Передать ссылку-квитанцию на большие данные, сохранив сами данные отдельно.
+Большой объект можно оставить в хранилище и передать по очереди только ключ. Получатель воспользуется этим ключом при чтении.
 
-## Общий сценарий
+## Пример
 
 Сохранить ASCII payload длиной 10000 и послать только ticket(key,length). Получатель проверяет полномочия своего store-порта, читает blob и сравнивает длину.
 
-**Ожидаемое наблюдение:** Через очередь/HTTP идёт маленький DTO из двух чисел; обработчик получает исходный payload длиной 10000. Несовпадение длины выдаёт Payload.
+**Результат** — через очередь/HTTP идёт маленький DTO из двух чисел; обработчик получает исходный payload длиной 10000. Несовпадение длины выдаёт Payload.
 
-**Граница сравнения:** Протокол и порты. ASCII фиксирует одинаковую длину в char/UTF-16/байтах. Длина не заменяет digest. Доступ, retention, cleanup сирот, повторное чтение и expiry токена задаются хранилищем; ticket сам не выдаёт полномочия.
+ASCII фиксирует одинаковую длину в char/UTF-16/байтах. Длина не заменяет digest. Доступ, retention, cleanup сирот, повторное чтение и expiry токена задаются хранилищем; ticket сам не выдаёт полномочия.
 
 ## LMX
 
@@ -63,8 +63,6 @@ final class ClaimCheck {
 }
 ```
 
-ASCII фиксирует одинаковую длину в char/UTF-16/байтах. Длина не заменяет digest. Доступ, retention, cleanup сирот, повторное чтение и expiry токена задаются хранилищем; ticket сам не выдаёт полномочия.
-
 [Отдельный листинг](examples/java/057_claim_check.java)
 
 ## Go
@@ -85,23 +83,13 @@ func Receive(blobs Blobs,consume func(string) error,ticket Ticket) error {
 }
 ```
 
-ASCII фиксирует одинаковую длину в char/UTF-16/байтах. Длина не заменяет digest. Доступ, retention, cleanup сирот, повторное чтение и expiry токена задаются хранилищем; ticket сам не выдаёт полномочия.
-
 [Отдельный листинг](examples/go/057_claim_check.go)
-
-## Разбор LMX
-
-SenderMessage и ConsumerMessage — разные владельцы. blobs.put/get — явное внешнее blob-хранилище; transport.publish(ticket) использует Message/post либо описанный HTTP application/lmx. Key — переносимый идентификатор, не адрес арены. Полный payload не входит в Message. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`. TicketData имеет independent-корень; sender копирует готовые primitive leaves и явно записывает key/size до publish. Получатель получает значения, а не initializer, ссылающийся на завершившийся sender frame.
 
 ## Сопоставление
 
 Во всех вариантах сначала завершается сохранение blob, затем публикуется ticket. Это согласуется с LMX HTTP-профилем, допускающим cursor/range для большого тела.
 
-### Асинхронная граница
-
-Прикладной протокол выполняется обычными turns Message. post уже обеспечивает адресованный вызов, корреляцию и доставку обработчиков; второй scheduler не требуется. post не реализует очередь, транзакцию, barrier отмены или внешний I/O provider этого протокола: явно объявленные порты сохраняют свои договоры.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -109,38 +97,10 @@ SenderMessage и ConsumerMessage — разные владельцы. blobs.put/
 | Java | 488 | 14 |
 | Go | 476 | 13 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Send a compact claim ticket while retaining the large payload externally.
-
-**Scenario.** Store 10000 ASCII characters and publish only ticket(key,length). The receiver uses its authorized store port to fetch and validate length.
-
-**Expected observation.** The queue/HTTP carries two integers; the consumer obtains the original 10000-character payload. A length mismatch raises Payload.
-
-**LMX.** SenderMessage and ConsumerMessage are separate owners. blobs.put/get is explicit external storage; publish uses Message/post or the documented application/lmx HTTP profile. Key is portable, never an arena address; the body is not in the Message. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion. TicketData has an independent root; the sender copies ready primitive leaves and explicitly writes key/size before publish. The receiver obtains values, not an initializer referring to an expired sender frame.
-
-**Comparison.** All versions persist the blob before publishing the ticket. LMX HTTP also supports cursor/range bodies for this role.
-
-**Scope and limitations.** ASCII makes length comparable across char, UTF-16 and byte representations. Length is not a digest. Authorization, retention, orphan cleanup and expiry remain store policy; a ticket grants no automatic authority.
-
-The shown application protocol runs on existing Message turns. post already supplies addressed invocation, reply correlation and handler delivery; it needs no second scheduler here. It does not supply this protocol’s queue, transaction, cancellation barrier or external I/O provider. Those explicitly declared ports retain their stated contracts; this listing is not a hidden implementation of an entire networking/storage library.
-
-### Dependencies and execution boundaries
-
-- **LMX:** SenderMessage and ConsumerMessage are separate owners. blobs.put/get is explicit external storage; publish uses Message/post or the documented application/lmx HTTP profile. Key is portable, never an arena address; the body is not in the Message. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion. TicketData has an independent root; the sender copies ready primitive leaves and explicitly writes key/size before publish. The receiver obtains values, not an initializer referring to an expired sender frame.
-- **Java:** ASCII makes length comparable across char, UTF-16 and byte representations. Length is not a digest. Authorization, retention, orphan cleanup and expiry remain store policy; a ticket grants no automatic authority.
-- **Go:** ASCII makes length comparable across char, UTF-16 and byte representations. Length is not a digest. Authorization, retention, orphan cleanup and expiry remain store policy; a ticket grants no automatic authority.
-
-## Источники / Sources
+## Источники
 
 - [Microsoft Azure Architecture Center — Claim Check](https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check) — Определение, механизм и границы гарантий.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

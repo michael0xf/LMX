@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+if: flag
+    matches += 1

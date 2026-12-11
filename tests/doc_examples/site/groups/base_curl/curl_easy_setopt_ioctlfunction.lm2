@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+int: controlReady status = 0

@@ -1,0 +1,49 @@
+include: "roots.h"
+
+audio:
+    dsp:
+        liquid_dsp:
+            roots_from_double:
+                @double: coefficients
+                uint: count
+                @double_complex: roots
+                return: int
+                # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_171fdad98ae31e9c
+                poly_findroots_durandkerner:
+                    return: c.lmx_poly_findroots_durandkerner(coefficients count roots)
+            ---
+            roots_from_float:
+                @float: coefficients
+                uint: count
+                @float_complex: roots
+                return: int
+                # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_7f4dcfac3dc36578
+                polyf_findroots_durandkerner:
+                    return: c.lmx_polyf_findroots_durandkerner(coefficients count roots)
+            ---
+            roots_from_double_complex:
+                @double_complex: coefficients
+                uint: count
+                @double_complex: roots
+                return: int
+                # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_0f32d2228a61ca86
+                polyc_findroots_durandkerner:
+                    return: c.lmx_polyc_findroots_durandkerner(coefficients count roots)
+            ---
+            roots_from_float_complex:
+                @float_complex: coefficients
+                uint: count
+                @float_complex: roots
+                return: int
+                # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_c58b131823cdf0ca
+                polycf_findroots_durandkerner:
+                    return: c.lmx_polycf_findroots_durandkerner(coefficients count roots)
+            ---
+            RootsFromDouble :: audio\dsp\liquid_dsp\roots_from_double
+            @RootsFromDouble: poly_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_double\poly_findroots_durandkerner
+            RootsFromFloat :: audio\dsp\liquid_dsp\roots_from_float
+            @RootsFromFloat: polyf_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_float\polyf_findroots_durandkerner
+            RootsFromDoubleComplex :: audio\dsp\liquid_dsp\roots_from_double_complex
+            @RootsFromDoubleComplex: polyc_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_double_complex\polyc_findroots_durandkerner
+            RootsFromFloatComplex :: audio\dsp\liquid_dsp\roots_from_float_complex
+            @RootsFromFloatComplex: polycf_findroots_durandkerner audio\dsp\liquid_dsp\roots_from_float_complex\polycf_findroots_durandkerner

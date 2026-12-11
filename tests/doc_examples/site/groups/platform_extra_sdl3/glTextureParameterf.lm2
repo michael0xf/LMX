@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glTextureParameterf(texture pname param)
+    calls += 1

@@ -2,11 +2,11 @@
 
 The complete local Around and functional bracket preserve one resource lifecycle.
 
-## Common scenario
+## Example
 
 The resource contains 42. acquire/action/release append 1/2/3 to the log. Both complete LMX variants preserve the success, action-failure, and acquire-failure modes; only an acquired resource is released.
 
-**Expected:** run(0) → 42123: result 42, log 123. run(1) → −123: the body error reaches the client, and release is executed. run(2) → −1: acquisition fails, and release is not executed. The resource is not used after cleanup.
+**Result** — run(0) → 42123: result 42, log 123. run(1) → −123: the body error reaches the client, and release is executed. run(2) → −1: acquisition fails, and release is not executed. The resource is not used after cleanup.
 
 Shared implementations: [098. Execute Around implementation](098_execute_around_implementation_comparision.en.md). These are counted separately; clients in other languages do not import these comparison modules.
 
@@ -134,7 +134,6 @@ Trace:
 
 [Full source](examples/lmx/084_execute_around.lm3). 623 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
 
-
 ## Haskell
 
 ```haskell
@@ -200,8 +199,6 @@ object ExecuteAroundExample {
 }
 ```
 
-The client uses an existing language/library facility. The adjacent standalone implementation is a separate comparison and is not imported.
-
 [Source](examples/scala/084_execute_around.scala)
 
 ## Complete text count
@@ -213,9 +210,7 @@ The client uses an existing language/library facility. The adjacent standalone i
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 
-The two LMX forms are compared independently. The complete text includes all declarations, local helpers, and Throws; headers and error lists are not subtracted. Shared core bodies are counted once in separate comparisons. The minimum in a comparable row is underlined in green in PDF and XLSX; all winners are marked in a tie.
-
-Explicit Throws and copying a called method's list preserve the precise visible failure contract. The procedural form contains no hidden traversals through map/filter/fold/unique/pipe/bind or elementwise Array arithmetic.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Semantic boundaries
 
@@ -225,23 +220,7 @@ LMX catches the wrapper only for the closed set {ResourceFailure}; Haskell and S
 
 [Failures and Message/post](FAILURE_BOUNDARIES.md). [Shared dependencies](IMPLEMENTATION_DEPENDENCIES.md).
 
-## English explanation
-
-The complete local Around and functional bracket preserve one resource lifecycle.
-
-**Scenario.** The resource holds42. acquire/action/release append1/2/3 to the trace. Both complete LMX styles preserve success, action failure and acquisition failure; only an acquired resource is released.
-
-**Expected.** run(0) yields 42123: result 42 and log 123. run(1) yields −123: body failure reaches the client after release. run(2) yields −1: acquisition failed and no release ran. The resource is not used after cleanup.
-
-**Limits.** The shared observations exercise acquisition and action failure. The full comparison in 098 also specifies release failure and interruption. Haskell masks asynchronous exceptions during setup/cleanup; Scala combines dual failures by severity; LMX uses ordinary finally and Message ownership. These distinct error policies are disclosed, not silently treated as equivalent.
-
-Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
-
 ## Sources
 
 - [GHC Control.Exception.bracket](https://downloads.haskell.org/ghc/9.6.7.20250131/docs/libraries/base-4.18.3.0/Control-Exception.html)
 - [Scala Using.resource](https://www.scala-lang.org/api/2.13.16/scala/util/Using$.html)
-
-## Validation
-
-[Publication validation](VALIDATION_2026-11-30.md) checks both forms and their mirrors. [Acceptance cases](acceptance_cases.json) specify expected observations; they are not an LMX execution receipt.

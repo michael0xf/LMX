@@ -1,0 +1,5 @@
+GroundDistance:
+    return: double
+    run:
+        double: degrees 60.0
+        return: math\cephes\cosdg(degrees) * 8.0

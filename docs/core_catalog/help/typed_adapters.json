@@ -1,0 +1,1417 @@
+{
+  "capi_d3385e7b78e22336": {
+    "path": "net\\dns\\cares\\ares_create_query",
+    "file": "net.lm2",
+    "target": "ares_create_query",
+    "ru": "Формирует двоичный запрос DNS для указанного имени и типа записи. Возвращает адрес буфера и его размер в байтах.",
+    "en": "Encodes a DNS query for the given name and record type, returning the packet buffer and its length in bytes.",
+    "arguments": {
+      "name": [
+        "Доменное имя, например example.com.",
+        "Domain name such as example.com."
+      ],
+      "dnsclass": [
+        "Класс записей. Для Интернета укажите 1.",
+        "Record class. Use 1 for Internet."
+      ],
+      "recordType": [
+        "Тип записи. Для адреса IPv4 укажите 1, для IPv6 — 28.",
+        "Record type. Use 1 for IPv4 and 28 for IPv6."
+      ],
+      "id": [
+        "Номер запроса для сопоставления с ответом.",
+        "Query identifier for matching a reply."
+      ],
+      "rd": [
+        "Единица просит сервер выполнить рекурсивный поиск.",
+        "Set to 1 to request recursion."
+      ],
+      "buf": [
+        "Куда записать адрес пакета. Освободите его через ares_free_string.",
+        "Receives the packet address. Release it with ares_free_string."
+      ],
+      "buflen": [
+        "Куда записать длину пакета в байтах.",
+        "Receives the packet length in bytes."
+      ],
+      "max_udp_size": [
+        "Принимаемый размер пакета UDP в байтах. Нуль отключает расширение EDNS.",
+        "Advertised UDP payload size in bytes. Zero omits EDNS."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/cares/src/lib/legacy/ares_create_query.c",
+    "line": 66
+  },
+  "capi_1db83bfcf9a7d16e": {
+    "path": "net\\ssh\\libssh2\\session_init_ex",
+    "file": "net.lm2",
+    "target": "libssh2_session_init_ex",
+    "ru": "Создаёт сеанс SSH. Можно передать согласованный набор функций выделения, освобождения и изменения размера памяти и их общий контекст.",
+    "en": "Allocates an SSH session with optional allocation, release and reallocation callbacks and their shared context.",
+    "arguments": {
+      "my_alloc": [
+        "Функция выделения памяти.",
+        "Memory allocation function."
+      ],
+      "my_free": [
+        "Функция освобождения памяти.",
+        "Memory release function."
+      ],
+      "my_realloc": [
+        "Функция изменения размера выделенного блока.",
+        "Function that resizes an allocation."
+      ],
+      "abstract": [
+        "Данные приложения, передаваемые обработчикам сеанса.",
+        "Application data passed to the session callbacks."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/libssh2/src/session.c",
+    "line": 442
+  },
+  "capi_093da2395376c214": {
+    "path": "os\\thread\\cute_sync\\cute_cacheline_size",
+    "file": "os.lm2",
+    "target": "cute_cacheline_size",
+    "ru": "Возвращает длину строки кеша первого уровня в байтах.",
+    "en": "Returns the size of a level-one cache line in bytes.",
+    "arguments": {},
+    "source": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+    "line": 1121
+  },
+  "capi_1e5cf3e629de3a08": {
+    "path": "os\\thread\\cute_sync\\cute_core_count",
+    "file": "os.lm2",
+    "target": "cute_core_count",
+    "ru": "Возвращает число логических процессоров, доступных системе.",
+    "en": "Returns the number of logical processors visible to the system.",
+    "arguments": {},
+    "source": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+    "line": 1116
+  },
+  "capi_60b26145a6d4b5f6": {
+    "path": "os\\thread\\cute_sync\\cute_ram_size",
+    "file": "os.lm2",
+    "target": "cute_ram_size",
+    "ru": "Возвращает общий объём оперативной памяти в мегабайтах.",
+    "en": "Returns the system’s total physical memory in megabytes.",
+    "arguments": {},
+    "source": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+    "line": 1133
+  },
+  "capi_4aaa1548f62a4f22": {
+    "path": "os\\apr_util\\ldap_get_option",
+    "file": "os.lm2",
+    "target": "apr_ldap_get_option",
+    "ru": "Читает параметр сеанса LDAP и записывает его значение по переданному адресу.",
+    "en": "Reads an LDAP session option into caller-provided storage.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ],
+      "ldap": [
+        "Соединение с каталогом LDAP.",
+        "LDAP connection."
+      ],
+      "option": [
+        "Номер параметра LDAP.",
+        "LDAP option number."
+      ],
+      "outvalue": [
+        "Куда записать текущее значение параметра.",
+        "Destination for the current option value."
+      ],
+      "result_err": [
+        "Куда записать адрес пояснения APR к результату.",
+        "Receives the address of APR’s result details."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_option.c",
+    "line": 51
+  },
+  "capi_4b413b6d75915493": {
+    "path": "os\\apr_util\\ldap_info",
+    "file": "os.lm2",
+    "target": "apr_ldap_info",
+    "ru": "Записывает название используемой реализации LDAP в поле reason возвращаемой структуры.",
+    "en": "Reports the LDAP toolkit in the reason field of the returned record.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ],
+      "result_err": [
+        "Куда записать адрес пояснения APR к результату.",
+        "Receives the address of APR’s result details."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_init.c",
+    "line": 203
+  },
+  "capi_48c47bb17372a2ab": {
+    "path": "os\\apr_util\\ldap_init",
+    "file": "os.lm2",
+    "target": "apr_ldap_init",
+    "ru": "Создаёт объект подключения к каталогу LDAP с заданными именем сервера, портом и режимом защиты.",
+    "en": "Initializes an LDAP connection handle for the given host, port and security mode.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ],
+      "ldap": [
+        "Куда записать адрес созданного соединения.",
+        "Receives the new connection handle."
+      ],
+      "hostname": [
+        "Имя сервера каталога.",
+        "Directory server name."
+      ],
+      "portno": [
+        "Номер порта сервера.",
+        "Server port number."
+      ],
+      "secure": [
+        "Режим защиты соединения, например APR_LDAP_SSL.",
+        "Connection security mode, such as APR_LDAP_SSL."
+      ],
+      "result_err": [
+        "Куда записать адрес пояснения APR к результату.",
+        "Receives the address of APR’s result details."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_init.c",
+    "line": 147
+  },
+  "capi_4d00e96a31030c5e": {
+    "path": "os\\apr_util\\ldap_rebind_init",
+    "file": "os.lm2",
+    "target": "apr_ldap_rebind_init",
+    "ru": "Подготавливает блокировку для таблицы повторной аутентификации при перенаправлении LDAP.",
+    "en": "Initializes the lock that protects the table of credentials for following LDAP referrals.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_rebind.c",
+    "line": 76
+  },
+  "capi_2d6016c025484b8a": {
+    "path": "os\\apr_util\\ldap_set_option",
+    "file": "os.lm2",
+    "target": "apr_ldap_set_option",
+    "ru": "Меняет значение выбранного параметра сеанса LDAP.",
+    "en": "Sets the selected LDAP session option.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ],
+      "ldap": [
+        "Соединение с каталогом LDAP.",
+        "LDAP connection."
+      ],
+      "option": [
+        "Номер параметра LDAP.",
+        "LDAP option number."
+      ],
+      "invalue": [
+        "Адрес значения нужного параметру типа.",
+        "Address of a value of the type required by the option."
+      ],
+      "result_err": [
+        "Куда записать адрес пояснения APR к результату.",
+        "Receives the address of APR’s result details."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_option.c",
+    "line": 89
+  },
+  "capi_91fcfa5753909a00": {
+    "path": "os\\apr_util\\ldap_ssl_deinit",
+    "file": "os.lm2",
+    "target": "apr_ldap_ssl_deinit",
+    "ru": "Освобождает ресурсы, выделенные при инициализации защищённых соединений LDAP.",
+    "en": "Releases resources allocated by the secure LDAP initializer.",
+    "arguments": {},
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_init.c",
+    "line": 116
+  },
+  "capi_7a3cacdf1c29c9b0": {
+    "path": "os\\apr_util\\ldap_ssl_init",
+    "file": "os.lm2",
+    "target": "apr_ldap_ssl_init",
+    "ru": "Подготавливает поддержку защищённых соединений LDAP с учётом выбранного сертификата.",
+    "en": "Initializes secure LDAP connections using the specified certificate settings.",
+    "arguments": {
+      "pool": [
+        "Пул памяти APR для данных операции.",
+        "APR memory pool for this operation."
+      ],
+      "cert_auth_file": [
+        "Путь к файлу сертификатов доверенных центров.",
+        "Path to the trusted CA certificate file."
+      ],
+      "cert_file_type": [
+        "Формат файла сертификатов.",
+        "Certificate file format."
+      ],
+      "result_err": [
+        "Куда записать адрес пояснения APR к результату.",
+        "Receives the address of APR’s result details."
+      ]
+    },
+    "source": "third_party/lmx_c99_compact/vendor/apr-util/ldap/apr_ldap_init.c",
+    "line": 59
+  },
+  "capi_71867c21a4060fd2": {
+    "path": "net\\curl\\curl_easy_getinfo_certinfo",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает указатель на сведения о сертификатах сервера. Сбор этих сведений включают до передачи с помощью CURLOPT_CERTINFO.",
+    "en": "Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "certificates": [
+        "Куда записать адрес сведений о цепочке сертификатов.",
+        "Receives the certificate chain information pointer."
+      ]
+    },
+    "selector": "CURLINFO_CERTINFO",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_46f10466f2814998": {
+    "path": "net\\curl\\curl_easy_getinfo_size_download_t",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает размер загруженных данных в байтах без заголовков.",
+    "en": "Stores the size of the downloaded data in bytes, excluding headers.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "bytes": [
+        "Куда записать число полученных байтов.",
+        "Receives the downloaded byte count."
+      ]
+    },
+    "selector": "CURLINFO_SIZE_DOWNLOAD_T",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_5bd8bd198bc578b7": {
+    "path": "net\\curl\\curl_easy_getinfo_cookielist",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Возвращает через cookies список известных файлов cookie. Получатель освобождает список вызовом curl_slist_free_all.",
+    "en": "Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "cookies": [
+        "Куда записать адрес списка cookie.",
+        "Receives the cookie list pointer."
+      ]
+    },
+    "selector": "CURLINFO_COOKIELIST",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_041bb469d3981de5": {
+    "path": "net\\curl\\curl_easy_getinfo_activesocket",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает активный сокет соединения или CURL_SOCKET_BAD, если сокета нет.",
+    "en": "Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "socket": [
+        "Куда записать дескриптор сокета.",
+        "Receives the socket descriptor."
+      ]
+    },
+    "selector": "CURLINFO_ACTIVESOCKET",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_1c543750085015d0": {
+    "path": "net\\curl\\curl_easy_getinfo_tls_ssl_ptr",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Даёт приложению доступ к сведениям о текущем сеансе TLS. Указатель принадлежит libcurl.",
+    "en": "Provides details of the current TLS session through a pointer owned by libcurl.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "session": [
+        "Куда записать адрес сведений о соединении TLS.",
+        "Receives the TLS session information pointer."
+      ]
+    },
+    "selector": "CURLINFO_TLS_SSL_PTR",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_24ad6ec9182dd704": {
+    "path": "net\\curl\\curl_easy_getinfo_total_time",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает общую длительность последней передачи в секундах, включая установление соединения.",
+    "en": "Stores the total duration of the last transfer in seconds, including connection setup.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "seconds": [
+        "Куда записать длительность передачи в секундах.",
+        "Receives elapsed time in seconds."
+      ]
+    },
+    "selector": "CURLINFO_TOTAL_TIME",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_cf6f10ba3fefb776": {
+    "path": "net\\curl\\curl_easy_getinfo_response_code",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает последний код ответа сервера. Если ответа ещё не было, в поле будет 0.",
+    "en": "Stores the last server response code. The field is zero if no response has arrived.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "status": [
+        "Куда записать код ответа сервера.",
+        "Receives the server response code."
+      ]
+    },
+    "selector": "CURLINFO_RESPONSE_CODE",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_7b203014f78d8912": {
+    "path": "net\\curl\\curl_easy_getinfo_effective_url",
+    "file": "curl.lm2",
+    "target": "curl_easy_getinfo",
+    "ru": "Записывает указатель на адрес последнего запроса с учётом перенаправлений. Строка принадлежит libcurl.",
+    "en": "Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "url": [
+        "Куда записать адрес итоговой строки URL.",
+        "Receives the effective URL string pointer."
+      ]
+    },
+    "selector": "CURLINFO_EFFECTIVE_URL",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/easy.c",
+    "line": 902
+  },
+  "capi_02e8c04c6270368e": {
+    "path": "net\\curl\\curl_easy_setopt_share",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Подключает общие данные к передаче. Один объект CURLSH может обслуживать несколько передач.",
+    "en": "Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "share": [
+        "Объект с данными, общими для нескольких передач.",
+        "Data shared across transfers."
+      ]
+    },
+    "selector": "CURLOPT_SHARE",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_a73dcead24380559": {
+    "path": "net\\curl\\curl_easy_setopt_stderr",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Направляет диагностические сообщения libcurl в открытый поток.",
+    "en": "Directs libcurl diagnostics to an open stream.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "stream": [
+        "Поток вывода диагностических сообщений.",
+        "Diagnostic output stream."
+      ]
+    },
+    "selector": "CURLOPT_STDERR",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_39d6a2a49c67622e": {
+    "path": "net\\curl\\curl_easy_setopt_writedata",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Передаёт обработчику записи данные приложения. Контекст должен существовать, пока возможен вызов обработчика.",
+    "en": "Supplies application data to the write callback. Keep the context alive while the callback can run.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "context": [
+        "Данные приложения для обработчика.",
+        "Application data passed to the callback."
+      ]
+    },
+    "selector": "CURLOPT_WRITEDATA",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_2586e6260bf390c4": {
+    "path": "net\\curl\\curl_easy_setopt_chunk_bgn_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик начала передачи отдельного файла при выборе файлов по шаблону.",
+    "en": "Installs a callback for the start of each file in a wildcard transfer.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onBegin": [
+        "Обработчик начала передачи файла.",
+        "File transfer start callback."
+      ]
+    },
+    "selector": "CURLOPT_CHUNK_BGN_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_62f13ac2eff6708f": {
+    "path": "net\\curl\\curl_easy_setopt_chunk_end_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик завершения передачи отдельного файла при выборе файлов по шаблону.",
+    "en": "Installs a callback for the end of each file in a wildcard transfer.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onEnd": [
+        "Обработчик завершения передачи файла.",
+        "File transfer end callback."
+      ]
+    },
+    "selector": "CURLOPT_CHUNK_END_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_e42afc6b152f409e": {
+    "path": "net\\curl\\curl_easy_setopt_closesocketfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Поручает приложению закрывать сокеты, которые больше не нужны libcurl.",
+    "en": "Asks the application to close sockets that libcurl no longer needs.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "closeSocket": [
+        "Функция закрытия сокета.",
+        "Socket close callback."
+      ]
+    },
+    "selector": "CURLOPT_CLOSESOCKETFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_92b588d04ba30ab4": {
+    "path": "net\\curl\\curl_easy_setopt_conv_from_network_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Передаёт старый обработчик преобразования сетевой кодировки. Эта версия libcurl возвращает CURLE_UNKNOWN_OPTION для данного параметра.",
+    "en": "Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "convert": [
+        "Функция преобразования кодировки.",
+        "Encoding conversion callback."
+      ]
+    },
+    "selector": "CURLOPT_CONV_FROM_NETWORK_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_4abbf7a853f41760": {
+    "path": "net\\curl\\curl_easy_setopt_stream_depends",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Передаёт прежнюю зависимость потока от другой передачи. В этой версии libcurl параметр принимается без изменения приоритета.",
+    "en": "Passes the former dependency on another transfer. This version accepts the option without changing priorities.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "parentTransfer": [
+        "Дескриптор родительской передачи.",
+        "Parent transfer handle."
+      ]
+    },
+    "selector": "CURLOPT_STREAM_DEPENDS",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_ad73eb4bd142e7b3": {
+    "path": "net\\curl\\curl_easy_setopt_httppost",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт составную HTTP-форму старого формата. Для формы curl_mime служит CURLOPT_MIMEPOST.",
+    "en": "Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "form": [
+        "Данные полей отправляемой формы.",
+        "Form fields to send."
+      ]
+    },
+    "selector": "CURLOPT_HTTPPOST",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_7c8e58db67765ab8": {
+    "path": "net\\curl\\curl_easy_setopt_mimepost",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт части MIME-сообщения для отправки. Форма должна существовать до конца передачи.",
+    "en": "Sets the MIME parts to send. Keep the form alive until the transfer ends.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "form": [
+        "Данные полей отправляемой формы.",
+        "Form fields to send."
+      ]
+    },
+    "selector": "CURLOPT_MIMEPOST",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_cb22c5eb1211a1a3": {
+    "path": "net\\curl\\curl_easy_setopt_infilesize_large",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Сообщает размер отправляемого файла в байтах. Тип curl_off_t позволяет задавать размер большого файла.",
+    "en": "Specifies the upload file size in bytes. The curl_off_t type accommodates large files.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "bytes": [
+        "Размер в байтах.",
+        "Size in bytes."
+      ]
+    },
+    "selector": "CURLOPT_INFILESIZE_LARGE",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_cd8c5be376c57fe5": {
+    "path": "net\\curl\\curl_easy_setopt_httpheader",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт список HTTP-заголовков запроса. Список должен существовать, пока он используется для передачи.",
+    "en": "Supplies HTTP request headers. Keep the list alive while a transfer uses it.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "headers": [
+        "Список заголовков HTTP.",
+        "HTTP header list."
+      ]
+    },
+    "selector": "CURLOPT_HTTPHEADER",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_1faa1ea1b41eda07": {
+    "path": "net\\curl\\curl_easy_setopt_curlu",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт адрес запроса в виде заранее заполненного объекта CURLU.",
+    "en": "Sets the request address from an existing CURLU handle.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "address": [
+        "Объект с разобранным адресом запроса.",
+        "Parsed transfer URL."
+      ]
+    },
+    "selector": "CURLOPT_CURLU",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_dddcfdf81bdd6edd": {
+    "path": "net\\curl\\curl_easy_setopt_debugfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Направляет подробные диагностические сообщения обработчику приложения при включённом режиме CURLOPT_VERBOSE.",
+    "en": "Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onDebug": [
+        "Получатель сообщений трассировки.",
+        "Trace message callback."
+      ]
+    },
+    "selector": "CURLOPT_DEBUGFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_2c770dc064774799": {
+    "path": "net\\curl\\curl_easy_setopt_errorbuffer",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт буфер для текста ошибки. Выделите не меньше CURL_ERROR_SIZE байт и сохраняйте буфер до отключения или очистки дескриптора.",
+    "en": "Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "buffer": [
+        "Буфер для текста ошибки размером не менее CURL_ERROR_SIZE.",
+        "Error message buffer of at least CURL_ERROR_SIZE bytes."
+      ]
+    },
+    "selector": "CURLOPT_ERRORBUFFER",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_d1a8d3c433beab28": {
+    "path": "net\\curl\\curl_easy_setopt_fnmatch_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт правило сравнения имени файла с шаблоном при выборе файлов для передачи.",
+    "en": "Supplies the filename matcher for wildcard transfers.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "match": [
+        "Функция сопоставления имени файла с шаблоном.",
+        "File name pattern matcher."
+      ]
+    },
+    "selector": "CURLOPT_FNMATCH_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_e183e38a563c16a1": {
+    "path": "net\\curl\\curl_easy_setopt_hstsreadfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Сообщает libcurl, как читать по одной записи из сохранённых правил обязательного использования HTTPS.",
+    "en": "Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "readEntry": [
+        "Чтение записи правил HTTPS.",
+        "Callback to load an HSTS entry."
+      ]
+    },
+    "selector": "CURLOPT_HSTSREADFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_42f6fb76f9a66ed1": {
+    "path": "net\\curl\\curl_easy_setopt_hstswritefunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик для сохранения правил обязательного использования HTTPS из кеша libcurl.",
+    "en": "Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "writeEntry": [
+        "Сохранение записи правил HTTPS.",
+        "Callback to save an HSTS entry."
+      ]
+    },
+    "selector": "CURLOPT_HSTSWRITEFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_b62388d25c4691ec": {
+    "path": "net\\curl\\curl_easy_setopt_interleavefunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Передаёт приложению блоки RTP, которые приходят по тому же соединению, что и команды RTSP.",
+    "en": "Delivers RTP data interleaved with RTSP commands on the same connection.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "receiveFrame": [
+        "Получатель кадра потока RTSP.",
+        "Interleaved RTSP frame callback."
+      ]
+    },
+    "selector": "CURLOPT_INTERLEAVEFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_eb3aaa15c7b77d2b": {
+    "path": "net\\curl\\curl_easy_setopt_ioctlfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик старых команд управления вводом и выводом. Для перемотки источника служит CURLOPT_SEEKFUNCTION.",
+    "en": "Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onControl": [
+        "Обработчик управления вводом и выводом.",
+        "I/O control callback."
+      ]
+    },
+    "selector": "CURLOPT_IOCTLFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_4917216838ac4ff3": {
+    "path": "net\\curl\\curl_easy_setopt_timeout_ms",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Ограничивает общую длительность передачи в миллисекундах. Ноль снимает это ограничение.",
+    "en": "Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "milliseconds": [
+        "Предельное время передачи в миллисекундах.",
+        "Transfer timeout in milliseconds."
+      ]
+    },
+    "selector": "CURLOPT_TIMEOUT_MS",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_b9f3ab5aa48bb728": {
+    "path": "net\\curl\\curl_easy_setopt_opensocketfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Поручает приложению создать сокет для соединения с указанным адресом.",
+    "en": "Asks the application to create a socket for a connection to the given address.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "openSocket": [
+        "Функция создания сокета.",
+        "Socket creation callback."
+      ]
+    },
+    "selector": "CURLOPT_OPENSOCKETFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_df65aac35b6dd71d": {
+    "path": "net\\curl\\curl_easy_setopt_postfields",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Передаёт тело POST-запроса без копирования. Буфер хранится до конца передачи. Для двоичных данных длина задаётся отдельно.",
+    "en": "Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "body": [
+        "Адрес данных для отправки.",
+        "Pointer to the request body."
+      ]
+    },
+    "selector": "CURLOPT_POSTFIELDS",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_851ec29a8dbf6da2": {
+    "path": "net\\curl\\curl_easy_setopt_prereqfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Вызывает обработчик после установления соединения, перед отправкой запроса.",
+    "en": "Installs a callback that runs after connection setup and before the request is sent.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "beforeRequest": [
+        "Действие перед отправкой запроса.",
+        "Pre-request callback."
+      ]
+    },
+    "selector": "CURLOPT_PREREQFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_f8c099c40fe319ba": {
+    "path": "net\\curl\\curl_easy_setopt_progressfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Подключает прежний обработчик хода передачи с числами double. Для целых счётчиков служит CURLOPT_XFERINFOFUNCTION.",
+    "en": "Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onProgress": [
+        "Обработчик сведений о ходе передачи.",
+        "Transfer progress callback."
+      ]
+    },
+    "selector": "CURLOPT_PROGRESSFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_a84a3d416eff9faa": {
+    "path": "net\\curl\\curl_easy_setopt_readfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик, который заполняет буфер данными для отправки.",
+    "en": "Installs a callback to fill the upload buffer with data to send.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "readBody": [
+        "Функция чтения отправляемых данных.",
+        "Upload data reader."
+      ]
+    },
+    "selector": "CURLOPT_READFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_bb21757badaa54e4": {
+    "path": "net\\curl\\curl_easy_setopt_resolver_start_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик, который вызывается перед разрешением имени узла в сетевой адрес.",
+    "en": "Sets the callback that runs before a host name is resolved to a network address.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "beforeResolve": [
+        "Действие перед запросом адреса узла.",
+        "Callback before name resolution."
+      ]
+    },
+    "selector": "CURLOPT_RESOLVER_START_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_f66d72a3126c2e4c": {
+    "path": "net\\curl\\curl_easy_setopt_seekfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Позволяет libcurl перемещаться по источнику данных при повторной отправке.",
+    "en": "Allows libcurl to reposition the upload source when it needs to resend data.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "seek": [
+        "Функция перемещения по входным данным.",
+        "Input seek callback."
+      ]
+    },
+    "selector": "CURLOPT_SEEKFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_fff172a9e68896d7": {
+    "path": "net\\curl\\curl_easy_setopt_sockoptfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Вызывает обработчик настройки сокета после его создания, до установления соединения.",
+    "en": "Installs a socket setup callback that runs after socket creation and before connection.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "configureSocket": [
+        "Функция настройки сокета.",
+        "Socket configuration callback."
+      ]
+    },
+    "selector": "CURLOPT_SOCKOPTFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_1655242d77493420": {
+    "path": "net\\curl\\curl_easy_setopt_ssh_hostkeyfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Поручает приложению проверить ключ сервера SSH перед продолжением соединения.",
+    "en": "Asks the application to check an SSH server key before the connection proceeds.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "checkHostKey": [
+        "Проверка ключа сервера SSH.",
+        "SSH host key checker."
+      ]
+    },
+    "selector": "CURLOPT_SSH_HOSTKEYFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_cba389d5d1d9133d": {
+    "path": "net\\curl\\curl_easy_setopt_ssh_keyfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик для сопоставления полученного ключа SSH с записью известного сервера.",
+    "en": "Installs a callback to compare an SSH server key against the known-host record.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "compareKeys": [
+        "Сопоставление ключей SSH.",
+        "SSH key comparison callback."
+      ]
+    },
+    "selector": "CURLOPT_SSH_KEYFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_20bddeea57719574": {
+    "path": "net\\curl\\curl_easy_setopt_ssl_ctx_function",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Позволяет приложению настроить контекст TLS перед согласованием параметров соединения.",
+    "en": "Allows the application to configure the TLS context before the handshake.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "configureTls": [
+        "Функция настройки контекста TLS.",
+        "TLS context callback."
+      ]
+    },
+    "selector": "CURLOPT_SSL_CTX_FUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_979a7bf098201461": {
+    "path": "net\\curl\\curl_easy_setopt_url",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Задаёт адрес для следующей передачи. libcurl сохраняет копию строки с завершающим нулём.",
+    "en": "Sets the URL for the next transfer. Libcurl copies the null-terminated string.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "url": [
+        "Адрес запроса, строка с нулём в конце.",
+        "Request URL as a null-terminated string."
+      ]
+    },
+    "selector": "CURLOPT_URL",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_fc270ae18b6eaf82": {
+    "path": "net\\curl\\curl_easy_setopt_trailerfunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Позволяет сформировать дополнительные заголовки, отправляемые после тела запроса.",
+    "en": "Supplies a callback to build trailing headers sent after the request body.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "appendHeaders": [
+        "Составление заголовков после тела запроса.",
+        "HTTP trailer producer."
+      ]
+    },
+    "selector": "CURLOPT_TRAILERFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_f3bffa7b9a42dd97": {
+    "path": "net\\curl\\curl_easy_setopt_writefunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик, который принимает очередной блок загруженных данных.",
+    "en": "Installs the callback that receives each block of downloaded data.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "receiveBody": [
+        "Получатель очередной порции данных.",
+        "Response data receiver."
+      ]
+    },
+    "selector": "CURLOPT_WRITEFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_7dc95a54224e822a": {
+    "path": "net\\curl\\curl_easy_setopt_xferinfofunction",
+    "file": "curl.lm2",
+    "target": "curl_easy_setopt",
+    "ru": "Назначает обработчик хода передачи с целыми счётчиками байтов. Для уведомлений отключите CURLOPT_NOPROGRESS.",
+    "en": "Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.",
+    "arguments": {
+      "easy": [
+        "Дескриптор одной передачи.",
+        "Handle for one transfer."
+      ],
+      "onProgress": [
+        "Обработчик сведений о ходе передачи.",
+        "Transfer progress callback."
+      ]
+    },
+    "selector": "CURLOPT_XFERINFOFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/setopt.c",
+    "line": 2932
+  },
+  "capi_6d10a95f27f1aaf7": {
+    "path": "net\\curl\\curl_multi_setopt_socketdata",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Передаёт обработчику событий сокетов контекст приложения, общий для группы передач.",
+    "en": "Supplies the socket callback with application data shared by the transfer group.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "context": [
+        "Данные приложения для обработчика.",
+        "Application data passed to the callback."
+      ]
+    },
+    "selector": "CURLMOPT_SOCKETDATA",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_64fb6b4273df88e3": {
+    "path": "net\\curl\\curl_multi_setopt_pipelining_site_bl",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Передаёт прежний список сайтов с отключённой конвейерной обработкой HTTP. Эта версия libcurl принимает список без изменения поведения.",
+    "en": "Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "sites": [
+        "Список имён узлов с нулевым указателем в конце.",
+        "Null-terminated list of host names."
+      ]
+    },
+    "selector": "CURLMOPT_PIPELINING_SITE_BL",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_190857a67dbf4492": {
+    "path": "net\\curl\\curl_multi_setopt_content_length_penalty_size",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Передаёт прежний порог размера ответа для конвейерной обработки HTTP. В этой версии параметр не влияет на планирование.",
+    "en": "Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "bytes": [
+        "Размер в байтах.",
+        "Size in bytes."
+      ]
+    },
+    "selector": "CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_0df37b342782d84a": {
+    "path": "net\\curl\\curl_multi_setopt_max_total_connections",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Ограничивает общее число одновременно открытых соединений для группы передач. Ноль снимает ограничение.",
+    "en": "Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "limit": [
+        "Максимальное число соединений.",
+        "Maximum connection count."
+      ]
+    },
+    "selector": "CURLMOPT_MAX_TOTAL_CONNECTIONS",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_ff9b392e35f0d885": {
+    "path": "net\\curl\\curl_multi_setopt_notifyfunction",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Назначает обработчик уведомлений о событиях группы передач. Нужные события выбираются отдельно.",
+    "en": "Registers a notification callback for the transfer group. Select the events of interest separately.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "onNotify": [
+        "Получатель событий группы передач.",
+        "Multi-event notification callback."
+      ]
+    },
+    "selector": "CURLMOPT_NOTIFYFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_c0d61211967ca896": {
+    "path": "net\\curl\\curl_multi_setopt_pushfunction",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Позволяет приложению принять или отклонить передачу, предложенную сервером HTTP/2.",
+    "en": "Lets the application accept or decline a transfer offered by an HTTP/2 server.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "onPush": [
+        "Обработчик предложения сервера HTTP/2.",
+        "HTTP/2 server push callback."
+      ]
+    },
+    "selector": "CURLMOPT_PUSHFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_ee648cfb5e74f23a": {
+    "path": "net\\curl\\curl_multi_setopt_socketfunction",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Сообщает циклу событий, когда нужно начать или прекратить наблюдение за сокетом.",
+    "en": "Tells the event loop when to start or stop monitoring a socket.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "onSocket": [
+        "Обработчик изменения состояния сокета.",
+        "Socket event callback."
+      ]
+    },
+    "selector": "CURLMOPT_SOCKETFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_43d9c9c1dd3b5942": {
+    "path": "net\\curl\\curl_multi_setopt_timerfunction",
+    "file": "curl.lm2",
+    "target": "curl_multi_setopt",
+    "ru": "Сообщает циклу событий, на какой срок поставить таймер для очередного вызова libcurl.",
+    "en": "Tells the event loop when to schedule the timer for its next call to libcurl.",
+    "arguments": {
+      "multi": [
+        "Дескриптор группы одновременных передач.",
+        "Handle for a group of concurrent transfers."
+      ],
+      "onTimer": [
+        "Функция установки таймера.",
+        "Timer scheduling callback."
+      ]
+    },
+    "selector": "CURLMOPT_TIMERFUNCTION",
+    "source": "third_party/lmx_c99_compact/vendor/curl/lib/multi.c",
+    "line": 3330
+  },
+  "capi_217fa96c0d098830": {
+    "path": "crypto\\mbedtls\\session_id_bytes",
+    "file": "session.lm2",
+    "target": "lmx_session_id_bytes",
+    "ru": "Возвращает адрес первого байта идентификатора сеанса TLS. Буфер принадлежит сеансу. Копируйте только байты в пределах длины, которую вернул `mbedtls_ssl_session_get_id_len`.",
+    "en": "Returns the first byte address of the TLS session identifier. The session owns the buffer. Copy only as many bytes as `mbedtls_ssl_session_get_id_len` reports.",
+    "arguments": {
+      "session": [
+        "Сеанс TLS, которому принадлежит идентификатор.",
+        "TLS session that owns the identifier."
+      ]
+    },
+    "source": "docs/core_catalog/bindings/typed/session_id.h",
+    "line": 8
+  },
+  "capi_171fdad98ae31e9c": {
+    "path": "audio\\dsp\\liquid_dsp\\poly_findroots_durandkerner",
+    "file": "polynomial.lm2",
+    "target": "lmx_poly_findroots_durandkerner",
+    "ru": "Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `double` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.",
+    "en": "Finds complex roots by the Durand–Kerner method. For real coefficients of type `double`, supply `double_complex` output storage. Read the roots on a zero status.",
+    "arguments": {
+      "coefficients": [
+        "Коэффициенты от свободного члена до старшего. Последний отличен от нуля.",
+        "Coefficients in ascending powers, with a nonzero leading coefficient."
+      ],
+      "count": [
+        "Число коэффициентов, как минимум два.",
+        "Number of coefficients, at least two."
+      ],
+      "roots": [
+        "Память для count − 1 комплексных корней.",
+        "Space for count − 1 complex roots."
+      ]
+    },
+    "source": "docs/core_catalog/bindings/typed/roots.h",
+    "line": 132
+  },
+  "capi_7f4dcfac3dc36578": {
+    "path": "audio\\dsp\\liquid_dsp\\polyf_findroots_durandkerner",
+    "file": "polynomial.lm2",
+    "target": "lmx_polyf_findroots_durandkerner",
+    "ru": "Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `float` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.",
+    "en": "Finds complex roots by the Durand–Kerner method. For real coefficients of type `float`, supply `float_complex` output storage. Read the roots on a zero status.",
+    "arguments": {
+      "coefficients": [
+        "Коэффициенты от свободного члена до старшего. Последний отличен от нуля.",
+        "Coefficients in ascending powers, with a nonzero leading coefficient."
+      ],
+      "count": [
+        "Число коэффициентов, как минимум два.",
+        "Number of coefficients, at least two."
+      ],
+      "roots": [
+        "Память для count − 1 комплексных корней.",
+        "Space for count − 1 complex roots."
+      ]
+    },
+    "source": "docs/core_catalog/bindings/typed/roots.h",
+    "line": 133
+  },
+  "capi_0f32d2228a61ca86": {
+    "path": "audio\\dsp\\liquid_dsp\\polyc_findroots_durandkerner",
+    "file": "polynomial.lm2",
+    "target": "lmx_polyc_findroots_durandkerner",
+    "ru": "Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `double_complex` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.",
+    "en": "Finds complex roots by the Durand–Kerner method. For complex coefficients of type `double_complex`, supply `double_complex` output storage. Read the roots on a zero status.",
+    "arguments": {
+      "coefficients": [
+        "Коэффициенты от свободного члена до старшего. Последний отличен от нуля.",
+        "Coefficients in ascending powers, with a nonzero leading coefficient."
+      ],
+      "count": [
+        "Число коэффициентов, как минимум два.",
+        "Number of coefficients, at least two."
+      ],
+      "roots": [
+        "Память для count − 1 комплексных корней.",
+        "Space for count − 1 complex roots."
+      ]
+    },
+    "source": "docs/core_catalog/bindings/typed/roots.h",
+    "line": 134
+  },
+  "capi_c58b131823cdf0ca": {
+    "path": "audio\\dsp\\liquid_dsp\\polycf_findroots_durandkerner",
+    "file": "polynomial.lm2",
+    "target": "lmx_polycf_findroots_durandkerner",
+    "ru": "Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `float_complex` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.",
+    "en": "Finds complex roots by the Durand–Kerner method. For complex coefficients of type `float_complex`, supply `float_complex` output storage. Read the roots on a zero status.",
+    "arguments": {
+      "coefficients": [
+        "Коэффициенты от свободного члена до старшего. Последний отличен от нуля.",
+        "Coefficients in ascending powers, with a nonzero leading coefficient."
+      ],
+      "count": [
+        "Число коэффициентов, как минимум два.",
+        "Number of coefficients, at least two."
+      ],
+      "roots": [
+        "Память для count − 1 комплексных корней.",
+        "Space for count − 1 complex roots."
+      ]
+    },
+    "source": "docs/core_catalog/bindings/typed/roots.h",
+    "line": 135
+  }
+}

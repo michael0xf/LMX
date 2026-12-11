@@ -1,0 +1,2 @@
+net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+int: matched observed = expectedStatus

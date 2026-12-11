@@ -1,0 +1,4 @@
+size_t: headerBytes archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+uint: failed archive\zstd\ZDICT_isError(headerBytes)
+if: failed = 0
+    size_t: contentBytes dictionaryBytes - headerBytes

@@ -1,10 +1,12 @@
-# Square brackets: the general parser reads them, semantic analysis resolves them
+# Square brackets in LMX
 
-**Normative design, 8 December 2026. Production implementation and execution: NOT_RUN.** There is no square subparser. The contracts this document relies on are [tensor expressions](TENSOR_EXPRESSIONS.md) (§5.0 matrix operator template; §5.2 configuration), [operation depth](OPERATOR_DEPTH.en.md), [slices](TERNARY_AND_SLICES.en.md) and [type forms](TYPE_DECLARATION_FORMS.md). The grammar readings are in [§5.5.1 and §5.7 of the grammar](../../html/LMX_grammar.en.md#array-slices) and in the [conditional and slice grammar](LMX_grammar.en.md#conditional-slice-grammar). The design of 28 November with a separate square subparser is withdrawn; the reasoning is in the [journal of 8 December](../../LMX_blog/2026-12-08-square-brackets-general-parser.md).
+Brackets select an element in `a[i]`, a range in `a[1:4]` and an operation in `a [*] b`. How do we tell them apart? First [read the fields](../../html/LMX_grammar.en.md#array-slices), then resolve the names.
 
-## 1. Responsibility and stage boundary
+See also [slices](TERNARY_AND_SLICES.en.md), the [matrix operator template](TENSOR_EXPRESSIONS.md#matrix-operator-template), [operation depth](OPERATOR_DEPTH.en.md) and [type declarations](TYPE_DECLARATION_FORMS.md).
 
-The author's decision of 8 December, translated: there is no square subparser. Inside `[ ]` the general parser works as it does everywhere else.
+## 1. Where a group ends and what it means
+
+First locate the closing bracket. Once the whole group is known, its fields can be interpreted.
 
 - The general parser reads the content of `[ ]` as an ordinary Structure `[` with its fields. A colon with no head on its left is an atom, and a number, signed or not, is never a head. The brackets have no grammar of their own (grammar §5.5.1, §5.7).
 - Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys\fromLmx` (primitive-type analysis). Square Structures have no other consumer; there is no second parser.
@@ -114,8 +116,6 @@ The analysing pass receives one complete square Structure: its fields, their gra
 - A nested `{...}` is consumed once by the general parser; the analysing pass does not rescan it.
 - `[n + size()][m]int`, `a[n + size()]`, `[n + size()]` and an operation configuration keep their distinct roles.
 - On success the returned position is after the owned `]`, and a following suffix or operator remains unread. On failure no closer is invented.
-
-These are implementation requirements. The general parser, the analysing passes and their runtime acceptance of these forms remain **NOT_RUN** until checked in the project.
 
 <a id="square-rejections"></a>
 ### Rejections by position

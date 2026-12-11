@@ -1,0 +1,2 @@
+int: observed code\test\sdl\SDLTest_AssertSummaryToTestResult()
+int: matches observed = expected

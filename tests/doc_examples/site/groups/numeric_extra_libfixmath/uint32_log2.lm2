@@ -1,0 +1,2 @@
+uint32_t: observed number\fixed\libfixmath\uint32_log2(inVal)
+int: matches observed = expected

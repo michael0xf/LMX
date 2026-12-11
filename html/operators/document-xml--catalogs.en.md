@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-catalogs"></a>
 ## Catalogs and external resources
@@ -36,8 +36,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3071)
 
   Source: [catalog.c:3058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3058) · [catalog.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L89)
@@ -55,8 +53,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogDump(input_catal input_out)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3043)
 
@@ -77,8 +73,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3113)
 
@@ -101,8 +95,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2957)
 
   Source: [catalog.c:2945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2945) · [catalog.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L99)
@@ -123,8 +115,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2918)
 
@@ -147,8 +137,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2880)
 
   Source: [catalog.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2869) · [catalog.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L104)
@@ -170,8 +158,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3006)
 
   Source: [catalog.c:2995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2995) · [catalog.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L112)
@@ -191,8 +177,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3503)
 
@@ -214,8 +198,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3706)
 
   Source: [catalog.c:3698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3698) · [catalog.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L175)
@@ -233,8 +215,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogCleanup()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [catalog.c:3361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3361)
 
@@ -256,8 +236,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogConvert()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [catalog.c:3557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3557)
 
   Source: [catalog.c:3551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3551) · [catalog.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L165)
@@ -275,8 +253,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogDump(input_out)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3466)
 
@@ -298,8 +274,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogDumpDoc()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [catalog.c:3483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3483)
 
   Source: [catalog.c:3476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3476) · [catalog.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L142)
@@ -317,8 +291,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3689)
 
@@ -340,8 +312,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogGetDefaults()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [catalog.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3586)
 
   Source: [catalog.c:3576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3576) · [catalog.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L195)
@@ -362,7 +332,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5984e74a3143a625"></a>
+  **LMX example · `xmlCatalogGetPublic`**
+
+  Save the address returned by `xmlCatalogGetPublic` and check it before accessing the data.
+
+  ```lm2
+  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [catalog.c:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3863)
 
@@ -384,8 +364,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3818)
 
   Source: [catalog.c:3809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3809) · [catalog.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L198)
@@ -405,8 +383,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3170)
 
@@ -429,8 +405,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3744)
 
   Source: [catalog.c:3733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3733) · [catalog.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L178)
@@ -452,8 +426,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3784)
 
   Source: [catalog.c:3774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3774) · [catalog.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L182)
@@ -473,8 +445,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogRemove(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3538)
 
@@ -497,8 +467,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3431)
 
   Source: [catalog.c:3422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3422) · [catalog.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L145)
@@ -519,8 +487,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogResolvePublic(input_pubID)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3412)
 
@@ -543,8 +509,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogResolveSystem(input_sysID)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3394)
 
   Source: [catalog.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3386) · [catalog.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L148)
@@ -566,8 +530,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogResolveURI(input_URI)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3449)
 
   Source: [catalog.c:3441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3441) · [catalog.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L152)
@@ -587,8 +549,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogSetDebug(input_level)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3667)
 
@@ -610,8 +570,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3635)
 
   Source: [catalog.c:3624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3624) · [catalog.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L191)
@@ -629,8 +587,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3600)
 
@@ -652,8 +608,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-849)
 
   Source: [catalog.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L840) · [catalog.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L85)
@@ -671,8 +625,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parserInternals.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3107)
 
@@ -692,8 +644,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3123)
 
   Source: [parserInternals.c:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3114) · [parser.h:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1914)
@@ -712,8 +662,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlFreeCatalog(input_catal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-486)
 
   Source: [catalog.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L478) · [catalog.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L122)
@@ -731,8 +679,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [catalog.c:3221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3221)
 
@@ -754,8 +700,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadACatalog(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2768)
 
   Source: [catalog.c:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2756) · [catalog.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L78)
@@ -776,8 +720,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadCatalog(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3284)
 
   Source: [catalog.c:3274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3274) · [catalog.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L133)
@@ -795,8 +737,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlLoadCatalogs(input_paths)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:3320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3320)
 
@@ -818,8 +758,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2730)
 
   Source: [catalog.c:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2719) · [catalog.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L82)
@@ -840,8 +778,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlNewCatalog(input_sgml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [catalog.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3141)
 
   Source: [catalog.c:3132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3132) · [catalog.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L70)
@@ -861,8 +797,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseCatalogFile(input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [catalog.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-944)
 
@@ -891,8 +825,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-370)
 
   Source: [entities.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L356) · [entities.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L113)
@@ -912,8 +844,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [entities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-186)
 
@@ -935,8 +865,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCopyEntitiesTable(input_table)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-665)
 
   Source: [entities.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L656) · [entities.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L148)
@@ -956,8 +884,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCreateEntitiesTable()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [entities.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-564)
 
@@ -979,8 +905,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:12408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12408)
 
   Source: [parser.c:12395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12395) · [parserInternals.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L274)
@@ -998,8 +922,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [debugXML.c:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1341)
 
@@ -1019,8 +941,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-717)
 
   Source: [entities.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L707) · [entities.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L155)
@@ -1038,8 +958,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [entities.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-681)
 
@@ -1061,8 +979,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-522)
 
   Source: [entities.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L500) · [entities.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L138)
@@ -1081,8 +997,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlFreeEntitiesTable(input_table)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-588)
 
   Source: [entities.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L580) · [entities.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L151)
@@ -1100,8 +1014,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlFreeEntity(input_entity)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [entities.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-84)
 
@@ -1123,8 +1035,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlGetDocEntity(input_doc input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-476)
 
   Source: [entities.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L467) · [entities.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L129)
@@ -1144,8 +1054,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [parserInternals.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2628)
 
@@ -1167,8 +1075,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlGetParameterEntity(input_doc input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [entities.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-428)
 
   Source: [entities.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L419) · [entities.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L135)
@@ -1189,7 +1095,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlGetPredefinedEntity(input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_60f6e7f179fb840f"></a>
+  **LMX example · `xmlGetPredefinedEntity`**
+
+  Save the address returned by `xmlGetPredefinedEntity` and check it before accessing the data.
+
+  ```lm2
+  @document\xml\libxml2\xmlEntity: address document\xml\libxml2\xmlGetPredefinedEntity(name)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [entities.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-306)
 
@@ -1211,8 +1127,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2743)
 
   Source: [parserInternals.c:2712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2712) · [parser.h:1679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1679)
@@ -1232,8 +1146,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [entities.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-396)
 
@@ -1255,8 +1167,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2224)
 
   Source: [parserInternals.c:2214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2214) · [parserInternals.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L302)
@@ -1276,8 +1186,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parserInternals.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2582)
 
@@ -1300,8 +1208,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11920)
 
   Source: [parser.c:11904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11904) · [parser.h:1584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1584)
@@ -1322,8 +1228,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseEntity(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:12390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12390)
 
   Source: [parser.c:12373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12373) · [parser.h:1520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1520)
@@ -1342,8 +1246,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:5447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5447)
 
   Source: [parser.c:5423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5423) · [parserInternals.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L377)
@@ -1361,8 +1263,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseEntityRef(input_ctxt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7530)
 
@@ -1383,8 +1283,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3647)
 
@@ -1407,8 +1305,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:11973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11973)
 
   Source: [parser.c:11949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11949) · [parser.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1575)
@@ -1426,8 +1322,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SAX2.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-520)
 
@@ -1449,8 +1343,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SAX2.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-453)
 
   Source: [SAX2.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L445) · [SAX2.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L55)
@@ -1470,8 +1362,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SAX2.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-497)
 
@@ -1493,8 +1383,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SAX2.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-394)
 
   Source: [SAX2.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L384) · [SAX2.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L61)
@@ -1512,8 +1400,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SAX2.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-766)
 
@@ -1535,8 +1421,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12341)
 
   Source: [parser.c:12321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12321) · [parser.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1516)
@@ -1555,8 +1439,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2616)
 
   Source: [parserInternals.c:2606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2606) · [parser.h:1670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1670)
@@ -1573,8 +1455,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2823)
 
   Source: [parserInternals.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L490) · [parserInternals.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L493)
@@ -1590,8 +1470,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2797)
 
@@ -1613,8 +1491,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parserInternals.c:3714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3714)
 
   Source: [parserInternals.c:3704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3704) · [parser.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1415)
@@ -1634,8 +1510,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [globals.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1052)
 
@@ -1664,7 +1538,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xlinkGetDefaultDetect()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_2276a243e749ca88"></a>
+  **LMX example · `xlinkGetDefaultDetect`**
+
+  Collect the inputs of `xlinkGetDefaultDetect` in one method description.
+
+  ```lm2
+  ReadXlinkGetDefaultDetect:
+      return: document\xml\libxml2\XML_DEPRECATED_xlinkNodeDetectFunc
+      run:
+          return: document\xml\libxml2\xlinkGetDefaultDetect()
+  ```
+
+  Calling `run` yields a `XML_DEPRECATED_xlinkNodeDetectFunc` value that another method of the same input type can receive.
 
   **C implementation:** [xlink.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-69)
 
@@ -1685,8 +1571,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [xlink.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-44)
 
@@ -1709,8 +1593,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xlinkIsLink(input_doc input_node)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlink.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-107)
 
   Source: [xlink.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L92) · [xlink.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L183)
@@ -1728,8 +1610,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xlinkSetDefaultDetect(input_func)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlink.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-81)
 
@@ -1749,8 +1629,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlink.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-57)
 
   Source: [xlink.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L49) · [xlink.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L181)
@@ -1766,8 +1644,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [entities.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-548)
 
@@ -1787,8 +1663,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-281)
 
   Source: [xinclude.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L275) · [xinclude.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L112)
@@ -1806,8 +1680,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1978)
 
@@ -1828,8 +1700,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeNewContext(input_doc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-258)
 
@@ -1852,8 +1722,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeProcess(input_doc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2126)
 
   Source: [xinclude.c:2118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L2118) · [xinclude.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L72)
@@ -1874,8 +1742,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:2114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2114)
 
@@ -1898,8 +1764,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2094)
 
   Source: [xinclude.c:2083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L2083) · [xinclude.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L81)
@@ -1920,8 +1784,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2180)
 
@@ -1944,8 +1806,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeProcessTree(input_tree)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2166)
 
   Source: [xinclude.c:2158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L2158) · [xinclude.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L89)
@@ -1966,8 +1826,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2139)
 
@@ -1990,8 +1848,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2062)
 
   Source: [xinclude.c:2050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L2050) · [xinclude.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L85)
@@ -2009,8 +1865,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1994)
 
@@ -2032,8 +1886,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xinclude.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2028)
 
   Source: [xinclude.c:2020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L2020) · [xinclude.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L99)
@@ -2051,8 +1903,6 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xinclude.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2012)
 

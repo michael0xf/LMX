@@ -76,4 +76,4 @@ Two complete LMX style clients are compared for082–085; neither is removed by 
 
 [Comparison](LMX_Comparison_09_functional_computation.md) · [Excel](LMX_Comparison_09_functional_computation.xlsx) · [PDF](LMX_Comparison_09_functional_computation.pdf) · [CSV](LMX_Comparison_09_functional_computation.csv)
 
-Runtime LMX: NOT_RUN.
+Runtime

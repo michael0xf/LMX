@@ -1,0 +1,2 @@
+float: height image\gpu\sokol\sapp_heightf()
+float: halfHeight height / 2.0

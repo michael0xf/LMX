@@ -1,0 +1,2 @@
+@char: address image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+int: hasAddress address != 0

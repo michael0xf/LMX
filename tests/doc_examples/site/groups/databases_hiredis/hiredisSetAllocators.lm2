@@ -1,0 +1,5 @@
+ReadHiredisSetAllocators:
+    @db\redis\hiredis\hiredisAllocFuncs: ha
+    return: db\redis\hiredis\hiredisAllocFuncs
+    run:
+        return: db\redis\hiredis\hiredisSetAllocators(ha)

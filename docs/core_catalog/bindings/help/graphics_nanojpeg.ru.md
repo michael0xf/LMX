@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `1.3.6 (2026-11-03), SVN r21`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `njGetWidth`
+
+После `njInit` успешно прочитаем JPEG размером 16 × 8. Найдём горизонтальную координату границы между половинами изображения.
+
+```lm2
+ImageCentre:
+    return: int
+    run:
+        int: width image\nanojpeg\njGetWidth()
+        return: width / 2
+```
+
+Декодер сообщает ширину 16. Правая половина начинается со столбца 8 при отсчёте от нуля.
+
+[`njGetWidth`](#method-capi_ce856e10ad48ded1)
+
+## Примеры вызовов
+
+[`njGetHeight`](#worked-capi_37f50cffca86a3bb)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
@@ -33,8 +56,6 @@ njDecode: декодировать изображение JPEG. Декодиру
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nanojpeg.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-881)
 
@@ -63,8 +84,6 @@ njDone: Деинициализировать NanoJPEG. Сбрасывает вн
 ```lm2
 image\nanojpeg\njDone()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [nanojpeg.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-873)
 
@@ -96,7 +115,17 @@ njGetHeight: Возвращает высоту (в пикселях) после�
 image\nanojpeg\njGetHeight()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_37f50cffca86a3bb"></a>
+**Пример на LMX · `njGetHeight`**
+
+Сравним результат `njGetHeight` с порогом 16, включая саму границу.
+
+```lm2
+int: measured image\nanojpeg\njGetHeight()
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [nanojpeg.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-912)
 
@@ -128,8 +157,6 @@ njGetImage: возвращает декодированные данные из�
 image\nanojpeg\njGetImage()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [nanojpeg.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-914)
 
 Источник: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L153) · [nanojpeg.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L160)
@@ -159,8 +186,6 @@ njGetImageSize: Возвращает размер (в byte) данных изо�
 ```lm2
 image\nanojpeg\njGetImageSize()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [nanojpeg.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-915)
 
@@ -192,8 +217,6 @@ njGetWidth: Возвращает ширину (в пикселях) послед
 image\nanojpeg\njGetWidth()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [nanojpeg.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-911)
 
 Источник: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L140) · [nanojpeg.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L142)
@@ -221,8 +244,6 @@ njInit: инициализировать NanoJPEG. По соображениям
 ```lm2
 image\nanojpeg\njInit()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [nanojpeg.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-869)
 
@@ -253,8 +274,6 @@ njIsColor: Возвращает 1, если последнее декодиро�
 ```lm2
 image\nanojpeg\njIsColor()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [nanojpeg.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-913)
 

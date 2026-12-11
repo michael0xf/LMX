@@ -1,0 +1,4 @@
+TextureRow:
+    size_t: width 2
+    size_t: height 1
+    [2][4]u8: pixel [[255 0 0 255] [0 0 255 255]]

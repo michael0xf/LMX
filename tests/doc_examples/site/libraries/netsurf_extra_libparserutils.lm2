@@ -1,0 +1,6 @@
+CharsetNumber:
+    const_char_ptr: alias
+    return: uint16_t
+    run:
+        size_t: length 5
+        return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)

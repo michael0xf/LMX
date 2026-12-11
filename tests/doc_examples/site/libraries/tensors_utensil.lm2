@@ -1,0 +1,7 @@
+MeanSquareLoss:
+    @tensor\utensil\ut_tensor: prediction
+    @tensor\utensil\ut_tensor: target
+    @tensor\utensil\ut_tensor: gradient
+    return: float
+    run:
+        return: tensor\utensil\ut_mse(prediction target gradient)

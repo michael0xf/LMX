@@ -1,14 +1,14 @@
 # 012. Event Sourcing
 
-Восстановить состояние из долговременной последовательности событий.
+Если сохранять каждое изменение как событие, текущее состояние можно восстановить, применив события в исходном порядке.
 
-## Общий сценарий
+## Пример
 
 Журнал содержит дельты 100,20,-5. Восстановить баланс, затем добавить 10 с ожидаемой версией 3 и восстановить заново.
 
-**Ожидаемое наблюдение:** Баланс 115, затем 125. Append со старой версией отвергается; replay не отправляет повторные внешние платежи.
+**Результат** — баланс 115, затем 125. Append со старой версией отвергается; replay не отправляет повторные внешние платежи.
 
-**Граница сравнения:** Протокол и порты. Листинг использует один поток событий без snapshots и schema evolution. Crash durability, checksums и transaction log реализует store. HTTP admission не означает durable append.
+Листинг использует один поток событий без snapshots и schema evolution. Crash durability, checksums и transaction log реализует store. HTTP admission не означает durable append.
 
 ## LMX
 
@@ -59,8 +59,6 @@ final class EventAccount {
 }
 ```
 
-Листинг использует один поток событий без snapshots и schema evolution. Crash durability, checksums и transaction log реализует store. HTTP admission не означает durable append.
-
 [Отдельный листинг](examples/java/012_event_sourcing.java)
 
 ## Go
@@ -81,19 +79,13 @@ func (a *EventAccount) Append(expected,delta int) (int,error) {
 }
 ```
 
-Листинг использует один поток событий без snapshots и schema evolution. Crash durability, checksums и transaction log реализует store. HTTP admission не означает durable append.
-
 [Отдельный листинг](examples/go/012_event_sourcing.go)
-
-## Разбор LMX
-
-EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
 
 ## Сопоставление
 
 Во всех языках состояние является результатом одного fold над журналом. Message сериализует собственные обращения, а version check защищает журнал и от других клиентов.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -101,36 +93,10 @@ EventMessage владеет обработкой команд. store.read() во
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Rebuild state from a durable ordered event sequence.
-
-**Scenario.** The stream contains 100,20,-5. Replay, append 10 with expected version 3, and replay again.
-
-**Expected observation.** Balances are 115 then 125. A stale append fails; replay performs no external payments.
-
-**LMX.** EventMessage owns command handling. store.read returns ordered int deltas; append atomically checks version and durably appends. This explicit event-store contract is not an arena property.
-
-**Comparison.** Every version folds the same journal. A serial Message orders its own commands; the version check also protects against other writers.
-
-**Scope and limitations.** One stream only, without snapshots or schema evolution. The store provides durability, checksums and transaction logging. HTTP admission is not durable append.
-
-### Dependencies and execution boundaries
-
-- **LMX:** EventMessage owns command handling. store.read returns ordered int deltas; append atomically checks version and durably appends. This explicit event-store contract is not an arena property.
-- **Java:** One stream only, without snapshots or schema evolution. The store provides durability, checksums and transaction logging. HTTP admission is not durable append.
-- **Go:** One stream only, without snapshots or schema evolution. The store provides durability, checksums and transaction logging. HTTP admission is not durable append.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) — Определение, механизм и границы гарантий.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

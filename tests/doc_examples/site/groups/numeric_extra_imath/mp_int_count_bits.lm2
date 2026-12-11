@@ -1,0 +1,5 @@
+ReadMpIntCountBits:
+    number\bigint\imath\mp_int: z
+    return: number\bigint\imath\mp_size
+    run:
+        return: number\bigint\imath\mp_int_count_bits(z)

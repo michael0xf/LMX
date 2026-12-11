@@ -1,0 +1,5 @@
+ReadGlIsSampler:
+    image\gpu\sdl\GLuint: sampler
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glIsSampler(sampler)

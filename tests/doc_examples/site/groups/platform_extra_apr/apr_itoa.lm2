@@ -1,0 +1,2 @@
+@char: address text\apr\itoa(p n)
+int: hasAddress address != 0

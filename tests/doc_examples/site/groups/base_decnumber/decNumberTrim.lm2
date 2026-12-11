@@ -1,0 +1,2 @@
+@number\decimal\decnumber\decNumber: address number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+int: hasAddress address != 0

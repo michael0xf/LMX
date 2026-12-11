@@ -1,0 +1,2 @@
+const_char_ptr: address ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+int: hasAddress address != 0

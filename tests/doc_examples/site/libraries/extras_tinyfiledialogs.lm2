@@ -1,0 +1,6 @@
+UnknownOption:
+    const_char_ptr: name
+    return: int
+    run:
+        int: option ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        return: option = -1

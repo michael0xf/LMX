@@ -57,13 +57,14 @@ def expected_files():
     outputs[HERE / 'doc_examples/index.tsv'] = table(
         ['id', 'kind', 'places', 'p0', 'build', 'run', 'class', 'step_or_fix', 'note'],
         [['#graph', '-', '-', 'label=NOT_RUN', '-', '-', '-', '-', 'No production execution'], *rows])
-    outputs[HERE / 'doc_examples/README.md'] = (
-        '# Зеркало примеров связывания\n\n'
-        f'{len(sources)} канонических LMX-исходников, {len(catalogue["cases"])} нормативных наблюдений. '
-        '`src` содержит точные копии; `places.tsv` указывает исходники и полные LMX-блоки README. '
-        'Статус production P0/translator/runtime — NOT_RUN.\n\n'
-        'Воспроизведение: `python3 -B docs/spec/examples/dynamic_binding/register.py`; '
-        'проверка без записи — `--check`.\n')
+    outputs[HERE / 'doc_examples/README.md'] = """# Динамическое связывание
+
+В [разборе](../README.md) приведены исходники и результаты вызовов.
+Каталог `src` содержит копии исходников. [Указатель](places.tsv) связывает каждую копию с файлом и строкой в разборе.
+
+Для обновления из корня проекта выполните `python3 -B docs/spec/examples/dynamic_binding/register.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
+"""
     outputs[HERE.parents[1] / ('validation/dynamic_binding_examples_' + catalogue['revision'].replace('-', '') + '.json')] = encoded({
         'schema': 'lmx-binding-example-source-sync-v1', 'revision': catalogue['revision'],
         'status': 'SOURCE_MIRROR_SYNC', 'sources': sources,

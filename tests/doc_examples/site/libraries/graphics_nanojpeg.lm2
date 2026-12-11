@@ -1,0 +1,5 @@
+ImageCentre:
+    return: int
+    run:
+        int: width image\nanojpeg\njGetWidth()
+        return: width / 2

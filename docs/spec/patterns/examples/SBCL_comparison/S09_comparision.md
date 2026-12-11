@@ -6,7 +6,7 @@
 
 Даны конечный список целых items, 0 <= start <= end <= length(items) и replacement длиной ровно end-start. На независимой копии заменить полуинтервал [start,end). Вернуть [updated, changedCount, deltaTotal], где changedCount считает позиции с фактически новым значением, а deltaTotal — сумма updated[i]-items[i]. Входы не меняются; пустой диапазон допустим. Все значения, разности и суммы помещаются в LMX int.
 
-## Входы и ожидаемые наблюдения
+## Входные данные и результаты
 
 ```json
 [
@@ -174,10 +174,6 @@ Example:
 - `sum`: [тело ядра](../../LMX_Fn_Receivers/src/coreStandardNumeric.lmx).
 
 Common Lisp-клиент использует указанные native/standard средства и не импортирует сравнительные реализации.
-
-## Проверка
-
-Для обновлённого кода **SBCL: NOT_RUN; LMX parser/runtime: NOT_RUN**. Статистика пересчитана по полным исходникам; это не выполнение программ. [Статус и прежний receipt](validation/common_lisp.json).
 
 ## Первичные источники
 

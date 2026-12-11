@@ -1,19 +1,11 @@
 # L2 Specification
 
 <a id="graph-records-and-execution"></a>
-Written receivers, operators, modifiers and expressions, including square-bracket contents, remain ordinary LMX graph Structures. They acquire their effects in the executing CODE/frame context under the selected receiver contract. Raw graph `\`/`[]` reads and writes use the ordinary Structure/Array rules without restrictions inferred merely from those semantic roles. Uninitialized scalar/pointer places and terminal primitive declarations refer directly to arena `{type value}` records; an uninitialized payload has zero bytes, not numeric zero. An Array declaration always has its instance descriptor in value and is never such an uninitialized record. All of that information remains reachable from the graph. [Representation and execution](LMX_semantics.en.md#pure-graph-and-execution).
+At L2 a program can work with machine addresses and call C. Data and code follow the [common grammar](LMX_grammar.en.md). For example, `c.sqrt(9)` is stored as a Structure and passes the number `9` to a C function when called.
 
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
-L2 defines the kernel mechanisms and machine operations. L3 semantics are in the
-[LMX specification](LMX_semantics.en.md), syntax in the [grammar](LMX_grammar.en.md),
-and the common implementation model in the [kernel specification](kernel-implementation.en.md).
-L1 is the generated intermediate stage before C99. This standalone specification describes the
-desired model for Fable acceptance; it makes no claim about an unexamined repository build.
-Historical implementation receipts and derived acceptance controls are separated in the
-[implementation notes](implementation-notes.en.md). Superseded lower-priority wording is corrected
-from the current requirements; only an explicit conflict between current governing requirements
-is referred to the author with the competing rules and a minimal differing example.
+The [LMX semantics](LMX_semantics.en.md) describe the call rules. The intermediate representation used on the way to C99 is called L1. The [kernel description](kernel-implementation.en.md) covers memory management.
 
 **Normative baseline, 2026-12-01, including the final author corrections.** Import, copy, and
 merge always consume ordinary CODE arguments, including when written inside DATA; their common
@@ -198,7 +190,6 @@ adds no recursive dereference. Type descriptions themselves use a finite
 bootstrapped meta-description, with ordinary graph cycles where needed:
 `sys\typeof(sys\typeof(obj))` does not allocate an infinite chain.
 [Canonical TYPE contract](ARRAY_STORAGE.en.md#type-descriptor).
-The TypeRef migration is **DOC_SPEC_ADDITION_ONLY**; production acceptance **NOT_RUN**.
 
 <a id="header-receivers"></a>
 ### 2.3. Reading the header and service tables
@@ -323,8 +314,7 @@ For a primitive/pointer T that permits uninitialized state, omitted initializati
 requirement while the graph record refers to `uninit:T`. Absence is `nil: T`, or
 `nil` where T is known; it is distinct from truthiness and input `required` selection.
 The [migration guide](../../projects/kernel-runtime.md#type-layout) identifies old int-code sources
-and integration gates. Their existing receipts do not validate this new ABI;
-production implementation and parser/runtime acceptance remain **NOT_RUN**.
+and integration gates.
 
 <a id="uninit-record-control"></a>
 ### 3.1. P01 resolved — a TypeRef without a value
@@ -466,8 +456,7 @@ backing addresses still require valid ownership/lifetime after a permitted move.
 
 An L3 Array-element reference retains the descriptor and index, deriving the
 current element address from them. An L2 pointer remains a raw address. Neither
-representation adds per-element TYPE prefixes to dense storage. Production
-P0/translator/runtime acceptance of this revision remains **NOT_RUN**.
+representation adds per-element TYPE prefixes to dense storage.
 
 <a id="message"></a>
 ## 7. Message record

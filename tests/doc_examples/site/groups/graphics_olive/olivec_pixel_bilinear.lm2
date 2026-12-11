@@ -1,0 +1,2 @@
+uint32_t: observed image\olive\olivec_pixel_bilinear(sprite nx ny w h)
+int: matches observed = expected

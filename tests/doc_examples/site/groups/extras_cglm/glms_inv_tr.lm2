@@ -1,0 +1,5 @@
+ReadGlmsInvTr:
+    math\linear\cglm\mat4s: m
+    return: math\linear\cglm\mat4s
+    run:
+        return: math\linear\cglm\glms_inv_tr(m)

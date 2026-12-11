@@ -1,0 +1,5 @@
+ReadDigitsToSize:
+    number\decimal\mpdecimal\mpd_ssize_t: digits
+    return: number\decimal\mpdecimal\mpd_ssize_t
+    run:
+        return: number\decimal\mpdecimal\digits_to_size(digits)

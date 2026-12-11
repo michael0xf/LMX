@@ -1,0 +1,2 @@
+uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+int: atLeast16 measured >= 16

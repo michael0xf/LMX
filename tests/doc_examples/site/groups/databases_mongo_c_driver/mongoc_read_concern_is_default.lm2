@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+if: flag
+    matches += 1

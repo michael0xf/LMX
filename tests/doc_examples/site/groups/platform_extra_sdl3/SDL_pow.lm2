@@ -1,0 +1,6 @@
+CompoundGrowth:
+    return: double
+    run:
+        double: factor 1.5
+        double: periods 2.0
+        return: math\sdl\pow(factor periods)

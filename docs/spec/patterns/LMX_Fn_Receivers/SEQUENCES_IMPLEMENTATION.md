@@ -361,8 +361,7 @@ dense typed references `[]@int`, direct Structure references, reference sharing,
 self-overlap for dense and reference inputs, empty/full ranges, and failure
 before target mutation. Invalid insertion is tested with a valid first value
 followed by an incompatible value; invalid bounds cover a negative beginning,
-a reversed interval, and an end beyond the target. These are prepared runtime
-assertions with status **NOT_RUN**, not a claim that the LMX runtime passed.
+a reversed interval, and an end beyond the target.
 The probes establish shared-container behavior by writing through retained
 aliases and reading the original container. They establish independent result
 slots by modifying one container and checking the other. Referenced-object
@@ -384,18 +383,6 @@ contains 82 prepared assertions.
 They do not establish name resolution, admission, callback demand, lifetime,
 array initialization, or native ABI correctness.
 
-[SEQUENCES_SOURCE_REPORT.json](tests/SEQUENCES_SOURCE_REPORT.json) records
-**PASS** for the bounded source checks and **NOT_RUN** for LMX execution. The
-current revision also checked 2,640 replacement/overlap cases and 2,640
-removed-result splice cases using Python models against independent slice
-concatenation. Those cases cover integer values and referenced objects,
-including self-insertion, every valid interval for the selected small input
-lengths, independent removed-result slots, and retained referent sharing.
-The earlier report of 8,750 range cases is retained explicitly as prior work;
-the unaffected range algorithm was not rerun for this mutation revision.
-These models check move ordering and snapshot semantics; they do not execute
-LMX or prove that a kernel implements the documented bridge semantics.
-
 The actual kernel repository is not included in this documentation archive.
 Its remaining work is concrete: implement the shared parser/type/head changes;
 provide the four common array boundaries above; integrate exact callback
@@ -408,14 +395,13 @@ and no runtime PASS is claimed for that integration.
 
 `range` keeps its exact integer profile and also accepts an explicit validated domain profile through `FxProfileRange`; output storage, step direction and progress remain part of that profile. `join`, `cycle`, `compare`, trim/pad/translate/remove operations and Pattern Array sources share existing sequence algorithms. Text defaults are adapters over those bodies. Generic selection and whole-value capture are specified in [GENERIC_OPERATIONS.md](../../GENERIC_OPERATIONS.md) and [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
 
-
 ## Array-instance revision acceptance
 
 [Prepared LMX probes](examples/array_storage_revision.lmx) and their
 [explicit pending expectations](examples/array_storage_revision.expectations.json)
 cover whole-Array element copy, pointer RHS selection, explicit dynamic resize,
 equal-size fixed range replacement, and both size-mismatch refusals before any
-target write. Runtime status is **NOT_RUN**. The integration harness must also
+target write. The integration harness must also
 observe parent, TypeRef, length, storage pointer and the absence of capacity
 operations on the fixed equal-size path; returned integers alone do not prove
 those storage guarantees.

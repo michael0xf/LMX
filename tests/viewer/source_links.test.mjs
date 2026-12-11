@@ -128,7 +128,7 @@ test("C header templates, C++ filename aliases and ordinary LMX files are suppor
 });
 
 test("indexed text tables, receipts, build helpers and vendor notices keep the common source route", () => {
-  const names = ["index.tsv", "run-default.log", "FILES.sha256", "sources.list",
+  const names = ["index.tsv", "run-default.log", "FILES.sha256", "sources.list", "revision.patch",
     "config.guess", "config.sub", "configure", "compile", "missing", "DISCLAIMER", "WARNING",
     "LICENCE", "PATENTS", "Copyright", "COPYRIGHT", "NOTICES", "LICENSE-APACHE-2.0",
     "LIBHYDROGEN_LICENSE", "STROBE_LICENSE", "TCL_LICENSE_TERMS", "BSD-3-Clause", "BSD-LICENSE",

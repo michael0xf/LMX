@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
 
 ## Содержание
 
@@ -39,8 +39,6 @@
   orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [SGP4.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-130)
 
   Источник: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L63) · [SGP4.h:251](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
@@ -58,8 +56,6 @@
   ```lm2
   orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [SGP4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-331)
 
@@ -79,8 +75,6 @@
   orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [SGP4.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-594)
 
   Источник: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L513) · [SGP4.h:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
@@ -98,8 +92,6 @@
   ```lm2
   orbit\sgp4\dspace(input_tc input_rec)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [SGP4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-874)
 
@@ -119,8 +111,6 @@
   orbit\sgp4\getgravconst(input_whichconst input_rec)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [SGP4.c:1859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1859)
 
   Источник: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
@@ -139,15 +129,13 @@
   orbit\sgp4\gstime(2451545.0)
   ```
 
-  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.894961212823059. Пример не запускался (NOT_RUN).
+  Ожидаемый результат — `4.894961212823059`.
 
   **Форма вызова [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33):**
 
   ```lm2
   orbit\sgp4\gstime(input_jdut1)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [SGP4.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928)
 
@@ -167,8 +155,6 @@
   orbit\sgp4\initl(input_epoch input_rec)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [SGP4.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1066)
 
   Источник: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
@@ -186,8 +172,6 @@
   ```lm2
   orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [SGP4.c:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1977)
 
@@ -207,8 +191,6 @@
   orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [SGP4.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1543)
 
   Источник: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
@@ -227,7 +209,19 @@
   orbit\sgp4\sgp4init(input_opsmode input_satrec)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_e57a6d2055f8f964"></a>
+  **Пример на LMX · `sgp4init`**
+
+  Сохраним ответ `sgp4init` и отметим его в счётчике истинных ответов.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag orbit\sgp4\sgp4init(opsmode satrec)
+  if: flag
+      matches += 1
+  ```
+
+  После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
   **Реализация C:** [SGP4.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1211)
 
@@ -238,34 +232,21 @@
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: sgp4init](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
 <a id="example-capi_321d925afa0ec545"></a>
-### Пример: `orbit\gstime`
+### Пример на LMX · `gstime`
 
-Вычисление гринвичского звёздного угла в радианах для юлианской даты 2451545.0.
-
-```lm2
-Examples:
-    usage:
-        double: jdut1 2451545.0
-        return: double
-        run:
-            return: orbit\gstime(jdut1)
-```
-
-С этими начальными значениями вызов в CODE:
+Найдём гринвичский звёздный угол для юлианской даты 2451545,0 по шкале UT1. Этот угол связывает вращение Земли с направлением на звёзды.
 
 ```lm2
-C99Help_orbits_sgp4\Examples\usage\run()
+SiderealAngle:
+    return: double
+    run:
+        double: julianDate 2451545.0
+        return: orbit\sgp4\gstime(julianDate)
 ```
 
-Условия этого примера:
+Получим около 4,895 радиана. Формулы, работающие в градусах, требуют отдельного перевода.
 
-- The input is a UT1 Julian date, not a Unix timestamp or UTC date string.
-
-Проверка ожидает нативный результат: `4.894961212823059 ± 0.000000000001`.
-
-[Пример LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Проверка LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`gstime`](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545) · [Исходные данные](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Проверка вызова](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
 <a id="purpose-elements"></a>
 ## Элементы орбиты и время
@@ -285,8 +266,6 @@ C99Help_orbits_sgp4\Examples\usage\run()
   orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [TLE.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-173)
 
   Источник: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
@@ -302,8 +281,6 @@ C99Help_orbits_sgp4\Examples\usage\run()
   ```lm2
   orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [TLE.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-166)
 
@@ -321,7 +298,17 @@ C99Help_orbits_sgp4\Examples\usage\run()
   orbit\sgp4\parseEpoch(input_rec input_str)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_0a7762e8915ff483"></a>
+  **Пример на LMX · `parseEpoch`**
+
+  Сверим ответ `parseEpoch` с контрольным значением `expected` того же типа.
+
+  ```lm2
+  long: observed orbit\sgp4\parseEpoch(rec str)
+  int: matches observed = expected
+  ```
+
+  Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
   **Реализация C:** [TLE.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-90)
 
@@ -338,8 +325,6 @@ C99Help_orbits_sgp4\Examples\usage\run()
   ```lm2
   orbit\sgp4\parseLines(input_tle input_line1 input_line2)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [TLE.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-16)
 

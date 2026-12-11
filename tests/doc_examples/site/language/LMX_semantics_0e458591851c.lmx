@@ -1,0 +1,3 @@
+double: x 1.5
+double: pending
+[3]double: margin [1.5 2.5 3.5]

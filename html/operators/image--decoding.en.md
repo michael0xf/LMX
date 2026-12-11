@@ -10,18 +10,18 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73826) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83213) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67081) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_libspng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_qoi.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73826) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83213) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67081) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-decoding"></a>
 ## Decoding and reading
@@ -55,8 +55,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderDelete(input_dec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [anim_decode.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-473)
 
   Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363)
@@ -77,7 +75,21 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_02dde58c9e069586"></a>
+  **LMX example · `WebPAnimDecoderGetInfo`**
+
+  Collect the inputs of `WebPAnimDecoderGetInfo` in one method description.
+
+  ```lm2
+  ReadWebPAnimDecoderGetInfo:
+      @image\libwebp\const_WebPAnimDecoder: dec
+      @image\libwebp\WebPAnimInfo: info
+      return: image\libwebp\WEBP_NODISCARD_int
+      run:
+          return: image\libwebp\WebPAnimDecoderGetInfo(dec info)
+  ```
+
+  Calling `run` yields a `WEBP_NODISCARD_int` value that another method of the same input type can receive.
 
   **C implementation:** [anim_decode.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-153)
 
@@ -100,8 +112,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291)
 
   Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291)
@@ -120,8 +130,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [anim_decode.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-99)
 
   Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L277) · [demux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L278)
@@ -139,8 +147,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPAnimDecoderReset(input_dec)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [anim_decode.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-458)
 
@@ -172,15 +178,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
       printf("  Width: %d\n  Height: %d\n  Alpha: %d\n  Animation: %d\n"
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504):**
 
   ```lm2
   image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440)
 
@@ -200,8 +204,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-810)
 
   Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426)
@@ -219,8 +221,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-718)
 
@@ -240,8 +240,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-877)
 
   Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L344) · [decode.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L351)
@@ -259,8 +257,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365)
 
@@ -280,8 +276,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-893)
 
   Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L355) · [decode.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L358)
@@ -297,8 +291,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:4621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4621)
 
@@ -316,8 +308,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:4664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4664)
 
   Source: [stb_image.h:599](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599) · [stb_image.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L599)
@@ -333,8 +323,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598) · [stb_image.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L598)
 
@@ -374,8 +362,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [anim_decode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-331)
 
   Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328)
@@ -397,7 +383,20 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_dfcac8f66bb386c1"></a>
+  **LMX example · `WebPAnimDecoderHasMoreFrames`**
+
+  Collect the inputs of `WebPAnimDecoderHasMoreFrames` in one method description.
+
+  ```lm2
+  ReadWebPAnimDecoderHasMoreFrames:
+      @image\libwebp\const_WebPAnimDecoder: dec
+      return: image\libwebp\WEBP_NODISCARD_int
+      run:
+          return: image\libwebp\WebPAnimDecoderHasMoreFrames(dec)
+  ```
+
+  Calling `run` yields a `WEBP_NODISCARD_int` value that another method of the same input type can receive.
 
   **C implementation:** [anim_decode.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-453)
 
@@ -417,8 +416,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIAppend(input_idec input_data input_data_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-804)
 
   Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L330) · [decode.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L333)
@@ -436,8 +433,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPIDecode(input_data input_data_size input_config)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [idec_dec.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-665)
 
@@ -457,8 +452,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-861)
 
   Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L372) · [decode.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L378)
@@ -476,8 +469,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPIDelete(input_idec)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [idec_dec.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-693)
 
@@ -497,8 +488,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPINewDecoder(input_output_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-661)
 
   Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L658) · [decode.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L273)
@@ -516,8 +505,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [idec_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-715)
 
@@ -537,8 +524,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-782)
 
   Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L319) · [decode.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L321)
@@ -556,8 +541,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [idec_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-739)
 
@@ -577,8 +560,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [idec_dec.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-825)
 
   Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L336) · [decode.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L341)
@@ -596,8 +577,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPInitDecBuffer(input_buffer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224)
 
@@ -617,8 +596,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [buffer_dec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-233)
 
   Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219)
@@ -636,8 +613,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPInitDecoderConfig(input_config)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481)
 
@@ -657,8 +632,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-739)
 
   Source: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L736) · [decode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L474)
@@ -674,8 +647,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPIsAlphaMode(input_mode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171)
 
@@ -695,8 +666,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPIsPremultipliedMode(input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166)
 
   Source: [decode.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L165) · [decode.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L166)
@@ -712,8 +681,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPIsRGBMode(input_mode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177)
 
@@ -743,15 +710,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L67769):**
 
   ```lm2
   image\libspng\spng_decode_row(input_ctx input_out input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3551)
 
@@ -771,8 +736,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libspng\spng_decode_scanline(input_ctx input_out input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [spng.c:3289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3289)
 
   Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L468) · [spng.h:469](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
@@ -790,8 +753,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1502)
 
@@ -829,7 +790,17 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadBMP(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3a7bce868151416f"></a>
+  **LMX example · `SDL_LoadBMP`**
+
+  Save the address returned by `LoadBMP` and check it before accessing the data.
+
+  ```lm2
+  @image\sdl\SDL_Surface: address image\sdl\LoadBMP(file)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [SDL_bmp.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-676)
 
@@ -852,8 +823,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadBMP_IO(input_src input_closeio)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_bmp.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-210)
 
   Source: [SDL_surface.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L552) · [SDL_surface.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L572)
@@ -874,8 +843,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\sdl\LoadPNG(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stb.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-416)
 
@@ -898,8 +865,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadPNG_IO(input_src input_closeio)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stb.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-389)
 
   Source: [SDL_surface.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L644) · [SDL_surface.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L668)
@@ -920,8 +885,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\sdl\LoadSurface(input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_surface.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3134)
 
@@ -944,8 +907,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadSurface_IO(input_src input_closeio)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_surface.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3114)
 
   Source: [SDL_surface.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L512) · [SDL_surface.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L531)
@@ -964,8 +925,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tjpgd.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-962)
 
   Source: [tjpgd.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L93) · [tjpgd.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L94)
@@ -983,8 +942,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5621)
 
@@ -1016,15 +973,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L72492):**
 
   ```lm2
   image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5617)
 
@@ -1043,8 +998,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5603)
 
@@ -1081,15 +1034,13 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L72291):**
 
   ```lm2
   image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-377)
 
@@ -1107,8 +1058,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1474)
 
   Source: [stb_image.h:488](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L488)
@@ -1124,8 +1073,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1491)
 
@@ -1143,8 +1090,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1434)
 
   Source: [stb_image.h:470](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L470)
@@ -1160,8 +1105,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1444)
 
@@ -1179,8 +1122,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1540)
 
   Source: [stb_image.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L501)
@@ -1197,8 +1138,6 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1561)
 
   Source: [stb_image.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
@@ -1208,44 +1147,25 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
 
 <a id="example-capi_2d369764c2d816c7"></a>
-#### Call template: `image\jd_prepare`
+#### LMX example · `jd_prepare`
 
-A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+The source contains 16 zero bytes. Supply a fresh decoder, a 4096-byte workspace and a `readBytes` callback returning 0 at end of input.
 
 ```lm2
-Examples:
-    usage:
-        @image\tjpgdec\JDEC: jd
-        image\tjpgdec\jd_prepare_infunc_callback: infunc
-        @: pool
-        size_t: sz_pool
-        @: dev
-        return: image\tjpgdec\JRESULT
-        run:
-            return: image\jd_prepare(jd infunc pool sz_pool dev)
+ReadJpegHeader:
+    @image\tjpgdec\JDEC: decoder
+    image\tjpgdec\jd_prepare_infunc_callback: readBytes
+    @: pool
+    @: source
+    return: image\tjpgdec\JRESULT
+    run:
+        size_t: capacity 4096
+        return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
 ```
 
-Native inputs of this example:
+The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents further decoding.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `jd` | Writable blank JDEC owned by this fixture. |
-| `infunc` | Admitted synchronous C input callback that reads from dev, returns actual bytes consumed, and returns 0 at EOF; it never sends Message to obtain its return value. |
-| `pool` | Properly aligned writable 4096-byte work pool. |
-| `sz_pool` | `4096` — Actual pool byte capacity. |
-| `dev` | Live fixture stream state for exactly 16 zero bytes, initially positioned at offset zero. |
-
-Conditions of this example:
-
-- Keep the callback, stream state and pool alive until the call returns; the expected error depends on reaching stream EOF, not on insufficient pool storage.
-
-The check expects the native result: `2`.
-
-[LMX example](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L81)
-
-Test execution status: `NOT_RUN`.
+[`jd_prepare`](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7) · [Reference inputs](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L64) · [Call check](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L81)
 
 <a id="family-decoding-memory"></a>
 ### Decoding memory and reading pixels
@@ -1282,8 +1202,6 @@ Test execution status: `NOT_RUN`.
   image\sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_surface.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2760)
 
   Source: [SDL_surface.h:1657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1657) · [SDL_surface.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1685)
@@ -1305,8 +1223,6 @@ Test execution status: `NOT_RUN`.
   image\sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_surface.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2850)
 
   Source: [SDL_surface.h:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1687) · [SDL_surface.h:1712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1712)
@@ -1324,8 +1240,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [anim_decode.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-468)
 
@@ -1345,8 +1259,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271)
 
   Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L267) · [demux.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L271)
@@ -1364,8 +1276,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [anim_decode.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-64)
 
@@ -1385,8 +1295,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecode(input_data input_data_size input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-822)
 
   Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L505) · [decode.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L508)
@@ -1405,8 +1313,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-656)
 
   Source: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L64) · [decode.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L65)
@@ -1422,8 +1328,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-570)
 
@@ -1443,8 +1347,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-661)
 
   Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L77) · [decode.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L78)
@@ -1463,8 +1365,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-666)
 
   Source: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L68) · [decode.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L69)
@@ -1481,8 +1381,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-580)
 
   Source: [decode.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L109)
@@ -1498,8 +1396,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-575)
 
@@ -1519,8 +1415,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-646)
 
   Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L72) · [decode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L74)
@@ -1538,8 +1432,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-651)
 
@@ -1559,8 +1451,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-565)
 
   Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L95) · [decode.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L103)
@@ -1578,8 +1468,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-560)
 
@@ -1599,8 +1487,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [webp_dec.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-671)
 
   Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L81) · [decode.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L91)
@@ -1618,8 +1504,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-585)
 
@@ -1651,15 +1535,13 @@ Test execution status: `NOT_RUN`.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71063):**
 
   ```lm2
   image\libwebp\WebPGetDecoderVersion()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [vp8_dec.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=en#line-36)
 
@@ -1678,8 +1560,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPValidateDecoderConfig(input_config)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [webp_dec.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-759)
 
@@ -1701,8 +1581,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\bmp_decode(input_bmp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
   Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192)
@@ -1723,8 +1601,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
   Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1342) · [libnsbmp.h:204](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L204)
@@ -1743,8 +1619,6 @@ Test execution status: `NOT_RUN`.
   image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_png.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661)
 
   Source: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L141) · [cute_png.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L142)
@@ -1760,8 +1634,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\cute_png\cp_load_blank(input_w input_h)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_png.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332)
 
@@ -1781,8 +1653,6 @@ Test execution status: `NOT_RUN`.
   image\cute_png\cp_load_indexed_png(input_file_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_png.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407)
 
   Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L178) · [cute_png.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L181)
@@ -1798,8 +1668,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_png.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445)
 
@@ -1819,8 +1687,6 @@ Test execution status: `NOT_RUN`.
   image\cute_png\cp_load_png(input_file_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_png.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341)
 
   Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L167) · [cute_png.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L169)
@@ -1836,8 +1702,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\cute_png\cp_load_png_mem(input_png_data input_png_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_png.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217)
 
@@ -1857,8 +1721,6 @@ Test execution status: `NOT_RUN`.
   image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_png.h:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380)
 
   Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L175) · [cute_png.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L176)
@@ -1874,8 +1736,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tjpgd.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-1118)
 
@@ -1907,15 +1767,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L72592):**
 
   ```lm2
   image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5532)
 
@@ -1934,8 +1792,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5598)
 
@@ -1967,15 +1823,13 @@ Test execution status: `NOT_RUN`.
   free(image);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L72543):**
 
   ```lm2
   image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5594)
 
@@ -1997,8 +1851,6 @@ Test execution status: `NOT_RUN`.
   image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation in original .cpp:** [lodepng.cpp:5577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5577)
 
   Source: [lodepng.h:136](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L136) · [lodepng.h:151](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L151)
@@ -2014,8 +1866,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_decoder_settings_init(input_settings)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5626)
 
@@ -2034,8 +1884,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-1399)
 
@@ -2057,8 +1905,6 @@ Test execution status: `NOT_RUN`.
   image\nanojpeg\njDecode(input_jpeg input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nanojpeg.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-881)
 
   Source: [nanojpeg.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L132) · [nanojpeg.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L138)
@@ -2079,8 +1925,6 @@ Test execution status: `NOT_RUN`.
   image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1951)
 
   Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348)
@@ -2099,8 +1943,6 @@ Test execution status: `NOT_RUN`.
   image\qoi\qoi_decode(input_data input_size input_desc input_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [qoi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488)
 
   Source: [qoi.h:281](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L281) · [qoi.h:289](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L289)
@@ -2116,8 +1958,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_decode_chunks(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:3608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3608)
 
@@ -2149,15 +1989,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L67796):**
 
   ```lm2
   image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:3618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3618)
 
@@ -2187,15 +2025,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L67743):**
 
   ```lm2
   image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360)
 
@@ -2213,8 +2049,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1424)
 
   Source: [stb_image.h:469](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L469)
@@ -2230,8 +2064,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1454)
 
@@ -2251,8 +2083,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1467)
 
   Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
@@ -2271,8 +2101,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1484)
 
   Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L460) · [stb_image.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
@@ -2288,8 +2116,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1551)
 
@@ -2309,8 +2135,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1533)
 
   Source: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L495) · [stb_image.h:500](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
@@ -2329,8 +2153,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1179)
 
   Source: [stb_image.h:581](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L581) · [stb_image.h:582](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
@@ -2346,8 +2168,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1189)
 
@@ -2367,8 +2187,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5077)
 
   Source: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L572) · [stb_image.h:575](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
@@ -2387,8 +2205,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:5094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5094)
 
   Source: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L584) · [stb_image.h:587](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
@@ -2405,8 +2221,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [stb_image.h:596](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596) · [stb_image.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a9e633ae3dc3039a).
@@ -2420,8 +2234,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595) · [stb_image.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L595)
 
@@ -2439,7 +2251,17 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ea955e0063a4c42e"></a>
+  **LMX example · `stbi_zlib_decode_malloc_guesssize`**
+
+  Save the address returned by `stbi_zlib_decode_malloc_guesssize` and check it before accessing the data.
+
+  ```lm2
+  @char: address image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [stb_image.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-4600)
 
@@ -2450,153 +2272,80 @@ Test execution status: `NOT_RUN`.
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc_guesssize](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
 
 <a id="example-capi_b4fa37c89c11a23d"></a>
-#### Example: `image\WebPGetDecoderVersion`
+#### LMX example · `WebPGetDecoderVersion`
 
-The pinned retained decoder reports version 1.6.0, encoded as 67072.
-
-```lm2
-Examples:
-    usage:
-        return: int
-        run:
-            return: image\WebPGetDecoderVersion()
-```
-
-With these initialized values, the call in CODE is:
+WebP encodes its decoder version in three bytes. For example, 1.6.0 is `0x010600`.
 
 ```lm2
-C99Help_media_libwebp\Examples\usage\run()
+WebpMajorVersion:
+    return: int
+    run:
+        int: version image\libwebp\WebPGetDecoderVersion()
+        return: version >> 16
 ```
 
-Conditions of this example:
+Shifting right by two bytes leaves 1, identifying the major decoder series.
 
-- This test intentionally identifies the pinned vendored decoder; a different admitted system version requires a separately declared expected version.
-
-The check expects the native result: `67072`.
-
-[LMX example](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L54)
-
-Test execution status: `NOT_RUN`.
+[`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b4fa37c89c11a23d) · [Reference inputs](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L54)
 
 <a id="example-capi_aaeba1d4aaa853bc"></a>
-#### Call template: `image\cp_inflate`
+#### LMX example · `cp_inflate`
 
-Inflate a single stored DEFLATE block containing the bytes abc.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+The DEFLATE block contains the hexadecimal bytes `01 03 00 FC FF 61 62 63`. Reserve three bytes for the output.
 
 ```lm2
-Examples:
-    usage:
-        @: in
-        int: in_bytes
-        @: out
-        int: out_bytes
-        return: int
-        run:
-            return: image\cp_inflate(in in_bytes out out_bytes)
+UnpackLetters:
+    @: block
+    @: letters
+    return: int
+    run:
+        int: packedBytes 8
+        int: capacity 3
+        return: image\cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
-Native inputs of this example:
+On a return value of 1, `letters` contains `abc`. The first five input bytes described the block and its length.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `in` | Readable bytes [1, 3, 0, 252, 255, 97, 98, 99]: final stored block, LEN = 3, complement 0xFFFC, payload abc. |
-| `in_bytes` | `8` — Exact compressed byte count. |
-| `out` | A writable native output buffer of exactly three bytes, initially all zero. |
-| `out_bytes` | `3` — Output capacity in bytes. |
-
-Conditions of this example:
-
-- Keep both bounded buffers alive through the call; the fixture harness should also compare the decoded output with [97, 98, 99].
-
-The check expects the native result: `1`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read the bytes produced in out. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[97, 98, 99]` |
-
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L66) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L88)
-
-Test execution status: `NOT_RUN`.
+[`cp_inflate`](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L66) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L88)
 
 <a id="example-capi_3d56ff4bdb00c6eb"></a>
-#### Call template: `image\qoi_decode`
+#### LMX example · `qoi_decode`
 
-Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Supply the QOI decoder with 22 zero bytes, space for an image descriptor and a request for four output channels.
 
 ```lm2
-Examples:
-    usage:
-        const_void_ptr: data
-        int: size
-        @image\qoi\qoi_desc: desc
-        int: channels
-        return: @
-        run:
-            return: image\qoi_decode(data size desc channels)
+DecodeInvalidHeader:
+    const_void_ptr: data
+    @image\qoi\qoi_desc: descriptor
+    return: @
+    run:
+        int: size 22
+        int: channels 4
+        return: image\qoi\qoi_decode(data size descriptor channels)
 ```
 
-Native inputs of this example:
+With no QOI signature, decoding returns a null pointer. Discard the descriptor fields on this error path.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `data` | Exactly 22 readable bytes, all zero. |
-| `size` | `22` — Actual byte length of data. |
-| `desc` | Writable live qoi_desc; its fields are not trusted after the rejected header. |
-| `channels` | `4` — Request RGBA if input were valid. |
-
-The check expects the native result: `NULL`.
-
-[LMX example](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L76)
-
-Test execution status: `NOT_RUN`.
+[`qoi_decode`](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb) · [Reference inputs](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L76)
 
 <a id="example-capi_990f3d70ee3bd816"></a>
-#### Call template: `image\spng_decoded_image_size`
+#### LMX example · `spng_decoded_image_size`
 
-Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Load a 1 × 1 PNG into the decoder. Select RGBA8 (code 1), which uses four bytes for colour and opacity. Reserve a size field.
 
 ```lm2
-Examples:
-    usage:
-        @image\libspng\spng_ctx: ctx
-        int: fmt
-        @size_t: len
-        return: int
-        run:
-            return: image\spng_decoded_image_size(ctx fmt len)
+PixelStorage:
+    @image\libspng\spng_ctx: decoder
+    @size_t: byteCount
+    return: int
+    run:
+        int: format 1
+        return: image\libspng\spng_decoded_image_size(decoder format byteCount)
 ```
 
-Native inputs of this example:
+On success the function returns 0 and writes 4 to `byteCount`. Read the output size only after checking the status.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `ctx` | Live decoding spng_ctx supplied with a complete valid 1x1 PNG fixture via spng_set_png_buffer. |
-| `fmt` | `1` — SPNG_FMT_RGBA8 in the retained header. |
-| `len` | Writable native size_t initialized to a sentinel. |
-
-Conditions of this example:
-
-- Keep the borrowed PNG input bytes alive until the context is freed.
-
-The check expects the native result: `0`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read the size_t written through len after the successful return. | `4` |
-
-[LMX example](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L61) · [LMX test](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L82)
-
-Test execution status: `NOT_RUN`.
+[`spng_decoded_image_size`](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_990f3d70ee3bd816) · [Reference inputs](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L61) · [Call check](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L82)
 
 <a id="family-decoding-container"></a>
 ### Image setup and buffer release
@@ -2621,8 +2370,6 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPFreeDecBuffer(input_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [buffer_dec.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-242)
 
   Source: [decode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L228) · [decode.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L230)
@@ -2643,7 +2390,22 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8759baff11e227d5"></a>
+  **LMX example · `bmp_analyse`**
+
+  Collect the inputs of `bmp_analyse` in one method description.
+
+  ```lm2
+  ReadBmpAnalyse:
+      @image\libnsbmp\bmp_image: bmp
+      size_t: size
+      @uint8_t: data
+      return: image\libnsbmp\bmp_result
+      run:
+          return: image\libnsbmp\bmp_analyse(bmp size data)
+  ```
+
+  Calling `run` yields a `bmp_result` value that another method of the same input type can receive.
 
   **C implementation:** [libnsbmp.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
@@ -2660,8 +2422,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\gifdec\gd_open_gif(input_fname)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gifdec.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-41)
 
@@ -2682,8 +2442,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libnsbmp\ico_analyse(input_ico input_size input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [libnsbmp.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
@@ -2715,15 +2473,13 @@ Test execution status: `NOT_RUN`.
           printf("Couldn't load/decode %s\n", argv[1]);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
+  Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
   **Call shape [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L73866):**
 
   ```lm2
   image\qoi\qoi_read(input_filename input_desc input_channels)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [qoi.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619)
 

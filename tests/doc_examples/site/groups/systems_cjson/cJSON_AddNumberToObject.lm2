@@ -1,0 +1,2 @@
+@document\json\cjson\cJSON: address document\json\cjson\AddNumberToObject(object name number)
+int: hasAddress address != 0

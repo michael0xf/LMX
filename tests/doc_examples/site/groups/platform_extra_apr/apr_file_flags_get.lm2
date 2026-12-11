@@ -1,0 +1,5 @@
+ReadFileFlagsGet:
+    @fs\apr\apr_file_t: f
+    return: fs\apr\apr_int32_t
+    run:
+        return: fs\apr\file_flags_get(f)

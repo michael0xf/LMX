@@ -1,0 +1,6 @@
+ReadMidiHeader:
+    const_void_ptr: data
+    return: @audio\TinySoundFont\TMLDEF_tml_message
+    run:
+        int: length 14
+        return: audio\TinySoundFont\tml_load_memory(data length)

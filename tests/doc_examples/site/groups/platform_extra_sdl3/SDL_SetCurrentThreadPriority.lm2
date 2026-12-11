@@ -1,0 +1,5 @@
+NormalPriority:
+    return: native_bool
+    run:
+        os\thread\sdl\SDL_ThreadPriority: priority 1
+        return: os\thread\sdl\SetCurrentThreadPriority(priority)

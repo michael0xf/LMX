@@ -1,0 +1,2 @@
+uint64_t: measured image\tiff\libtiff\TIFFTileSize64(tif)
+int: atLeast16 measured >= 16

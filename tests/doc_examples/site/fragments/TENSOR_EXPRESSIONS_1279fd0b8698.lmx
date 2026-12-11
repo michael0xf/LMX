@@ -1,0 +1,50 @@
+IndexDefaults:
+    roles:
+        []char: left "value"
+        []char: right "value"
+    result:
+        []char: assembly "declared"
+    numeric:
+        []char: order "lexicographic"
+        int: reassociate 0
+        int: contractFma 0
+        int: changePrecision 0
+    laws:
+        int: associative 0
+        int: commutative 0
+        int: distributive 0
+    effects:
+        int: repeatEvaluation 0
+        int: skipEvaluation 0
+
+ProductProfile:
+    copy(@IndexDefaults)
+    @: kernel `*`
+    @: reduce `+`
+    accumulation:
+        []char: start "identity"
+        []char: empty "identity"
+
+MinPlusProfile:
+    copy(@IndexDefaults)
+    @: kernel `+`
+    @: reduce min
+    accumulation:
+        []char: start "first"
+        []char: empty "error"
+
+BooleanProductProfile:
+    copy(@IndexDefaults)
+    @: kernel `&`
+    @: reduce `|`
+    accumulation:
+        []char: start "identity"
+        []char: empty "identity"
+
+Gf2ProductProfile:
+    copy(@IndexDefaults)
+    @: kernel `&`
+    @: reduce `^`
+    accumulation:
+        []char: start "identity"
+        []char: empty "identity"

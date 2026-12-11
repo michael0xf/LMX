@@ -1,0 +1,5 @@
+TransformLength:
+    return: int
+    run:
+        int: samples 1000
+        return: math\transform\pffft\pffftd_next_power_of_two(samples)

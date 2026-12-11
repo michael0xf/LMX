@@ -1,0 +1,2 @@
+size_t: measured image\stb\stbcc_grid_sizeof()
+int: atLeast16 measured >= 16

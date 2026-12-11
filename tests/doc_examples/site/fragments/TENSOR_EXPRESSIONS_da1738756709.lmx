@@ -1,0 +1,5 @@
+@: components A * B
+@: sameComponents A .(0)* B
+@: explicitComponents A .(2)* B
+@: rowDots A .(1)[*] B
+@: matrixProduct A [*] B

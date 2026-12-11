@@ -2,11 +2,39 @@
 
 Закреплённая версия исходников: `0.1.8`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `svgtiny_parse`
+
+Подготовим пустой рисунок через `svgtiny_create`. Передадим имя `lmx-test.svg` и 108 байтов текста `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg>`.
+
+```lm2
+ReadRectangle:
+    @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+    const_char_ptr: svg
+    const_char_ptr: url
+    return: image\svg\libsvgtiny\svgtiny_code
+    run:
+        size_t: length 108
+        int: width 16
+        int: height 8
+        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
+```
+
+При коде 0 рисунок размером 16 × 8 содержит один прямоугольник 4 × 2. После работы освободите рисунок через `svgtiny_free`.
+
+[`svgtiny_parse`](#method-capi_58bd4a7e8160fa7a)
+
+## Примеры вызовов
+
+[`svgtiny_create`](#worked-capi_6cf4d2e35be6982c)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_6cf4d2e35be6982c"></a>
 ## `svgtiny_create`
@@ -31,7 +59,17 @@ struct svgtiny_diagram * svgtiny_create ( void )
 image\svg\libsvgtiny\svgtiny_create()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_6cf4d2e35be6982c"></a>
+**Пример на LMX · `svgtiny_create`**
+
+Сохраним адрес, возвращённый `svgtiny_create`, и проверим его перед обращением к данным.
+
+```lm2
+@image\svg\libsvgtiny\struct_svgtiny_diagram: address image\svg\libsvgtiny\svgtiny_create()
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [svgtiny.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1300)
 
@@ -62,8 +100,6 @@ void svgtiny_free ( struct svgtiny_diagram * svg )
 ```lm2
 image\svg\libsvgtiny\svgtiny_free(input_svg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [svgtiny.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1356)
 
@@ -101,8 +137,6 @@ svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buf
 ```lm2
 image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [svgtiny.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313)
 

@@ -1,0 +1,2 @@
+@os\memory\sdl\SDL_MALLOC_void: address os\memory\sdl\aligned_alloc(alignment size)
+int: hasAddress address != 0

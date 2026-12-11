@@ -1,0 +1,5 @@
+BytesQueued:
+    @net\event\libevent\const_struct_evbuffer: queue
+    return: size_t
+    run:
+        return: net\event\libevent\evbuffer_get_length(queue)

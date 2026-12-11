@@ -2647,7 +2647,7 @@
               "characters": 901,
               "nonblank_lines": 52,
               "utf8_bytes": 1392,
-              "sha256": "b1ecc659ae014bb42e509999c2a041b768dcf065ef78ce42908a8dd888e9276a"
+              "sha256": "0159e3518189c4a5026a47023061e606852d552fb9bf9bfd86bb0a743def2383"
             },
             "Go": {
               "characters": 799,
@@ -2676,7 +2676,7 @@
               "characters": 1067,
               "nonblank_lines": 64,
               "utf8_bytes": 1815,
-              "sha256": "565ed87064d665edf0181199d50dd35dd56d3d96980fe0f5389d699de49388fd"
+              "sha256": "24641bb830aa3a7f998ce9c162a2dc1e46d19e7ebc9c9b2c3af9237b432dd1c0"
             },
             "Go": {
               "characters": 936,
@@ -2705,7 +2705,7 @@
               "characters": 1478,
               "nonblank_lines": 80,
               "utf8_bytes": 2290,
-              "sha256": "2494d6cb1a76004207736297afe0a9eb7a463cd478553715e273cc8658bee698"
+              "sha256": "62013bfae465f06c464793187720a9c4bafad3998847af2c834336690ad10a40"
             },
             "Go": {
               "characters": 1233,
@@ -2734,7 +2734,7 @@
               "characters": 832,
               "nonblank_lines": 49,
               "utf8_bytes": 1321,
-              "sha256": "f6101b4ea0d5dcf079927366b4ec1fe248499e1c7deb8ddba61ef980e31a27ec"
+              "sha256": "6cdafdad6587c71af4a978296981412fe1a602f1343d8888c736401a86107b3b"
             },
             "Go": {
               "characters": 1031,

@@ -1,0 +1,15 @@
+InfixOperands:
+    @: left
+    int: depth
+    @: right
+    const: int: PRIORITY
+
+PrefixOperands:
+    int: depth
+    @: right
+    const: int: PRIORITY
+
+SuffixOperands:
+    @: left
+    int: depth
+    const: int: PRIORITY

@@ -63,29 +63,14 @@ def expected_files():
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = f"""# Дополнительный doc_examples: плоское хранение Array
+    outputs[CATALOG / "README.md"] = """# Хранение массивов
 
-{len(receipts)} полных исходников ({len(cases['positive'])} положительных и
-{len(cases['negative'])} отрицательных) и {len(places)} мест текста: каждый
-самостоятельный `.lm3` также приведён целиком в README рядом с ним. Формат
-`src`, `index.tsv`, `places.tsv` сохраняет схему каталога; стабильные ID
-начинаются `array_storage__`. Пути в places.tsv относительны директории,
-содержащей docs. При слиянии группы прежние ID и receipts не заменяются.
+В [разборе примеров](../README.md) рядом с каждым исходником приведён ожидаемый результат.
+В `src` находятся копии исходников. Для поиска примера по его коду используйте [указатель](places.tsv).
+В нём для каждого примера указаны файл и первая строка его текста в разборе.
 
-Регистратор сверяет исходники и Markdown. Колонки p0/build/run сохраняют
-отдельно записанные исторические результаты Graph. Прочерк означает отсутствие прогона.
-У отрицательных примеров `answered 2` означает проверенную диагностику
-формы при построении графа. Изменённые и новые исходники имеют отдельные P0/build/runtime NOT_RUN;
-исторические результаты не распространяются на их новую редакцию.
-
-Повторная синхронизация: `python spec/tools/register_array_storage_examples.py`
-из docs; проверка без записи — та же команда с `--check`.
-Текущие SHA-256 и согласованность исходников с Markdown:
-[сверка от {REVISION}](../../../validation/{REPORT.name}); это не прогон LMX.
-Нормативные ожидания: [cases.json](../cases.json).
-[Исторический отчёт от 2026-11-27](../../../validation/array_storage_examples_20261127.json)
-и [входной отчёт 2 декабря](../../../validation/array_storage_examples_20261202.json)
-сохранены без изменений. Текущая сверка архива v5 имеет отдельный путь.
+Обновить копии из каталога `docs` можно командой `python spec/tools/register_array_storage_examples.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
 """
     outputs[REPORT] = json.dumps({
         "revision": REVISION, "status": "SOURCE_MD_SYNC_PASS",

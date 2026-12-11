@@ -1,0 +1,2 @@
+net\dns\cares\ares_status_t: observed net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+int: matched observed = expectedStatus

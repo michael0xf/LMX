@@ -1,0 +1,13 @@
+[2][3]int: matrix [0 0 0; 0 0 0]
+[3]int: row [10 20 30]
+[2][1]int: column [100; 200]
+
+matrix[:][:] .: row
+# [10 20 30; 10 20 30]
+
+matrix[:][:] .: column
+# [100 100 100; 200 200 200]
+
+matrix[:][:] := row    # error: exact shapes (2,3) and (3) differ
+matrix[:][:] .: [1 2]  # error: last extent 2 does not match 3 or 1
+values[:] .: values[0:1] # overlapping RHS is stabilized before writing

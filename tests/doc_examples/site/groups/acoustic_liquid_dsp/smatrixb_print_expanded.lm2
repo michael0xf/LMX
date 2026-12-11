@@ -1,0 +1,2 @@
+int: observed audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
+int: matches observed = expected

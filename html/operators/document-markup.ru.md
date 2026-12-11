@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68138) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
-| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68408) | Разбор HTML5 и операции над ограниченными строками и векторами. |
-| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68660) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
-| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68745) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
-| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66771) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
+| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68138) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
+| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68408) | Разбор HTML5 и операции над ограниченными строками и векторами. |
+| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68660) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
+| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68745) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
+| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66771) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
 
 ## Содержание
 
@@ -42,8 +42,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1719)
 
   Источник: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L887)
@@ -59,8 +57,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2346)
 
@@ -78,8 +74,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2357)
 
   Источник: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L790)
@@ -95,8 +89,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2606)
 
@@ -126,15 +118,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   } while (! done);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2619)
 
@@ -164,15 +154,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
     }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate(input_encoding)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1083)
 
@@ -190,8 +178,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1088)
 
   Источник: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
@@ -207,8 +193,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1313)
 
@@ -238,15 +222,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
       fprintf(stderr, "Read error\n");
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032):**
 
   ```lm2
   document\markup\expat\XML_ParserFree(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1904)
 
@@ -264,8 +246,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_ParserReset(input_parser input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1626)
 
   Источник: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
@@ -281,8 +261,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_ResumeParser(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2881)
 
@@ -300,8 +278,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3440)
 
   Источник: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1151)
@@ -317,8 +293,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2164)
 
@@ -348,15 +322,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
     XML_Bool done;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271):**
 
   ```lm2
   document\markup\expat\XML_StopParser(input_parser input_resumable)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2845)
 
@@ -373,8 +345,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1984)
 
@@ -394,8 +364,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_fd(input_fd)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-626)
 
   Источник: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L623) · [ezxml.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L62)
@@ -414,7 +382,20 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_file(input_file)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_465a455d60beba97"></a>
+  **Пример на LMX · `ezxml_parse_file`**
+
+  Соберём входные данные для `ezxml_parse_file` в одном описании метода.
+
+  ```lm2
+  ReadEzxmlParseFile:
+      const_char_ptr: file
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_parse_file(file)
+  ```
+
+  При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [ezxml.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-656)
 
@@ -434,8 +415,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_fp(input_fp)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-605)
 
   Источник: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L602) · [ezxml.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L70)
@@ -454,8 +433,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-470)
 
   Источник: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L469) · [ezxml.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L56)
@@ -473,8 +450,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
@@ -505,15 +480,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
+  Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
   **Форма вызова [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:4071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
 
@@ -533,8 +506,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [md4c.c:7339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 
   Источник: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479)
@@ -551,8 +522,6 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\yxml\yxml_parse(input_arg1 input_arg2)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
   Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
@@ -562,51 +531,24 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
-### Шаблон вызова: `document\markup\md_parse`
+### Пример на LMX · `md_parse`
 
-Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Передадим MD4C три байта `# H`. Обработчики разборщика `parser` собирают события в `events` и возвращают 0, разрешая продолжить чтение.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\md4c\const_MD_CHAR: text
-        document\markup\md4c\MD_SIZE: size
-        @document\markup\md4c\const_MD_PARSER: parser
-        @: userdata
-        return: int
-        run:
-            return: document\markup\md_parse(text size parser userdata)
+ReadHeading:
+    @document\markup\md4c\const_MD_CHAR: markdown
+    @document\markup\md4c\const_MD_PARSER: parser
+    @: events
+    return: int
+    run:
+        document\markup\md4c\MD_SIZE: length 3
+        return: document\markup\md4c\md_parse(markdown length parser events)
 ```
 
-Нативные входы этого примера:
+Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `text` | `"# H"` — A readable three-byte Markdown source. |
-| `size` | `3` — Source byte length. |
-| `parser` | An MD_PARSER with abi_version = 0, flags = 0 and valid synchronous callbacks that return 0 for every event. |
-| `userdata` | A live callback collector recording block/span/text events. |
-
-Условия этого примера:
-
-- Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return.
-
-Проверка ожидает нативный результат: `0`.
-
-Проверка наблюдает результат и выходные данные:
-
-| Наблюдение | Ожидается |
-| --- | --- |
-| Read the number of recorded parser callbacks for this parse. | `5` |
-| Read the level of the single entered MD_BLOCK_H event. | `1` |
-| Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[72]` |
-| Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag. | `1` |
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Проверка LMX](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`md_parse`](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f) · [Исходные данные](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Проверка вызова](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
 
 <a id="purpose-nodes"></a>
 ## Узлы и обход
@@ -626,8 +568,6 @@ Examples:
   document\markup\expat\XML_GetFeatureList()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [xmlparse.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3272)
 
   Источник: [expat.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1088)
@@ -643,8 +583,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2247)
 
@@ -664,8 +602,6 @@ Examples:
   document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-892)
 
   Источник: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L890) · [ezxml.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L124)
@@ -684,7 +620,21 @@ Examples:
   document\markup\ezxml\ezxml_child(input_xml input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_992928b90745f64e"></a>
+  **Пример на LMX · `ezxml_child`**
+
+  Соберём входные данные для `ezxml_child` в одном описании метода.
+
+  ```lm2
+  ReadEzxmlChild:
+      document\markup\ezxml\ezxml_t: xml
+      const_char_ptr: name
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_child(xml name)
+  ```
+
+  При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [ezxml.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-60)
 
@@ -715,8 +665,6 @@ Examples:
   document\markup\expat\XML_DefaultCurrent(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3119)
 
   Источник: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L685)
@@ -732,8 +680,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3417)
 
@@ -751,8 +697,6 @@ Examples:
   document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3393)
 
   Источник: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1140)
@@ -768,8 +712,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetBase(input_parser input_base)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2026)
 
@@ -787,8 +729,6 @@ Examples:
   document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3365)
 
   Источник: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1135)
@@ -804,8 +744,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3341)
 
@@ -823,8 +761,6 @@ Examples:
   document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2102)
 
   Источник: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L599)
@@ -840,8 +776,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2082)
 
@@ -859,8 +793,6 @@ Examples:
   document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2096)
 
   Источник: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L596)
@@ -876,8 +808,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2126)
 
@@ -895,8 +825,6 @@ Examples:
   document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2134)
 
   Источник: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L623)
@@ -912,8 +840,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2142)
 
@@ -943,15 +869,13 @@ Examples:
       return 1;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
   document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2241)
 
@@ -981,15 +905,13 @@ Examples:
       return 1;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514):**
 
   ```lm2
   document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2061)
 
@@ -1007,8 +929,6 @@ Examples:
   document\markup\expat\XML_SetEncoding(input_parser input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1693)
 
   Источник: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
@@ -1024,8 +944,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2119)
 
@@ -1043,8 +961,6 @@ Examples:
   document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2158)
 
   Источник: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
@@ -1060,8 +976,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2076)
 
@@ -1079,8 +993,6 @@ Examples:
   document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2194)
 
   Источник: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
@@ -1096,8 +1008,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2253)
 
@@ -1115,8 +1025,6 @@ Examples:
   document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2208)
 
   Источник: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
@@ -1132,8 +1040,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2215)
 
@@ -1165,7 +1071,21 @@ Examples:
   document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_b6cc821d0286eb16"></a>
+  **Пример на LMX · `XML_SetHashSalt16Bytes`**
+
+  Соберём входные данные для `XML_SetHashSalt16Bytes` в одном описании метода.
+
+  ```lm2
+  ReadXMLSetHashSalt16Bytes:
+      document\markup\expat\XML_Parser: parser
+      const_uint8_t_array_16_parameter: entropy
+      return: document\markup\expat\XML_Bool
+      run:
+          return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
+  ```
+
+  При вызове `run` получим значение типа `XML_Bool`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [xmlparse.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2316)
 
@@ -1183,8 +1103,6 @@ Examples:
   document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2177)
 
   Источник: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
@@ -1200,8 +1118,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2201)
 
@@ -1219,8 +1135,6 @@ Examples:
   document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2171)
 
   Источник: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
@@ -1236,8 +1150,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2265)
 
@@ -1255,8 +1167,6 @@ Examples:
   document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2089)
 
   Источник: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
@@ -1272,8 +1182,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3447)
 
@@ -1291,8 +1199,6 @@ Examples:
   document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3470)
 
   Источник: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
@@ -1308,8 +1214,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3499)
 
@@ -1327,8 +1231,6 @@ Examples:
   document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2006)
 
   Источник: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
@@ -1344,8 +1246,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2225)
 
@@ -1363,8 +1263,6 @@ Examples:
   document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2112)
 
   Источник: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
@@ -1380,8 +1278,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2151)
 
@@ -1399,8 +1295,6 @@ Examples:
   document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2070)
 
   Источник: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
@@ -1417,8 +1311,6 @@ Examples:
   document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2187)
 
   Источник: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L649)
@@ -1434,8 +1326,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2232)
 
@@ -1465,15 +1355,13 @@ Examples:
       XML_ParserFree(parser);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798):**
 
   ```lm2
   document\markup\expat\XML_SetUserData(input_parser input_userData)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2016)
 
@@ -1491,8 +1379,6 @@ Examples:
   document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2259)
 
   Источник: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L250)
@@ -1508,8 +1394,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1990)
 
@@ -1546,15 +1430,13 @@ Examples:
   return 0;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197):**
 
   ```lm2
   document\markup\expat\XML_ErrorString(input_code)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3134)
 
@@ -1572,8 +1454,6 @@ Examples:
   document\markup\expat\XML_ExpatVersion()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [xmlparse.c:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3242)
 
   Источник: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
@@ -1589,8 +1469,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_ExpatVersionInfo()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [xmlparse.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3261)
 
@@ -1622,7 +1500,17 @@ Examples:
   document\markup\expat\XML_GetCurrentByteCount64(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_fa19884b4c447a37"></a>
+  **Пример на LMX · `XML_GetCurrentByteCount64`**
+
+  Сравним результат `XML_GetCurrentByteCount64` с порогом 16, включая саму границу.
+
+  ```lm2
+  uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
+  int: atLeast16 measured >= 16
+  ```
+
+  При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [xmlparse.c:2960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2960)
 
@@ -1654,8 +1542,6 @@ Examples:
   document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2938)
 
   Источник: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L980)
@@ -1685,8 +1571,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3055)
 
@@ -1730,15 +1614,13 @@ Examples:
   XML_ParserFree(parser);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032)
 
@@ -1768,15 +1650,13 @@ Examples:
   return 0;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959):**
 
   ```lm2
   document\markup\expat\XML_GetErrorCode(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2931)
 
@@ -1794,8 +1674,6 @@ Examples:
   document\markup\expat\XML_GetParsingStatus(input_parser input_status)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2923)
 
   Источник: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
@@ -1805,37 +1683,21 @@ Examples:
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 <a id="example-capi_34b7ef32abb4b031"></a>
-#### Шаблон вызова: `document\markup\XML_GetCurrentLineNumber64`
+#### Пример на LMX · `XML_GetCurrentLineNumber64`
 
-Разбор трёхстрочного XML-документа и чтение конечного номера строки с нумерацией от 1.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+В XML запишем `<root>`, `<item/>` и `</root>` на трёх строках без переноса после последней. Запросим позицию Expat по окончании разбора.
 
 ```lm2
-Examples:
-    usage:
-        document\markup\expat\XML_Parser: parser
-        return: uint64_t
-        run:
-            return: document\markup\XML_GetCurrentLineNumber64(parser)
+XmlLine:
+    document\markup\expat\XML_Parser: parser
+    return: uint64_t
+    run:
+        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)
 ```
 
-Нативные входы этого примера:
+Нумерация начинается с единицы. После закрывающего тега текущей остаётся строка 3.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `parser` | A live XML_Parser after a successful complete XML_Parse of <root>, newline, <item/>, newline, </root>, with no trailing newline. |
-
-Условия этого примера:
-
-- Check parsing succeeded and keep the parser live. Use the retained XML_GetCurrentLineNumber64 API; the older accessor can truncate on some platforms.
-- The fixture owns the parser and frees it with XML_ParserFree after the query. Any callbacks complete during the parse.
-
-Проверка ожидает нативный результат: `3`.
-
-[Пример LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031) · [Исходные данные](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
 ### Буферы и данные парсера
 
@@ -1865,15 +1727,13 @@ Examples:
   main(void) {
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809):**
 
   ```lm2
   document\markup\expat\XML_FreeContentModel(input_parser input_model)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3078)
 
@@ -1890,8 +1750,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_GetBase(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2040)
 
@@ -1921,15 +1779,13 @@ Examples:
     const size_t len = fread(buf, 1, BUFFER_SIZE, stdin);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
+  Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Форма вызова [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer(input_parser input_len)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2725)
 
@@ -1947,8 +1803,6 @@ Examples:
   document\markup\expat\XML_GetBuffer64(input_parser input_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2738)
 
   Источник: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
@@ -1964,8 +1818,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_GetIdAttributeIndex(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2054)
 
@@ -1997,8 +1849,6 @@ Examples:
   document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2979)
 
   Источник: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1005)
@@ -2014,8 +1864,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3529)
 
@@ -2033,8 +1881,6 @@ Examples:
   document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [xmlparse.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3556)
 
   Источник: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1110)
@@ -2050,8 +1896,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3585)
 
@@ -2069,7 +1913,17 @@ Examples:
   document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_7ecae66ef4559ba7"></a>
+  **Пример на LMX · `XML_GetSpecifiedAttributeCount`**
+
+  Сравним результат `XML_GetSpecifiedAttributeCount` с порогом 16, включая саму границу.
+
+  ```lm2
+  int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+  int: atLeast16 measured >= 16
+  ```
+
+  При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [xmlparse.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2047)
 
@@ -2086,8 +1940,6 @@ Examples:
   ```lm2
   document\markup\expat\XML_MemFree(input_parser input_ptr)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [xmlparse.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3108)
 
@@ -2139,8 +1991,6 @@ Examples:
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76)
 
   Источник: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L75) · [ezxml.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L93)
@@ -2159,7 +2009,20 @@ Examples:
   document\markup\ezxml\ezxml_cut(input_xml)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_23e3cb58bf89e52b"></a>
+  **Пример на LMX · `ezxml_cut`**
+
+  Соберём входные данные для `ezxml_cut` в одном описании метода.
+
+  ```lm2
+  ReadEzxmlCut:
+      document\markup\ezxml\ezxml_t: xml
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_cut(xml)
+  ```
+
+  При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [ezxml.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-966)
 
@@ -2179,8 +2042,6 @@ Examples:
   document\markup\ezxml\ezxml_error(input_xml)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-827)
 
   Источник: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L826) · [ezxml.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L115)
@@ -2198,8 +2059,6 @@ Examples:
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [ezxml.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-784)
 
@@ -2233,8 +2092,6 @@ Examples:
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-69)
 
   Источник: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L67) · [ezxml.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L83)
@@ -2252,8 +2109,6 @@ Examples:
   ```lm2
   document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [ezxml.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-849)
 
@@ -2273,8 +2128,6 @@ Examples:
   document\markup\ezxml\ezxml_new(input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-834)
 
   Источник: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L833) · [ezxml.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L118)
@@ -2292,8 +2145,6 @@ Examples:
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [ezxml.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-124)
 
@@ -2313,8 +2164,6 @@ Examples:
   document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-918)
 
   Источник: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L916) · [ezxml.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L139)
@@ -2332,8 +2181,6 @@ Examples:
   ```lm2
   document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [ezxml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-959)
 
@@ -2353,8 +2200,6 @@ Examples:
   document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [ezxml.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-907)
 
   Источник: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L906) · [ezxml.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L132)
@@ -2372,8 +2217,6 @@ Examples:
   ```lm2
   document\markup\ezxml\ezxml_toxml(input_xml)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [ezxml.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-745)
 
@@ -2405,15 +2248,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
+  Текст Markdown поступает из указанного файла или со стандартного ввода. Лицензия примера — MIT.
 
   **Форма вызова [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68719):**
 
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [md4c-html.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
@@ -2433,8 +2274,6 @@ Examples:
   document\markup\yxml\yxml_eof(input_arg1)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [yxml.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
   Источник: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
@@ -2450,8 +2289,6 @@ Examples:
   ```lm2
   document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
@@ -2471,8 +2308,6 @@ Examples:
   document\markup\yxml\yxml_symlen(input_x input_s)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156)
 
   Источник: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)
@@ -2482,68 +2317,40 @@ Examples:
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_d40db43917262b03"></a>
-#### Шаблон вызова: `document\markup\ezxml_attr`
+#### Пример на LMX · `ezxml_attr`
 
-Поиск отсутствующего атрибута id у корня без атрибутов и значений по умолчанию из DTD.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Найдём атрибут `id` у элемента `<root/>`. Передадим имя как строку C. В документе нет значений атрибутов по умолчанию.
 
 ```lm2
-Examples:
-    usage:
-        document\markup\ezxml\ezxml_t: xml
-        const_char_ptr: attr
-        return: const_char_ptr
-        run:
-            return: document\markup\ezxml_attr(xml attr)
+OptionalIdentifier:
+    document\markup\ezxml\ezxml_t: root
+    const_char_ptr: attribute
+    return: const_char_ptr
+    run:
+        return: document\markup\ezxml\ezxml_attr(root attribute)
 ```
 
-Нативные входы этого примера:
+Получим пустой указатель. По этому признаку можно отличить отсутствие атрибута от записанной пустой строки.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `xml` | A live ezxml root parsed from the exact writable XML buffer <root/>; keep the backing buffer and root alive. |
-| `attr` | `"id"` — The absent attribute name. |
-
-Проверка ожидает нативный результат: `NULL`.
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`ezxml_attr`](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d40db43917262b03) · [Исходные данные](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
 
 <a id="example-capi_0a12629201f8dfec"></a>
-#### Шаблон вызова: `document\markup\yxml_symlen`
+#### Пример на LMX · `yxml_symlen`
 
-Измерение длины имени корневого элемента сразу после разбора <root>.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Остановим разбор XML на событии открытия `<root>`. В `elementName` передадим указатель `elem` из этого события.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\yxml\yxml_t: x
-        const_char_ptr: s
-        return: size_t
-        run:
-            return: document\markup\yxml_symlen(x s)
+RootNameLength:
+    @document\markup\yxml\yxml_t: parser
+    const_char_ptr: elementName
+    return: size_t
+    run:
+        return: document\markup\yxml\yxml_symlen(parser elementName)
 ```
 
-Нативные входы этого примера:
+Имя `root` занимает 4 байта. Измерить его нужно до того, как разборщик перейдёт к следующему событию.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `x` | Live yxml_t initialized with a stack large enough for the document and stopped immediately after YXML_ELEMSTART for <root>. |
-| `s` | Exactly x->elem from that parser event, not a separately allocated copy of the name. |
-
-Условия этого примера:
-
-- Do not advance or destroy the parser before measuring this borrowed symbol.
-
-Проверка ожидает нативный результат: `4`.
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`yxml_symlen`](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_0a12629201f8dfec) · [Исходные данные](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
 
 <a id="purpose-configuration"></a>
 ## Расширения, параметры и ресурсы
@@ -2572,15 +2379,13 @@ Gumbo различает исходное написание тега и нор�
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
+  Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
   **Форма вызова [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574):**
 
   ```lm2
   document\markup\gumbo\gumbo_destroy_output(input_options input_output)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:4177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
 
@@ -2600,8 +2405,6 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [attribute.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
 
   Источник: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
@@ -2619,8 +2422,6 @@ Gumbo различает исходное написание тега и нор�
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
@@ -2640,8 +2441,6 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_normalized_tagname(input_tag)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [tag.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
 
   Источник: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L167) · [gumbo.h:172](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L172)
@@ -2659,8 +2458,6 @@ Gumbo различает исходное написание тега и нор�
   ```lm2
   document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [string_piece.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
 
@@ -2680,8 +2477,6 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [string_piece.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
 
   Источник: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
@@ -2700,7 +2495,20 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_tag_enum(input_tagname)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_1e16ec3fea535930"></a>
+  **Пример на LMX · `gumbo_tag_enum`**
+
+  Соберём входные данные для `gumbo_tag_enum` в одном описании метода.
+
+  ```lm2
+  ReadGumboTagEnum:
+      const_char_ptr: tagname
+      return: document\markup\gumbo\GumboTag
+      run:
+          return: document\markup\gumbo\gumbo_tag_enum(tagname)
+  ```
+
+  При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [tag.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 
@@ -2720,8 +2528,6 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_tag_from_original_text(input_text)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [tag.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
 
   Источник: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L174) · [gumbo.h:184](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
@@ -2737,8 +2543,6 @@ Gumbo различает исходное написание тега и нор�
   ```lm2
   document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [tag.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
 
@@ -2758,8 +2562,6 @@ Gumbo различает исходное написание тега и нор�
   document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [vector.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
 
   Источник: [gumbo.h:138](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L138) · [gumbo.h:142](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
@@ -2769,31 +2571,19 @@ Gumbo различает исходное написание тега и нор�
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_vector_index_of](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
 
 <a id="example-capi_cafcbfab56552dae"></a>
-### Шаблон вызова: `document\markup\gumbo_string_equals`
+### Пример на LMX · `gumbo_string_equals`
 
-Сравнение двух независимых трёхбайтовых срезов с содержимым abc.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Два фрагмента текста хранятся по разным адресам. Оба содержат три байта `abc`. В каждом описании `GumboStringPiece` укажем длину 3.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\gumbo\const_GumboStringPiece: str1
-        @document\markup\gumbo\const_GumboStringPiece: str2
-        return: native_bool
-        run:
-            return: document\markup\gumbo_string_equals(str1 str2)
+SameText:
+    @document\markup\gumbo\const_GumboStringPiece: first
+    @document\markup\gumbo\const_GumboStringPiece: second
+    return: native_bool
+    run:
+        return: document\markup\gumbo\gumbo_string_equals(first second)
 ```
 
-Нативные входы этого примера:
+Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `str1` | A GumboStringPiece with length 3 and readable bytes abc. |
-| `str2` | A second GumboStringPiece with length 3 and readable bytes abc at a different allocation. |
-
-Проверка ожидает нативный результат: `1`.
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`gumbo_string_equals`](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae) · [Исходные данные](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)

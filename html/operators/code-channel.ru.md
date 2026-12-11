@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcorrect | [Справка](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L7) | Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. |
+| libcorrect | [Справка](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L7) | Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. |
 
 ## Содержание
 
@@ -42,8 +42,6 @@
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [encode.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-14)
 
   Источник: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/encode.c#L9) · [correct.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L62)
@@ -62,7 +60,17 @@
   code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_7417b0b7eb49a01f"></a>
+  **Пример на LMX · `correct_convolutional_encode_len`**
+
+  Сравним результат `correct_convolutional_encode_len` с порогом 16, включая саму границу.
+
+  ```lm2
+  size_t: measured code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+  int: atLeast16 measured >= 16
+  ```
+
+  При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-3)
 
@@ -80,8 +88,6 @@
   code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   Источник: [correct-sse.h:20](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L20)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_dac08bc78825b8dd).
@@ -95,8 +101,6 @@
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
@@ -114,8 +118,6 @@
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=ru#line-3)
 
   Источник: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L203) · [correct.h:217](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L217)
@@ -131,8 +133,6 @@
   ```lm2
   code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-45)
 
@@ -152,15 +152,13 @@
   code\channel\libcorrect\parity(7)
   ```
 
-  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1. Пример не запускался (NOT_RUN).
+  Ожидаемый результат — `1`.
 
   **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L553):**
 
   ```lm2
   code\channel\libcorrect\parity(input_x)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65)
 
@@ -171,37 +169,21 @@
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: parity](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
-### Пример: `code\channel\parity`
+### Пример на LMX · `parity`
 
-Проверка нечётности числа единичных битов беззнакового значения 7.
-
-```lm2
-Examples:
-    usage:
-        uint: x 7
-        return: int
-        run:
-            return: code\channel\parity(x)
-```
-
-С этими начальными значениями вызов в CODE:
+У числа 7 двоичная запись `111`. Узнаем, нечётно ли количество единиц.
 
 ```lm2
-C99Help_channel_codes_libcorrect\Examples\usage\run()
+OddBitCount:
+    return: int
+    run:
+        uint: word 7
+        return: code\channel\libcorrect\parity(word)
 ```
 
-Проверка ожидает нативный результат: `1`.
+Три единицы дают результат 1. Для числа 3 с двумя единицами результат равен 0.
 
-[Пример LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
-
-Статус исполнения проверок: `NOT_RUN`.
-
-В исходниках проверок заданы следующие варианты:
-
-| Аргументы | Результат |
-| --- | --- |
-| `7` | `1` |
-| `3` | `0` |
+[`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c) · [Исходные данные](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
 <a id="purpose-decoding"></a>
 ## Декодирование и исправление ошибок
@@ -227,8 +209,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-294)
 
   Источник: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/decode.c#L292) · [correct.h:76](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L76)
@@ -247,8 +227,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [decode.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-309)
 
   Источник: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L102) · [correct.h:123](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L123)
@@ -265,8 +243,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   Источник: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_62ba1c366a2693ac).
@@ -280,8 +256,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
@@ -299,7 +273,23 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_bb61b7190aef74af"></a>
+  **Пример на LMX · `correct_reed_solomon_decode`**
+
+  Соберём входные данные для `correct_reed_solomon_decode` в одном описании метода.
+
+  ```lm2
+  ReadCorrectReedSolomonDecode:
+      @code\channel\libcorrect\correct_reed_solomon: rs
+      const_uint8_t_ptr: encoded
+      size_t: encoded_length
+      @uint8_t: msg
+      return: native_ssize_t
+      run:
+          return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
+  ```
+
+  При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [decode.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-299)
 
@@ -319,8 +309,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [decode.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-381)
 
   Источник: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L238) · [correct.h:265](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L265)
@@ -336,8 +324,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-51)
 
@@ -371,8 +357,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179)
 
   Источник: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -388,8 +372,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203)
 
@@ -407,8 +389,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227)
 
   Источник: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -424,8 +404,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
 
@@ -443,7 +421,18 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_6f40a0da46ff3025"></a>
+  **Пример на LMX · `delete_viterbi27`**
+
+  Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+  ```lm2
+  if: releasePending
+      code\channel\libcorrect\delete_viterbi27(vit)
+      releasePending := 0
+  ```
+
+  Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `delete_viterbi27`.
 
   **Реализация C:** [fec_shim.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-166)
 
@@ -461,8 +450,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-190)
 
   Источник: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
@@ -478,8 +465,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\delete_viterbi39(input_vit)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-214)
 
@@ -497,8 +482,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-238)
 
   Источник: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
@@ -514,8 +497,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-173)
 
@@ -533,8 +514,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-197)
 
   Источник: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
@@ -551,8 +530,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-221)
 
   Источник: [fec_shim.h:54](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
@@ -568,8 +545,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-245)
 
@@ -600,7 +575,17 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_054767d4a3f7c150"></a>
+  **Пример на LMX · `create_viterbi27`**
+
+  Сохраним адрес, возвращённый `create_viterbi27`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @: address code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [fec_shim.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-162)
 
@@ -620,8 +605,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-186)
 
   Источник: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L185) · [fec_shim.h:46](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
@@ -639,8 +622,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-210)
 
@@ -660,8 +641,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-234)
 
   Источник: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L233) · [fec_shim.h:58](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
@@ -680,8 +659,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-16)
 
   Источник: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L8) · [fec_shim.h:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L9)
@@ -697,8 +674,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
 
@@ -716,8 +691,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192)
 
   Источник: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -734,8 +707,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216)
 
   Источник: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168)
@@ -751,8 +722,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [fec_shim.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240)
 
@@ -772,8 +741,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [convolutional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-34)
 
   Источник: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L36) · [correct.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
@@ -792,8 +759,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   Источник: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L8) · [correct-sse.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3679d2f31b1c9741).
@@ -809,8 +774,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [reed-solomon.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-14)
 
@@ -834,8 +797,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\free_rs_char(input_rs)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [fec_shim.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-37)
 
   Источник: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
@@ -854,8 +815,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [convolutional.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-56)
 
   Источник: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L47) · [correct.h:51](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L51)
@@ -871,8 +830,6 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   ```lm2
   code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
@@ -890,7 +847,18 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_b72530ca8e8be5f3"></a>
+  **Пример на LMX · `correct_reed_solomon_destroy`**
+
+  Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+  ```lm2
+  if: releasePending
+      code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+      releasePending := 0
+  ```
+
+  Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `correct_reed_solomon_destroy`.
 
   **Реализация C:** [reed-solomon.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-37)
 

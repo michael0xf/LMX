@@ -1,0 +1,2 @@
+size_t: measured text\unicode\sdl\wcslen(wstr)
+int: atLeast16 measured >= 16

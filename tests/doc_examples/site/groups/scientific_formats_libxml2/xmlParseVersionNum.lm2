@@ -1,0 +1,2 @@
+@document\xml\libxml2\XML_DEPRECATED_xmlChar: address document\xml\libxml2\xmlParseVersionNum(ctxt)
+int: hasAddress address != 0

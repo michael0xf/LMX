@@ -1,0 +1,5 @@
+ReadCbitsSize:
+    @seq\stc\const_cbits: self
+    return: seq\stc\isize
+    run:
+        return: seq\stc\cbits_size(self)

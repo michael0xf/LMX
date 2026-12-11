@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\mbedtls\mbedtls_net_init(ctx)
+    settingsChanged := 0

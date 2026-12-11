@@ -2,11 +2,31 @@
 
 Pinned source version: `66507906673b`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `yxml_symlen`
+
+Pause XML parsing at the opening event for `<root>`. Pass the parser’s current `elem` pointer as `elementName`.
+
+```lm2
+RootNameLength:
+    @document\markup\yxml\yxml_t: parser
+    const_char_ptr: elementName
+    return: size_t
+    run:
+        return: document\markup\yxml\yxml_symlen(parser elementName)
+```
+
+The name `root` occupies 4 bytes. Measure it before advancing the parser to the next event.
+
+[`yxml_symlen`](#method-capi_0a12629201f8dfec)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_23a6863cfadd7c26"></a>
 ## `yxml_eof`
@@ -32,8 +52,6 @@ May be called after the last character has been given to yxml_parse(). Returns Y
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
 
@@ -65,8 +83,6 @@ void yxml_init ( yxml_t * , void * , size_t )
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
 
 Source: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131) · [yxml.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L324)
@@ -97,8 +113,6 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
 
@@ -132,8 +146,6 @@ Returns the length of the element name (x->elem), attribute name (x->attr), or P
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156)
 

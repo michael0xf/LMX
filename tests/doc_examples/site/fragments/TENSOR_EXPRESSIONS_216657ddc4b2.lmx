@@ -1,0 +1,8 @@
+[2][2]double: A [2 0; 0 3]
+[2]double: B [2 6]
+[2][2]double: C [4 2; 3 6]
+@: factors math\linear\lu(A)
+@: firstSolution factors\solve(factors B)
+@: secondSolution factors\solve(factors C)
+# firstSolution: [1 2]
+# secondSolution: [2 1; 1 2]

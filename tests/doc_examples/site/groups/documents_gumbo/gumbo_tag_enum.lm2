@@ -1,0 +1,5 @@
+ReadGumboTagEnum:
+    const_char_ptr: tagname
+    return: document\markup\gumbo\GumboTag
+    run:
+        return: document\markup\gumbo\gumbo_tag_enum(tagname)

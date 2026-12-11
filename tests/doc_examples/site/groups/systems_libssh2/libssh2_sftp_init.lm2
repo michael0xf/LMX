@@ -1,0 +1,2 @@
+@net\ssh\libssh2\LIBSSH2_SFTP: address net\ssh\libssh2\sftp_init(session)
+int: hasAddress address != 0

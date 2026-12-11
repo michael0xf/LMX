@@ -1,0 +1,5 @@
+ReadEzxmlParseFile:
+    const_char_ptr: file
+    return: document\markup\ezxml\ezxml_t
+    run:
+        return: document\markup\ezxml\ezxml_parse_file(file)

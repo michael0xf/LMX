@@ -1,0 +1,2 @@
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+int: matched observed = expectedStatus

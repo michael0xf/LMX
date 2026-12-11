@@ -1,0 +1,2 @@
+int: status db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+int: ready status = 0

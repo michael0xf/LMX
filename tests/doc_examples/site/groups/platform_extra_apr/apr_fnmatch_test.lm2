@@ -1,0 +1,2 @@
+int: observed text\apr\fnmatch_test(pattern)
+int: matches observed = expected

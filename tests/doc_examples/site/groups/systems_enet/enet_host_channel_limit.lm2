@@ -1,0 +1,3 @@
+if: hasItem
+    net\enet\enet_host_channel_limit(inputENetHost1 inputSizeT2)
+    calls += 1

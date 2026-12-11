@@ -4,9 +4,9 @@
 # The transport frame or MCP request encloses the complete string unchanged.
 
 LmxServerExampleRemoteDocuments:
-    []char: inspect "LmxServerInspect\\inspect(runtime := runtime; scope := scope; target := Work; projection := (\"name\"; \"type\"; \"value\"))"
-    []char: insert "LmxServerInsert\\insert(runtime := runtime; scope := scope; target := Work; source := \"PlusOne:\\n    int: x\\n    return: int\\n    apply:\\n        return: x + 1\")"
-    []char: step "LmxServerStep\\step(runtime := runtime; scope := scope; execution := paused; action := \"next\")"
+    []char: inspect "LmxServerInspect\\inspect(runtime := runtime, scope := scope, target := Work, projection := (\"name\" \"type\" \"value\"))"
+    []char: insert "LmxServerInsert\\insert(runtime := runtime, scope := scope, target := Work, source := \"PlusOne:\\n    int: x\\n    return: int\\n    apply:\\n        return: x + 1\")"
+    []char: step "LmxServerStep\\step(runtime := runtime, scope := scope, execution := paused, action := \"next\")"
 
 # Real local invocation of the same whole-document entry.
 LmxServerExampleNativeRequest:

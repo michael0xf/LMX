@@ -1,14 +1,14 @@
 # 005. Layered Architecture
 
-Представление вызывает прикладной слой, а тот — слой данных.
+В многослойном приложении каждый слой решает свою задачу. Представление передаёт запрос прикладному слою, а тот обращается к данным.
 
-## Общий сценарий
+## Пример
 
 Вычислить стоимость трёх единиц товара с ценой 10 через три явно разделённых слоя.
 
-**Ожидаемое наблюдение:** 30.
+**Результат** — 30.
 
-**Граница сравнения:** Ядро сценария. Физическое разделение по машинам не требуется. Отдельные модули/build rules нужны, чтобы запретить обход слоя на уровне проекта.
+Физическое разделение по машинам не требуется. Отдельные модули/build rules нужны, чтобы запретить обход слоя на уровне проекта.
 
 ## LMX
 
@@ -33,7 +33,7 @@ Presentation:
         return: handle(3)
 ```
 
-Вызов Presentation\demo(). Структуры задают слои и явные зависимости вниз. Сокращение 23-Nov: Same-named quantity uses ordinary autofill across the layer call.
+Вызов `Presentation\demo()`. Структуры задают слои и явные зависимости вниз. Сокращение: Same-named quantity uses ordinary autofill across the layer call.
 
 [Отдельный листинг](examples/lmx/005_layered_architecture.lm3)
 
@@ -52,8 +52,6 @@ class Example {
 }
 ```
 
-Листинг ядра; внешний вызов Example.demo(), если он определён. Внешние порты описаны в границах сценария.
-
 [Отдельный листинг](examples/java/005_layered_architecture.java)
 
 ## Go
@@ -66,23 +64,13 @@ func presentationHandle(quantity int) int { return applicationTotal(quantity) }
 func demo() int { return presentationHandle(3) }
 ```
 
-Листинг пакета; внешний вызов demo(), если он определён. main и транспортный host не входят в подсчёт.
-
 [Отдельный листинг](examples/go/005_layered_architecture.go)
-
-## Разбор LMX
-
-Вызов Presentation\demo(). Структуры задают слои и явные зависимости вниз. Сокращение 23-Nov: Same-named quantity uses ordinary autofill across the layer call.
 
 ## Сопоставление
 
 Короткий пример показывает зависимость application от concrete data; это намеренно отличается от инверсии зависимостей следующих трёх паттернов.
 
-### Небольшие варианты записи
-
-Позиционные аргументы можно записать именованными, булев return — через if/return. Такие местные изменения записи и вызовов уже показанных leaf-методов не повторяются целыми листингами.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -90,36 +78,10 @@ func demo() int { return presentationHandle(3) }
 | Java | 274 | 10 |
 | Go | 217 | 5 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Presentation calls the application layer, which calls the data layer.
-
-**Scenario.** Compute the cost of three units priced at 10 through three explicit layers.
-
-**Expected observation.** 30.
-
-**LMX.** Call Presentation\demo(). Structures represent layers and explicit downward dependencies.
-
-**Comparison.** The application intentionally depends on concrete data, unlike dependency inversion in the following three patterns.
-
-**Scope and limitations.** Physical tiers are not required. Separate modules/build rules are needed to forbid layer bypasses project-wide.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Presentation\demo(). Structures represent layers and explicit downward dependencies.
-- **Java:** Core listing; call Example.demo() when supplied. External ports are described in the scenario boundary.
-- **Go:** Package listing; call demo() when supplied. main and the transport host are excluded.
-
-## Источники / Sources
+## Источники
 
 - [Microsoft — N-tier architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier) — Различие логических слоёв и физических tiers.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

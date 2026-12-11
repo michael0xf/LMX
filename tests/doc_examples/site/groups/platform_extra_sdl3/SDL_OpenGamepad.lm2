@@ -1,0 +1,2 @@
+@io\input\sdl\SDL_Gamepad: address io\input\sdl\OpenGamepad(instance_id)
+int: hasAddress address != 0

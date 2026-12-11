@@ -1,0 +1,2 @@
+size_t: observed document\binary\mpack\mpack_writer_buffer_size(writer)
+int: matches observed = expected

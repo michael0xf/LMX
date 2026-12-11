@@ -1,0 +1,4 @@
+Struct:
+    merge(@A @B)
+    merge(@C @D)
+    copy(@E)

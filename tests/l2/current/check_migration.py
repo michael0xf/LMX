@@ -66,9 +66,14 @@ def check(root):
         'tests/parser/current/imported_revision_2026-12-01/pending.json',
     ]
     pending_sources = set()
+    reviewed = {}
     records = 0
     for path in cohorts:
         cohort = read(path)
+        # Some pending inputs have since received a grammar review. Results
+        # from a previous source revision must never follow the file name.
+        for entry in cohort.get('grammar_expectations', []):
+            reviewed[entry['current_source']] = (entry['current_source_sha256'], entry['grammar_expectation'])
         for field in ('parser_execution', 'build_execution', 'runtime_execution'):
             if cohort.get(field) != 'NOT_RUN':
                 issues.append({'kind': 'cohort_execution_claim', 'path': path, 'field': field})
@@ -88,8 +93,10 @@ def check(root):
     for row in exact:
         if not (root / row['path']).is_file():
             issues.append({'kind': 'missing_exact_source', 'path': row['path']})
-        if row['path'] in pending_sources:
-            issues.append({'kind': 'pending_source_with_old_exact_receipt', 'path': row['path']})
+        elif row['path'] in pending_sources:
+            verdict = {0: 'accept', 1: 'refuse'}.get(row.get('exit'))
+            if not verdict or reviewed.get(row['path']) != (digest(root / row['path']), verdict):
+                issues.append({'kind': 'pending_source_with_old_exact_receipt', 'path': row['path']})
         if row.get('stdout_file') and not (root / row['stdout_file']).is_file():
             issues.append({'kind': 'missing_exact_golden', 'path': row['stdout_file']})
     dynamic = read('tests/parser/current/dynamic_binding/pending.json')
@@ -100,7 +107,24 @@ def check(root):
         if source.is_file() and canonical.is_file():
             if source.read_bytes() != canonical.read_bytes() or source.stat().st_size != row['bytes']:
                 issues.append({'kind': 'dynamic_mirror_bytes', 'path': row['source']})
-    dynamic_l2 = read('tests/l2/dynamic_binding/expectations.pending.json')['revised_l2_fixtures']
+    expected = read('tests/l2/dynamic_binding/expectations.pending.json')
+    documents = {}
+    for row in expected['cases']:
+        verify(row['source'], row['source_sha256'], 'dynamic_observation_source_hash')
+        path = row['canonical_expectations']
+        if path not in documents:
+            by_id = {}
+            for case in read(path)['cases']:
+                if 'entries' in case:
+                    for number, entry in enumerate(case['entries'], 1):
+                        by_id[f"{case['id']}__{number}"] = (entry['call'], entry['expected'], case['negative'])
+                else:
+                    by_id[case['id']] = (case['entrypoint'], case['expected'], case['negative'])
+            documents[path] = by_id
+        observed = (row['entrypoint'], row['expected'], row['negative'])
+        if documents[path].get(row['id']) != observed:
+            issues.append({'kind': 'dynamic_case_differs_from_documentation', 'path': path, 'id': row['id']})
+    dynamic_l2 = expected['revised_l2_fixtures']
     by_source = {row['current']: row for row in migration['cases'] if row.get('current')}
     for row in dynamic_l2:
         verify(row['source'], row['sha256'], 'dynamic_l2_endpoint_hash')

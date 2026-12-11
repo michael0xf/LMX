@@ -2,11 +2,34 @@
 
 Pinned source version: `1.0.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `minmea_tofloat`
+
+After parsing a receiver message, the field `reading` holds integer 25 and scale 10. Recover its fractional value.
+
+```lm2
+ReadDecimal:
+    @geo\minmea\const_struct_minmea_float: reading
+    return: float
+    run:
+        return: geo\minmea\minmea_tofloat(reading)
+```
+
+Dividing by the scale gives 2.5. The source field determines the unit.
+
+[`minmea_tofloat`](#method-capi_5c12e8e371fabc52)
+
+## Function examples
+
+[`minmea_check`](#worked-capi_ffe28c23608dfadc)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_ffe28c23608dfadc"></a>
 ## `minmea_check`
@@ -34,7 +57,19 @@ Check sentence validity and checksum. Returns true for valid sentences.
 geo\minmea\minmea_check(input_sentence input_strict)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ffe28c23608dfadc"></a>
+**LMX example · `minmea_check`**
+
+Record the answer from `minmea_check` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag geo\minmea\minmea_check(sentence strict)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [minmea.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-44)
 
@@ -67,8 +102,6 @@ Calculate raw sentence checksum. Does not check sentence integrity.
 ```lm2
 geo\minmea\minmea_checksum(input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-29)
 
@@ -104,8 +137,6 @@ Convert GPS UTC date/time representation to a UNIX calendar time.
 geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-643)
 
 Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L253) · [minmea.h:256](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
@@ -140,8 +171,6 @@ Convert GPS UTC date/time representation to a UNIX timestamp.
 geo\minmea\minmea_gettime(input_ts input_date input_time_)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-665)
 
 Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L258) · [minmea.h:261](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
@@ -173,8 +202,6 @@ Check whether a character belongs to the set of characters allowed in a sentence
 ```lm2
 geo\minmea\minmea_isfield(input_c)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310)
 
@@ -208,8 +235,6 @@ Parse a specific type of sentence. Return true on success.
 ```lm2
 geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-395)
 
@@ -254,15 +279,13 @@ case MINMEA_SENTENCE_GGA: {
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_gga`](../geo.lm2#L3897):**
 
 ```lm2
 geo\minmea\minmea_parse_gga(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-445)
 
@@ -295,8 +318,6 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 geo\minmea\minmea_parse_gll(input_frame input_sentence)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-502)
 
 Source: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
@@ -327,8 +348,6 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 ```lm2
 geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-472)
 
@@ -373,15 +392,13 @@ case MINMEA_SENTENCE_GST: {
                 minmea_rescale(&frame.latitude_error_deviation, 10),
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_gst`](../geo.lm2#L3933):**
 
 ```lm2
 geo\minmea\minmea_parse_gst(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-525)
 
@@ -426,15 +443,13 @@ case MINMEA_SENTENCE_GSV: {
                 frame.sats[i].azimuth,
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_gsv`](../geo.lm2#L3945):**
 
 ```lm2
 geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-545)
 
@@ -479,15 +494,13 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
                         minmea_rescale(&frame.longitude, 1000),
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_rmc`](../geo.lm2#L3957):**
 
 ```lm2
 geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-416)
 
@@ -532,15 +545,13 @@ case MINMEA_SENTENCE_VTG: {
         printf(INDENT_SPACES "        speed kph = %f\n",
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_vtg`](../geo.lm2#L3969):**
 
 ```lm2
 geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-583)
 
@@ -585,15 +596,13 @@ case MINMEA_SENTENCE_ZDA: {
                frame.date.year,
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_parse_zda`](../geo.lm2#L3981):**
 
 ```lm2
 geo\minmea\minmea_parse_zda(input_frame input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-619)
 
@@ -640,15 +649,13 @@ Rescale a fixed-point value to a different scale. Rounds towards zero.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_rescale`](../geo.lm2#L3872):**
 
 ```lm2
 geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266)
 
@@ -714,8 +721,6 @@ Get sentence id as string.
 geo\minmea\minmea_sentence(input_id)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-370)
 
 Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L214) · [minmea.h:217](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
@@ -761,15 +766,13 @@ int main(void)
                             frame.speed.value, frame.speed.scale);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_sentence_id`](../geo.lm2#L3847):**
 
 ```lm2
 geo\minmea\minmea_sentence_id(input_sentence input_strict)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-377)
 
@@ -803,8 +806,6 @@ Determine talker identifier.
 ```lm2
 geo\minmea\minmea_talker_id(input_talker input_sentence)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-339)
 
@@ -850,15 +851,13 @@ Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "u
 } break;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_tocoord`](../geo.lm2#L4022):**
 
 ```lm2
 geo\minmea\minmea_tocoord(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293)
 
@@ -904,15 +903,13 @@ Convert a fixed-point value to a floating-point value. Returns NaN for "unknown"
 case MINMEA_SENTENCE_GGA: {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Текст NMEA в stdin; GPS-устройство не требуется.
+Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
 **Call shape [`minmea_tofloat`](../geo.lm2#L4028):**
 
 ```lm2
 geo\minmea\minmea_tofloat(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282)
 

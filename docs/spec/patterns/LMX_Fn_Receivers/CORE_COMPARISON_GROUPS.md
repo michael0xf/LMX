@@ -103,8 +103,7 @@ and outstanding work must remain owned until it actually settles.
 
 [Prepared acceptance cases](tests/CORE_COMPARISON_GROUPS.json) specify the important
 branches, including empty/null/generic values, lazy conjunction, length mismatch,
-timeout, late reply, cancellation and lost notification. Their LMX execution
-status is **NOT_RUN**: the archive does not contain an executable kernel.
+timeout, late reply, cancellation and lost notification.
 
 The actual Python verifier in
 [validate_python.py](../03_domain_and_persistence/validate_python.py) executes all

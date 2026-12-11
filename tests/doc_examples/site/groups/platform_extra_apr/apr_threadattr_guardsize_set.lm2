@@ -1,0 +1,2 @@
+os\thread\apr\apr_status_t: observed os\thread\apr\threadattr_guardsize_set(attr guardsize)
+int: matched observed = expectedStatus

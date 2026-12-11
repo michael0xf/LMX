@@ -2,11 +2,36 @@
 
 Закреплённая версия исходников: `pinned upstream snapshot 2025-07-19`. Лицензия: NOASSERTION.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `mt_tensor_count_element`
+
+На CPU хранится тензор с размерами 2 × 3 × 4. Узнаем число элементов, чтобы обойти их по одному.
+
+```lm2
+TensorElements:
+    @tensor\mint\mt_tensor: samples
+    return: int
+    run:
+        return: tensor\mint\mt_tensor_count_element(samples)
+```
+
+Получим 24. При последовательном чтении нумерация идёт от 0 до 23.
+
+[`mt_tensor_count_element`](#method-capi_8ec8ab463f0558b0)
+
+## Примеры вызовов
+
+[`mt_exp`](#worked-capi_4587ad6c4485d03e) · [`mt_image_resize`](#worked-capi_790bfbde82b171bc) · [`mt_layer_kind_to_string`](#worked-capi_6d1b16293d2ef2f6) · [`mt_matmul`](#worked-capi_0a4443a4477ca02f)
+
+[`mt_max`](#worked-capi_e14346718031e20b) · [`mt_relu_inplace`](#worked-capi_2fee9d9ad6b51807) · [`mt_tensor_free`](#worked-capi_71ba831c07f927f5) · [`mt_tensor_load_image`](#worked-capi_2e17e0f214a978b2)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_e7e7b4bb34eabf47"></a>
 ## `mt_adaptive_avg_pool_2d`
@@ -25,7 +50,7 @@
 static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -39,8 +64,6 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 ```lm2
 tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765)
 
@@ -65,7 +88,7 @@ tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -79,8 +102,6 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 ```lm2
 tensor\mint\mt_add(input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233)
 
@@ -106,7 +127,7 @@ tensor\mint\mt_add(input_a input_b)
 static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -120,8 +141,6 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 ```lm2
 tensor\mint\mt_affine(input_x input_w input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249)
 
@@ -148,7 +167,7 @@ tensor\mint\mt_affine(input_x input_w input_b)
 static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pad )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -162,8 +181,6 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 ```lm2
 tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269)
 
@@ -189,7 +206,7 @@ tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -203,8 +220,6 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 ```lm2
 tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322)
 
@@ -234,7 +249,7 @@ tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -248,8 +263,6 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 ```lm2
 tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520)
 
@@ -274,7 +287,7 @@ tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input
 static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -288,8 +301,6 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 ```lm2
 tensor\mint\mt_div(input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689)
 
@@ -313,7 +324,7 @@ tensor\mint\mt_div(input_a input_b)
 static inline mt_tensor * mt_exp ( mt_tensor * a )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -328,7 +339,17 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 tensor\mint\mt_exp(input_a)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4587ad6c4485d03e"></a>
+**Пример на LMX · `mt_exp`**
+
+Сохраним адрес, возвращённый `mt_exp`, и проверим его перед обращением к данным.
+
+```lm2
+@tensor\mint\mt_tensor: address tensor\mint\mt_exp(a)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1694)
 
@@ -352,7 +373,7 @@ tensor\mint\mt_exp(input_a)
 static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -366,8 +387,6 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 ```lm2
 tensor\mint\mt_global_avg_pool_2d(input_x)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696)
 
@@ -393,7 +412,7 @@ tensor\mint\mt_global_avg_pool_2d(input_x)
 static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , int target_width )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -408,7 +427,17 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_790bfbde82b171bc"></a>
+**Пример на LMX · `mt_image_resize`**
+
+Сохраним адрес, возвращённый `mt_image_resize`, и проверим его перед обращением к данным.
+
+```lm2
+@tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1723)
 
@@ -432,7 +461,7 @@ tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * std )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -446,8 +475,6 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 ```lm2
 tensor\mint\mt_image_standardize(input_t input_mu input_std)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798)
 
@@ -474,7 +501,7 @@ tensor\mint\mt_image_standardize(input_t input_mu input_std)
 static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , float epsilon )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -488,8 +515,6 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 ```lm2
 tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812)
 
@@ -518,8 +543,6 @@ static inline void mt_layer_debug_info ( mt_layer * l )
 ```lm2
 tensor\mint\mt_layer_debug_info(input_l)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:4187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4187)
 
@@ -551,7 +574,17 @@ static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 tensor\mint\mt_layer_kind_to_string(input_kind)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6d1b16293d2ef2f6"></a>
+**Пример на LMX · `mt_layer_kind_to_string`**
+
+Сохраним адрес, возвращённый `mt_layer_kind_to_string`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address tensor\mint\mt_layer_kind_to_string(kind)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:3621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3621)
 
@@ -574,7 +607,7 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -588,8 +621,6 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 ```lm2
 tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869)
 
@@ -617,7 +648,7 @@ tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , float alpha , float beta , float k )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -631,8 +662,6 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 ```lm2
 tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875)
 
@@ -657,7 +686,7 @@ tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta inp
 static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -672,7 +701,17 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 tensor\mint\mt_matmul(input_a input_b)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0a4443a4477ca02f"></a>
+**Пример на LMX · `mt_matmul`**
+
+Сохраним адрес, возвращённый `mt_matmul`, и проверим его перед обращением к данным.
+
+```lm2
+@tensor\mint\mt_tensor: address tensor\mint\mt_matmul(a b)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2171)
 
@@ -698,7 +737,7 @@ tensor\mint\mt_matmul(input_a input_b)
 static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -713,7 +752,17 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 tensor\mint\mt_max(input_input input_axis input_keep_dims)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e14346718031e20b"></a>
+**Пример на LMX · `mt_max`**
+
+Сохраним адрес, возвращённый `mt_max`, и проверим его перед обращением к данным.
+
+```lm2
+@tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2429)
 
@@ -740,7 +789,7 @@ tensor\mint\mt_max(input_input input_axis input_keep_dims)
 static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -754,8 +803,6 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 ```lm2
 tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204)
 
@@ -781,7 +828,7 @@ tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -795,8 +842,6 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 ```lm2
 tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433)
 
@@ -822,7 +867,7 @@ tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -836,8 +881,6 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 ```lm2
 tensor\mint\mt_min(input_input input_axis input_keep_dims)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448)
 
@@ -866,8 +909,6 @@ static inline void mt_model_free ( mt_model * model )
 ```lm2
 tensor\mint\mt_model_free(input_model)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3590)
 
@@ -900,8 +941,6 @@ static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * 
 tensor\mint\mt_model_get_output(input_model input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [mint.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4105)
 
 Источник: [mint.h:383](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
@@ -931,8 +970,6 @@ static inline mt_model * mt_model_load ( const char * filename )
 ```lm2
 tensor\mint\mt_model_load(input_filename)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3570)
 
@@ -964,8 +1001,6 @@ static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int la
 tensor\mint\mt_model_run(input_model input_callbak input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [mint.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4120)
 
 Источник: [mint.h:384](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L384)
@@ -996,8 +1031,6 @@ static inline void mt_model_set_input ( mt_model * model , const char * name , m
 tensor\mint\mt_model_set_input(input_model input_name input_t)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [mint.h:4172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4172)
 
 Источник: [mint.h:388](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L388)
@@ -1021,7 +1054,7 @@ tensor\mint\mt_model_set_input(input_model input_name input_t)
 static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1035,8 +1068,6 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 ```lm2
 tensor\mint\mt_mul(input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453)
 
@@ -1064,7 +1095,7 @@ tensor\mint\mt_mul(input_a input_b)
 static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func reduce_op , float init_val , int keep_dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1078,8 +1109,6 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 ```lm2
 tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675)
 
@@ -1101,7 +1130,7 @@ tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_ke
 static inline void mt_relu_inplace ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1116,7 +1145,18 @@ function активации Relu, версия на месте.
 tensor\mint\mt_relu_inplace(input_t)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_2fee9d9ad6b51807"></a>
+**Пример на LMX · `mt_relu_inplace`**
+
+Посчитаем вызовы `mt_relu_inplace` при обработке очередного элемента.
+
+```lm2
+if: hasItem
+    tensor\mint\mt_relu_inplace(t)
+    calls += 1
+```
+
+Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
 **Реализация в заголовке:** [mint.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2719)
 
@@ -1138,7 +1178,7 @@ tensor\mint\mt_relu_inplace(input_t)
 static inline void mt_sigmoid_inplace ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1152,8 +1192,6 @@ function активации сигмовидной кишки, версия на
 ```lm2
 tensor\mint\mt_sigmoid_inplace(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771)
 
@@ -1178,7 +1216,7 @@ tensor\mint\mt_sigmoid_inplace(input_t)
 static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1192,8 +1230,6 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 ```lm2
 tensor\mint\mt_softmax(input_input input_axis)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780)
 
@@ -1218,7 +1254,7 @@ tensor\mint\mt_softmax(input_input input_axis)
 static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1232,8 +1268,6 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 ```lm2
 tensor\mint\mt_sub(input_a input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804)
 
@@ -1259,7 +1293,7 @@ tensor\mint\mt_sub(input_a input_b)
 static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1273,8 +1307,6 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 ```lm2
 tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809)
 
@@ -1299,7 +1331,7 @@ tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1313,8 +1345,6 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 ```lm2
 tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185)
 
@@ -1340,7 +1370,7 @@ tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float value )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1354,8 +1384,6 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 ```lm2
 tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199)
 
@@ -1380,7 +1408,7 @@ tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1394,8 +1422,6 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 ```lm2
 tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217)
 
@@ -1421,7 +1447,7 @@ tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , float * values )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1435,8 +1461,6 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 ```lm2
 tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208)
 
@@ -1460,7 +1484,7 @@ tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1474,8 +1498,6 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 ```lm2
 tensor\mint\mt_tensor_clone(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744)
 
@@ -1499,7 +1521,7 @@ tensor\mint\mt_tensor_clone(input_t)
 static inline int mt_tensor_count_element ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1513,8 +1535,6 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 ```lm2
 tensor\mint\mt_tensor_count_element(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748)
 
@@ -1536,7 +1556,7 @@ tensor\mint\mt_tensor_count_element(input_t)
 static inline void mt_tensor_debug_info ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1550,8 +1570,6 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 ```lm2
 tensor\mint\mt_tensor_debug_info(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226)
 
@@ -1573,7 +1591,7 @@ tensor\mint\mt_tensor_debug_info(input_t)
 static inline void mt_tensor_free ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1588,7 +1606,18 @@ static inline void mt_tensor_free ( mt_tensor * t )
 tensor\mint\mt_tensor_free(input_t)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_71ba831c07f927f5"></a>
+**Пример на LMX · `mt_tensor_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    tensor\mint\mt_tensor_free(t)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mt_tensor_free`.
 
 **Реализация в заголовке:** [mint.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3272)
 
@@ -1612,7 +1641,7 @@ tensor\mint\mt_tensor_free(input_t)
 mt_tensor * mt_tensor_load_image ( char * filename )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1627,7 +1656,17 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 tensor\mint\mt_tensor_load_image(input_filename)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_2e17e0f214a978b2"></a>
+**Пример на LMX · `mt_tensor_load_image`**
+
+Сохраним адрес, возвращённый `mt_tensor_load_image`, и проверим его перед обращением к данным.
+
+```lm2
+@tensor\mint\mt_tensor: address tensor\mint\mt_tensor_load_image(filename)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [mint.h:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3281)
 
@@ -1653,7 +1692,7 @@ tensor\mint\mt_tensor_load_image(input_filename)
 static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1669,8 +1708,6 @@ constant_val: значение постоянного заполнения (не
 ```lm2
 tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271)
 
@@ -1695,7 +1732,7 @@ tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1709,8 +1746,6 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 ```lm2
 tensor\mint\mt_tensor_permute_dims(input_t input_dims)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660)
 
@@ -1732,7 +1767,7 @@ tensor\mint\mt_tensor_permute_dims(input_t input_dims)
 static inline void mt_tensor_print ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1746,8 +1781,6 @@ static inline void mt_tensor_print ( mt_tensor * t )
 ```lm2
 tensor\mint\mt_tensor_print(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035)
 
@@ -1771,7 +1804,7 @@ tensor\mint\mt_tensor_print(input_t)
 static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape , int new_ndim )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1785,8 +1818,6 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 ```lm2
 tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070)
 
@@ -1815,7 +1846,7 @@ tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int * ends , int * axes , int * steps , int num_axes )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1829,8 +1860,6 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 ```lm2
 tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883)
 
@@ -1856,7 +1885,7 @@ tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_ste
 static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1870,8 +1899,6 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 ```lm2
 tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095)
 
@@ -1893,7 +1920,7 @@ tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_
 static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1907,8 +1934,6 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 ```lm2
 tensor\mint\mt_tensor_squeeze_inplace(input_t)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160)
 
@@ -1931,7 +1956,7 @@ tensor\mint\mt_tensor_squeeze_inplace(input_t)
 static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1945,8 +1970,6 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 ```lm2
 tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152)
 
@@ -1973,7 +1996,7 @@ tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )
 ```
 
-**Native build profile:**
+**Условия сборки**
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
@@ -1987,8 +2010,6 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 ```lm2
 tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813)
 

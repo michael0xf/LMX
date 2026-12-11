@@ -1,0 +1,2 @@
+size_t: observed net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+int: matches observed = expected

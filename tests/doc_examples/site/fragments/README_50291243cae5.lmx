@@ -1,0 +1,2 @@
+[5]double: capacity [5 4 2 3 1]
+@: cut (network cutBetween (0 "завод" capacity))

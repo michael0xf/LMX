@@ -1,0 +1,2 @@
+int: observed document\xml\libxml2\xmlValidateNameValue(givenValue)
+int: matches observed = expected

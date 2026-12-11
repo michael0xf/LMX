@@ -1,0 +1,4 @@
+int: matches 0
+int: flag net\event\libevent\evhttp_request_is_owned(req)
+if: flag
+    matches += 1

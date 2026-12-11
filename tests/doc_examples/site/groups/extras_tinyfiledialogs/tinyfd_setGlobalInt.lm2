@@ -1,0 +1,2 @@
+int: observed ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
+int: matches observed = expected

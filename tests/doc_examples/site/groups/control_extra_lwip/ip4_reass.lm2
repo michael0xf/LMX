@@ -1,0 +1,2 @@
+@net\lwip\struct_pbuf: address net\lwip\ip4_reass(p)
+int: hasAddress address != 0

@@ -1,36 +1,14 @@
-# Новые числовые примитивы: руководство интеграции
+# Числа в LMX и их библиотечные реализации
 
-Общие имена, C-представления и подключения реализаций задаются в
-[type_table.lmx](../types/type_table.lmx). Детальные числовые профили находятся
-в [profiles.lmx](profiles.lmx): `bigint` на LibTomMath, `decimal` на MPDecimal
-и произвольно-точный двоичный `real` на LibBF. Вторая
-реализация того же семейства получает адаптер к тем же LMX данным. Она не
-создаёт `LibBFReal`, `MPDecimalDecimal` и другие библиотечные типы языка.
+Выбор типа зависит от того, какие числа надо хранить и по каким правилам округлять результат.
 
-Это **компилируемое C99 руководство**; таблица настроек не меняет ABI ядра.
-Действующие машинные имена dev-переводчика перечислены в `SCALARS` файла
-[model.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/model.py),
-а их C-проекция — в `SCALAR_C` файла
-[compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py).
-Это, в частности, `uint`, `longlong`, `ulonglong`, `ldouble` и `int32_t`.
-Архивный [primitive.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/primitive.lm2)
-описывает прежний профиль и не определяет текущие имена. По
-[semantics §19](../../spec/LMX_semantics.en.md#mathematics), числовые семейства
-доступны через выбранные конструкторы, описания и операции; библиотека является
-реализацией. Внутренний слот `roots\real` в
-[kernel/types.lm2](https://github.com/michael0xf/LMX/blob/main/lmx-dev/kernel-draft/kernel/types.lm2)
-пока описывает `sizeof(double)`. Он не является библиотечным `real` из этой таблицы.
+| Задача | Тип LMX | Библиотека |
+| --- | --- | --- |
+| Сохранить все разряды большого целого | `bigint` | LibTomMath |
+| Выполнять операции с десятичными дробями | `decimal` | MPDecimal |
+| Указать точность двоичных вычислений | `real` | LibBF |
 
-Отдельное дополнение от 29 ноября —
-[c_abi_alias_proposals.lmx](c_abi_alias_proposals.lmx): простые native alias
-`ptrdiff_t`, `intmax_t`, `uintmax_t` с точными C99 read/write адаптерами.
-Это не новые математические семейства. `ptrdiff_t` уже распознаётся текущим
-dev-переводчиком; `intmax_t` и `uintmax_t` имеют точные native-описания в общей
-таблице настроек. Наличие такой строки не подменяет регистрацию TYPE в runtime.
-Переносимый преобразователь `BridgeAbi\Integer` сохраняется для границ, которым
-нужно явное представление точного значения.
-[Руководство C ABI](../../spec/C_ABI_TYPES_2026-11-29.md) описывает состояния,
-TypeRef и реальные ограничения целевой платформы.
+Имена типов задаёт [общая таблица](../types/type_table.lmx). В [профилях](profiles.lmx) каждому типу сопоставлены библиотека и набор операций. При смене библиотеки имя типа в программе сохраняется.
 
 ## Выбор общей модели
 
@@ -51,14 +29,9 @@ backend, которым умеет пользоваться. Общими ост
 Проверенные дополнительные библиотеки, их лицензии, размеры и примеры приведены
 в [numeric_extra](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/extensions/numeric_extra/README.ru.md).
 
-## Что действительно реализовано
+## Как читать примеры на C99
 
-**Граница редакций:** перечисленные ниже исходники и результаты относятся к
-прежнему int-code ABI. Текущая норма хранит прямую TypeRef перед payload;
-она описана в [главе о дескрипторах](../../spec/TYPE_REFERENCES.md#type-reference).
-`primitive_runtime.*`, `numeric_provider.*`, `real_provider.*` и их проверки
-требуют согласованной миграции префикса, размеров, типовых аргументов и
-восстановления ссылок. Здесь не заявлена проверка нового ABI.
+Для чтения примеров важно различать два способа указать тип. В коде C99 ниже перед значением хранится целочисленный код. В [модели TypeRef](../../spec/TYPE_REFERENCES.md#type-reference) там находится ссылка на описание типа. От этого зависят размер записи и восстановление ссылок.
 
 [primitive_runtime.h](primitive_runtime.h) и
 [primitive_runtime.c](primitive_runtime.c) показывают:
@@ -210,7 +183,7 @@ codec и штатное восстановление names/links; этот пр�
 335–380). До завершения этих шагов каталожные LMX строки являются планом,
 который агент должен реализовать и проверить актуальным компилятором.
 
-## Офлайн сборка и наблюдавшиеся результаты
+## Сборка примеров на C99
 
 Команда из корня LMX:
 
@@ -229,19 +202,3 @@ python3 docs/core_catalog/new_primitives/run_reference.py \
   --collection third_party/lmx_c99_compact \
   --build-dir build/numeric-reference-native --sanitize
 ```
-
-В отдельной patch-рабочей директории можно передать `--numeric-extra` как путь
-к директории `third_party/lmx_c99_compact/extensions/numeric_extra` из патча,
-а `--collection` — к исходной коллекции. Аргумент `--numeric-extra` обозначает
-директорию, содержащую `prepare_libbf.py`, а не сам Python-файл. Аналогичная
-CMake-настройка — `LMX_NUMERIC_EXTRA`. Загрузок в этих командах нет.
-
-[VERIFICATION.json](VERIFICATION.json) фиксирует GCC 14.2, strict C99,
-178 translation units, ASan+UBSan и успешное выполнение. Проверены alignment,
-code-only absence, стабильность chunks, rollback, deep copy, bigint арифметика,
-decimal rounding/exactness/decNumber, `1+2^-100` при 256 битах, сохранение real
-после уничтожения исходного владельца, отказ неточного binary64 narrowing
-и quota failure с откатом native allocation.
-LeakSanitizer отдельно помечен `NOT_RUN`: среда ptrace не поддерживает его.
-Выполнение через LMX interpreter/native compiler — `NOT_RUN`; компиляция этого
-C99 reference не является доказательством готовности L3 обёрток.

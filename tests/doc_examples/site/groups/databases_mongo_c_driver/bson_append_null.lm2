@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+if: flag
+    matches += 1

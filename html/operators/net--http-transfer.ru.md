@@ -12,644 +12,1491 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1821) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L992) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libcurl | [Справка](../../docs/core_catalog/bindings/base_curl.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_curl.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1821) | Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L18800) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L992) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-http-transfer"></a>
 ## Передача данных и запросы
 
-### Получение типизированного результата
+### Как узнать результат передачи
 
-Форма getinfo задаёт точный тип результата запроса сведений о передаче.
+После передачи можно узнать, какой ответ пришёл от сервера, сколько байтов удалось получить и сколько времени это заняло. Передайте дескриптор операции `easy` и адрес переменной для ответа. Тип этой переменной зависит от вопроса. Например, код ответа записывается в `long`, а время в секундах — в `double`.
 
-Эти служебные функции не принимают аргументов. Header libcurl использует их для сообщения о несовместимом типе аргумента getinfo; обычные операции выполняются через curl_easy_getinfo.
+Адаптер сам выбирает параметр для `curl_easy_getinfo`. Сначала проверьте код возврата метода. Ноль означает, что удалось получить сведения о передаче. Сам HTTP-код, например 404, вы прочитаете в переменной по переданному адресу.
 
-- [`net\Wcurl_easy_getinfo_err_curl_certinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_71867c21a4060fd2)
+- [`net\curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_curl_certinfo`:** Результат: несбалансированное объявление C
+  Записывает указатель на сведения о сертификатах сервера. Сбор этих сведений включают до передачи с помощью CURLOPT_CERTINFO.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:384 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-384) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401):**
 
-  Источник: [typecheck-gcc.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L384)
+  ```lm2
+  net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
+  ```
+
+  <a id="worked-capi_71867c21a4060fd2"></a>
+  **Пример на LMX · `curl_easy_getinfo_certinfo`**
+
+  Перед запросом HTTPS включим `CURLOPT_CERTINFO`. После передачи запросим сведения о цепочке сертификатов.
+
+  ```lm2
+  @net\curl\struct_curl_certinfo: chain
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+  int: readable status = 0 && chain != 0
+  ```
+
+  Если `readable` равно 1, можно прочитать число сертификатов в поле `num_of_certs`. Оно может быть нулевым. Память принадлежит libcurl.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_71867c21a4060fd2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998)
+- [`net\curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_curl_off_t`:** Результат: несбалансированное объявление C
+  Записывает размер загруженных данных в байтах без заголовков.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:389 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-389) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409):**
 
-  Источник: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
+  ```lm2
+  net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
+  ```
+
+  <a id="worked-capi_46f10466f2814998"></a>
+  **Пример на LMX · `curl_easy_getinfo_size_download_t`**
+
+  Сверим размер загруженных данных с ожидаемыми 4096 байтами. Информацию берём из easy после передачи.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+  int: completeLength status = 0 && bytes = 4096
+  ```
+
+  Условие истинно, только если размер прочитан и равен 4096. Заголовки в это число не входят.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_46f10466f2814998).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7)
+- [`net\curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_curl_slist`:** Результат: несбалансированное объявление C
+  Возвращает через cookies список известных файлов cookie. Получатель освобождает список вызовом curl_slist_free_all.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:379 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-379) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417):**
 
-  Источник: [typecheck-gcc.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L379)
+  ```lm2
+  net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
+  ```
+
+  <a id="worked-capi_5bd8bd198bc578b7"></a>
+  **Пример на LMX · `curl_easy_getinfo_cookielist`**
+
+  Узнаем, сохранила ли библиотека хотя бы один файл cookie. Для этого получим копию списка.
+
+  ```lm2
+  @net\curl\struct_curl_slist: cookies
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+  int: hasCookies status = 0 && cookies != 0
+  if: hasCookies
+      net\curl\curl_slist_free_all(cookies)
+  ```
+
+  Когда список пуст, `hasCookies` равно 0. Полученный непустой список можно освободить сразу после проверки.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5bd8bd198bc578b7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5)
+- [`net\curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_curl_socket`:** Результат: несбалансированное объявление C
+  Записывает активный сокет соединения или CURL_SOCKET_BAD, если сокета нет.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:387 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-387) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425):**
 
-  Источник: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
+  ```lm2
+  net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
+  ```
+
+  <a id="worked-capi_041bb469d3981de5"></a>
+  **Пример на LMX · `curl_easy_getinfo_activesocket`**
+
+  После передачи проверим, есть ли у соединения активный сокет.
+
+  ```lm2
+  net\curl\curl_socket_t: socket
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+  int: connected status = 0 && socket != c.CURL_SOCKET_BAD
+  ```
+
+  Даже при успешном запросе libcurl может вернуть `CURL_SOCKET_BAD`. Тогда у цикла событий нет сокета для наблюдения.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_041bb469d3981de5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0)
+- [`net\curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_curl_tlssessioninfo`:** Результат: несбалансированное объявление C
+  Даёт приложению доступ к сведениям о текущем сеансе TLS. Указатель принадлежит libcurl.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:381 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-381) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433):**
 
-  Источник: [typecheck-gcc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L381)
+  ```lm2
+  net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
+  ```
+
+  <a id="worked-capi_1c543750085015d0"></a>
+  **Пример на LMX · `curl_easy_getinfo_tls_ssl_ptr`**
+
+  Во время передачи по HTTPS запросим сведения о реализации TLS.
+
+  ```lm2
+  @net\curl\struct_curl_tlssessioninfo: session
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+  int: hasInfo status = 0 && session != 0
+  ```
+
+  Если `hasInfo` равно 1, можно проверить поле `internals`. Оно бывает пустым. Указатель на сведения принадлежит libcurl и нужен лишь на время чтения.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1c543750085015d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704)
+- [`net\curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_double`:** Результат: несбалансированное объявление C
+  Записывает общую длительность последней передачи в секундах, включая установление соединения.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:377 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-377) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441):**
 
-  Источник: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
+  ```lm2
+  net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
+  ```
+
+  <a id="worked-capi_24ad6ec9182dd704"></a>
+  **Пример на LMX · `curl_easy_getinfo_total_time`**
+
+  Сколько заняла последняя передача по дескриптору easy? Найдём передачи дольше четверти секунды.
+
+  ```lm2
+  double: seconds 0.0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+  int: slow status = 0 && seconds > 0.25
+  ```
+
+  Длительность 0,30 секунды превысит порог, а ровно 0,25 секунды ещё укладывается в него.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24ad6ec9182dd704).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776)
+- [`net\curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_long`:** Результат: несбалансированное объявление C
+  Записывает последний код ответа сервера. Если ответа ещё не было, в поле будет 0.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:375 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-375) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449):**
 
-  Источник: [typecheck-gcc.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L375)
+  ```lm2
+  net\curl\curl_easy_getinfo_response_code(input_easy input_status)
+  ```
+
+  <a id="worked-capi_cf6f10ba3fefb776"></a>
+  **Пример на LMX · `curl_easy_getinfo_response_code`**
+
+  После HTTP-запроса проверим, вернул ли сервер код 404. Дескриптор easy хранит сведения о последней передаче.
+
+  ```lm2
+  long: response 0
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_response_code(easy, @response)
+  int: notFound status = 0 && response = 404
+  ```
+
+  Значение 0 в status подтверждает, что код ответа прочитан. Только после этого проверяем сам ответ сервера.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cf6f10ba3fefb776).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912)
+- [`net\curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457)
 
-  **Форма вызова `Wcurl_easy_getinfo_err_string`:** Результат: несбалансированное объявление C
+  Записывает указатель на адрес последнего запроса с учётом перенаправлений. Строка принадлежит libcurl.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:373 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-373) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457):**
 
-  Источник: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
+  ```lm2
+  net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
+  ```
+
+  <a id="worked-capi_7b203014f78d8912"></a>
+  **Пример на LMX · `curl_easy_getinfo_effective_url`**
+
+  После перенаправления с `/old` на `/new` получим итоговый адрес запроса.
+
+  ```lm2
+  @char: finalUrl
+  net\curl\CURLcode: status net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+  int: canRead status = 0 && finalUrl != 0
+  ```
+
+  Если `canRead` равно 1, `finalUrl` указывает на строку с полным адресом. Скопируйте строку, если она понадобится после удаления дескриптора.
+
+  **Реализация C** [easy.c:902 (curl_easy_getinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7b203014f78d8912).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-### Настройка типизированных параметров
+### Как настроить передачу
 
-Форма setopt задаёт тип передаваемого значения или callback.
+Сначала задайте адрес и время ожидания. Для каждой настройки есть метод, который передаёт в libcurl нужную константу вместе со значением подходящего типа. Методы `curl_easy_setopt_*` настраивают одну передачу, а `curl_multi_setopt_*` — группу передач.
 
-Эти служебные функции не принимают аргументов. Header libcurl использует их для сообщения о несовместимом типе аргумента setopt; обычные операции выполняются через curl_easy_setopt или curl_multi_setopt.
+Если библиотека должна вызвать ваш код, передайте ей функцию-обработчик. Например, `curl_easy_setopt_writefunction` выбирает функцию, которая принимает очередную часть ответа. Через `curl_easy_setopt_writedata` ей можно передать адрес объекта, куда она складывает данные.
 
-- [`net\Wcurl_easy_setopt_err_CURLSH`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_02e8c04c6270368e)
+- [`net\curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465)
 
-  **Форма вызова `Wcurl_easy_setopt_err_CURLSH`:** Результат: несбалансированное объявление C
+  Подключает общие данные к передаче. Один объект CURLSH может обслуживать несколько передач.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:371 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-371) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465):**
 
-  Источник: [typecheck-gcc.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L371)
+  ```lm2
+  net\curl\curl_easy_setopt_share(input_easy input_share)
+  ```
+
+  <a id="worked-capi_02e8c04c6270368e"></a>
+  **Пример на LMX · `curl_easy_setopt_share`**
+
+  Подключим к передаче объект `share` с общим кешем DNS.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_share(easy share)
+  int: sharedDns status = 0
+  ```
+
+  Другие передачи с тем же объектом смогут повторно использовать записи кеша. Перед удалением объекта отсоедините все дескрипторы.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_02e8c04c6270368e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559)
+- [`net\curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473)
 
-  **Форма вызова `Wcurl_easy_setopt_err_FILE`:** Результат: несбалансированное объявление C
+  Направляет диагностические сообщения libcurl в открытый поток.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:359 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-359) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473):**
 
-  Источник: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
+  ```lm2
+  net\curl\curl_easy_setopt_stderr(input_easy input_stream)
+  ```
+
+  <a id="worked-capi_a73dcead24380559"></a>
+  **Пример на LMX · `curl_easy_setopt_stderr`**
+
+  Подготовим открытый поток `stream` для записи диагностики в файл.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_stderr(easy stream)
+  int: logSelected status = 0
+  ```
+
+  При включённом подробном выводе сообщения попадут в указанный поток. Оставьте его открытым до конца вывода.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a73dcead24380559).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e)
+- [`net\curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481)
 
-  **Форма вызова `Wcurl_easy_setopt_err_cb_data`:** Результат: несбалансированное объявление C
+  Передаёт обработчику записи данные приложения. Контекст должен существовать, пока возможен вызов обработчика.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:327 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-327) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481):**
 
-  Источник: [typecheck-gcc.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L327)
+  ```lm2
+  net\curl\curl_easy_setopt_writedata(input_easy input_context)
+  ```
+
+  <a id="worked-capi_39d6a2a49c67622e"></a>
+  **Пример на LMX · `curl_easy_setopt_writedata`**
+
+  Пусть установленный обработчик записи прибавляет размер каждого блока к счётчику. Передадим ему адрес `received` через дескриптор передачи.
+
+  ```lm2
+  size_t: received 0
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_writedata(easy, @received)
+  ```
+
+  После двух блоков по 512 байт счётчик станет равен 1024. Он должен оставаться доступным при каждом вызове обработчика.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_39d6a2a49c67622e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4)
+- [`net\curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489)
 
-  **Форма вызова `Wcurl_easy_setopt_err_chunk_bgn_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик начала передачи отдельного файла при выборе файлов по шаблону.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:330 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-330) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489):**
 
-  Источник: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
+  ```lm2
+  net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
+  ```
+
+  <a id="worked-capi_2586e6260bf390c4"></a>
+  **Пример на LMX · `curl_easy_setopt_chunk_bgn_function`**
+
+  При загрузке файлов по маске поручим `onBegin` проверять размер каждого файла до чтения.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+  int: filterReady status = 0
+  ```
+
+  Для слишком большого файла обработчик может вернуть `CURL_CHUNK_BGN_FUNC_SKIP`. Тогда загрузка перейдёт к следующему файлу.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2586e6260bf390c4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f)
+- [`net\curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497)
 
-  **Форма вызова `Wcurl_easy_setopt_err_chunk_end_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик завершения передачи отдельного файла при выборе файлов по шаблону.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:332 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-332) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497):**
 
-  Источник: [typecheck-gcc.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L332)
+  ```lm2
+  net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
+  ```
+
+  <a id="worked-capi_62f13ac2eff6708f"></a>
+  **Пример на LMX · `curl_easy_setopt_chunk_end_function`**
+
+  При загрузке нескольких файлов по маске поручим `onEnd` закрывать текущий выходной файл.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+  int: finishReady status = 0
+  ```
+
+  После успешной обработки очередного файла `onEnd` возвращает `CURL_CHUNK_END_FUNC_OK`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_62f13ac2eff6708f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e)
+- [`net\curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505)
 
-  **Форма вызова `Wcurl_easy_setopt_err_close_socket_cb`:** Результат: несбалансированное объявление C
+  Поручает приложению закрывать сокеты, которые больше не нужны libcurl.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:334 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-334) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505):**
 
-  Источник: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
+  ```lm2
+  net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
+  ```
+
+  <a id="worked-capi_e42afc6b152f409e"></a>
+  **Пример на LMX · `curl_easy_setopt_closesocketfunction`**
+
+  У приложения есть список открытых сокетов. Поручим `closeSocket` убирать из него закрываемые сокеты.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+  int: closeReady status = 0
+  ```
+
+  Обработчик должен закрыть сам сокет и удалить запись. При успешном закрытии он возвращает 0.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e42afc6b152f409e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4)
+- [`net\curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513)
 
-  **Форма вызова `Wcurl_easy_setopt_err_conv_cb`:** Результат: несбалансированное объявление C
+  Передаёт старый обработчик преобразования сетевой кодировки. Эта версия libcurl возвращает CURLE_UNKNOWN_OPTION для данного параметра.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:323 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-323) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513):**
 
-  Источник: [typecheck-gcc.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L323)
+  ```lm2
+  net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
+  ```
+
+  <a id="worked-capi_92b588d04ba30ab4"></a>
+  **Пример на LMX · `curl_easy_setopt_conv_from_network_function`**
+
+  Проверим, поддерживает ли библиотека старый обработчик `convert` для перекодировки входящих данных.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+  int: unsupported status = c.CURLE_UNKNOWN_OPTION
+  ```
+
+  Здесь библиотека возвращает `CURLE_UNKNOWN_OPTION`. Поэтому приложение должно само преобразовать полученные байты.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92b588d04ba30ab4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760)
+- [`net\curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curl`:** Результат: несбалансированное объявление C
+  Передаёт прежнюю зависимость потока от другой передачи. В этой версии libcurl параметр принимается без изменения приоритета.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:357 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-357) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L521):**
 
-  Источник: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
+  ```lm2
+  net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
+  ```
+
+  <a id="worked-capi_4abbf7a853f41760"></a>
+  **Пример на LMX · `curl_easy_setopt_stream_depends`**
+
+  Старый клиент связывает загрузку картинки с передачей страницы `parentTransfer`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+  int: accepted status = 0
+  ```
+
+  Библиотека принимает этот параметр для совместимости. Значение `accepted = 1` ничего не говорит о том, какой запрос завершится первым.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4abbf7a853f41760).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3)
+- [`net\curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curl_httpost`:** Результат: несбалансированное объявление C
+  Задаёт составную HTTP-форму старого формата. Для формы curl_mime служит CURLOPT_MIMEPOST.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:363 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-363) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L529):**
 
-  Источник: [typecheck-gcc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L363)
+  ```lm2
+  net\curl\curl_easy_setopt_httppost(input_easy input_form)
+  ```
+
+  <a id="worked-capi_ad73eb4bd142e7b3"></a>
+  **Пример на LMX · `curl_easy_setopt_httppost`**
+
+  В старом клиенте `form` указывает на готовый список полей `curl_httppost`. Подключим его к запросу.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_httppost(easy form)
+  int: attached status = 0
+  ```
+
+  Сохраните список до конца передачи. Для новых форм используйте `curl_easy_setopt_mimepost` с объектом `curl_mime`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ad73eb4bd142e7b3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8)
+- [`net\curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curl_mimepost`:** Результат: несбалансированное объявление C
+  Задаёт части MIME-сообщения для отправки. Форма должна существовать до конца передачи.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:366 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-366) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L537):**
 
-  Источник: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
+  ```lm2
+  net\curl\curl_easy_setopt_mimepost(input_easy input_form)
+  ```
+
+  <a id="worked-capi_7c8e58db67765ab8"></a>
+  **Пример на LMX · `curl_easy_setopt_mimepost`**
+
+  К отчёту приложим фотографию. Пусть `form` уже содержит две части MIME, текст и файл изображения.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_mimepost(easy form)
+  int: attached status = 0
+  ```
+
+  Код 0 подтверждает, что форма подключена. Обе части уйдут при запуске передачи. До её завершения форму нужно сохранить.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7c8e58db67765ab8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3)
+- [`net\curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
+  Сообщает размер отправляемого файла в байтах. Тип curl_off_t позволяет задавать размер большого файла.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:296 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-296) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L545):**
 
-  Источник: [typecheck-gcc.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L296)
+  ```lm2
+  net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
+  ```
+
+  <a id="worked-capi_cb22c5eb1211a1a3"></a>
+  **Пример на LMX · `curl_easy_setopt_infilesize_large`**
+
+  Перед отправкой файла зададим его размер в дескрипторе easy. В файле ровно 8 МиБ.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 8388608
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+  int: sizeSet status = 0
+  ```
+
+  В одном мебибайте 1 048 576 байт. Передаём размер 8 388 608 байт, а сами данные позднее читает обработчик.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb22c5eb1211a1a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5)
+- [`net\curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curl_slist`:** Результат: несбалансированное объявление C
+  Задаёт список HTTP-заголовков запроса. Список должен существовать, пока он используется для передачи.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:369 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-369) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L553):**
 
-  Источник: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
+  ```lm2
+  net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
+  ```
+
+  <a id="worked-capi_cd8c5be376c57fe5"></a>
+  **Пример на LMX · `curl_easy_setopt_httpheader`**
+
+  Список headers содержит заголовок Accept для запроса JSON. Подключим этот список к дескриптору easy.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_httpheader(easy headers)
+  int: attached status = 0
+  ```
+
+  Код 0 означает, что список подключён. Сохраните его, пока libcurl использует эти заголовки.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cd8c5be376c57fe5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07)
+- [`net\curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561)
 
-  **Форма вызова `Wcurl_easy_setopt_err_curlu`:** Результат: несбалансированное объявление C
+  Задаёт адрес запроса в виде заранее заполненного объекта CURLU.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:355 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-355) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L561):**
 
-  Источник: [typecheck-gcc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L355)
+  ```lm2
+  net\curl\curl_easy_setopt_curlu(input_easy input_address)
+  ```
+
+  <a id="worked-capi_1faa1ea1b41eda07"></a>
+  **Пример на LMX · `curl_easy_setopt_curlu`**
+
+  Приложение уже собрало адрес из имени узла и пути в объекте `address` типа `CURLU`. Передадим этот объект целиком.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_curlu(easy address)
+  int: targetSet status = 0
+  ```
+
+  При следующем запросе libcurl возьмёт адрес из объекта. Сохраните его до окончания передачи.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1faa1ea1b41eda07).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd)
+- [`net\curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569)
 
-  **Форма вызова `Wcurl_easy_setopt_err_debug_cb`:** Результат: несбалансированное объявление C
+  Направляет подробные диагностические сообщения обработчику приложения при включённом режиме CURLOPT_VERBOSE.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:319 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-319) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L569):**
 
-  Источник: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
+  ```lm2
+  net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
+  ```
+
+  <a id="worked-capi_dddcfdf81bdd6edd"></a>
+  **Пример на LMX · `curl_easy_setopt_debugfunction`**
+
+  В режиме `CURLOPT_VERBOSE` поручим `onDebug` считать полученные заголовки ответа.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+  int: traceReady status = 0
+  ```
+
+  Обработчик может отбирать сообщения `CURLINFO_HEADER_IN` по типу. Длину данных он получает отдельным аргументом.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dddcfdf81bdd6edd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799)
+- [`net\curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577)
 
-  **Форма вызова `Wcurl_easy_setopt_err_error_buffer`:** Результат: несбалансированное объявление C
+  Задаёт буфер для текста ошибки. Выделите не меньше CURL_ERROR_SIZE байт и сохраняйте буфер до отключения или очистки дескриптора.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:352 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-352) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L577):**
 
-  Источник: [typecheck-gcc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L352)
+  ```lm2
+  net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
+  ```
+
+  <a id="worked-capi_2c770dc064774799"></a>
+  **Пример на LMX · `curl_easy_setopt_errorbuffer`**
+
+  Зарезервируем для пояснения к ошибке 256 байтов. Таков размер `CURL_ERROR_SIZE` в заголовке библиотеки.
+
+  ```lm2
+  [256]char: message
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+  int: attached status = 0
+  ```
+
+  При `attached = 1` оставьте буфер доступным до отключения или удаления дескриптора. После ошибки прочитайте сообщение, если в нём есть текст.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c770dc064774799).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28)
+- [`net\curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585)
 
-  **Форма вызова `Wcurl_easy_setopt_err_fnmatch_cb`:** Результат: несбалансированное объявление C
+  Задаёт правило сравнения имени файла с шаблоном при выборе файлов для передачи.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:336 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-336) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L585):**
 
-  Источник: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
+  ```lm2
+  net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
+  ```
+
+  <a id="worked-capi_d1a8d3c433beab28"></a>
+  **Пример на LMX · `curl_easy_setopt_fnmatch_function`**
+
+  При загрузке по маске `*.csv` поручим `match` считать расширения `csv` и `CSV` равнозначными.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_fnmatch_function(easy match)
+  int: matcherReady status = 0
+  ```
+
+  Для имени `table.CSV` такой обработчик возвращает `CURL_FNMATCHFUNC_MATCH`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d1a8d3c433beab28).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1)
+- [`net\curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593)
 
-  **Форма вызова `Wcurl_easy_setopt_err_hstsread_cb`:** Результат: несбалансированное объявление C
+  Сообщает libcurl, как читать по одной записи из сохранённых правил обязательного использования HTTPS.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:338 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-338) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L593):**
 
-  Источник: [typecheck-gcc.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L338)
+  ```lm2
+  net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
+  ```
+
+  <a id="worked-capi_e183e38a563c16a1"></a>
+  **Пример на LMX · `curl_easy_setopt_hstsreadfunction`**
+
+  Включим в клиенте HSTS, то есть обязательное использование HTTPS для известных узлов. Поручим `readEntry` читать сохранённые правила.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+  int: readerReady status = 0
+  ```
+
+  Обработчик передаёт по одной записи за вызов. Когда записи закончатся, он возвращает `CURLSTS_DONE`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e183e38a563c16a1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1)
+- [`net\curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601)
 
-  **Форма вызова `Wcurl_easy_setopt_err_hstswrite_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик для сохранения правил обязательного использования HTTPS из кеша libcurl.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:340 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-340) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L601):**
 
-  Источник: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
+  ```lm2
+  net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
+  ```
+
+  <a id="worked-capi_42f6fb76f9a66ed1"></a>
+  **Пример на LMX · `curl_easy_setopt_hstswritefunction`**
+
+  При сохранении правил HSTS поручим `writeEntry` записывать имя узла и срок действия требования HTTPS.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+  int: writerReady status = 0
+  ```
+
+  Библиотека передаёт по одной записи. Для её хранения после возврата из обработчика скопируйте нужные поля.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_42f6fb76f9a66ed1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec)
+- [`net\curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609)
 
-  **Форма вызова `Wcurl_easy_setopt_err_interleave_cb`:** Результат: несбалансированное объявление C
+  Передаёт приложению блоки RTP, которые приходят по тому же соединению, что и команды RTSP.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:346 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-346) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L609):**
 
-  Источник: [typecheck-gcc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L346)
+  ```lm2
+  net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
+  ```
+
+  <a id="worked-capi_b62388d25c4691ec"></a>
+  **Пример на LMX · `curl_easy_setopt_interleavefunction`**
+
+  Камера отправляет медиаданные RTP по тому же соединению, что и команды RTSP. Передадим эти данные обработчику `receiveFrame`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+  int: receiverReady status = 0
+  ```
+
+  Обработчик получает блок вместе с заголовком канала и возвращает число принятых байтов.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62388d25c4691ec).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b)
+- [`net\curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617)
 
-  **Форма вызова `Wcurl_easy_setopt_err_ioctl_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик старых команд управления вводом и выводом. Для перемотки источника служит CURLOPT_SEEKFUNCTION.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:308 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-308) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L617):**
 
-  Источник: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
+  ```lm2
+  net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
+  ```
+
+  <a id="worked-capi_eb3aaa15c7b77d2b"></a>
+  **Пример на LMX · `curl_easy_setopt_ioctlfunction`**
+
+  Старый клиент повторно отправляет файл после перенаправления. Поручим `onControl` возвращать чтение к началу файла.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+  int: controlReady status = 0
+  ```
+
+  Команда `CURLIOCMD_RESTARTREAD` означает повторное чтение. В новом клиенте для перемещения по файлу подходит `curl_easy_setopt_seekfunction`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eb3aaa15c7b77d2b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3)
+- [`net\curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625)
 
-  **Форма вызова `Wcurl_easy_setopt_err_long`:** Результат: несбалансированное объявление C
+  Ограничивает общую длительность передачи в миллисекундах. Ноль снимает это ограничение.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:294 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-294) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L625):**
 
-  Источник: [typecheck-gcc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L294)
+  ```lm2
+  net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
+  ```
+
+  <a id="worked-capi_4917216838ac4ff3"></a>
+  **Пример на LMX · `curl_easy_setopt_timeout_ms`**
+
+  Для следующего запроса через easy отведём полторы секунды вместе с установлением соединения.
+
+  ```lm2
+  long: milliseconds 1500
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+  int: configured status = 0
+  ```
+
+  Ограничение задаётся в миллисекундах. Нулевой код означает, что libcurl приняла настройку.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4917216838ac4ff3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728)
+- [`net\curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633)
 
-  **Форма вызова `Wcurl_easy_setopt_err_opensocket_cb`:** Результат: несбалансированное объявление C
+  Поручает приложению создать сокет для соединения с указанным адресом.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:312 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-312) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L633):**
 
-  Источник: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
+  ```lm2
+  net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
+  ```
+
+  <a id="worked-capi_b9f3ab5aa48bb728"></a>
+  **Пример на LMX · `curl_easy_setopt_opensocketfunction`**
+
+  Поручим `openSocket` создавать сокеты и записывать их номера в журнал приложения.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+  int: openerReady status = 0
+  ```
+
+  Обработчик возвращает новый дескриптор. Если создать сокет не удалось, он возвращает `CURL_SOCKET_BAD`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b9f3ab5aa48bb728).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d)
+- [`net\curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641)
 
-  **Форма вызова `Wcurl_easy_setopt_err_postfields`:** Результат: несбалансированное объявление C
+  Передаёт тело POST-запроса без копирования. Буфер хранится до конца передачи. Для двоичных данных длина задаётся отдельно.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:361 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-361) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L641):**
 
-  Источник: [typecheck-gcc.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L361)
+  ```lm2
+  net\curl\curl_easy_setopt_postfields(input_easy input_body)
+  ```
+
+  <a id="worked-capi_df65aac35b6dd71d"></a>
+  **Пример на LMX · `curl_easy_setopt_postfields`**
+
+  Пусть `body` указывает на строку C `page=2&limit=10` с завершающим нулём. Передадим её в теле запроса POST.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_postfields(easy body)
+  int: bodySet status = 0
+  ```
+
+  Библиотека сохраняет указатель. Храните эти байты без изменений до конца передачи.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_df65aac35b6dd71d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2)
+- [`net\curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649)
 
-  **Форма вызова `Wcurl_easy_setopt_err_prereq_cb`:** Результат: несбалансированное объявление C
+  Вызывает обработчик после установления соединения, перед отправкой запроса.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:348 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-348) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L649):**
 
-  Источник: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
+  ```lm2
+  net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
+  ```
+
+  <a id="worked-capi_851ec29a8dbf6da2"></a>
+  **Пример на LMX · `curl_easy_setopt_prereqfunction`**
+
+  Клиент записывает адрес узла после установления соединения. Подключим `beforeRequest` для этого шага.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+  int: checkReady status = 0
+  ```
+
+  К моменту вызова адрес уже известен. Сам запрос будет отправлен после возврата `CURL_PREREQFUNC_OK`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_851ec29a8dbf6da2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba)
+- [`net\curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657)
 
-  **Форма вызова `Wcurl_easy_setopt_err_progress_cb`:** Результат: несбалансированное объявление C
+  Подключает прежний обработчик хода передачи с числами double. Для целых счётчиков служит CURLOPT_XFERINFOFUNCTION.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:315 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-315) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L657):**
 
-  Источник: [typecheck-gcc.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L315)
+  ```lm2
+  net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
+  ```
+
+  <a id="worked-capi_f8c099c40fe319ba"></a>
+  **Пример на LMX · `curl_easy_setopt_progressfunction`**
+
+  В старом интерфейсе индикатор загрузки `onProgress` получает числа типа `double`. Подключим его при отключённом `CURLOPT_NOPROGRESS`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+  int: progressReady status = 0
+  ```
+
+  Если полный размер ещё неизвестен, показывайте только число принятых байтов. Для целочисленных счётчиков есть `curl_easy_setopt_xferinfofunction`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8c099c40fe319ba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa)
+- [`net\curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665)
 
-  **Форма вызова `Wcurl_easy_setopt_err_read_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик, который заполняет буфер данными для отправки.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:306 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-306) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L665):**
 
-  Источник: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
+  ```lm2
+  net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
+  ```
+
+  <a id="worked-capi_a84a3d416eff9faa"></a>
+  **Пример на LMX · `curl_easy_setopt_readfunction`**
+
+  Файл нужно передать частями. Поручим `readBody` читать очередную порцию в буфер libcurl.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_readfunction(easy readBody)
+  int: readerReady status = 0
+  ```
+
+  Обработчик возвращает число записанных в буфер байтов. Нуль сообщает, что данных больше нет.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a84a3d416eff9faa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4)
+- [`net\curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673)
 
-  **Форма вызова `Wcurl_easy_setopt_err_resolver_start_callback`:** Результат: несбалансированное объявление C
+  Назначает обработчик, который вызывается перед разрешением имени узла в сетевой адрес.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:303 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-303) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L673):**
 
-  Источник: [typecheck-gcc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L303)
+  ```lm2
+  net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
+  ```
+
+  <a id="worked-capi_bb21757badaa54e4"></a>
+  **Пример на LMX · `curl_easy_setopt_resolver_start_function`**
+
+  Перед поиском сетевого адреса узла запомним время в обработчике `beforeResolve`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+  int: clockReady status = 0
+  ```
+
+  Отметка времени появится, когда libcurl начнёт разрешать имя. Для готовой записи из кеша новый поиск может не понадобиться.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb21757badaa54e4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c)
+- [`net\curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681)
 
-  **Форма вызова `Wcurl_easy_setopt_err_seek_cb`:** Результат: несбалансированное объявление C
+  Позволяет libcurl перемещаться по источнику данных при повторной отправке.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:325 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-325) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L681):**
 
-  Источник: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
+  ```lm2
+  net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
+  ```
+
+  <a id="worked-capi_f66d72a3126c2e4c"></a>
+  **Пример на LMX · `curl_easy_setopt_seekfunction`**
+
+  При повторной отправке файла библиотеке может потребоваться начало уже прочитанных данных. Подключим `seek` для перемещения по файлу.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_seekfunction(easy seek)
+  int: seekReady status = 0
+  ```
+
+  При успешном переходе на запрошенную позицию обработчик возвращает `CURL_SEEKFUNC_OK`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f66d72a3126c2e4c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7)
+- [`net\curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689)
 
-  **Форма вызова `Wcurl_easy_setopt_err_sockopt_cb`:** Результат: несбалансированное объявление C
+  Вызывает обработчик настройки сокета после его создания, до установления соединения.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:310 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-310) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L689):**
 
-  Источник: [typecheck-gcc.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L310)
+  ```lm2
+  net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
+  ```
+
+  <a id="worked-capi_fff172a9e68896d7"></a>
+  **Пример на LMX · `curl_easy_setopt_sockoptfunction`**
+
+  Пусть приложение задаёт размер буфера сокета перед соединением. Поручим это `configureSocket`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+  int: setupReady status = 0
+  ```
+
+  По завершении настройки обработчик возвращает `CURL_SOCKOPT_OK`. Дескриптор сокета ему передаёт libcurl.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fff172a9e68896d7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420)
+- [`net\curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697)
 
-  **Форма вызова `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** Результат: несбалансированное объявление C
+  Поручает приложению проверить ключ сервера SSH перед продолжением соединения.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:344 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-344) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L697):**
 
-  Источник: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
+  ```lm2
+  net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
+  ```
+
+  <a id="worked-capi_1655242d77493420"></a>
+  **Пример на LMX · `curl_easy_setopt_ssh_hostkeyfunction`**
+
+  При подключении к серверу SFTP передадим приложению проверку ключа сервера. В `checkHostKey` уже есть ожидаемое значение.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+  int: checkReady status = 0
+  ```
+
+  Обработчик сверяет тип, длину и байты ключа. Код `CURLE_OK` разрешает соединение при совпадении.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1655242d77493420).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d)
+- [`net\curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705)
 
-  **Форма вызова `Wcurl_easy_setopt_err_ssh_key_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик для сопоставления полученного ключа SSH с записью известного сервера.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:342 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-342) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L705):**
 
-  Источник: [typecheck-gcc.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L342)
+  ```lm2
+  net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
+  ```
+
+  <a id="worked-capi_cba389d5d1d9133d"></a>
+  **Пример на LMX · `curl_easy_setopt_ssh_keyfunction`**
+
+  При работе с файлом `known_hosts` поручим `compareKeys` сопоставлять ключ сервера с сохранённым ключом.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+  int: comparisonReady status = 0
+  ```
+
+  Если ключ отличается, обработчик может отклонить соединение кодом `CURLKHSTAT_REJECT`.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cba389d5d1d9133d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574)
+- [`net\curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713)
 
-  **Форма вызова `Wcurl_easy_setopt_err_ssl_ctx_cb`:** Результат: несбалансированное объявление C
+  Позволяет приложению настроить контекст TLS перед согласованием параметров соединения.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:321 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-321) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L713):**
 
-  Источник: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
+  ```lm2
+  net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
+  ```
+
+  <a id="worked-capi_20bddeea57719574"></a>
+  **Пример на LMX · `curl_easy_setopt_ssl_ctx_function`**
+
+  Приложение загружает собственный набор доверенных сертификатов. Поручим `configureTls` добавить их в контекст TLS.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+  int: setupReady status = 0
+  ```
+
+  Обработчик получает контекст перед началом согласования TLS. Порядок добавления сертификатов зависит от используемой библиотеки TLS.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_20bddeea57719574).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461)
+- [`net\curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721)
 
-  **Форма вызова `Wcurl_easy_setopt_err_string`:** Результат: для type C необходимо определить соответствующее объявление
+  Задаёт адрес для следующей передачи. libcurl сохраняет копию строки с завершающим нулём.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:298 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-298) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L721):**
 
-  Источник: [typecheck-gcc.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L298)
+  ```lm2
+  net\curl\curl_easy_setopt_url(input_easy input_url)
+  ```
+
+  <a id="worked-capi_979a7bf098201461"></a>
+  **Пример на LMX · `curl_easy_setopt_url`**
+
+  Пусть `url` указывает на строку C `https://example.org/` с завершающим нулём. Запустим запрос после того, как библиотека примет адрес.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_url(easy url)
+  if: status = 0
+      status := net\curl\curl_easy_perform(easy)
+  ```
+
+  При ошибке настройки запрос не отправляется. После запуска `status` хранит результат передачи. Код ответа HTTP получают отдельно.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_979a7bf098201461).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82)
+- [`net\curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729)
 
-  **Форма вызова `Wcurl_easy_setopt_err_trailer_cb`:** Результат: несбалансированное объявление C
+  Позволяет сформировать дополнительные заголовки, отправляемые после тела запроса.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:350 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-350) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L729):**
 
-  Источник: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
+  ```lm2
+  net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
+  ```
+
+  <a id="worked-capi_fc270ae18b6eaf82"></a>
+  **Пример на LMX · `curl_easy_setopt_trailerfunction`**
+
+  Контрольная сумма станет известна лишь после чтения всего файла. Поручим `appendHeaders` добавить её к завершающим заголовкам.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+  int: trailerReady status = 0
+  ```
+
+  При отправке HTTP частями обработчик формирует список заголовков после тела запроса и возвращает `CURL_TRAILERFUNC_OK` при успехе.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fc270ae18b6eaf82).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97)
+- [`net\curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737)
 
-  **Форма вызова `Wcurl_easy_setopt_err_write_callback`:** Результат: несбалансированное объявление C
+  Назначает обработчик, который принимает очередной блок загруженных данных.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:301 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-301) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L737):**
 
-  Источник: [typecheck-gcc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L301)
+  ```lm2
+  net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
+  ```
+
+  <a id="worked-capi_f3bffa7b9a42dd97"></a>
+  **Пример на LMX · `curl_easy_setopt_writefunction`**
+
+  Ответ сервера будем накапливать в памяти. Поручим `receiveBody` добавлять очередную порцию к уже принятым байтам.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+  int: receiverReady status = 0
+  ```
+
+  Размер порции может меняться. Для блока длиной 512 байт обработчик после успешной записи возвращает 512.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f3bffa7b9a42dd97).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a)
+- [`net\curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745)
 
-  **Форма вызова `Wcurl_easy_setopt_err_xferinfo_cb`:** Результат: несбалансированное объявление C
+  Назначает обработчик хода передачи с целыми счётчиками байтов. Для уведомлений отключите CURLOPT_NOPROGRESS.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:317 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-317) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L745):**
 
-  Источник: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
+  ```lm2
+  net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
+  ```
+
+  <a id="worked-capi_7dc95a54224e822a"></a>
+  **Пример на LMX · `curl_easy_setopt_xferinfofunction`**
+
+  Покажем ход загрузки в байтах с помощью `onProgress`. Для уведомлений заранее отключим `CURLOPT_NOPROGRESS`.
+
+  ```lm2
+  net\curl\CURLcode: status net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+  int: progressReady status = 0
+  ```
+
+  Если получено 512 байт из 2048, индикатор покажет 25 %. При неизвестном полном размере деление нужно пропустить.
+
+  **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7dc95a54224e822a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7)
+- [`net\curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753)
 
-  **Форма вызова `Wcurl_multi_setopt_err_cb_data`:** Результат: несбалансированное объявление C
+  Передаёт обработчику событий сокетов контекст приложения, общий для группы передач.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:281 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-281) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L753):**
 
-  Источник: [typecheck-gcc.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L281)
+  ```lm2
+  net\curl\curl_multi_setopt_socketdata(input_multi input_context)
+  ```
+
+  <a id="worked-capi_6d10a95f27f1aaf7"></a>
+  **Пример на LMX · `curl_multi_setopt_socketdata`**
+
+  У группы передач один цикл событий. Передадим указатель `context` на его данные обработчику сокетов.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketdata(multi context)
+  int: contextSet status = 0
+  ```
+
+  Когда поступит событие, обработчик получит тот же указатель. Данные должны оставаться доступными при каждом вызове.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6d10a95f27f1aaf7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3)
+- [`net\curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761)
 
-  **Форма вызова `Wcurl_multi_setopt_err_charpp`:** Результат: несбалансированное объявление C
+  Передаёт прежний список сайтов с отключённой конвейерной обработкой HTTP. Эта версия libcurl принимает список без изменения поведения.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:283 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-283) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L761):**
 
-  Источник: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
+  ```lm2
+  net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
+  ```
+
+  <a id="worked-capi_64fb6b4273df88e3"></a>
+  **Пример на LMX · `curl_multi_setopt_pipelining_site_bl`**
+
+  Старое приложение передаёт в `sites` список узлов, для которых оно отключало конвейерную обработку HTTP. Последний указатель в списке нулевой.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+  int: accepted status = 0
+  ```
+
+  Параметр сохранён для совместимости. Библиотека принимает список и оставляет порядок обработки запросов прежним.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64fb6b4273df88e3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492)
+- [`net\curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769)
 
-  **Форма вызова `Wcurl_multi_setopt_err_curl_off_t`:** Результат: несбалансированное объявление C
+  Передаёт прежний порог размера ответа для конвейерной обработки HTTP. В этой версии параметр не влияет на планирование.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:279 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-279) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L769):**
 
-  Источник: [typecheck-gcc.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L279)
+  ```lm2
+  net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
+  ```
+
+  <a id="worked-capi_190857a67dbf4492"></a>
+  **Пример на LMX · `curl_multi_setopt_content_length_penalty_size`**
+
+  Старое приложение задавало порог 1 МиБ для последовательной отправки запросов по одному соединению HTTP. Проверим, принимает ли библиотека это значение.
+
+  ```lm2
+  net\curl\curl_off_t: bytes 1048576
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+  ```
+
+  Значение `status` равно 0. Параметр сохранён для совместимости и на порядок передачи запросов уже не влияет.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_190857a67dbf4492).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a)
+- [`net\curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777)
 
-  **Форма вызова `Wcurl_multi_setopt_err_long`:** Результат: несбалансированное объявление C
+  Ограничивает общее число одновременно открытых соединений для группы передач. Ноль снимает ограничение.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:277 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-277) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L777):**
 
-  Источник: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
+  ```lm2
+  net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
+  ```
+
+  <a id="worked-capi_0df37b342782d84a"></a>
+  **Пример на LMX · `curl_multi_setopt_max_total_connections`**
+
+  Ограничим группу передач multi шестью одновременно открытыми соединениями.
+
+  ```lm2
+  long: limit 6
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_max_total_connections(multi limit)
+  int: configured status = 0
+  ```
+
+  Если настройка принята, новые соединения сверх лимита дождутся свободного места. Несколько запросов могут делить одно соединение.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0df37b342782d84a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885)
+- [`net\curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785)
 
-  **Форма вызова `Wcurl_multi_setopt_err_notifycb`:** Результат: несбалансированное объявление C
+  Назначает обработчик уведомлений о событиях группы передач. Нужные события выбираются отдельно.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:287 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-287) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L785):**
 
-  Источник: [typecheck-gcc.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L287)
+  ```lm2
+  net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
+  ```
+
+  <a id="worked-capi_ff9b392e35f0d885"></a>
+  **Пример на LMX · `curl_multi_setopt_notifyfunction`**
+
+  Поручим `onNotify` будить цикл событий, когда в очереди появляются сообщения о завершении передач.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+  int: notifierReady status = 0
+  ```
+
+  После регистрации выберите уведомление `CURLMNOTIFY_INFO_READ` через `curl_multi_notify_enable`. Установка обработчика и выбор события выполняются отдельно.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ff9b392e35f0d885).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896)
+- [`net\curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793)
 
-  **Форма вызова `Wcurl_multi_setopt_err_pushcb`:** Результат: несбалансированное объявление C
+  Позволяет приложению принять или отклонить передачу, предложенную сервером HTTP/2.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:285 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-285) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L793):**
 
-  Источник: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
+  ```lm2
+  net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
+  ```
+
+  <a id="worked-capi_c0d61211967ca896"></a>
+  **Пример на LMX · `curl_multi_setopt_pushfunction`**
+
+  Сервер HTTP/2 предлагает дополнительные файлы. Подключим `onPush`, чтобы принимать только нужные ресурсы.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_pushfunction(multi onPush)
+  int: pushReady status = 0
+  ```
+
+  Например, если файл уже есть в кеше, обработчик может отказаться от него кодом `CURL_PUSH_DENY`.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0d61211967ca896).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a)
+- [`net\curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801)
 
-  **Форма вызова `Wcurl_multi_setopt_err_socketcb`:** Результат: несбалансированное объявление C
+  Сообщает циклу событий, когда нужно начать или прекратить наблюдение за сокетом.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:289 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-289) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L801):**
 
-  Источник: [typecheck-gcc.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L289)
+  ```lm2
+  net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
+  ```
+
+  <a id="worked-capi_ee648cfb5e74f23a"></a>
+  **Пример на LMX · `curl_multi_setopt_socketfunction`**
+
+  Встроим группу передач в цикл событий. Поручим `onSocket` обновлять список наблюдаемых сокетов.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+  int: watcherReady status = 0
+  ```
+
+  При `CURL_POLL_REMOVE` обработчик снимает сокет с наблюдения. Закрытием сокета управляет libcurl.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ee648cfb5e74f23a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
-- [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942)
+- [`net\curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809)
 
-  **Форма вызова `Wcurl_multi_setopt_err_timercb`:** Результат: несбалансированное объявление C
+  Сообщает циклу событий, на какой срок поставить таймер для очередного вызова libcurl.
 
-  **Реализация в заголовке:** [typecheck-gcc.h:291 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-291) · [тело макроса: typecheck-gcc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Ftypecheck-gcc.h&lang=ru#line-272)
+  **Форма вызова [`curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L809):**
 
-  Источник: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
+  ```lm2
+  net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
+  ```
+
+  <a id="worked-capi_43d9c9c1dd3b5942"></a>
+  **Пример на LMX · `curl_multi_setopt_timerfunction`**
+
+  Свяжем группу передач multi с обработчиком onTimer, который обновляет таймер цикла событий.
+
+  ```lm2
+  net\curl\CURLMcode: status net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+  int: installed status = 0
+  ```
+
+  Нулевой результат подтверждает регистрацию. Когда libcurl передаст интервал −1, обработчику нужно отменить прежний таймер.
+
+  **Реализация C** [multi.c:3330 (curl_multi_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_43d9c9c1dd3b5942).
 
@@ -678,8 +1525,6 @@
   net\apr_util\uri_parse(input_p input_uri input_uptr)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [apr_uri.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-722)
 
   Источник: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L150) · [apr_uri.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L159)
@@ -699,8 +1544,6 @@
   ```lm2
   net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [apr_uri.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-916)
 
@@ -722,7 +1565,20 @@
   net\apr_util\uri_port_of_scheme(input_scheme_str)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_83d297b6a90ebddd"></a>
+  **Пример на LMX · `apr_uri_port_of_scheme`**
+
+  Соберём входные данные для `uri_port_of_scheme` в одном описании метода.
+
+  ```lm2
+  ReadUriPortOfScheme:
+      const_char_ptr: scheme_str
+      return: net\apr_util\apr_port_t
+      run:
+          return: net\apr_util\uri_port_of_scheme(scheme_str)
+  ```
+
+  При вызове `run` получим значение типа `apr_port_t`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [apr_uri.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-73)
 
@@ -744,8 +1600,6 @@
   net\apr_util\uri_unparse(input_p input_uptr input_flags)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [apr_uri.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=ru#line-90)
 
   Источник: [apr_uri.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L129) · [apr_uri.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L146)
@@ -764,8 +1618,6 @@
   net\curl\curl_getdate(input_p input_unused)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [parsedate.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=ru#line-718)
 
   Источник: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
@@ -783,8 +1635,6 @@
   ```lm2
   net\curl\curl_getenv(input_variable)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [getenv.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=ru#line-26)
 
@@ -862,8 +1712,6 @@
   net\curl\curl_mvaprintf(input_format input_args)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [mprintf.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1395)
 
   Источник: [mprintf.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L76)
@@ -879,8 +1727,6 @@
   ```lm2
   net\curl\curl_mvfprintf(input_fd input_format input_args)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [mprintf.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1476)
 
@@ -898,8 +1744,6 @@
   net\curl\curl_mvprintf(input_format input_args)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [mprintf.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1515)
 
   Источник: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L65)
@@ -916,8 +1760,6 @@
   net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [mprintf.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1247)
 
   Источник: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L71)
@@ -933,8 +1775,6 @@
   ```lm2
   net\curl\curl_mvsprintf(input_buffer input_format input_args)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [mprintf.c:1508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1508)
 
@@ -954,8 +1794,6 @@
   net\curl\curl_strequal(input_s1 input_s2)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [strequal.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76)
 
   Источник: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L75) · [curl.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2451)
@@ -974,8 +1812,6 @@
   net\curl\curl_strnequal(input_s1 input_s2 input_n)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [strequal.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-87)
 
   Источник: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L86) · [curl.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2454)
@@ -991,8 +1827,6 @@
   ```lm2
   net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
 
@@ -1020,15 +1854,13 @@
       "yourfile.bin", /* name to store the file as if successful */
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с ключом, поддерживаемым libssh2.
+  Понадобятся сервер SSH/SFTP, учётная запись и ключ, поддерживаемый libssh2, в агенте SSH. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440):**
 
   ```lm2
   net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
 
@@ -1044,8 +1876,6 @@
   net\curl\strcasecmp(input_arg1 input_arg2)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   Источник: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1899621977d001ce).
@@ -1060,8 +1890,6 @@
   net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   Источник: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62ca0d2b02e9f8c).
@@ -1069,38 +1897,22 @@
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 <a id="example-capi_24a6fc47304e058f"></a>
-#### Шаблон вызова: `net\curl_strequal`
+#### Пример на LMX · `curl_strequal`
 
-Сравнение двух ASCII-имён протоколов без учёта регистра.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+В адресе записано `HTTP`, а в списке протоколов — `http`. Передадим обе строки C с завершающим нулём.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: s1
-        const_char_ptr: s2
-        return: int
-        run:
-            return: net\curl_strequal(s1 s2)
+SameProtocol:
+    const_char_ptr: supplied
+    const_char_ptr: expected
+    return: int
+    run:
+        return: net\curl\curl_strequal(supplied expected)
 ```
 
-Нативные входы этого примера:
+Результат 1 означает, что названия совпали при сравнении без учёта регистра ASCII.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `s1` | `"HTTP"` — A zero-terminated ASCII string. |
-| `s2` | `"http"` — The same letters with different case. |
-
-Условия этого примера:
-
-- Use the pinned compatibility symbol; curl_strequal is deprecated for future removal in the local public header. No network transfer is performed.
-
-Проверка ожидает нативный результат: `1`.
-
-[Пример LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24a6fc47304e058f) · [Исходные данные](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
 
 ### Одна передача: easy
 
@@ -1132,15 +1944,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3249):**
 
   ```lm2
   net\curl\curl_easy_cleanup(input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-883)
 
@@ -1159,8 +1969,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_duphandle(input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1002)
 
@@ -1194,7 +2002,7 @@ Examples:
       fprintf(stderr, "TOTAL TIME: %" CURL_FORMAT_CURL_OFF_T
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Реализация C:** [easy.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
@@ -1226,15 +2034,13 @@ Examples:
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149):**
 
   ```lm2
   net\curl\curl_easy_init()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-368)
 
@@ -1252,8 +2058,6 @@ Examples:
   net\curl\curl_easy_option_by_id(input_id)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [easygetopt.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-59) · [easygetopt.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-85)
 
   Источник: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
@@ -1269,8 +2073,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_option_by_name(input_name)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [easygetopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-53) · [easygetopt.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-79)
 
@@ -1290,8 +2092,6 @@ Examples:
   net\curl\curl_easy_option_next(input_prev)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [easygetopt.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-65) · [easygetopt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-91)
 
   Источник: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easygetopt.c#L64) · [options.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L65)
@@ -1309,8 +2109,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_pause(input_curl input_action)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1194)
 
@@ -1330,8 +2128,6 @@ Examples:
   net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [easy.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1300)
 
   Источник: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L88) · [easy.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L96)
@@ -1350,8 +2146,6 @@ Examples:
   net\curl\curl_easy_reset(input_curl)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [easy.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1142)
 
   Источник: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1138) · [easy.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L75)
@@ -1369,8 +2163,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1371)
 
@@ -1402,7 +2194,7 @@ Examples:
     if(result != CURLE_OK)
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Реализация C:** [setopt.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
@@ -1422,8 +2214,6 @@ Examples:
   net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [easy.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1437)
 
   Источник: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3322) · [curl.h:3332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3332)
@@ -1441,8 +2231,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1409)
 
@@ -1474,7 +2262,7 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015):**
 
@@ -1482,7 +2270,17 @@ Examples:
   net\curl\curl_easy_strerror(input_error)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_2f7fae68b63fb233"></a>
+  **Пример на LMX · `curl_easy_strerror`**
+
+  Сохраним адрес, возвращённый `curl_easy_strerror`, и проверим его перед обращением к данным.
+
+  ```lm2
+  const_char_ptr: address net\curl\curl_easy_strerror(givenError)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [strerror.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-34)
 
@@ -1501,8 +2299,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_upkeep(input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1396)
 
@@ -1532,8 +2328,6 @@ Examples:
   ```lm2
   net\curl\curl_easy_escape(input_curl input_string input_length)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [escape.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-156)
 
@@ -1565,15 +2359,13 @@ Examples:
     struct curl_header *prev = NULL;
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768):**
 
   ```lm2
   net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [headers.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-56) · [headers.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-485)
 
@@ -1605,15 +2397,13 @@ Examples:
   curl_easy_cleanup(curl);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902):**
 
   ```lm2
   net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [headers.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-218) · [headers.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-501)
 
@@ -1633,8 +2423,6 @@ Examples:
   net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [escape.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-312)
 
   Источник: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736)
@@ -1652,8 +2440,6 @@ Examples:
   ```lm2
   net\curl\curl_escape(input_string input_length)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [escape.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-36)
 
@@ -1673,8 +2459,6 @@ Examples:
   net\curl\curl_pushheader_byname(input_h input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [http2.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-696) · [http2.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3009)
 
   Источник: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/http2.c#L693) · [multi.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L513)
@@ -1691,7 +2475,17 @@ Examples:
   net\curl\curl_pushheader_bynum(input_h input_num)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_51bbd504ea7aa380"></a>
+  **Пример на LMX · `curl_pushheader_bynum`**
+
+  Сохраним адрес, возвращённый `curl_pushheader_bynum`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @char: address net\curl\curl_pushheader_bynum(h num)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C — варианты исходников:** [http2.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-680) · [http2.c:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3002)
 
@@ -1723,15 +2517,13 @@ Examples:
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138):**
 
   ```lm2
   net\curl\curl_slist_append(input_list input_data)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [slist.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-85)
 
@@ -1760,15 +2552,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Локальный HTTP-сервер либо заменённый адрес localhost.
+  Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369):**
 
   ```lm2
   net\curl\curl_slist_free_all(input_list)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [slist.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-124)
 
@@ -1787,8 +2577,6 @@ Examples:
   ```lm2
   net\curl\curl_unescape(input_string input_length)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [escape.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-42)
 
@@ -1820,15 +2608,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176):**
 
   ```lm2
   net\curl\curl_url()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [urlapi.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1412)
 
@@ -1857,15 +2643,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316):**
 
   ```lm2
   net\curl\curl_url_cleanup(input_u)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [urlapi.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1417)
 
@@ -1885,8 +2669,6 @@ Examples:
   net\curl\curl_url_dup(input_in)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [urlapi.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1434)
 
   Источник: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L123) · [urlapi.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L127)
@@ -1904,8 +2686,6 @@ Examples:
   ```lm2
   net\curl\curl_url_get(input_u input_what input_part input_flags)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [urlapi.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1682)
 
@@ -1937,15 +2717,13 @@ Examples:
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694):**
 
   ```lm2
   net\curl\curl_url_set(input_u input_what input_part input_flags)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [urlapi.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-2090)
 
@@ -1977,15 +2755,13 @@ Examples:
     /* set urlp to use as working URL */
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994):**
 
   ```lm2
   net\curl\curl_url_strerror(input_error)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [strerror.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-420)
 
@@ -2007,8 +2783,6 @@ Examples:
   net\lwip\pbuf_add_header(input_p input_header_size_increment)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [pbuf.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-556)
 
   Источник: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L535) · [pbuf.h:288](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L288)
@@ -2026,8 +2800,6 @@ Examples:
   ```lm2
   net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [pbuf.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-566)
 
@@ -2049,8 +2821,6 @@ Examples:
   net\lwip\pbuf_free_header(input_q input_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [pbuf.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-676)
 
   Источник: [pbuf.c:666](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L666) · [pbuf.h:291](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L291)
@@ -2071,8 +2841,6 @@ Examples:
   net\lwip\pbuf_header(input_p input_header_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [pbuf.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-651)
 
   Источник: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L630) · [pbuf.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L286)
@@ -2090,8 +2858,6 @@ Examples:
   ```lm2
   net\lwip\pbuf_header_force(input_p input_header_size)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [pbuf.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-661)
 
@@ -2112,8 +2878,6 @@ Examples:
   ```lm2
   net\lwip\pbuf_remove_header(input_p input_header_size)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [pbuf.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-587)
 
@@ -2156,15 +2920,13 @@ Examples:
   curl_easy_cleanup(curl);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
   net\curl\curl_easy_perform(input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-849)
 
@@ -2224,8 +2986,6 @@ Examples:
   net\curl\curl_mime_addpart(input_mime)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1278) · [mime.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2245)
 
   Источник: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1277) · [curl.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2482)
@@ -2243,8 +3003,6 @@ Examples:
   ```lm2
   net\curl\curl_mime_data(input_part input_data input_datasize)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [mime.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1337) · [mime.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2279)
 
@@ -2264,8 +3022,6 @@ Examples:
   net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1479) · [mime.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2294)
 
   Источник: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1478) · [curl.h:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2550)
@@ -2283,8 +3039,6 @@ Examples:
   ```lm2
   net\curl\curl_mime_encoder(input_part input_encoding)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [mime.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1438) · [mime.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2272)
 
@@ -2304,8 +3058,6 @@ Examples:
   net\curl\curl_mime_filedata(input_part input_filename)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1364) · [mime.c:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2287)
 
   Источник: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1363) · [curl.h:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2540)
@@ -2324,7 +3076,21 @@ Examples:
   net\curl\curl_mime_filename(input_part input_filename)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_702a710aae35a2f4"></a>
+  **Пример на LMX · `curl_mime_filename`**
+
+  Соберём входные данные для `curl_mime_filename` в одном описании метода.
+
+  ```lm2
+  ReadCurlMimeFilename:
+      @net\curl\curl_mimepart: part
+      const_char_ptr: filename
+      return: net\curl\CURLcode
+      run:
+          return: net\curl\curl_mime_filename(part filename)
+  ```
+
+  При вызове `run` получим значение типа `CURLcode`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C — варианты исходников:** [mime.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1320) · [mime.c:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2258)
 
@@ -2344,8 +3110,6 @@ Examples:
   net\curl\curl_mime_free(input_mime)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1094) · [mime.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2240)
 
   Источник: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1093) · [curl.h:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2473)
@@ -2363,8 +3127,6 @@ Examples:
   ```lm2
   net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [mime.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1461) · [mime.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2316)
 
@@ -2384,8 +3146,6 @@ Examples:
   net\curl\curl_mime_init(input_easy)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1246) · [mime.c:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2234)
 
   Источник: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L2233) · [curl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2463)
@@ -2403,8 +3163,6 @@ Examples:
   ```lm2
   net\curl\curl_mime_name(input_part input_name)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [mime.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1303) · [mime.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2251)
 
@@ -2424,8 +3182,6 @@ Examples:
   net\curl\curl_mime_subparts(input_part input_subparts)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [mime.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1553) · [mime.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2309)
 
   Источник: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2564) · [curl.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2571)
@@ -2443,8 +3199,6 @@ Examples:
   ```lm2
   net\curl\curl_mime_type(input_part input_mimetype)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [mime.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1412) · [mime.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2265)
 
@@ -2470,7 +3224,18 @@ Examples:
   net\curl\curl_free(input_p)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_570104005b07b024"></a>
+  **Пример на LMX · `curl_free`**
+
+  Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+  ```lm2
+  if: releasePending
+      net\curl\curl_free(p)
+      releasePending := 0
+  ```
+
+  Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `curl_free`.
 
   **Реализация C:** [escape.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-339)
 
@@ -2507,15 +3272,13 @@ Examples:
   }
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3193):**
 
   ```lm2
   net\curl\curl_global_cleanup()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [easy.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-289)
 
@@ -2547,15 +3310,13 @@ Examples:
       /* First set the URL that is about to receive our POST. This URL can
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Собственный HTTP-адрес для POST: postit.example.com в исходнике является заполнителем.
+  Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340):**
 
   ```lm2
   net\curl\curl_global_init(input_flags)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-233)
 
@@ -2575,8 +3336,6 @@ Examples:
   net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [easy.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-249)
 
   Источник: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779)
@@ -2594,8 +3353,6 @@ Examples:
   ```lm2
   net\curl\curl_global_sslset(input_id input_name input_avail)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [easy.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-350)
 
@@ -2615,8 +3372,6 @@ Examples:
   net\curl\curl_global_trace(input_config)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [easy.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-330)
 
   Источник: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809)
@@ -2634,8 +3389,6 @@ Examples:
   ```lm2
   net\curl\curl_version()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [version.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-140)
 
@@ -2655,7 +3408,17 @@ Examples:
   net\curl\curl_version_info(input_stamp)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_8de366afb6fc7876"></a>
+  **Пример на LMX · `curl_version_info`**
+
+  Сохраним адрес, возвращённый `curl_version_info`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @net\curl\curl_version_info_data: address net\curl\curl_version_info(stamp)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [version.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-574)
 
@@ -2701,15 +3464,13 @@ Multi объединяет передачи и сообщает, когда им
         mresult = curl_multi_poll(multi, NULL, 0, 1000, NULL);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2538):**
 
   ```lm2
   net\curl\curl_multi_add_handle(input_m input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-573)
 
@@ -2730,8 +3491,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3835)
 
@@ -2765,15 +3524,13 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277):**
 
   ```lm2
   net\curl\curl_multi_cleanup(input_m)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2984)
 
@@ -2795,8 +3552,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1240)
 
   Источник: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
@@ -2817,7 +3572,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_get_handles(input_m)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_8a04cab82b5f6cf5"></a>
+  **Пример на LMX · `curl_multi_get_handles`**
+
+  Сохраним адрес, возвращённый `curl_multi_get_handles`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @@net\curl\CURL: address net\curl\curl_multi_get_handles(m)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [multi.c:3916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3916)
 
@@ -2839,8 +3604,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3946)
 
   Источник: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L485) · [multi.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L492)
@@ -2860,8 +3623,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:3094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3094)
 
@@ -2895,15 +3656,13 @@ Multi объединяет передачи и сообщает, когда им
       CURLMcode mresult = curl_multi_perform(multi, &still_running);
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159):**
 
   ```lm2
   net\curl\curl_multi_init()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [multi.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-377)
 
@@ -2921,8 +3680,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_notify_disable(input_m input_notification)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4226)
 
   Источник: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L551)
@@ -2938,8 +3695,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_multi_notify_enable(input_m input_notification)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4214)
 
@@ -2973,15 +3728,13 @@ Multi объединяет передачи и сообщает, когда им
       fprintf(stderr, "curl_multi_poll() failed, code %d.\n",
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595):**
 
   ```lm2
   net\curl\curl_multi_perform(input_m input_running_handles)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2972)
 
@@ -3015,15 +3768,13 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647):**
 
   ```lm2
   net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:1660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1660)
 
@@ -3057,15 +3808,13 @@ Multi объединяет передачи и сообщает, когда им
 
   ```
 
-  Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: curl; COPYING сохранён. Пример не запускался (NOT_RUN). Условия запуска: Доступный сервер по URL, указанному в исходнике; для HTTPS — набор доверенных сертификатов CA.
+  Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
   **Форма вызова [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546):**
 
   ```lm2
   net\curl\curl_multi_remove_handle(input_m input_curl)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-884)
 
@@ -3113,8 +3862,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3476)
 
   Источник: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L319)
@@ -3147,8 +3894,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_strerror(input_error)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [strerror.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-326)
 
   Источник: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L262) · [multi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L271)
@@ -3168,8 +3913,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_multi_timeout(input_m input_timeout_ms)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:3562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3562)
 
@@ -3191,8 +3934,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1644)
 
   Источник: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L163) · [multi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L171)
@@ -3213,8 +3954,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [multi.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1295)
 
   Источник: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L522) · [multi.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L531)
@@ -3234,8 +3973,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_multi_wakeup(input_m)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [multi.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1676)
 
@@ -3259,8 +3996,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_share_cleanup(input_sh)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [curl_share.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-359)
 
   Источник: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
@@ -3276,8 +4011,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_share_init()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [curl_share.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-71)
 
@@ -3309,7 +4042,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_share_strerror(input_error)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_1696662a194137b0"></a>
+  **Пример на LMX · `curl_share_strerror`**
+
+  Сохраним адрес, возвращённый `curl_share_strerror`, и проверим его перед обращением к данным.
+
+  ```lm2
+  const_char_ptr: address net\curl\curl_share_strerror(givenError)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [strerror.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-385)
 
@@ -3338,7 +4081,17 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_meta(input_curl)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_c968663621a573d8"></a>
+  **Пример на LMX · `curl_ws_meta`**
+
+  Сохраним адрес, возвращённый `curl_ws_meta`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @net\curl\const_struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C — варианты исходников:** [ws.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1948) · [ws.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2060)
 
@@ -3358,8 +4111,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [ws.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1596) · [ws.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2034)
 
   Источник: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
@@ -3378,8 +4129,6 @@ Multi объединяет передачи и сообщает, когда им
   net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C — варианты исходников:** [ws.c:1855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1855) · [ws.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2046)
 
   Источник: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L62) · [websockets.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L70)
@@ -3397,8 +4146,6 @@ Multi объединяет передачи и сообщает, когда им
   ```lm2
   net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C — варианты исходников:** [ws.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1963) · [ws.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2066)
 

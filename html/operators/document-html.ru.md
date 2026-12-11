@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62138) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62306) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62138) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L62306) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -44,8 +44,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5322)
 
   Источник: [HTMLparser.c:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5307) · [HTMLparser.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L162)
@@ -65,8 +63,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4681)
 
@@ -88,8 +84,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5218)
 
   Источник: [HTMLparser.c:5205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5205) · [HTMLparser.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L193)
@@ -107,8 +101,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReset(input_ctxt)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5491)
 
@@ -130,8 +122,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5567)
 
   Источник: [HTMLparser.c:5553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5553) · [HTMLparser.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L301)
@@ -152,8 +142,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5593)
 
   Источник: [HTMLparser.c:5572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5572) · [HTMLparser.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L304)
@@ -171,8 +159,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlFreeParserCtxt(input_ctxt)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4583)
 
@@ -194,8 +180,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlNewParserCtxt()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [HTMLparser.c:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4603)
 
   Источник: [HTMLparser.c:4588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4588) · [HTMLparser.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L141)
@@ -215,8 +199,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:4624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4624)
 
@@ -238,8 +220,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [parser.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-41)
 
   Источник: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L30) · [parser.h:66](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L66)
@@ -260,7 +240,20 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_destroy(input_parser)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_8d1840bcbefef2a3"></a>
+  **Пример на LMX · `hubbub_parser_destroy`**
+
+  Соберём входные данные для `hubbub_parser_destroy` в одном описании метода.
+
+  ```lm2
+  ReadHubbubParserDestroy:
+      @document\html\libhubbub\hubbub_parser: parser
+      return: document\html\libhubbub\hubbub_error
+      run:
+          return: document\html\libhubbub\hubbub_parser_destroy(parser)
+  ```
+
+  При вызове `run` получим значение типа `hubbub_error`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация C:** [parser.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-102)
 
@@ -282,8 +275,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [parser.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-305)
 
   Источник: [parser.c:298](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L298) · [parser.h:101](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L101)
@@ -303,8 +294,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-126)
 
@@ -334,8 +323,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5622)
 
   Источник: [HTMLparser.c:5612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5612) · [HTMLparser.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L334)
@@ -355,8 +342,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5850)
 
@@ -378,8 +363,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5950)
 
   Источник: [HTMLparser.c:5934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5934) · [HTMLparser.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L355)
@@ -399,8 +382,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5882)
 
@@ -422,8 +403,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5983)
 
   Источник: [HTMLparser.c:5968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5968) · [HTMLparser.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L361)
@@ -443,8 +422,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5915)
 
@@ -466,8 +443,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5157)
 
   Источник: [HTMLparser.c:5134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5134) · [HTMLparser.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L204)
@@ -487,8 +462,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5302)
 
@@ -510,8 +483,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlParseDocument(input_ctxt)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4397)
 
   Источник: [HTMLparser.c:4388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4388) · [HTMLparser.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L151)
@@ -529,8 +500,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlParseElement(input_ctxt)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:4307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4307)
 
@@ -552,7 +521,17 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlParseFile(input_filename input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_63fb2f2c9da20a24"></a>
+  **Пример на LMX · `htmlParseFile`**
+
+  Сохраним адрес, возвращённый `htmlParseFile`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @document\html\libxml2\xmlDoc: address document\html\libxml2\htmlParseFile(filename encoding)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [HTMLparser.c:5401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5401)
 
@@ -574,8 +553,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5666)
 
   Источник: [HTMLparser.c:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5653) · [HTMLparser.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L307)
@@ -595,8 +572,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5778)
 
@@ -618,8 +593,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5701)
 
   Источник: [HTMLparser.c:5689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5689) · [HTMLparser.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L312)
@@ -639,8 +612,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5814)
 
@@ -662,8 +633,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5736)
 
   Источник: [HTMLparser.c:5722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5722) · [HTMLparser.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L316)
@@ -683,8 +652,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5265)
 
@@ -706,8 +673,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5366)
 
   Источник: [HTMLparser.c:5349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5349) · [HTMLparser.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L166)
@@ -727,8 +692,6 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libhubbub\hubbub_parser_completed(input_parser)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [parser.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279)
 
@@ -750,8 +713,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [parser.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-218)
 
   Источник: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L206) · [parser.h:82](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L82)
@@ -772,8 +733,6 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [parser.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-235)
 
   Источник: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78)
@@ -783,44 +742,21 @@ HTML разбирают целиком или порциями через кон
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_parse_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
 
 <a id="example-capi_4cd886a8d69706ad"></a>
-#### Шаблон вызова: `document\html\hubbub_parser_completed`
+#### Пример на LMX · `hubbub_parser_completed`
 
-Завершение разбора <p>LMX</p> с получением ровно одного токена EOF.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Передадим разборщику HTML фрагмент `<p>LMX</p>` в UTF-8. После последней порции сообщим о конце документа. Обработчик сохраняет события и возвращает `HUBBUB_OK`.
 
 ```lm2
-Examples:
-    usage:
-        @document\html\libhubbub\hubbub_parser: parser
-        return: document\html\libhubbub\hubbub_error
-        run:
-            return: document\html\hubbub_parser_completed(parser)
+FinishParagraph:
+    @document\html\libhubbub\hubbub_parser: parser
+    return: document\html\libhubbub\hubbub_error
+    run:
+        return: document\html\libhubbub\hubbub_parser_completed(parser)
 ```
 
-Нативные входы этого примера:
+Функция возвращает 0, обработчик получает одно событие конца файла. Теперь можно завершить обработку документа.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `parser` | Live UTF-8 hubbub parser with an admitted token handler installed through HUBBUB_PARSER_TOKEN_HANDLER, after successfully feeding exactly the bytes <p>LMX</p>; completion has not been called before. |
-
-Условия этого примера:
-
-- The synchronous token handler records token data immediately and returns HUBBUB_OK; it does not keep borrowed pointers beyond their valid callback lifetime.
-- Admit a hubbub_error ordinal observer, keep parser and handler state live, and destroy the parser after checks.
-
-Проверка ожидает нативный результат: `0`.
-
-Проверка наблюдает результат и выходные данные:
-
-| Наблюдение | Ожидается |
-| --- | --- |
-| Read the fixture token-handler count for HUBBUB_TOKEN_EOF after exactly one completion call. | `1` |
-| Compare the accumulated character-token bytes to ASCII LMX, independently of how the parser chunks tokens. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
-
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2#L54) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2#L79)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`hubbub_parser_completed`](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2#L54) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2#L79)
 
 ### Элементы, атрибуты и символьные ссылки
 
@@ -838,8 +774,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5457)
 
@@ -861,8 +795,6 @@ Examples:
   document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1438)
 
   Источник: [HTMLparser.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1424) · [HTMLparser.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L126)
@@ -879,8 +811,6 @@ Examples:
   document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
 
   Источник: [HTMLparser.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L386) · [HTMLparser.c:5430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5430)
@@ -896,8 +826,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
 
@@ -920,8 +848,6 @@ Examples:
   document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2053)
 
   Источник: [HTMLparser.c:2036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2036) · [HTMLparser.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L181)
@@ -941,8 +867,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlEntityLookup(input_name)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1894)
 
@@ -964,7 +888,17 @@ Examples:
   document\html\libxml2\htmlEntityValueLookup(input_value)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_2e79d9d41fda12bb"></a>
+  **Пример на LMX · `htmlEntityValueLookup`**
+
+  Сохраним адрес, возвращённый `htmlEntityValueLookup`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [HTMLparser.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1925)
 
@@ -986,8 +920,6 @@ Examples:
   document\html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5415)
 
   Источник: [HTMLparser.c:5405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5405) · [HTMLparser.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L190)
@@ -1005,8 +937,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlInitAutoClose()
   ```
-
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
   **Реализация C:** [HTMLparser.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1245)
 
@@ -1028,8 +958,6 @@ Examples:
   document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1464)
 
   Источник: [HTMLparser.c:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1452) · [HTMLparser.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L122)
@@ -1050,8 +978,6 @@ Examples:
   document\html\libxml2\htmlIsScriptAttribute(input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1568)
 
   Источник: [HTMLparser.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1559) · [HTMLparser.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L187)
@@ -1067,8 +993,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
 
@@ -1086,8 +1010,6 @@ Examples:
   document\html\libxml2\htmlParseCharRef(input_ctxt)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-3414)
 
   Источник: [HTMLparser.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L135)
@@ -1103,8 +1025,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2858)
 
@@ -1126,8 +1046,6 @@ Examples:
   document\html\libxml2\htmlTagLookup(input_tag)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1265)
 
   Источник: [HTMLparser.c:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1256) · [HTMLparser.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L112)
@@ -1148,8 +1066,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1952)
 
@@ -1177,8 +1093,6 @@ Examples:
   document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1159)
 
   Источник: [HTMLtree.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L104)
@@ -1194,8 +1108,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLtree.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1175)
 
@@ -1217,8 +1129,6 @@ Examples:
   document\html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1205)
 
   Источник: [HTMLtree.c:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1186) · [HTMLtree.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L75)
@@ -1237,8 +1147,6 @@ Examples:
   document\html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-651)
 
   Источник: [HTMLtree.c:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L640) · [HTMLtree.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L50)
@@ -1256,8 +1164,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLtree.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-602)
 
@@ -1279,8 +1185,6 @@ Examples:
   document\html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-511)
 
   Источник: [HTMLtree.c:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L502) · [HTMLtree.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L71)
@@ -1299,8 +1203,6 @@ Examples:
   document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-583)
 
   Источник: [HTMLtree.c:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L573) · [HTMLtree.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L78)
@@ -1316,8 +1218,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLtree.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-548)
 
@@ -1335,8 +1235,6 @@ Examples:
   document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1128)
 
   Источник: [HTMLtree.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L94)
@@ -1352,8 +1250,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLtree.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1145)
 
@@ -1375,7 +1271,17 @@ Examples:
   document\html\libxml2\htmlSaveFile(input_filename input_cur)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_ed6778065df8e8b0"></a>
+  **Пример на LMX · `htmlSaveFile`**
+
+  Сверим ответ `htmlSaveFile` с контрольным значением `expected` того же типа.
+
+  ```lm2
+  int: observed document\html\libxml2\htmlSaveFile(filename cur)
+  int: matches observed = expected
+  ```
+
+  Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
   **Реализация C:** [HTMLtree.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1243)
 
@@ -1397,8 +1303,6 @@ Examples:
   document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1308)
 
   Источник: [HTMLtree.c:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1295) · [HTMLtree.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L62)
@@ -1418,8 +1322,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLtree.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1266)
 
@@ -1447,8 +1349,6 @@ Examples:
   document\html\libxml2\htmlDefaultSAXHandlerInit()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
   **Реализация C:** [SAX2.c:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2838)
 
   Источник: [SAX2.c:2833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L2833) · [SAX2.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L165)
@@ -1469,7 +1369,17 @@ Examples:
   document\html\libxml2\htmlGetMetaEncoding(input_doc)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_988e44ca2edb0836"></a>
+  **Пример на LMX · `htmlGetMetaEncoding`**
+
+  Сохраним адрес, возвращённый `htmlGetMetaEncoding`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @document\html\libxml2\const_xmlChar: address document\html\libxml2\htmlGetMetaEncoding(doc)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [HTMLtree.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-264)
 
@@ -1491,8 +1401,6 @@ Examples:
   document\html\libxml2\htmlIsBooleanAttr(input_name)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-361)
 
   Источник: [HTMLtree.c:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L351) · [HTMLtree.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L113)
@@ -1512,8 +1420,6 @@ Examples:
   ```lm2
   document\html\libxml2\htmlNewDoc(input_URI input_ExternalID)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [HTMLparser.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2279)
 
@@ -1535,8 +1441,6 @@ Examples:
   document\html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLparser.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2229)
 
   Источник: [HTMLparser.c:2220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2220) · [HTMLtree.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L41)
@@ -1557,8 +1461,6 @@ Examples:
   document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [HTMLtree.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-299)
 
   Источник: [HTMLtree.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L288) · [HTMLtree.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L46)
@@ -1578,8 +1480,6 @@ Examples:
   ```lm2
   document\html\libhubbub\hubbub_error_to_string(input_error)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 

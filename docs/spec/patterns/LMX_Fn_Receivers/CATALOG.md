@@ -2,9 +2,9 @@
 
 215 canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.
 
-Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md). Runtime execution is **NOT_RUN**.
+Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
 
-Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts. Runtime execution is **NOT_RUN**.
+Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `left/depth`; bilateral matching precedes unilateral matching. `right` is one argument, possibly a whole group. Grouping selects occurrences without execution; consumer roles determine value, place or unevaluated consumption. Every obtained nonoperator `lmx`, including computed results, expands through the common mechanism; explicit `@Struct` passes the structure whole. The only ready common property is `PRIORITY`. Optional depth, maximum zero in common Map, exact results and PD01 integration retain their documented contracts.
 
 | Name | Ordinary form | Implementations and operand form |
 | --- | --- | --- |

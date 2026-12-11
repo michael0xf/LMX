@@ -1,0 +1,3 @@
+if: settingsChanged
+    ui\window\sdl\GL_ResetAttributes()
+    settingsChanged := 0

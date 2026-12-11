@@ -1,0 +1,16 @@
+SamePlace:
+    @geo\geodesic\const_struct_geod_geodesic: earth
+    @double: distance
+    @double: azimuthA
+    @double: azimuthB
+    @double: reducedLength
+    @double: scaleA
+    @double: scaleB
+    @double: area
+    return: geo\geodesic\double_GEOD_DLL
+    run:
+        double: latA 0.0
+        double: lonA 0.0
+        double: latB 0.0
+        double: lonB 0.0
+        return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)

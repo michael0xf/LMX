@@ -1,0 +1,2 @@
+@: address ui\terminal\isocline\ic_malloc(sz)
+int: hasAddress address != 0

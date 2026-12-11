@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_table_element_get_rows(element rows)
+int: matched observed = expectedStatus

@@ -1,0 +1,6 @@
+[][N]int: [1 2 3 4 5 6]
+[2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
+[2][5]Struct: [[a b c d e] [e d c b a]]
+[2]Struct: [a b]
+[2]Struct: var [a b]
+[]Struct: var [a b]

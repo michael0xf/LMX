@@ -1,0 +1,10 @@
+math:
+    sdl:
+        double:
+            x:
+                double: x
+                return: double
+                sqrt:
+                    return: c.SDL_sqrt(x)
+                atan:
+                    return: c.SDL_atan(x)

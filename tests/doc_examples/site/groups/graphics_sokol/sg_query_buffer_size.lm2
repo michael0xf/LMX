@@ -1,0 +1,2 @@
+size_t: measured image\gpu\sokol\sg_query_buffer_size(buf)
+int: atLeast16 measured >= 16

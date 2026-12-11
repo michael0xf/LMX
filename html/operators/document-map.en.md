@@ -10,7 +10,7 @@ Group: `document\map`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66612) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
+| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66612) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
 
 <a id="purpose-parsing"></a>
 ## Map data reading
@@ -32,8 +32,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3173)
 
   Source: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L186) · [cute_tiled.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L189)
@@ -52,7 +50,18 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b46b2bb3d9a209b6"></a>
+  **LMX example · `cute_tiled_free_map`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      document\map\cute_tiled\cute_tiled_free_map(map)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `cute_tiled_free_map`.
 
   **Implementation in header:** [cute_tiled.h:3140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3140)
 
@@ -72,8 +81,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328)
 
   Source: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L324) · [cute_tiled.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L328)
@@ -91,8 +98,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   ```lm2
   document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_tiled.h:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3146)
 
@@ -112,8 +117,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_tiled.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3163)
 
   Source: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L177) · [cute_tiled.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L184)
@@ -131,8 +134,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   ```lm2
   document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-1445)
 
@@ -152,8 +153,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3091)
 
   Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L152) · [cute_tiled.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155)
@@ -171,8 +170,6 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   ```lm2
   document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3067)
 
@@ -192,15 +189,13 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
   ```
 
-  Source-grounded example from the component help. Expected result: 7. Execution: NOT_RUN.
+  Expected result — `7`.
 
   **Call shape [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66642):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318)
 
@@ -211,34 +206,18 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
 <a id="example-capi_1ff8f679298e1845"></a>
-### Example: `document\map\cute_tiled_unset_flags`
+### LMX example · `cute_tiled_unset_flags`
 
-Remove the vertical-flip bit from tile GID 0x40000007.
-
-```lm2
-Examples:
-    usage:
-        int: tile_data_gid 1073741831
-        return: int
-        run:
-            return: document\map\cute_tiled_unset_flags(tile_data_gid)
-```
-
-With these initialized values, the call in CODE is:
+Tile code `0x40000007` combines index 7 with a vertical flip flag. Looking up the image requires only the index bits.
 
 ```lm2
-C99Help_bundles_extra_cute_tiled\Examples\usage\run()
+TileNumber:
+    return: int
+    run:
+        int: encodedTile 0x40000007
+        return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 
-The check expects the native result: `7`.
+Clearing the flags gives 7. Keep the original code to recover the flip when drawing.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)
-
-Test execution status: `NOT_RUN`.
-
-The source checks cover these cases:
-
-| Arguments | Result |
-| --- | --- |
-| `1073741831` | `7` |
-| `7` | `7` |
+[`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)

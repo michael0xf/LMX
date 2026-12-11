@@ -1,5 +1,4 @@
 # Whole integer powers use one shared binary order and preserve the input.
-# The production LMX parser, translator and runtime have not executed this file.
 # MatrixPowerValues returns I, A, A^2, A^3 and A^5, each as a fresh VALUE.
 MatrixPowerValues:
     return: @

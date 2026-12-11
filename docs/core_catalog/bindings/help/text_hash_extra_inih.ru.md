@@ -2,11 +2,36 @@
 
 Закреплённая версия исходников: `63 in upstream Meson; pinned upstream commit`. Лицензия: BSD-3-Clause.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `ini_parse_string`
+
+В строке C запишем `[app]` и `[broken` на отдельных строках. Обработчик принимает все корректные записи. Передадим ему контекст приложения.
+
+```lm2
+ErrorLine:
+    const_char_ptr: text
+    document\config\inih\ini_handler: handler
+    @: context
+    return: int
+    run:
+        return: document\config\inih\ini_parse_string(text handler context)
+```
+
+У второго заголовка отсутствует закрывающая скобка. Разборщик вернёт 2, номер первой ошибочной строки.
+
+[`ini_parse_string`](#method-capi_1117ef09b39579e4)
+
+## Примеры вызовов
+
+[`ini_parse_string_length`](#worked-capi_9e33c6ee265ffd85)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
@@ -40,8 +65,6 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 ```lm2
 document\config\inih\ini_parse(input_filename input_handler input_user)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-280)
 
@@ -78,8 +101,6 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-273)
 
@@ -118,8 +139,6 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-95)
 
 Источник: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88) · [ini.h:91](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
@@ -155,8 +174,6 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-321)
 
@@ -195,7 +212,19 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9e33c6ee265ffd85"></a>
+**Пример на LMX · `ini_parse_string_length`**
+
+Буфер содержит текст INI известной длины. Передадим обработчику пары имён и значений и сохраним номер первой ошибочной строки.
+
+```lm2
+int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
+int: errorLine 0
+if: status > 0
+    errorLine := status
+```
+
+Успешный разбор возвращает 0. Положительный код указывает строку с ошибкой. Отрицательный код описывает сбой самого чтения или обработки.
 
 **Реализация C:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-326)
 

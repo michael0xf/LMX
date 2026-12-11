@@ -1,0 +1,4 @@
+@: loose [1 2 3]
+[]int: dense [1 2 3]
+loose + 10
+dense + 10

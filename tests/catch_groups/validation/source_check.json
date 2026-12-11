@@ -14,14 +14,14 @@
   "pending_cases": 9,
   "errors": [],
   "fingerprints": {
-    "docs/short/SEMANTICS.md": "0450aa170958639c5faab443fb79d2a964cf473dcbbd13260a3ab4fc10a0e0ad",
-    "docs/spec/LMX_semantics.en.md": "552ec36c7ab194aafa6e384d9eccb60350e766a4ce2408acb37be9a8a8602aa9",
-    "docs/spec/LMX_semantics.ru.md": "7256310b335890ea28f888701be431764b6b80ffc03c415eedd4f95b5bf9685a",
-    "docs/spec/examples/catch_shared_handlers.lmx": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+    "docs/short/SEMANTICS.md": "fe06c6b18384a1aa2d0ee15c4c2300142c5a669736f287a370841c1529f2bf85",
+    "docs/spec/LMX_semantics.en.md": "b905532b2f31ff467cfb44ca32c81114c2280a57a9f7e46c0acd1eeb6b738c81",
+    "docs/spec/LMX_semantics.ru.md": "ba11e2d9f3b8b403fb09255165f6ed3b2ebb352cb455abc09285d84f55ca6a58",
+    "docs/spec/examples/catch_shared_handlers.lmx": "7c7ece8f52d8a7df3c96dc2d6831789553d7c02c164502469831a9690a90e3e7",
     "tests/catch_groups/README.md": "12ccf386adc01cfb97cf55c07a4f9f6b91cf825ac4c415b7d1d383ca2cf2dc24",
     "tests/catch_groups/check_sources.py": "13f81326bd89474ab0cc7344d519e9e88ae689ab58c923aa38de72499ceb25fd",
-    "tests/catch_groups/pending.json": "4635454a6b1746bbfc9db00324fa5cb02224bdfc8cf0dfea37d50bddefb9e1b6",
-    "tests/catch_groups/src/catch_shared_handlers.lmx": "3835629e45ae3ce03dd49c6b11c668add982750f3c6ae61a393baec9730e8a42",
+    "tests/catch_groups/pending.json": "017f8a6f0c2c765d330455c29e6b3e229d8ce81f7ddfd6b48ed68d89ea229f2e",
+    "tests/catch_groups/src/catch_shared_handlers.lmx": "7c7ece8f52d8a7df3c96dc2d6831789553d7c02c164502469831a9690a90e3e7",
     "tests/catch_groups/src/no_code_local_capture.lmx": "81e8e9b5c681c29ea6610afb58b0e3f96b62e094dc5b3043af122a3798e459c6"
   }
 }

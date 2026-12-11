@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+if: flag
+    matches += 1

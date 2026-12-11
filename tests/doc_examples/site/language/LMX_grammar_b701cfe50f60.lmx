@@ -1,0 +1,5 @@
+Plain:
+    int: value 5
+
+Structured:
+    int: value other

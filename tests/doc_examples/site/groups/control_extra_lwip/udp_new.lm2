@@ -1,0 +1,2 @@
+@net\lwip\struct_udp_pcb: address net\lwip\udp_new()
+int: hasAddress address != 0

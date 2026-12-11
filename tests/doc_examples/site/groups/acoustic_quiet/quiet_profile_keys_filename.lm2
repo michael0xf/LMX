@@ -1,0 +1,2 @@
+@@char: address audio\modem\quiet\quiet_profile_keys_filename(fname numkeys)
+int: hasAddress address != 0

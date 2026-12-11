@@ -1,0 +1,2 @@
+int: status document\netcdf\pnetcdf\ncmpi_put_vara_uchar(ncid varid start count op)
+int: succeeded status = 0

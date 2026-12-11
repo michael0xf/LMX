@@ -1,0 +1,6 @@
+StereoView:
+    @audio\miniaudio\const_ma_engine: engine
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: listeners audio\miniaudio\ma_engine_get_listener_count(engine)
+        return: listeners >= 2

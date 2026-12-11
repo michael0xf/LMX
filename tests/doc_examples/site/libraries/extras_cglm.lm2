@@ -1,0 +1,6 @@
+AnimatedPosition:
+    return: float
+    run:
+        float: time 0.5
+        float: progress math\linear\cglm\glmc_ease_quad_in(time)
+        return: progress * 100.0

@@ -1,0 +1,2 @@
+int: status document\netcdf\pnetcdf\ncmpi_iget_vars_int(ncid varid start count stride ip req)
+int: succeeded status = 0

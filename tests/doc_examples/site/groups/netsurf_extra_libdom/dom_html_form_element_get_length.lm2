@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_form_element_get_length(ele len)
+int: matched observed = expectedStatus

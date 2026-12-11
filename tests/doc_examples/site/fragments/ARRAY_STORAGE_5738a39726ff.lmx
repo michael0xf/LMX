@@ -1,0 +1,12 @@
+ArrayViewFields:
+    @: source 0
+    @: owner 0
+    @: sourceRegion 0
+    @: shape 0
+    @: strides 0
+    int: offset 0
+    int: writable 0
+    []char: addressUnit "element"
+    []char: lifetime "retained"
+    []char: reallocation "reject"
+    @: read 0

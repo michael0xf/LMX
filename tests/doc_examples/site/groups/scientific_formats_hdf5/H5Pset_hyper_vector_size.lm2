@@ -1,0 +1,2 @@
+document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+int: failed status < 0

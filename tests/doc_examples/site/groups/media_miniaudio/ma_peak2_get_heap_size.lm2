@@ -1,0 +1,9 @@
+EqualizerBand:
+    @audio\miniaudio\const_ma_peak2_config: band
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 64

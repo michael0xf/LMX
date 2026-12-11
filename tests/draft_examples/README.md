@@ -6,7 +6,7 @@
 [`cases.json`](cases.json). В зеркала не добавлены заголовки, обёртки или
 новые объявления: содержимое каждого файла полностью совпадает с canonical.
 
-Набор содержит **43 ожидающих проверки сценария**, **38 карт написанных
+Набор содержит **44 ожидающих проверки сценария**, **38 карт написанных
 callable/DATA-деклараций** и одну проверяемую связь alias. Production P0,
 TYPE/effect admission, LMX runtime и native-вызовы для всех сценариев имеют
 статус **NOT_RUN**. Состояние `STATIC_SYNC_PASS` означает только успешную
@@ -16,14 +16,14 @@ TYPE/effect admission, LMX runtime и native-вызовы для всех сце
 
 | Canonical от корня LMX | Зеркало внутри набора | Сценарии | Основание |
 |---|---|---:|---|
-| `docs/runtime_server/examples/01_table_and_tree.lmx` | `src/runtime_server/01_table_and_tree.lmx` | 2 | [`runtime_server/ACCEPTANCE.md`](../../docs/runtime_server/ACCEPTANCE.md), шаг 3.1 |
-| `docs/runtime_server/examples/02_user_ask.lmx` | `src/runtime_server/02_user_ask.lmx` | 2 | Приёмка шага 3.3 и [`API.md`](../../docs/runtime_server/API.md) |
-| `docs/runtime_server/examples/03_local_messages.lmx` | `src/runtime_server/03_local_messages.lmx` | 5 | Приёмка шагов 3.1/3.3: общий вход, реальные post/answer и сохранение расписки |
-| `docs/com.mtk.map/examples/message_case.lmx` | `src/com.mtk.map/examples/message_case.lmx` | 3 | [`tag_cases.json`](../../docs/com.mtk.map/validation/tag_cases.json), `message_cases` |
-| `docs/com.mtk.map/examples/tag_cases.lmx` | `src/com.mtk.map/examples/tag_cases.lmx` | 8 | Семь прежних именованных случаев из `tag_cases.json` и их сумма |
-| `docs/com.mtk.map/p0/cases.lmx` | `src/com.mtk.map/p0/cases.lmx` | 5 | [`p0_cases.json`](../../docs/com.mtk.map/validation/p0_cases.json): четыре случая и `P0MixCases\run` |
-| `docs/com.mtk.map/p0/example.lmx` | `src/com.mtk.map/p0/example.lmx` | 13 | `p0_cases.json/core_integration_required` и [`p0/README.md`](../../docs/com.mtk.map/p0/README.md) |
-| `docs/core_catalog/core/wrapper_examples.lm2` | `src/core_catalog/wrapper_examples.lm2` | 5 | [`ARCHITECTURE.ru.md`](../../docs/core_catalog/ARCHITECTURE.ru.md) и написанный wrapper |
+| [`docs/runtime_server/examples/01_table_and_tree.lmx`](../../docs/runtime_server/examples/01_table_and_tree.lmx) | [`src/runtime_server/01_table_and_tree.lmx`](src/runtime_server/01_table_and_tree.lmx) | 2 | [`runtime_server/ACCEPTANCE.md`](../../docs/runtime_server/ACCEPTANCE.md), шаг 3.1 |
+| [`docs/runtime_server/examples/02_user_ask.lmx`](../../docs/runtime_server/examples/02_user_ask.lmx) | [`src/runtime_server/02_user_ask.lmx`](src/runtime_server/02_user_ask.lmx) | 2 | Приёмка шага 3.3 и [`API.md`](../../docs/runtime_server/API.md) |
+| [`docs/runtime_server/examples/03_local_messages.lmx`](../../docs/runtime_server/examples/03_local_messages.lmx) | [`src/runtime_server/03_local_messages.lmx`](src/runtime_server/03_local_messages.lmx) | 5 | Приёмка шагов 3.1/3.3: общий вход, реальные post/answer и сохранение расписки |
+| [`docs/com.mtk.map/examples/message_case.lmx`](../../docs/com.mtk.map/examples/message_case.lmx) | [`src/com.mtk.map/examples/message_case.lmx`](src/com.mtk.map/examples/message_case.lmx) | 3 | [`tag_cases.json`](../../docs/com.mtk.map/validation/tag_cases.json), `message_cases` |
+| [`docs/com.mtk.map/examples/tag_cases.lmx`](../../docs/com.mtk.map/examples/tag_cases.lmx) | [`src/com.mtk.map/examples/tag_cases.lmx`](src/com.mtk.map/examples/tag_cases.lmx) | 8 | Семь прежних именованных случаев из `tag_cases.json` и их сумма |
+| [`docs/com.mtk.map/p0/cases.lmx`](../../docs/com.mtk.map/p0/cases.lmx) | [`src/com.mtk.map/p0/cases.lmx`](src/com.mtk.map/p0/cases.lmx) | 5 | [`p0_cases.json`](../../docs/com.mtk.map/validation/p0_cases.json): четыре случая и `P0MixCases\run` |
+| [`docs/com.mtk.map/p0/example.lmx`](../../docs/com.mtk.map/p0/example.lmx) | [`src/com.mtk.map/p0/example.lmx`](src/com.mtk.map/p0/example.lmx) | 13 | `p0_cases.json/core_integration_required` и [`p0/README.md`](../../docs/com.mtk.map/p0/README.md) |
+| [`docs/core_catalog/core/wrapper_examples.lm2`](../../docs/core_catalog/core/wrapper_examples.lm2) | [`src/core_catalog/wrapper_examples.lm2`](src/core_catalog/wrapper_examples.lm2) | 6 | [`ARCHITECTURE.ru.md`](../../docs/core_catalog/ARCHITECTURE.ru.md) и написанный wrapper |
 
 Ожидания существующих Tag/P0-случаев связаны с прежними JSON через точные
 указатели и проверяемые значения. Их собственный статус NOT_RUN сохраняется.

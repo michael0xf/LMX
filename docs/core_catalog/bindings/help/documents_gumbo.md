@@ -2,11 +2,35 @@
 
 Pinned source version: `v0.10.1`. License: Apache-2.0.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `gumbo_string_equals`
+
+Two text slices occupy different addresses. Each holds the three bytes `abc`. Set both `GumboStringPiece` lengths to 3.
+
+```lm2
+SameText:
+    @document\markup\gumbo\const_GumboStringPiece: first
+    @document\markup\gumbo\const_GumboStringPiece: second
+    return: native_bool
+    run:
+        return: document\markup\gumbo\gumbo_string_equals(first second)
+```
+
+The comparison returns true because the lengths and contents match.
+
+[`gumbo_string_equals`](#method-capi_cafcbfab56552dae)
+
+## Function examples
+
+[`gumbo_tag_enum`](#worked-capi_1e16ec3fea535930)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_be734616003b04fd"></a>
 ## `gumbo_destroy_output`
@@ -39,15 +63,13 @@ Release the memory used for the parse tree & parse errors.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+Supply an HTML file. Example license — Apache-2.0.
 
 **Call shape [`gumbo_destroy_output`](../document.lm2#L68574):**
 
 ```lm2
 document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4177)
 
@@ -82,8 +104,6 @@ Given a vector of GumboAttributes, look up the one with the specified name and r
 document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=en#line-28)
 
 Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
@@ -116,8 +136,6 @@ Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 
 Source: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L186) · [gumbo.h:198](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L198)
@@ -149,8 +167,6 @@ Returns the normalized (usually all-lowercased, except for foreign content) tag 
 ```lm2
 document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-35)
 
@@ -185,8 +201,6 @@ This doesn't support buffers longer than 4 gigabytes.
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
@@ -233,15 +247,13 @@ Extended version of gumbo_parse that takes an explicit options structure, buffer
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+Supply an HTML file. Example license — Apache-2.0.
 
 **Call shape [`gumbo_parse_with_options`](../document.lm2#L68562):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4071)
 
@@ -276,8 +288,6 @@ Compares two GumboStringPieces, and returns true if they're equal or false other
 document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30)
 
 Source: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L99) · [gumbo.h:103](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L103)
@@ -311,8 +321,6 @@ Compares two GumboStringPieces ignoring case, and returns true if they're equal 
 document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-36)
 
 Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
@@ -345,7 +353,20 @@ Converts a tag name string (which may be in upper or mixed case) to a tag enum. 
 document\markup\gumbo\gumbo_tag_enum(input_tagname)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_1e16ec3fea535930"></a>
+**LMX example · `gumbo_tag_enum`**
+
+Collect the inputs of `gumbo_tag_enum` in one method description.
+
+```lm2
+ReadGumboTagEnum:
+    const_char_ptr: tagname
+    return: document\markup\gumbo\GumboTag
+    run:
+        return: document\markup\gumbo\gumbo_tag_enum(tagname)
+```
+
+Calling `run` yields a `GumboTag` value that another method of the same input type can receive.
 
 **C implementation:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-93)
 
@@ -377,8 +398,6 @@ Extracts the tag name from the original_text field of an element or token by str
 document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-40)
 
 Source: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L174) · [gumbo.h:184](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
@@ -409,8 +428,6 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 ```lm2
 document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-80)
 
@@ -444,8 +461,6 @@ Returns the first index at which an element appears in this vector (testing by p
 ```lm2
 document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=en#line-85)
 

@@ -2,11 +2,31 @@
 
 Pinned source version: `v0.1.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `mtar_read_header`
+
+Read a TAR header from a block of 512 zero bytes. Supply storage for the header.
+
+```lm2
+EndOfArchive:
+    @archive\microtar\mtar_t: archiveFile
+    @archive\microtar\mtar_header_t: header
+    return: int
+    run:
+        return: archive\microtar\mtar_read_header(archiveFile header)
+```
+
+Code −7 marks the normal end of the archive. Do not interpret the output header as a file entry in this case.
+
+[`mtar_read_header`](#method-capi_77ed8f2eca2347c3)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_cca171f37c2023c0"></a>
 ## `mtar_close`
@@ -30,8 +50,6 @@ int mtar_close ( mtar_t * tar )
 ```lm2
 archive\microtar\mtar_close(input_tar)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-211)
 
@@ -62,8 +80,6 @@ int mtar_finalize ( mtar_t * tar )
 ```lm2
 archive\microtar\mtar_finalize(input_tar)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-373)
 
@@ -97,8 +113,6 @@ int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
 archive\microtar\mtar_find(input_tar input_name input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-244)
 
 Source: [microtar.h:71](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
@@ -128,8 +142,6 @@ int mtar_next ( mtar_t * tar )
 ```lm2
 archive\microtar\mtar_next(input_tar)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-230)
 
@@ -163,8 +175,6 @@ int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
 archive\microtar\mtar_open(input_tar input_filename input_mode)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-177)
 
 Source: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
@@ -197,8 +207,6 @@ int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
 archive\microtar\mtar_read_data(input_tar input_ptr input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-290)
 
 Source: [microtar.h:73](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
@@ -230,8 +238,6 @@ int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
 archive\microtar\mtar_read_header(input_tar input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-270)
 
 Source: [microtar.h:72](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
@@ -261,8 +267,6 @@ int mtar_rewind ( mtar_t * tar )
 ```lm2
 archive\microtar\mtar_rewind(input_tar)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-223)
 
@@ -295,8 +299,6 @@ int mtar_seek ( mtar_t * tar , unsigned pos )
 archive\microtar\mtar_seek(input_tar input_pos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-216)
 
 Source: [microtar.h:68](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
@@ -326,8 +328,6 @@ const char * mtar_strerror ( int err )
 ```lm2
 archive\microtar\mtar_strerror(input_err)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-140)
 
@@ -361,8 +361,6 @@ int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
 archive\microtar\mtar_write_data(input_tar input_data input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-357)
 
 Source: [microtar.h:78](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
@@ -393,8 +391,6 @@ int mtar_write_dir_header ( mtar_t * tar , const char * name )
 ```lm2
 archive\microtar\mtar_write_dir_header(input_tar input_name)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-345)
 
@@ -428,8 +424,6 @@ int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
 archive\microtar\mtar_write_file_header(input_tar input_name input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [microtar.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-332)
 
 Source: [microtar.h:76](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
@@ -460,8 +454,6 @@ int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
 ```lm2
 archive\microtar\mtar_write_header(input_tar input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [microtar.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-323)
 

@@ -1,0 +1,10 @@
+catch:
+    int: badValue
+    InvalidValue:
+        int: observed badValue
+    ---
+    OutOfRange:
+        int: observed badValue
+    ---
+    UnsupportedValue:
+        int: observed badValue

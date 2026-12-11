@@ -1,0 +1,3 @@
+if: hasItem
+    archive\lzma_sdk\z7_SwapBytes2(data numItems)
+    calls += 1

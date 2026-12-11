@@ -2,11 +2,36 @@
 
 Pinned source version: `0.1.7`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `ico_find`
+
+An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for a 32 × 32 area.
+
+```lm2
+SelectIcon:
+    @image\libnsbmp\ico_collection: icons
+    return: @image\libnsbmp\bmp_image
+    run:
+        uint16_t: width 32
+        uint16_t: height 32
+        return: image\libnsbmp\ico_find(icons width height)
+```
+
+The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon.
+
+[`ico_find`](#method-capi_f7586062245cbde5)
+
+## Function examples
+
+[`bmp_analyse`](#worked-capi_8759baff11e227d5)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_8759baff11e227d5"></a>
 ## `bmp_analyse`
@@ -43,7 +68,22 @@ exported interface documented in libnsbmp.h
 image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_8759baff11e227d5"></a>
+**LMX example · `bmp_analyse`**
+
+Collect the inputs of `bmp_analyse` in one method description.
+
+```lm2
+ReadBmpAnalyse:
+    @image\libnsbmp\bmp_image: bmp
+    size_t: size
+    @uint8_t: data
+    return: image\libnsbmp\bmp_result
+    run:
+        return: image\libnsbmp\bmp_analyse(bmp size data)
+```
+
+Calling `run` yields a `bmp_result` value that another method of the same input type can receive.
 
 **C implementation:** [libnsbmp.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
@@ -79,8 +119,6 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_create(input_bmp input_callbacks)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [libnsbmp.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
@@ -119,8 +157,6 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_decode(input_bmp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [libnsbmp.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
@@ -166,8 +202,6 @@ exported interface documented in libnsbmp.h
 image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [libnsbmp.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
 Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1342) · [libnsbmp.h:204](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L204) · [libnsbmp.h:220](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L220) · [libnsbmp.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libnsbmp/src/libnsbmp.c#L1342) · [libnsbmp.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h#L204)
@@ -199,8 +233,6 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_finalise(input_bmp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [libnsbmp.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
@@ -243,8 +275,6 @@ exported interface documented in libnsbmp.h
 image\libnsbmp\ico_analyse(input_ico input_size input_data)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [libnsbmp.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
 Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1260) · [libnsbmp.h:177](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L177) · [libnsbmp.h:190](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L190)
@@ -280,8 +310,6 @@ exported interface documented in libnsbmp.h
 image\libnsbmp\ico_collection_create(input_ico input_callbacks)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [libnsbmp.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
 Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L151) · [libnsbmp.h:158](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L158) · [libnsbmp.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libnsbmp/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h#L151)
@@ -313,8 +341,6 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\ico_finalise(input_ico)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [libnsbmp.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
@@ -354,8 +380,6 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\ico_find(input_ico input_width input_height)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [libnsbmp.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 

@@ -1,0 +1,2 @@
+@archive\lz4\LZ4_stream_t: address archive\lz4\createStream()
+int: hasAddress address != 0

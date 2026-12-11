@@ -1,0 +1,2 @@
+size_t: bytes crypto\libsodium\crypto_ipcrypt_bytes()
+size_t: hexDigits bytes * 2

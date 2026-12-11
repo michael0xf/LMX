@@ -1,0 +1,5 @@
+ReadSioRecv:
+    net\lwip\sio_fd_t: fd
+    return: net\lwip\u8_t
+    run:
+        return: net\lwip\sio_recv(fd)

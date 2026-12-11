@@ -1,0 +1,2 @@
+size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+int: matches observed = expected

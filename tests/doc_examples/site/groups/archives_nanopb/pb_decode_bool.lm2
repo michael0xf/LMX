@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\binary\nanopb\pb_decode_bool(stream dest)
+if: flag
+    matches += 1

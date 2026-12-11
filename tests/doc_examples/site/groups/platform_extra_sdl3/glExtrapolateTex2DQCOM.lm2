@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glExtrapolateTex2DQCOM(src1 src2 output scaleFactor)
+    calls += 1

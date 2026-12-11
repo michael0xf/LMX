@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
+if: flag
+    matches += 1

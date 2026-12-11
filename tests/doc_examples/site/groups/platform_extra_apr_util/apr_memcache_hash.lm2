@@ -1,0 +1,7 @@
+ReadMemcacheHash:
+    @db\apr_util\apr_memcache_t: mc
+    const_char_ptr: data
+    db\apr_util\const_apr_size_t: data_len
+    return: db\apr_util\apr_uint32_t
+    run:
+        return: db\apr_util\memcache_hash(mc data data_len)

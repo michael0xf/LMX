@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+if: flag
+    matches += 1

@@ -1,0 +1,2 @@
+int: observed document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+int: matches observed = expected

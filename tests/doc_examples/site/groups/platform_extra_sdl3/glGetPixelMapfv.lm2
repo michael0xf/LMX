@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glGetPixelMapfv(map values)
+    calls += 1

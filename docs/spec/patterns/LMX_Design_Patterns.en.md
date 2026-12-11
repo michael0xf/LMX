@@ -1,10 +1,6 @@
 # Design Patterns in Lingvamyxa
 
-English edition · Revised 21 November 2026 · Aligned with docs
-
-This edition starts from the Python programs in the companion comparisons and expresses their organization through LMX structures, shared DATA, and ordinary calls. The author's compact Decorator is reproduced exactly. Related methods, including `demo`, belong to a natural group; separate demonstration containers and standalone signatures are introduced only when the program actually needs them.
-
-The accepted language changes are assumed to apply. These are documented LMX examples with expected results; **they have not been executed on the LMX kernel**. Each section is independent, and its main source block matches the corresponding comparison file exactly.
+Each section illustrates a way to organize a program. Follow the calls and compare the result with the number in the table. The link beside each heading lets you compare solutions in eight languages.
 
 ## Contents
 
@@ -43,6 +39,12 @@ A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, 
 <a id="iterator"></a>
 
 ## 1. Iterator — a user-defined loop
+
+Iterator returns one item at a time and remembers where to resume.
+
+`numbers\next` advances `position` and returns 1, 2 and 3. The loop in `cycles\iterate` passes each number to a body that doubles it and adds it to the running total. That gives 2 + 4 + 6.
+
+[Compare eight solutions](01_iterator_comparison.en.md)
 
 ```lmx
 cycles:
@@ -90,6 +92,12 @@ The qualified call `cycles\iterate:` avoids importing a single name. The local a
 
 ## 2. Strategy — a replaceable operation
 
+Strategy lets the caller choose how a value will be computed.
+
+`selected` holds a method reference. With `twice` it turns 5 into 10. Replacing the reference with `thrice` turns the same 5 into 15. The example adds both answers.
+
+[Compare eight solutions](02_strategy_comparison.en.md)
+
 ```lmx
 strategy:
     int: value
@@ -122,6 +130,12 @@ The reference changes, the consumer stays fixed, and no separate signature decla
 <a id="factory"></a>
 
 ## 3. Factory — products copied from a prototype
+
+A factory method separates constructing an object from using it.
+
+`small` and `large` set a value of 10 or 20 and build a separate object from the fields of `Product`. The consumer `execute` reads the value and adds one. The two answers add up to 11 + 21.
+
+[Compare eight solutions](03_factory_method_node_prototype_comparison.en.md)
 
 ```lmx
 Product:
@@ -164,6 +178,12 @@ This combines factory methods and prototype copying. The comparison concerns one
 
 ## 4. Adapter — reconciling argument order
 
+Adapter reconciles two ways to call the same operation.
+
+The old library takes the amount to subtract first. In `subtract(8 3)` the adapter receives `left = 8` and `right = 3`. It calls the library as `legacy\subtract(right left)`.
+
+[Compare eight solutions](04_adapter_comparison.en.md)
+
 ```lmx
 legacy:
     int: right
@@ -196,6 +216,12 @@ Calling `legacy\subtract(8 3)` directly would instead produce −5. Equal primit
 <a id="observer"></a>
 
 ## 5. Observer — two subscribers and shared state
+
+An observer receives an event and decides what to remember about it.
+
+`notify` passes 3 and then 8 to two handlers. `remember` replaces the last value and `accumulate` adds to the running total. After the second event, `last` is 8 and `total` is 11.
+
+[Compare eight solutions](05_observer_comparison.en.md)
 
 ```lmx
 observer:
@@ -235,6 +261,12 @@ The two stored subscription slots and delivery order remain explicit. Dynamic su
 
 ## 6. Decorator — wrappers with shared DATA
 
+A decorator wraps an operation to add a step of its own.
+
+`with_three(10)` passes 10 to `with_one`, which calls `base`. As the calls return, `base` doubles 10, `with_one` adds 1 to 20, and `with_three` multiplies 21 by 3.
+
+[Compare eight solutions](06_decorator_comparison.en.md)
+
 ```lmx
 transform:
     int: value
@@ -263,6 +295,12 @@ The chain is fixed in these definitions. Building an arbitrary chain at runtime 
 <a id="command"></a>
 
 ## 7. Command — actions on explicitly supplied state
+
+Command gives an action a value that can be stored and passed to an invoker.
+
+`CommandState` holds a number, initially zero. The first call to `invoke` uses the default `add_two` to reach 2. The second call supplies `@twice`, which doubles the updated number.
+
+[Compare eight solutions](07_command_comparison.en.md)
 
 ```lmx
 CommandState:
@@ -300,6 +338,12 @@ The example executes synchronously and explicitly supplies its state reference. 
 
 ## 8. Template Method — a fixed sequence of chosen steps
 
+Template Method fixes the order of the steps while allowing the actions at those steps to vary.
+
+`execute` passes the result of `prepare` to `finish`. In both calls `increment` turns 4 into 5. The first call doubles that value with `twice` and the second squares it with `square`. We add 10 and 25.
+
+[Compare eight solutions](08_template_method_comparison.en.md)
+
 ```lmx
 pipeline:
     int: value
@@ -334,6 +378,12 @@ The sequence remains preparation followed by finishing. Step references and nume
 <a id="visitor"></a>
 
 ## 9. Visitor — actions supplied by the caller context
+
+Visitor groups the operations for different kinds of elements in one place.
+
+The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `dynamic` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
+
+[Compare eight solutions](09_visitor_comparison.en.md)
 
 ```lmx
 Nodes:
@@ -445,6 +495,5 @@ Foreign-language execution and static-review details are recorded in the individ
 - [Blank-line block termination](../LMX_grammar.en.md#levels): complete root termination and retained inner `---` boundaries.
 
 The current examples also follow the author's lexical `node` clarification and the instruction to use the Python programs as architectural prototypes. Each section links to its full eight-language comparison. The Russian edition contains the same nine LMX programs, entry calls, expected results, and comparison figures.
-
 
 [S]: ../LMX_semantics.en.md#merge-two-forms

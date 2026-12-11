@@ -2,13 +2,13 @@
 
 A bounded set of workers is reused for a sequence of tasks.
 
-## Common scenario
+## Example
 
 Two workers process four tasks, 1,2,3,4, computing their squares.
 
-**Expected observation:** The result set is {1,4,9,16}; no more than two workers are active at once. The order of responses is unspecified.
+**Result** — The result set is {1,4,9,16}; no more than two workers are active at once. The order of responses is unspecified.
 
-**Comparison boundary:** Protocol and ports. A task pool is shown, not proof of two OS threads. Mailbox/buffer size and fairness are specified separately; LMX round-robin is not work stealing.
+A task pool is shown, not proof of two OS threads. Mailbox/buffer size and fairness are specified separately; LMX round-robin is not work stealing.
 
 ## LMX
 
@@ -36,7 +36,9 @@ WorkerMessage:
                 collector\accept(value := job * job)
 ```
 
-LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+
+The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
 
 [Standalone listing](examples/lmx/058_thread_pool.lm3)
 
@@ -83,19 +85,11 @@ Erlang functions for a single module; -module/-export and the launching test are
 
 [Standalone listing](examples/erlang/058_thread_pool.erl)
 
-## LMX analysis
-
-LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
-
 ## Comparison
 
 LMX limits the number of logical workers; their mapping to OS threads is determined by the standard Thread scheduler. A Go goroutine or an Erlang process likewise does not correspond to a dedicated OS thread.
 
-### Asynchronous boundary
-
-The application protocol runs in ordinary Message turns. post already provides addressed calls, correlation, and handler delivery; no second scheduler is required. post does not implement this protocol's queue, transaction, cancellation barrier, or external I/O provider: explicitly declared ports retain their own contracts.
-
-## Size of the source shown
+## Source size
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
@@ -103,39 +97,11 @@ The application protocol runs in ordinary Message turns. post already provides a
 | Go | 290 | 11 |
 | Erlang | 322 | 14 |
 
-The count includes all code and comments shown; only whitespace characters are excluded. This measures listing size, not speed or the size of the complete system. [Methodology](../COMPARISON_METHODOLOGY.ru.md).
-
-The author considers explicit finite lists of failures and the shared Throws/copy(@Throws) an advantage of LMX: they make it clear which method produces which outcomes. The main sizes and ratios retain the entire text. All declarations, arguments, and references to the shared error bank are counted in full.
-
-## English explanation
-
-A bounded set of workers is reused for a sequence of jobs.
-
-**Scenario.** Two workers process four jobs 1,2,3,4, computing their squares.
-
-**Expected observation.** The result multiset is {1,4,9,16}; no more than two workers are active. Reply order is unspecified.
-
-**LMX.** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. The host creates exactly two WorkerMessages and one PoolMessage, explicitly passing worker0/worker1/collector. collector.accept(int):void collects four results as a barrier. Pool stores application destinations; runtime membership remains Thread.children. The lifecycle harness closes workers after drain.
-
-**Comparison.** LMX bounds logical workers; the ordinary Thread scheduler determines OS-thread mapping. Go goroutines and Erlang processes likewise are not dedicated OS threads.
-
-**Scope and limitations.** This is a task pool, not proof of two OS threads. Mail/buffer capacity and fairness are separate; LMX round-robin is not work stealing.
-
-The shown application protocol runs on existing Message turns. post already supplies addressed invocation, reply correlation and handler delivery; it needs no second scheduler here. It does not supply this protocol’s queue, transaction, cancellation barrier or external I/O provider. Those explicitly declared ports retain their stated contracts; this listing is not a hidden implementation of an entire networking/storage library.
-
-### Dependencies and execution boundaries
-
-- **LMX:** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. The host creates exactly two WorkerMessages and one PoolMessage, explicitly passing worker0/worker1/collector. collector.accept(int):void collects four results as a barrier. Pool stores application destinations; runtime membership remains Thread.children. The lifecycle harness closes workers after drain.
-- **Go:** Go fragment; imports are included where needed; package/harness is separate. The host creates exactly two WorkerMessages and one PoolMessage, explicitly passing worker0/worker1/collector. collector.accept(int):void collects four results as a barrier. Pool stores application destinations; runtime membership remains Thread.children. The lifecycle harness closes workers after drain.
-- **Erlang:** Erlang functions for one module; -module/-export and the test harness are separate. The host creates exactly two WorkerMessages and one PoolMessage, explicitly passing worker0/worker1/collector. collector.accept(int):void collects four results as a barrier. Pool stores application destinations; runtime membership remains Thread.children. The lifecycle harness closes workers after drain.
+Each count includes all non-whitespace characters, including comments. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Sources
 
 - [Go — Effective Go concurrency](https://go.dev/doc/effective_go) — A bounded set of workers is reused for a sequence of tasks.
 - [Erlang — Concurrent Programming](https://www.erlang.org/doc/system/conc_prog.html) — A bounded set of workers is reused for a sequence of tasks.
 
-**LMX specification:** [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Validation
-
-The documentation archive does not contain the LMX runtime; execution is not claimed. Applicable standalone checks of the reference languages and source files are recorded in the [overall report](../VALIDATION.md).
+[Calls and binding](../../LMX_semantics.en.md#binding-places) · [Examples of LMX semantics](../../LMX_semantics_guide.en.md)

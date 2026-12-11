@@ -2,11 +2,31 @@
 
 Pinned source version: `1.2.6`. License: BSD-2-Clause.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `tinydir_open`
+
+Pass an empty C string as the path to TinyDir and supply storage for a directory object.
+
+```lm2
+EmptyDirectoryName:
+    @os\path\tinydir\tinydir_dir: directory
+    const_char_ptr: path
+    return: int
+    run:
+        return: os\path\tinydir\tinydir_open(directory path)
+```
+
+Result −1 signals failure. The directory object is not ready for reading files.
+
+[`tinydir_open`](#method-capi_a1cfc64ca51a6dae)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_2585a83e8ccbd515"></a>
 ## `tinydir_close`
@@ -36,15 +56,13 @@ bail:
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_close`](../os.lm2#L6594):**
 
 ```lm2
 os\path\tinydir\tinydir_close(input_dir)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424)
 
@@ -89,15 +107,13 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 	   file.is_dir?"yes":"no", file.is_reg?"yes":"no");
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_file_open`](../os.lm2#L6576):**
 
 ```lm2
 os\path\tinydir\tinydir_file_open(input_file input_path)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640)
 
@@ -141,15 +157,13 @@ __attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
 bail:
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_next`](../os.lm2#L6586):**
 
 ```lm2
 os\path\tinydir\tinydir_next(input_dir)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457)
 
@@ -196,15 +210,13 @@ int main(void)
 	{
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_open`](../os.lm2#L6546):**
 
 ```lm2
 os\path\tinydir\tinydir_open(input_dir input_path)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270)
 
@@ -249,15 +261,13 @@ int main(int argc, char *argv[])
 	{
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_open_sorted`](../os.lm2#L6552):**
 
 ```lm2
 os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361)
 
@@ -289,8 +299,6 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 ```lm2
 os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614)
 
@@ -335,15 +343,13 @@ while (dir.has_next)
 	if (file.is_dir)
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_readfile`](../os.lm2#L6519):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile(input_dir input_file)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504)
 
@@ -389,15 +395,13 @@ for (i = 0; i < dir.n_files; i++)
 	if (file.is_dir)
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
 **Call shape [`tinydir_readfile_n`](../os.lm2#L6533):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [tinydir.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594)
 

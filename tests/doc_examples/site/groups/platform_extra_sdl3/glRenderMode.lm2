@@ -1,0 +1,5 @@
+ReadGlRenderMode:
+    image\gpu\sdl\GLenum: mode
+    return: image\gpu\sdl\GLAPI_GLint_GLAPIENTRY
+    run:
+        return: image\gpu\sdl\glRenderMode(mode)

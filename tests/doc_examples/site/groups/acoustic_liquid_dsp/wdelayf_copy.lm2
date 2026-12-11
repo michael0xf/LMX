@@ -1,0 +1,5 @@
+ReadWdelayfCopy:
+    audio\dsp\liquid_dsp\wdelayf: _q
+    return: audio\dsp\liquid_dsp\wdelayf
+    run:
+        return: audio\dsp\liquid_dsp\wdelayf_copy(_q)

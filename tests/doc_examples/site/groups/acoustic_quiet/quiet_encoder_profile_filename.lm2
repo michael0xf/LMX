@@ -1,0 +1,2 @@
+@audio\modem\quiet\quiet_encoder_options: address audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
+int: hasAddress address != 0

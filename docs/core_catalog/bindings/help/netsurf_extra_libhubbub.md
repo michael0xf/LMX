@@ -2,7 +2,30 @@
 
 Pinned source version: `0.3.8`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `hubbub_parser_completed`
+
+Feed the HTML parser the UTF-8 fragment `<p>LMX</p>`. After the final chunk, signal completion. The token handler records events and returns `HUBBUB_OK`.
+
+```lm2
+FinishParagraph:
+    @document\html\libhubbub\hubbub_parser: parser
+    return: document\html\libhubbub\hubbub_error
+    run:
+        return: document\html\libhubbub\hubbub_parser_completed(parser)
+```
+
+The function returns 0 and the handler receives one end-of-file token. The document can now be finalized.
+
+[`hubbub_parser_completed`](#method-capi_4cd886a8d69706ad)
+
+## Function examples
+
+[`hubbub_parser_destroy`](#worked-capi_8d1840bcbefef2a3)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
@@ -32,8 +55,6 @@ Convert a hubbub error code to a string
 ```lm2
 document\html\libhubbub\hubbub_error_to_string(input_error)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -66,8 +87,6 @@ Inform the parser that the last chunk of data has been parsed
 ```lm2
 document\html\libhubbub\hubbub_parser_completed(input_parser)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-279)
 
@@ -106,8 +125,6 @@ HUBBUB_BADENCODING if `enc` is unsupported
 document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [parser.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-41)
 
 Source: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L30) · [parser.h:66](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L66) · [parser.h:67](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L67)
@@ -140,7 +157,20 @@ Destroy a hubbub parser
 document\html\libhubbub\hubbub_parser_destroy(input_parser)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_8d1840bcbefef2a3"></a>
+**LMX example · `hubbub_parser_destroy`**
+
+Collect the inputs of `hubbub_parser_destroy` in one method description.
+
+```lm2
+ReadHubbubParserDestroy:
+    @document\html\libhubbub\hubbub_parser: parser
+    return: document\html\libhubbub\hubbub_error
+    run:
+        return: document\html\libhubbub\hubbub_parser_destroy(parser)
+```
+
+Calling `run` yields a `hubbub_error` value that another method of the same input type can receive.
 
 **C implementation:** [parser.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-102)
 
@@ -188,8 +218,6 @@ useful to allow hubbub callbacks to add computed data to the input.
 document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [parser.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-218)
 
 Source: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L206) · [parser.h:82](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L82) · [parser.h:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L96)
@@ -226,8 +254,6 @@ Pass a chunk of data to a hubbub parser for parsing
 document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [parser.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-235)
 
 Source: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78) · [parser.h:79](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
@@ -260,8 +286,6 @@ Read the document charset
 ```lm2
 document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-305)
 
@@ -296,8 +320,6 @@ Configure a hubbub parser
 ```lm2
 document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-126)
 

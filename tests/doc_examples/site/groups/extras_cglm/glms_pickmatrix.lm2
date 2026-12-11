@@ -1,0 +1,7 @@
+ReadGlmsPickmatrix:
+    math\linear\cglm\vec2s: center
+    math\linear\cglm\vec2s: size
+    math\linear\cglm\vec4s: vp
+    return: math\linear\cglm\mat4s
+    run:
+        return: math\linear\cglm\glms_pickmatrix(center size vp)

@@ -1,0 +1,5 @@
+ReadGlmsEulerXyzQuat:
+    math\linear\cglm\vec3s: angles
+    return: math\linear\cglm\versors
+    run:
+        return: math\linear\cglm\glms_euler_xyz_quat(angles)

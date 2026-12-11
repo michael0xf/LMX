@@ -1,0 +1,2 @@
+double: observed math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+double: difference observed - reference

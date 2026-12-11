@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-05",
+  "revision": "2026-12-11",
   "kind": "pending_semantic_expectations_not_runner_configuration",
   "production_parser": "NOT_RUN",
   "production_translator": "NOT_RUN",
@@ -322,7 +322,7 @@
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
-      "entrypoint": "FusedUpdate\\run([1 2 3]; 2; 1)",
+      "entrypoint": "FusedUpdate\\run([1 2 3], 2, 1)",
       "expected": [
         3,
         5,
@@ -330,18 +330,18 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
-      "observation_revision_id": "array_expressions__002_fused_update__1.v5.7429e8362953"
+      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
+      "observation_revision_id": "array_expressions__002_fused_update__1.20261211.a192de185563"
     },
     {
       "id": "array_expressions__002_fused_update__2",
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
-      "entrypoint": "ConditionalFusion\\run([1 2 3]; 1; 2; 1)",
+      "entrypoint": "ConditionalFusion\\run([1 2 3], 1, 2, 1)",
       "expected": [
         2,
         4,
@@ -349,18 +349,18 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
-      "observation_revision_id": "array_expressions__002_fused_update__2.v5.7429e8362953"
+      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
+      "observation_revision_id": "array_expressions__002_fused_update__2.20261211.a192de185563"
     },
     {
       "id": "array_expressions__002_fused_update__3",
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_expectations": "docs/spec/examples/array_expressions/cases.json",
-      "entrypoint": "ConditionalFusion\\run([1 2 3]; 0; 2; 1)",
+      "entrypoint": "ConditionalFusion\\run([1 2 3], 0, 2, 1)",
       "expected": [
         2,
         3,
@@ -368,17 +368,17 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
-      "observation_revision_id": "array_expressions__002_fused_update__3.v5.7429e8362953"
+      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
+      "observation_revision_id": "array_expressions__002_fused_update__3.20261211.a192de185563"
     },
     {
       "id": "assignment_forms__012_fused_assignment",
       "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
       "title": "Свежий результат fuse и обычное присваивание в исходный массив",
-      "entrypoint": "FusedAssignment\\run(values; scale; bias)",
+      "entrypoint": "FusedAssignment\\run(values scale bias)",
       "inputs": [
         {
           "values": [
@@ -451,7 +451,7 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+      "note": "Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
@@ -465,8 +465,8 @@
           "implementation": "REQUIRE_IMPLEMENTATION"
         }
       ],
-      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261205.f059ab7e48e1"
+      "source_sha256": "81f7791291ae6cc76597219706fbcf4dc6284c63b7f3621e7f2b34cac0131abd",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261211.81f7791291ae"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__2",
@@ -499,14 +499,14 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+      "note": "Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261205.f059ab7e48e1"
+      "source_sha256": "81f7791291ae6cc76597219706fbcf4dc6284c63b7f3621e7f2b34cac0131abd",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261211.81f7791291ae"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__3",
@@ -541,14 +541,14 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Независимые mutable fields создаются глубоким merge(@Model;()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+      "note": "Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261205.f059ab7e48e1"
+      "source_sha256": "81f7791291ae6cc76597219706fbcf4dc6284c63b7f3621e7f2b34cac0131abd",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261211.81f7791291ae"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_01",
@@ -641,7 +641,7 @@
       ],
       "invariant": "Own last remains local; both results are also written through explicit State actual. The caller observes the same result by State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "345a6d2c1b1079cddb2312e8b30d49488742c55d74aada73ddf909ebd8edef5d",
+      "sha256": "4d3f04b8776f8ff572c30dd34e7c071a6b998f43ca5c0c1a9cbf5c96369f7b62",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -657,7 +657,7 @@
         "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-345a6d2c1b1079cd",
+      "source_revision_id": "l2-20261202-4d3f04b8776f8ff5",
       "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
     },
     {
@@ -673,7 +673,7 @@
       ],
       "invariant": "Intentional constant result survives the state rewrite: win second call=47 fails the nonconstant-result check; it is not repaired into a positive test.",
       "production_runtime": "NOT_RUN",
-      "sha256": "d510987261be661c0fac89bf637af74cc56bd01d6298a4e936f5e9db5b9adb18",
+      "sha256": "6f1a5e49839ca96c3723fd758af370aa4909d509a00949ca49389f8404d4ec13",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -689,7 +689,7 @@
         "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-d510987261be661c",
+      "source_revision_id": "l2-20261202-6f1a5e49839ca96c",
       "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
     },
     {
@@ -705,7 +705,7 @@
       ],
       "invariant": "Selected os method writes the explicitly passed State; the root reads State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "e06503d53365ef94af9b810c4e046e920849ed65a61d9564be3aa158bb2828bd",
+      "sha256": "ce3784c388f7574878c7a8ac31a6f5b83ea29cb5626b9900c7aff469f6eeae8f",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -721,7 +721,7 @@
         "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-e06503d53365ef94",
+      "source_revision_id": "l2-20261202-ce3784c388f75748",
       "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
     },
     {
@@ -736,7 +736,7 @@
       ],
       "invariant": "Unit twin has the same explicit state contract; there is no automatic callee-local publication.",
       "production_runtime": "NOT_RUN",
-      "sha256": "bf7f8468c05adc65977a535f84112034b5cf18b2832c2dc06e8185de80135acb",
+      "sha256": "f1a2de9b975d6eccd56c93f1bb6878f6b2ac36df73de1cf04525294d1f7b6a7e",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -752,7 +752,7 @@
         "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-bf7f8468c05adc65",
+      "source_revision_id": "l2-20261202-f1a2de9b975d6ecc",
       "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
     }
   ],

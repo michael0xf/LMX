@@ -1,0 +1,8 @@
+Source:
+    int: x 5
+    int: y 8
+
+@: destination (copy(@Source))
+
+[]@: sourceSlots @Source
+[]@: destinationSlots destination

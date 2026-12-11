@@ -1,0 +1,3 @@
+size_t: count 0
+while: db\flash\flashdb\fdb_kv_iterate(store iterator)
+    count += 1

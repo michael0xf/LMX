@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag number\bigint\imath\mp_int_is_odd(z)
+if: flag
+    matches += 1

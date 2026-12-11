@@ -1,0 +1,9 @@
+CreateSmallGif:
+    const_char_ptr: filename
+    return: image\jo_gif\jo_gif_t
+    run:
+        short: width 16
+        short: height 16
+        short: repeat 0
+        int: colors 32
+        return: image\jo_gif\jo_gif_start(filename width height repeat colors)

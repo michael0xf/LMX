@@ -1,0 +1,2 @@
+@ui\nuklear\struct_nk_command_buffer: address ui\nuklear\nk_window_get_canvas(ctx)
+int: hasAddress address != 0

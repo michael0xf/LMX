@@ -1,0 +1,5 @@
+WebpMajorVersion:
+    return: int
+    run:
+        int: version image\libwebp\WebPGetDecoderVersion()
+        return: version >> 16

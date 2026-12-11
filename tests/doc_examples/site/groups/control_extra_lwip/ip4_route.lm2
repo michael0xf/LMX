@@ -1,0 +1,2 @@
+@net\lwip\struct_netif: address net\lwip\ip4_route(dest)
+int: hasAddress address != 0

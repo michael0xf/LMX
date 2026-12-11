@@ -2,9 +2,7 @@
 
 Edition: 23 November 2026. Scope: the 16 complete implementations in
 [coreStandardObjects.lmx](src/coreStandardObjects.lmx), their public exports and
-the existing typed-result/field-name bridges. **This contract uses the existing primitives, receivers and native providers.** Execution has not been performed in
-this archive; the cases below and in
-[standard_objects_cases.json](tests/standard_objects_cases.json) are `NOT_RUN`.
+the existing typed-result/field-name bridges. **This contract uses the existing primitives, receivers and native providers.** See the [examples](tests/standard_objects_cases.json).
 
 ## Existing specification to apply
 

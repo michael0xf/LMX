@@ -1,0 +1,6 @@
+DirectionAngle:
+    return: double
+    run:
+        double: vertical 1.0
+        double: horizontal 1.0
+        return: math\sdl\atan2(vertical horizontal)

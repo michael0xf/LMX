@@ -1,0 +1,7 @@
+ReadSljitStackResize:
+    @code\jit\sljit\struct_sljit_stack: stack
+    @code\jit\sljit\sljit_u8: new_start
+    code\jit\sljit\sljit_uw: extra_allocation
+    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC
+    run:
+        return: code\jit\sljit\sljit_stack_resize(stack new_start extra_allocation)

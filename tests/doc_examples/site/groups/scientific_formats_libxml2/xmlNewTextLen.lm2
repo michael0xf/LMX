@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlNewTextLen(content len)
+int: hasAddress address != 0

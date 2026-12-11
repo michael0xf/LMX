@@ -1,10 +1,10 @@
 # 106. Double Buffer
 
-Синхронное обновление клеточного поля: текущее поколение читается целиком до публикации следующего.
+Два буфера позволяют одновременно учитывать все клетки прежнего поколения при расчёте следующего. После шага буферы меняются ролями.
 
 У Nystrom Double Buffer отделяет читаемое текущее состояние от подготавливаемого следующего; обмен выполняется после завершения записи. Здесь этот механизм показан на одномерном двоичном автомате с замкнутым краем. [Описание автора](https://gameprogrammingpatterns.com/double-buffer.html).
 
-## Пара языков
+## Почему выбраны эти языки
 
 C++ показывает явное владение двумя массивами и обмен их буферов; Go — те же роли через срезы и множественное присваивание. Оба языка подходят для реализации состояния симуляции без скрытого графического API.
 
@@ -136,7 +136,7 @@ Evolve:
 
 Здесь «функциональный» обозначает композицию обходов, а не чистоту без эффектов: наблюдаемый контракт паттерна включает публикацию и переиспользование буферов. Замена механизма на новый неизменяемый массив при каждом поколении дала бы другую политику памяти. Эта подмена в сравнение не включена.
 
-Операционный вызов после запуска корня: `Evolve\run([1 0 0 0 0], 1)`. Обмен `(state\current state\next) := state\next state\current` использует обычное связывание левой группы; новая специальная обработка скобок не вводится.
+Вызов `Evolve\run([1 0 0 0 0], 1)`. Обмен `(state\current state\next) := state\next state\current` использует обычное связывание левой группы; новая специальная обработка скобок не вводится.
 
 ## C++
 
@@ -212,22 +212,12 @@ func evolve(cells []int, steps int) ([]int, error) {
 
 Вызовы, парсинг тестовых входов, assertions и сериализация результатов находятся в тестовых адаптерах. Они одинаково вынесены за границу сравниваемого механизма. Расходы памяти и системные ошибки выделения ресурсов не сравниваются по переносимому коду ошибки.
 
-## Проверка
-
-[Общие fixtures и ожидаемые результаты](tests/fixture_expectations.json), [исполняемый прогон](tests/validate.py), [отчёт](tests/validation_results.json). Контрольные реализации выполняются на указанных в отчёте версиях инструментов. Для новых LMX-листингов **parser: NOT_RUN; runtime: NOT_RUN**: парсер и runtime LMX в рабочем архиве не предоставлены. Совпадение исходников, Markdown и JSON проверяется отдельно и не объявляется синтаксической проверкой.
-
-## English explanation
-
-A binary ring evolves synchronously from two neighbours of the previous generation. Every call owns two buffers and leaves its input unchanged. Validate negative steps before cell values. Empty and one-/two-cell rings are covered. Ordered folds preserve the mutable two-buffer lifecycle; they are not advertised as allocation-free or pure.
-
-
-
 ## Источники
 
 - [Robert Nystrom — Double Buffer](https://gameprogrammingpatterns.com/double-buffer.html) — Текущее и следующее состояния, завершение записи перед обменом.
 - [Go specification — appending to and copying slices](https://go.dev/ref/spec#Appending_to_and_copying_slices) — Копирование элементов среза вместо алиаса того же backing array.
 
-Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
+Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.ru.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
 
 ## Размер полного исходника
 
@@ -238,4 +228,4 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 
-Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.
+Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).

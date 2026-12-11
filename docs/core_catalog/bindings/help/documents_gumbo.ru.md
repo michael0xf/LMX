@@ -2,11 +2,35 @@
 
 Закреплённая версия исходников: `v0.10.1`. Лицензия: Apache-2.0.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `gumbo_string_equals`
+
+Два фрагмента текста хранятся по разным адресам. Оба содержат три байта `abc`. В каждом описании `GumboStringPiece` укажем длину 3.
+
+```lm2
+SameText:
+    @document\markup\gumbo\const_GumboStringPiece: first
+    @document\markup\gumbo\const_GumboStringPiece: second
+    return: native_bool
+    run:
+        return: document\markup\gumbo\gumbo_string_equals(first second)
+```
+
+Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов.
+
+[`gumbo_string_equals`](#method-capi_cafcbfab56552dae)
+
+## Примеры вызовов
+
+[`gumbo_tag_enum`](#worked-capi_1e16ec3fea535930)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_be734616003b04fd"></a>
 ## `gumbo_destroy_output`
@@ -39,15 +63,13 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
+Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`gumbo_destroy_output`](../document.lm2#L68574):**
 
 ```lm2
 document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
 
@@ -82,8 +104,6 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
 
 Источник: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
@@ -116,8 +136,6 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
 Источник: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L186) · [gumbo.h:198](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L198)
@@ -149,8 +167,6 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 ```lm2
 document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
 
@@ -185,8 +201,6 @@ GumboOutput * gumbo_parse ( const char * buffer )
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
@@ -233,15 +247,13 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: HTML-файл пользователя.
+Передайте исходный файл HTML. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`gumbo_parse_with_options`](../document.lm2#L68562):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
 
@@ -276,8 +288,6 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
 
 Источник: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L99) · [gumbo.h:103](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L103)
@@ -311,8 +321,6 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
 
 Источник: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
@@ -345,7 +353,20 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 document\markup\gumbo\gumbo_tag_enum(input_tagname)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_1e16ec3fea535930"></a>
+**Пример на LMX · `gumbo_tag_enum`**
+
+Соберём входные данные для `gumbo_tag_enum` в одном описании метода.
+
+```lm2
+ReadGumboTagEnum:
+    const_char_ptr: tagname
+    return: document\markup\gumbo\GumboTag
+    run:
+        return: document\markup\gumbo\gumbo_tag_enum(tagname)
+```
+
+При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
 
 **Реализация C:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 
@@ -377,8 +398,6 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
 
 Источник: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L174) · [gumbo.h:184](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
@@ -409,8 +428,6 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 ```lm2
 document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
 
@@ -444,8 +461,6 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 ```lm2
 document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
 

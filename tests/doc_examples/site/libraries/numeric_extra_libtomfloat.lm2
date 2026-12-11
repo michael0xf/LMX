@@ -1,0 +1,6 @@
+ComparePrecise:
+    @number\real\libtomfloat\mp_float: first
+    @number\real\libtomfloat\mp_float: second
+    return: int
+    run:
+        return: number\real\libtomfloat\mpf_cmp(first second)

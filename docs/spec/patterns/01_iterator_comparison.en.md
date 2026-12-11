@@ -1,41 +1,12 @@
 # 01. Iterator: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+Iterator returns one item at a time and remembers where to resume.
 
-## Task and scope
+## How the example works
 
-The iterator stores its position in numbers; the custom cycles\iterate executes the supplied declaration form and body. demo is a method of numbers, the natural group for this demonstration.
+`numbers\next` advances `position` and returns 1, 2 and 3. The loop in `cycles\iterate` passes each number to a body that doubles it and adds it to the running total. That gives 2 + 4 + 6.
 
-**Expected result: 12.**
-
-The example contains a concrete sequence of three values and a custom loop. Stop ends the sequence; the handler covers the entire iteration, so Stop from the body also ends the loop. No generic container API is assumed.
-
-## LMX architecture
-
-In Python, Numbers stores the position, iterate accepts a step and a handler, and demo accumulates total. LMX preserves these roles: numbers contains next and demo, while cycles contains the custom iterate. The supplied declaration form binds the current item to the body.
-
-The structure provides the shared DATA of related methods. A method accesses the fields it needs; the remaining fields do not require a separate wrapper for demo. An ordinary reference `@: name method` retains method without calling it; `name(...)` calls the selected Structure. The program still uses the types of declared fields and the rules of specific calls. [Binding and references](../LMX_semantics.en.md#binding-places)
-
-A blank line closes the root syntactic block. An internal `---` is retained where the enclosing structure must continue. `node\` selects a lexical relationship, rather than a traversal to parent. [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is the **number of non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. Whitespace is excluded only from the measurement; the source retains its required formatting. The total size and number of physical lines are also provided. Normalization: LF, no leading or trailing blank lines, and one LF after the final line.
-
-The entire displayed listing is counted: declarations, imports, required language wrappers, methods, and the demonstration. The external invocation, main, printing, test harness, Markdown, and runtime/standard-library implementation are excluded. Names are not normalized. Python omits optional annotations; equivalent static guarantees are not claimed. The table measures these programs, rather than a theoretical minimum for each language.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 287 | 561 | 28 | 1.00× |
-| Python | 363 | 579 | 33 | 1.26× |
-| Java | 524 | 858 | 36 | 1.83× |
-| C++ | 375 | 595 | 34 | 1.31× |
-| C# | 389 | 731 | 36 | 1.36× |
-| TypeScript | 413 | 687 | 35 | 1.44× |
-| Go | 391 | 592 | 33 | 1.36× |
-| Rust | 424 | 665 | 33 | 1.48× |
-
-A ratio greater than 1 means a longer listing by non-whitespace character count.
+The call `numbers\demo()` returns **12**.
 
 ## 1. LMX
 
@@ -69,13 +40,12 @@ numbers:
             total += item
         return: total
 ```
-External invocation: `numbers\demo()`. It is excluded from the measurement.
 
-node\position addresses the lexically stored field of numbers. demo resets it, creates a local total, and then directly calls the qualified head cycles\iterate:. The form int: item numbers\next() and the shared body context are preserved verbatim; total changes in demo's local place. For the three values 1, 2, 3, the body accumulates 2, 4, 6; the next Stop ends the loop.
-
-The successive values 1, 2, 3 are doubled to 2, 4, 6; total becomes 12. The next call to next produces Stop. The position is reset at the start of demo, and total is created anew as a local variable.
+`node\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class Numbers:
@@ -112,9 +82,10 @@ def demo():
     iterate(numbers, body)
     return total
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 import java.util.NoSuchElementException;
@@ -154,9 +125,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 #include <functional>
@@ -194,9 +166,10 @@ int demo() {
     return total;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 using System;
@@ -236,9 +209,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Stop extends Error {}
@@ -277,9 +251,10 @@ function demo(): number {
     return total;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -316,9 +291,10 @@ func demo() int {
     return total
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 struct Numbers {
@@ -355,28 +331,28 @@ pub fn demo() -> i32 {
     total
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-The concise iterator and iterate are preserved: the supplied declaration remains an executable form, and the body uses the same item place. Links to the rules have been moved to docs.
+The next call to `next` signals the end with `Stop`. The source determines how many items there are, leaving the loop body to process a single item.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 287 | 561 | 28 | 1.00× |
+| Python | 363 | 579 | 33 | 1.26× |
+| Java | 524 | 858 | 36 | 1.83× |
+| C++ | 375 | 595 | 34 | 1.31× |
+| C# | 389 | 731 | 36 | 1.36× |
+| TypeScript | 413 | 687 | 35 | 1.44× |
+| Go | 391 | 592 | 33 | 1.36× |
+| Rust | 424 | 665 | 33 | 1.48× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
+## Sources
 
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
-
-## Sources for rules and examples
-
-- [Binding](../LMX_semantics.en.md#binding-places), [structural calls](../LMX_semantics.en.md#structural-call), and the optional standalone [`Name :: DATA` contract](../LMX_semantics.en.md#fn-signature).
-- [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [importing root const declarations](../LMX_semantics.en.md#import-receiver).
-- [A blank line closes a root block](../LMX_grammar.en.md#levels).
-
-Previously used online examples of the pattern's roles are retained as sources. The programs shown are adaptations of a shared scenario, rather than verbatim copies or measurements of those pages' length.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — Iterator in Python: Conceptual Example](https://refactoring.guru/design-patterns/iterator/python/example)

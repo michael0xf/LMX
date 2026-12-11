@@ -17,7 +17,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 1,
-      "line": 97,
+      "line": 58,
       "observations": [
         {
           "id": "own-versus-outer",
@@ -57,7 +57,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 2,
-      "line": 133,
+      "line": 94,
       "observations": [
         {
           "id": "three-depths",
@@ -83,7 +83,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 3,
-      "line": 166,
+      "line": 127,
       "observations": [
         {
           "id": "sibling-sharing",
@@ -109,7 +109,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 4,
-      "line": 203,
+      "line": 164,
       "observations": [
         {
           "id": "recursive-shared-data",
@@ -135,7 +135,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 5,
-      "line": 232,
+      "line": 193,
       "observations": [
         {
           "id": "independent-calls",
@@ -165,7 +165,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 6,
-      "line": 260,
+      "line": 221,
       "observations": [
         {
           "id": "inactive-scope",
@@ -197,7 +197,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 7,
-      "line": 297,
+      "line": 258,
       "observations": [
         {
           "id": "explicit-data",
@@ -234,7 +234,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 8,
-      "line": 338,
+      "line": 299,
       "observations": [
         {
           "id": "raw-graph-versus-frame",
@@ -267,7 +267,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 9,
-      "line": 363,
+      "line": 324,
       "observations": [],
       "structural_checks": [
         "empty refers to the arena record with the distinct uninit:int TypeRef and zero-byte value payload; no initialized numeric zero or reserved int payload is invented.",
@@ -290,7 +290,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 10,
-      "line": 378,
+      "line": 339,
       "observations": [
         {
           "id": "r0-data-zero",
@@ -318,7 +318,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 11,
-      "line": 394,
+      "line": 355,
       "observations": [
         {
           "id": "repeat-positional",
@@ -361,7 +361,7 @@
       "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3",
       "markdown": "docs/spec/examples/data_frames/README.md",
       "block": 12,
-      "line": 423,
+      "line": 384,
       "observations": [
         {
           "id": "code-local-versus-source",

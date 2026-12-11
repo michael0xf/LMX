@@ -22,8 +22,6 @@ After every frame, `0 <= lag < step` and `ticks * step + lag = sum of processed 
 
 ## LMX: shared mechanism
 
-This file is included exactly once in each selected variant. A complete variant consists of the shared part and one of the two clients below; its boundary is not limited to the client call.
-
 ```lmx
 SimulationState:
     int: step 0
@@ -206,18 +204,6 @@ The comparison covers the fixed-step accumulator, actual state transition, and s
 
 This is a finite, deterministic game-loop fragment. It does not obtain wall-clock time, register requestAnimationFrame, guarantee real-time behavior, or implement sleep, an FPS cap, interpolation, input, or rendering. There is no catch-up limit or loss of accumulated time here; adding such a limit would require a different contract. Execution may take a long time for an enormous valid step count.
 
-Calls, test-input parsing, assertions, and result serialization are in test adapters. They are consistently excluded from the boundary of the mechanism being compared. Memory costs and system resource-allocation failures are not compared through a portable error code.
-
-## Validation
-
-[Shared fixtures and expected results](tests/fixture_expectations.json), [executable run](tests/validate.py), [report](tests/validation_results.json). The reference implementations run on the tool versions stated in the report. For the new LMX listings, **parser: NOT_RUN; runtime: NOT_RUN**: the working archive does not provide the LMX parser or runtime. Agreement between sources, Markdown, and JSON is checked separately and is not claimed as syntax validation.
-
-## English explanation
-
-A finite delta stream feeds a fixed-step accumulator. Each whole step performs a real state transition; each input frame produces an independent snapshot. Preflight rejects invalid time data before updates. Conservation of elapsed time and a closed-form simulation oracle are tested. The example does not implement clock scheduling, rendering, frame pacing, interpolation, or a real-time guarantee.
-
-
-
 ## Sources
 
 - [Robert Nystrom — Game Loop, original author repository](https://github.com/munificent/game-programming-patterns/blob/master/book/game-loop.markdown) — The lag accumulator, fixed updates, and carrying over the remainder.
@@ -234,4 +220,4 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

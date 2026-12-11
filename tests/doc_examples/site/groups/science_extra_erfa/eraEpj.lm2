@@ -1,0 +1,6 @@
+JulianEpoch:
+    return: double
+    run:
+        double: day 2451545.0
+        double: fraction 0.0
+        return: astro\erfa\eraEpj(day fraction)

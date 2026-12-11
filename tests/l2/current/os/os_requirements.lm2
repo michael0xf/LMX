@@ -73,9 +73,9 @@ OsCase:
     run:
         if: Peek\run(@Box) != 3
             return: 81
-        if: Named\run(@Inc\run; 4) != 5
+        if: Named\run(@Inc\run 4) != 5
             return: 82
-        if: Apply\run(@Inc\run; 10) != 11
+        if: Apply\run(@Inc\run 10) != 11
             return: 83
         return: 7
 end: OsCase

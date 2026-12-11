@@ -1,0 +1,7 @@
+MissingFileHandlers:
+    const_char_ptr: filename
+    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    @: context
+    return: @image\scene\fast_obj\fastObjMesh
+    run:
+        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)

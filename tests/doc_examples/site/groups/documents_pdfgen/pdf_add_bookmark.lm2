@@ -1,0 +1,2 @@
+int: observed document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+int: matches observed = expected

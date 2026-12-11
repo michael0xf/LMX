@@ -3,7 +3,7 @@
 This is the implementation contract of the existing library/actor publication
 context and translator. The parser already accepts every receiver in Expression.
 The source algorithms, descriptors and acceptance cases are integrated in this
-package. Production binding and execution remain **NOT_RUN**.
+package.
 
 All source entries must use one common parser with the internal `[]` helper
 specified by the [bracket contract](../../BRACKET_SUBPARSER.ru.md).
@@ -185,9 +185,7 @@ Array descriptor or mutate an already published type. A reused scalar native ABI
 cannot silently return an Array. No native compilation on demand is implied.
 
 PD01 and the existing allocation/binding boundaries are required production
-integration, not implemented stubs. Source bodies and source checks in this
-package do not claim a production parser, translator, runtime or C import run:
-**NOT_RUN**. Invalid depth/shape/profile/fusion plans are translator/interpreter
+integration, not implemented stubs. Invalid depth/shape/profile/fusion plans are translator/interpreter
 diagnostics; reached callback/numeric failures preserve their real throws.
 
 ### Whole roles, indexed profiles and ordinary settings

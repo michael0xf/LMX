@@ -1,0 +1,3 @@
+f(copy(@A))
+f((copy(@A)))
+f(arg0 := (copy(@A)))

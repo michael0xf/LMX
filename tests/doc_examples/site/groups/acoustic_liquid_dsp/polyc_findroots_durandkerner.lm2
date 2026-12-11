@@ -1,0 +1,4 @@
+double_complex: root
+uint: count 2
+int: status audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, @root)
+int: solved status = 0

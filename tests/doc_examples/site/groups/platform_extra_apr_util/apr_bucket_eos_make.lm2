@@ -1,0 +1,2 @@
+@seq\apr_util\apr_bucket: address seq\apr_util\bucket_eos_make(b)
+int: hasAddress address != 0

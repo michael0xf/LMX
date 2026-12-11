@@ -1,0 +1,2 @@
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
+int: matched observed = expectedStatus

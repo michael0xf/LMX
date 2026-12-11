@@ -1,0 +1,4 @@
+ReadEnetTimeGet:
+    return: net\enet\enet_uint32
+    run:
+        return: net\enet\enet_time_get()

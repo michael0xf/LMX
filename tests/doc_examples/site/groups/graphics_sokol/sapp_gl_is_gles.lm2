@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sokol\sapp_gl_is_gles()
+if: flag
+    matches += 1

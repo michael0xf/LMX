@@ -1,0 +1,2 @@
+const_char_ptr: address document\sheet\libxls\xls_getVersion()
+int: hasAddress address != 0

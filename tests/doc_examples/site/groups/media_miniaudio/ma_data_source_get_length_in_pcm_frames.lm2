@@ -1,0 +1,6 @@
+TrackLength:
+    @audio\miniaudio\ma_data_source: source
+    @audio\miniaudio\ma_uint64: frames
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)

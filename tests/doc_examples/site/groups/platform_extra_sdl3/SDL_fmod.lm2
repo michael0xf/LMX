@@ -1,0 +1,6 @@
+ClockHours:
+    return: double
+    run:
+        double: elapsed 53.5
+        double: period 24.0
+        return: math\sdl\fmod(elapsed period)

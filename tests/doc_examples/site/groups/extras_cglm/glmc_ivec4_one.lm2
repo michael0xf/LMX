@@ -1,0 +1,3 @@
+if: hasItem
+    math\linear\cglm\glmc_ivec4_one(v)
+    calls += 1

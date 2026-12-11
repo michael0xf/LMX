@@ -1,0 +1,5 @@
+ReadFix16Ceil:
+    number\fixed\libfixmath\fix16_t: x
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_ceil(x)

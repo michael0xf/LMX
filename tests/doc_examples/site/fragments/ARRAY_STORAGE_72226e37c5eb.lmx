@@ -1,0 +1,5 @@
+[]int: row [1 2 3]
+[]int: sizes [2 3]
+int: axis 1
+[][length(row)]int: [1 2 3 4 5 6]
+[][sizes[axis]]int: [1 2 3 4 5 6]

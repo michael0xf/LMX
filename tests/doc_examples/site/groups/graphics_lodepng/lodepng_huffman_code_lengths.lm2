@@ -1,0 +1,4 @@
+size_t: symbols 4
+uint: bitLimit 3
+uint: status image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
+int: ready status = 0

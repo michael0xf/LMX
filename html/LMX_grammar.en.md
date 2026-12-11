@@ -1,18 +1,18 @@
 # Lingvamyxa (LMX) grammar
 
 <a id="scope"></a>
-Lingvamyxa (LMX) uses one notation for data, programs, type descriptions and marked-up text. Its basic unit is a **Structure**: an ordered collection of fields. A field contains a name, a number, text or another Structure.
+Lingvamyxa (LMX) uses the same notation for data, programs, type descriptions and markup. The basic unit is a **Structure**, an ordered collection of fields. A field can hold a name, a number, text or another Structure.
 
-The **pure graph** is the grammatical representation of the written Structures and their links. Parsing preserves field order, nesting and the boundaries of source forms. The graph can contain any grammatically valid data, including repeated names, literals and Structures.
+The **parser** finds the boundaries of each field and works out which fields belong together. These Structures and the links between them form the **pure graph**. It keeps fields in their original order, even when several have the same name.
 
-`f(1)` is a Structure with head `f` and one atom, `1`, in its body. The parser retains this form without marking it as a call or declaration. When executed in CODE, it calls `f` under the [semantic rules](LMX_semantics.en.md#data-code-roles); in other contexts it remains data, including while the program is running.
+Consider `f(1)`. It has a **head**, `f`, and a **body** containing one field, `1`. A form with a head and a body is called a **Frame**. In a data description (DATA) you can store and read it as written. When a method body (CODE) executes, the same form [calls `f`](LMX_semantics.en.md#data-code-roles). We will first read the structure and then see how its meaning depends on where it occurs.
 
 <a id="parser-semantic-boundary"></a>
 ## Source levels and semantic roles
 
-The source parser P0 builds the tree from indentation and the common structural boundaries. A decrease to any established level completes the intervening vertical blocks and selects the next field's parent. This rule applies equally to DATA and CODE, including decreases through several levels. Indentation is sufficient to complete a block; an explicit closing word or fence is optional.
+In vertical notation, indentation tells you where a field belongs. Returning to the indentation of a parent closes the intervening blocks, even if there are several. This rule works for both data and code.
 
-`return`, `end` and `until` are parsed as ordinary atoms and Frames and remain at their written levels. When the program is processed, `return` in DATA describes the result, while `return` in CODE returns from the current method. The use of `end` for a Structure or a Mix mark is explained [below](#close).
+Indentation also places `return`, `end` and `until`. For instance, `return` describes a method result in DATA and returns it in CODE. A [later section](#close) explains how `end` refers to a particular Structure or Mix mark.
 
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
@@ -135,7 +135,15 @@ Models, expressions, queries and configurations follow these same rules. See [th
 <a id="identifiers"></a>
 ### 1.2 Names
 
-An **atom** is one indivisible source item: an identifier or a **literal**, a value written directly in the source. An unquoted name is a **bare identifier**. Its portable form starts with an ASCII letter or underscore and continues with letters, digits or underscores:
+**An atom** is an indivisible part of the notation. For example, `x` is a name and `5` is a **literal**, a value written directly.
+
+**In data**, an unquoted name can contain any character except those needed to parse the notation. The parser preserves each name in full. For example, `цена`, `$sum` and `file.txt` are each one name.
+
+A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or any of the three quote characters separates words. A name cannot contain a zero byte. A digit starts a number.
+
+The [expression signs](#expression) `= : . \ ? + - * / % ! < > & | ^ ~` are read separately, with an exception for a [dot inside a word](#foreign). The character `@` belongs to the word, so `@x` is one name and `@ x` is two.
+
+**In executable code**, the compiler checks ordinary variable and Structure names in the tree of methods being compiled. A name starts with an ASCII letter or underscore. Subsequent characters may also be digits. This applies to declarations in code. Access to data fields preserves their own names.
 
 ```text
 [A-Za-z_][A-Za-z0-9_]*
@@ -165,7 +173,7 @@ Case, Unicode, spaces and line breaks remain as written. A backslash inside the 
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
 
-Names of the parser and of the clean graph are wider than names of the language. LMX is first a language for describing data, and the programming language is built on top of it. The parser therefore takes as a bare name whatever the data grammar does not use for its own structure, and the clean graph keeps that name as written; this is computed from the parser's own set of forbidden characters, not from a list of allowed ones: the structural characters and signs of the data grammar. The forbidden set is two lists: the structure — space, tab, line breaks, `,` `;` `(` `)` `[` `]` `{` `}` `#`, the backtick and both quotes — and the signs `= : . \ ? + - * / % ! < > & | ^ ~`. Every other byte belongs to a word: `@`, `$`, `_` and every non-ASCII byte too, except the byte with code 0, which no name holds; outside raw text, block text and comments that byte is refused. A dot inside a word is a byte of the word (7.3), and a word does not start with a digit, which starts a number. `@` is not among them: it plays no role in the parser and is an ordinary word character, so `@x` is one word and `@ x` is two words, `@` and `x`. The parser takes as a name or a head whatever its syntax, needed to build the tree, does not forbid. The translator's grammar is unchanged. The parser knows no unary operators: a sign is an atom of its own, and `1 +2` is `1`, `+`, `2`. The language narrows names only inside the tree of compiled methods (the call tree that `sys\compile` compiles): a variable and a Structure there take the portable form above, and the semantic analysis of compilation checks it, not the parser. Access into described data takes any name: `data\field\[getHrenIndex()]всякаяХрень` selects, inside `data\field`, the occurrence of the field `всякаяХрень` whose number `getHrenIndex()` computes. A typed data declaration takes any name as well: the builder of the clean graph already analyses primitive types and stores such a declaration as a value record, so `всякаяХрень` may just as well be an array of primitives, and `data\field\всякаяХрень[getHrenIndex()]` indexes it. `data\field\всякаяХрень[getHrenIndex()]` is an array element; `data\field\[getHrenIndex()]всякаяХрень` is not an array but an occurrence of the name. Both forms are possible outside the tree of compiled methods.
+The index position determines what is selected. `товар\[i]цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
 
 <a id="numbers"></a>
 ### 1.3 Numbers
@@ -179,7 +187,11 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 
 Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
 
-The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid. A dot directly before a digit starts a number wherever it stands, so `.5` is the number 0.5 at the start of a line too (2.4). A number runs as a C preprocessing number does: from its digit, or from a dot and a digit, through the bytes of a word, a dot that `(` does not follow, and a `+` or `-` right after `e`, `E`, `p` or `P`. A spelling that names no number, such as `08`, `0x` or `1e`, is still one field: the builder keeps it as its spelling, like a number that fits no TYPE, and only compilation refuses it.
+**Where does a number end?** A dot followed by a digit begins a number even at the start of a line. Thus `.5` means one half. The pair `.(` begins a [depth modifier](#operation-depth), so the first number in `1.(2)+3` is `1`, while the first number in `1.+2` is `1.`.
+
+Within a number the parser collects word characters and dots. Immediately after `e`, `E`, `p` or `P` it also takes an exponent sign. This keeps `1e-3` in one field, following the C preprocessing number rule.
+
+The field boundary is known before the value is checked. Each of `08`, `0x` and `1e` remains intact in the graph. Compilation reports an error when a number is required. The same applies to values outside the range of every numeric type.
 
 ### 1.4 Text and character values
 
@@ -279,7 +291,9 @@ The text may contain any characters, including the character with code 0. A word
 
 The value contains the lines `===` and `====`. A closing fence is required; fences do not nest.
 
-The fences stand at column zero and give a block text no level of its own: it is read like a line one level below the innermost open head, that is, as the body of `x:`, or after a short Frame `a: b` as an anonymous Structure beside `b`, or one level below a preceding marker. Where no head is open, it is a field of the document root.
+Both fences start in column zero. Look up to the innermost open head to see where the text belongs. After `x:` the text forms its body. After `a: b` an anonymous Structure containing the text sits beside `b`.
+
+Text after a marker belongs one level below it. With no marker or open head the text belongs to the document root.
 
 ```lmx
 x:
@@ -364,11 +378,25 @@ f(1; 2)
 
 In both cases the parenthesized region contains two anonymous Structures, `(1)` and `(2)`. In the second line that region is the body of `f`. The same rule applies in vertical bodies, square brackets and the document root, including a local Mix document. Examples of these boundaries inside square brackets appear [below](#array-rank-and-values).
 
-A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)`. Ordinary actuals follow this rule: `subtract(right left)` supplies two simple values, and `subtract(right + 1, left)` makes the boundary after a computed value clear. The operator `:=` does not open a short form: `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. A semicolon retains its structural role; it is not an ordinary actual separator.
+**Writing arguments.** A space separates simple values. In `subtract(right left)` there are two arguments. When one has to be computed, a comma helps show the boundary, as in `subtract(right + 1, left)`.
+
+Named arguments follow the same rule. Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`. The sign `:=` forms an assignment expression. A single colon opens a short form.
 
 Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
 
-A comma ends an Expression ([grouping](../docs/spec/EXPRESSION_GROUPING.md)), and an Expression is a Structure. So each expression that a comma separates, if it has several fields (it holds a sign at its own level), becomes an anonymous Structure of its fields: `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals; `f(a + 1, b)` holds `(a + 1)` and `b`; `f(a b - c, d)` holds `a`, `(b - c)` and `d`. The parser finds where an expression begins by the signs and by adjacency: a value right after a value begins the next expression, so the comma never gathers earlier expressions or declarations into its Structure. A part of one field stays that field, and a list without commas stays as its fields: `f(a b, c)` holds `a`, `b` and `c`, and `f(a -b)` holds `a`, `-` and `b`, a subtraction. A Frame is one field whatever its head. The parser knows the signs; a word operator is found later by binding. A semicolon, unlike the comma, makes every segment an anonymous Structure. A line break adds no boundary: the lines of a vertical body are one sequence of fields, and an expression that must not continue onto the next line is ended by a comma.
+**What a comma changes.** It ends the current expression (Expression). If that expression spans several fields, they form one anonymous Structure. A single field, including an entire Frame, stays as it is.
+
+| Notation | What `f` receives |
+| --- | --- |
+| `f(a -b)` | One expression, the difference between `a` and `b` |
+| `f(a, -b)` | Two arguments, `a` and `(-b)` |
+| `f(a + 1, b)` | Two arguments, `(a + 1)` and `b` |
+| `f(a b - c, d)` | Three arguments, `a`, `(b - c)` and `d` |
+| `f(a b, c)` | Three separate values |
+
+Why is `a` separate in the fourth row? Another value, `b`, follows it directly. That starts the next expression. The comma ends only `b - c`. A semicolon would group the entire segment.
+
+Fields in a vertical body continue across lines. To keep the next field from continuing an expression, end the expression with a comma. The parser recognises operator signs. Name binding identifies words that also act as operators. See the [grouping rules](../docs/spec/EXPRESSION_GROUPING.md).
 
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations
@@ -444,7 +472,11 @@ Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()
 
 A closing bracket without an opener is an error. A bracket inside Mix cannot close an outer pair: `x: a {)} b` is invalid. Protected literal and raw-comment contents do not supply structural brackets. The [blank-line rule](#blank-line-boundary) also applies inside a bounded form and reports a missing internal closer at that boundary.
 
-A square region can stand alone, precede a head or follow another item. Parsing keeps its place in the field sequence; like `@`, a square glued to a word belongs to that word: `arr[index]` is the Structure named `arr[`, while `arr [index]` is the atom `arr` followed by a free `[` Structure. `arr[` is the usual start of a named Structure; the bracket enters the name so that the consumer can tell this kind apart. After `)` or `]` a square is a free `[`, with or without a space: `m[i][j]` is `m[` with `i` and then `[` with `j`, the same as `m[i] [j]`, and `f(a)[i]` is the Frame `f` and then `[` with `i`. Whether such a square indexes the item before it is decided by the translator, in the context where an index is wanted. These forms are described under [composite heads](#paths) and [square regions](#array-rank-and-values).
+**A space before `[` changes the name.** In `arr[index]` the bracket belongs to the head `arr[`. In `arr [index]` there are two fields, the name `arr` and a separate Structure headed by `[`.
+
+After a closing bracket or parenthesis, a second field begins even without a space. Thus `m[i][j]` and `m[i] [j]` give the same pair of Structures. In `f(a)[i]` the Frame `f` precedes a separate group `[i]`.
+
+The position of the group and the meaning of adjacent fields determine whether it indexes a value. See [composite heads](#paths) and [square brackets](#array-rank-and-values).
 
 <a id="trailers"></a>
 ### 2.6 Structural boundaries
@@ -454,7 +486,7 @@ A structural boundary determines where a body ends. A decrease to an established
 | Boundary | What it completes |
 |---|---|
 | `;` with an open short form | That short form at the current depth |
-| A new line at the short form's own level | That short form: it ends with the return to its level. A block form under it does not end it, because the level stays the same (the author, 10 Dec: «ДЕЙСТВУЕТ ПРАВИЛО "короткая форма заканчивается с возвратом на уровень короткой формы." ДАВНО ОТЛАЖЕННОЕ. Причём это правило универсально работает и для блочной формы -- она не заканчивает короткую форму именно из за того что уровень остаётся тем же (из-за отступа)»). So in `int: n 0` followed by `\p := m` at the same level, the second line begins a new item. The boundary is the level, not the line break: an expression that is no short form stays one stream of atoms across lines (the author: «Так как выражение это не короткая форма, старый парсер автоматически  делал выражение одним потоком атомов без учёта перевода строк.ТАМ ЭТО РАБОТАЕТ!  Возможно он не делал структуру там где запятая, но это расширение. А базовый функционал был завязан _на отступы_ а не на переводы строк») |
+| Return to the level of a short form | Closes it. After `int: n 0` a line `\p := m` at the same indentation begins the next item. Deeper lines remain in the body. |
 | A matching `)` or `]` | Its bounded region and any short forms open within it |
 | A decrease to an established source level | The intervening vertical blocks; no closing word is awaited |
 | A level marker or `---` fence | The open tail down to the marker's level |
@@ -468,7 +500,9 @@ After an ordinary newline, nesting depends on the next line’s level and the op
 
 A line containing only level dots, optionally followed by a comment, marks its own level K. If children at K + 1 follow, it opens an anonymous Structure at K. Otherwise it separates or closes a section. One marker can complete the preceding anonymous section and begin the next.
 
-A marker one level below the deepest open level stands in that level's body: written after a scalar, it opens the anonymous Structure field itself, with no second Structure around it. A level is open when a Frame left open on a line above holds it (`b:`, or `b: x`, whose deeper lines form one continuation Structure in its body) or an earlier item line at that level opened it. A marker two or more levels below the deepest open level is refused: a level cannot be skipped.
+A marker opens an anonymous Structure. To find its parent, look for the deepest open level. A head whose body is still open or an earlier item at that level establishes it.
+
+A marker one level deeper is itself the child field. It needs no extra wrapper. A marker cannot skip a level.
 
 ```lmx
 a
@@ -477,7 +511,7 @@ a
 c
 ```
 
-The tree is `a`, an anonymous Structure holding `b`, and `c`. After `a: x` instead of `a`, the marker stands at the open level of `a`, and the continuation Structure of `a` holds the marker's anonymous Structure with `b`.
+The root has three fields, `a`, an anonymous Structure containing `b`, and finally `c`. Replace `a` with `a: x`. The body of `a` is now open. The deeper lines continue that body in one Structure, which in turn contains the marked Structure with `b`.
 
 A fence of 3–80 dashes after the leading zone serves the same purpose. It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup. An ordinary item such as `else:` or `return:` is written separately from the fence.
 
@@ -567,7 +601,11 @@ print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`#` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`#Draft:`, `#block: a b`) or right before the opening bracket of an anonymous Structure (`#(a b)`). The `#` becomes part of the structure's name: `#Draft` for a named structure, `#` for an anonymous one; the translator ignores such names. A comment `#` is followed by whitespace or the line end, so `# Draft:` is a comment. A `#` followed by anything else, such as `#abc` or `#)`, is an error. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
+**A space after `#` distinguishes a comment from a disabled Structure.** In `# Draft:` the line is a comment. In `#Draft:` the whole Structure and its nested fields are disabled. The same applies to `#block: a b` and `#(a b)`.
+
+A disabled Structure keeps the `#` in its name, for example `#Draft` or just `#`. The translator skips such names, but indentation, brackets and literals must still be valid.
+
+A tab or the end of a line immediately after `#` also starts a comment. Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.
 
 ```lmx
 #Draft:
@@ -598,7 +636,9 @@ item: value {color: red}
 {color: red}    item: value
 ```
 
-A mark whose `{` directly follows a byte of a word, and whose closing `}` is directly followed by another byte of a word, is cut out of the word: `fo{# c}r` is the one word `for`, and the mark is in no field of the graph (the author, 10 Dec). Marks written one after another with no space between them count as one mark. A mark anywhere else stands among the fields as before: after a space, at the start or the end of a word, before `(`, `[` or `:`, after `.`, `\` or `@`.
+**A mark inside a word** disappears and the two parts join. For example, `fo{# c}r` gives just the word `for`. The graph has no separate field for this mark. Adjacent marks count as one.
+
+This only happens when word characters touch the mark on both sides. At a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields.
 
 Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level. In relaxed notation its prefix width may occupy part of the indentation; in dotted notation the dots still determine the level.
 
@@ -712,7 +752,9 @@ A question mark and a colon belong to one conditional form:
 condition ? first() : second()
 ```
 
-The parser has no rule for this form: `?` and a spaced `:` are ordinary sign atoms, and a colon directly after a name makes a Frame head, as everywhere. The semantic analysis reads the conditional by the same principle as a slice: at the current structural level, the atom `:` matches the nearest question mark that is still awaiting it. A colon glued to a name makes an ordinary Frame, and nothing reads it differently after `?`: `flag ? a : b` is the conditional, while in `flag ? a: b` the Frame `a: b` leaves the `?` unpaired (the author, 9 Dec: «по-моему это обыгрывается как срез -- просто потоком атомов, отдельное ":" просто можно сделать оператором»). Nested groups, complete Frames, Mix and protected literals have their own boundaries; a character inside them does not close an outer pair.
+In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. A **separate colon** divides the alternatives. It pairs with the nearest unmatched `?` at the same level. Nested groups, Mix marks and literals have their own boundaries.
+
+Remove the space before the colon. In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete.
 
 Inside square brackets the reading is the same: in `values[flag ? 1 : 2:6]` every colon is an atom, because a number is never a head; the semantic analysis pairs the first colon with `?` and reads the second as the slice separator. Further slice forms appear [below](#array-slices).
 
@@ -819,7 +861,9 @@ Square brackets bound their own source region:
 [arr2]
 ```
 
-The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`. Inside square brackets the general parser runs, as inside parentheses; there is no separate parser for square regions. The name `[` is all the parser needs. What a square Structure means, a group, a prefix of a head, an index, a slice or a matrix operation, is decided from the graph by the semantic analysis at compilation or interpretation, not when the clean graph is built (5.5.1, 5.7).
+The first group has three fields, the second is empty and the third contains the name `arr2`. All three have the head `[`. The usual nesting and field separation rules apply inside.
+
+To distinguish an index from a slice or an operation, we need to know what the names denote. We will consider each case in turn.
 
 <a id="sized-array-postfix"></a>
 ### 5.2 Square prefixes
@@ -939,7 +983,7 @@ The grouper gives the item immediately after the modifier, an operation or a cal
 
 ### 5.7 Compact square operations
 
-A matrix operation is named in square brackets. Without arguments the bracket closes at once: `a [-] b`. Arguments follow a colon right after the operation: `a [*: 1:0] b`. The general parser reads the brackets; there is no separate parser:
+In `a [-] b` the brackets name a matrix operation. To supply arguments, put a colon immediately after the sign, as in `a [*: 1:0] b`. Compare the notation, the fields in the graph and their meaning.
 
 | Source | General parser | Semantic analysis (compilation or interpretation) |
 |---|---|---|
@@ -955,7 +999,21 @@ A matrix operation is named in square brackets. Without arguments the bracket cl
 
 `op:` is the ordinary head form: a sign or a name with a colon right after it heads a Frame. Arguments are everything after the colon up to `]`.
 
-The parser needs only the square's name: `[`, or `arr[` when the square is glued after the word `arr`; everything else is semantics, and not of building the clean graph but of compilation or interpretation. The parser reads the region by the same rules as anywhere: no separate branch, no expectation of an index or a slice, nothing remembered about how a field was spelled, and no expression grouper inside the region. The semantic analysis then reads the graph. The bracket tells it that an index or a slice of an array, or a matrix operation, is expected; a sign right after `[` narrows this to a slice or an operation. It first decides whether the region names an operation. A single operation atom is the operation without arguments. A Frame `op: …` is the operation `op` with arguments when `op` names a matrix operation, and the start of a slice otherwise. Operators, methods and values share one namespace, so in a given scope `op` is one of the three: `[op: a : b]` is the operation `op` with the arguments `a : b` if `op` is a matrix operator, the call `op(a : b)` if `op` is a method, and the slice `op : a : b` if `op` is a value. `[-1:1:0]` is a slice, because `-` is followed by `1`, not by a colon; the operation `-` with arguments takes a colon right after it, as in `[-: 1:0]`. Only a region that names no operation is an index or a slice. Square brackets behave like `@` everywhere, because `[N]` is a kind of the type `[]`: a square glued to a word belongs to it and is written into the graph with it. `arr[index] := 0` gives the Structure `arr[`, while in `arr [index] := 0` the atom `arr` is followed by a free square, just as `@type` differs from `@ type`; in `STRUCT\[index]field` the square is glued to `field`. The index and every part of a slice is any expression. Forms that give the same graph mean the same: `f(x)` and `f: x` are one Frame, so `[f(x)]` and `[f: x]` mean the same by what `f` is: the operation `f` with the arguments `x` when `f` is a matrix operator, the call `f(x)`, whose value is the index or a part of the slice, when `f` is a method, and the slice `f : x` when `f` is a value. Thus `values[lo():hi():step()]` with methods `lo`, `hi` and `step` is a slice of three computed parts, and `a[i()]` is an index by the call when `i` is a method and the slice `a[i:]` when `i` is a value. A group, as in `a[(f(x))]`, is always one expression. The operation's arguments are read by one templated LMX method under the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template); an index or a slice goes to the expression grouper.
+**How do you tell an operation from a slice?** First check whether the group names a matrix operation. In `[-: 1:0]` the colon immediately after the minus sign introduces its arguments. In `[-1:1:0]` a digit follows the minus sign. Here `-1` is the start of a slice.
+
+The same principle applies to names. Operators, methods and values share one namespace. At any given point `op` has one meaning, which determines how to read the group.
+
+| What `op` denotes | How to read `[op: a : b]` |
+| --- | --- |
+| Matrix operator | Apply `op` with arguments `a : b` |
+| Method | Call `op(a : b)` and use the result |
+| Value | Take a slice starting at `op`, ending at `a` with step `b` |
+
+Now compare `[f(x)]` with `[f: x]`. Both contain the same Frame. For an operator `f` this is an operation with argument `x`, for a method it is a call, and for a value it is a slice `f : x`. Thus `a[i()]` indexes by a call result when `i` is a method. When `i` is a value it means `a[i:]`.
+
+Each part of a slice can be computed independently. In `values[lo():hi():step()]` three methods supply the start, end and step. The extra parentheses in `a[(f(x))]` explicitly group the contents as one expression.
+
+**Order of interpretation.** The graph records the head `[` or `arr[` according to the [adjacency rule](#bounded). In the path `STRUCT\[index]field` the brackets belong to `field`. Once the name is resolved, the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template) reads the operation arguments. Otherwise the expression grouper identifies the index or slice expressions.
 
 An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
@@ -1039,11 +1097,13 @@ Inside literals and raw comments, brackets and markup signs are contents. A blan
 The document end completes short and vertical forms. Open brackets, quotes, and paired text or comment fences must still be closed.
 
 <a id="graph-records-and-execution"></a>
-#### 7.2.1 The retained result
+#### 7.2.1 What the tree preserves
 
-Parsing retains field order, nesting, heads, comments and Mix markup as structure. Spellings — indentation, fences, blank lines, separators, short, block and bracketed forms — leave no record of their own; `sys\toLmx` prints the retained structure in the standard formatting.
+**What must every reader agree on?** An LMX program and an independent tool can read the same tree. They must recognise the same values and operations. Some meaning is therefore fixed when the tree is built.
 
-The terminal primitive field `int: value 5` retains the name `value` and the pair `{int 5}`. `int: value other` retains its full structural form. The compact primitive record is described under [value representation](LMX_semantics.en.md#type-reference-layout).
+The **parser** identifies atoms, the indivisible parts of a form. It recognises the basic operator signs. For instance, `:=` in `x := 5` is one assignment atom. A reader of the tree never has to reinterpret the adjacent colon and equals sign. No assignment has taken place yet.
+
+The **graph builder** recognises primitive types. It can therefore store a value or an array of elements of a known type directly in the tree. For example, `[]int: values [1 2 3]` gives an array of three integers. What if the source supplies a name in place of a number?
 
 ```lmx
 Plain:
@@ -1053,21 +1113,23 @@ Structured:
     int: value other
 ```
 
-In `Plain`, the name `value` is linked to the pair `{int 5}`: the written `int` remains part of the data. `Structured` contains a complete Frame headed by `int`, with two fields, `value` and `other`. In both cases the graph retains the complete structure, and `sys\toLmx` prints it in the standard formatting.
+In `Plain` the value is known. The field `value` stores the pair `{int 5}`. In `Structured` we have the name `other` in place of a number. Until that name is resolved, the entire form `int: value other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
+
+The tree keeps field order, nesting, heads, comments and Mix marks. Indentation, fences and separators guide its construction. When writing the tree back, `sys\toLmx` applies standard formatting.
 
 <a id="foreign"></a>
-### 7.3 Dots inside a word
+### 7.3 Doors to other languages
 
-A dot inside a word is a byte of the word, like a letter: the parser keeps the whole word as one token whatever it begins with, and knows no prefix such as `c.` or `py.`. The word ends at horizontal whitespace, newline, `,`, `;`, a bracket, `:`, a sign, comment start or item end:
+A **door** is a name through which a program reaches another language. `c.*` provides access to [C](LMX_semantics.en.md#c-boundary) and `py.*` to [Python](LMX_semantics.en.md#python-gateway).
 
 ```lmx
 c.sqrt(9)
 py.math.sqrt(9)
 ```
 
-The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body containing the atom `9`. `file.txt` and `a.b` are single words in the same way. The meaning of such a word is semantics: whether `c.` and `py.` heads reach an external environment, and that a dotted path is refused inside the tree of compiled methods, is decided at compilation, not by the parser. Brackets following a word use the ordinary Frame and suffix rules.
+The [name rules](#identifiers) allow a dot inside a word. The parser and graph builder therefore treat `c.sqrt` and `py.math.sqrt` as one atom each. Both heads are preserved intact.
 
-Exact `` `py.abs` `` is an ordinary exact identifier, including its backticks. Its dot belongs to the protected token. The use of `c.` and `py.` heads for external environments is explained in the semantics of [C](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway).
+Inside the parentheses the notation is LMX. The common parser reads the arguments and the ordinary LMX translator processes them. Each example supplies one argument, the number `9`. The prefix selects the destination of the call. The argument rules stay the same.
 
 <a id="fixtures"></a>
 

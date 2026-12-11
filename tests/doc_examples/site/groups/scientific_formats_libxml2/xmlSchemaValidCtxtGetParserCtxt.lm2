@@ -1,0 +1,2 @@
+@document\schema\libxml2\xmlParserCtxt: address document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+int: hasAddress address != 0

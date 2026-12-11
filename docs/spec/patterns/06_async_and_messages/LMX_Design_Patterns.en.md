@@ -123,42 +123,26 @@ Map emits keys, shuffle routes them to owners, and reduce combines values per ke
 
 LMX expresses shuffle as explicit selection of the key owner Message; Go channels and Erlang mail carry keys. This exposes map/group/reduce without claiming to implement the distributed Google MapReduce engine.
 
-### 109. [Request-Response / Ask](109_request_response_ask_comparision.md)
+### 109. [Request-Response / Ask](109_request_response_ask_comparision.en.md)
 
-A request finishes through a later reply or deadline while its owner continues serving messages.
+A client sends a request and continues to handle messages. What happens if the answer arrives after the deadline?
 
-**Scenario:** Request token 1 expires, then token 2 starts. A late reply for token 1 is ignored; token 2 accepts value 12. Query remains serviceable while active.
+Each request has a unique `token`. A reply with token 1 is late, while the reply with token 2 carries the expected value **12**. The first request times out once and the second returns one result.
 
-**Observation:** Token 1 has one terminal timeout and token 2 one result 12; repeated replies/deadlines create no further result. Busy and i64 counter exhaustion are separate rejections.
+### 110. [Become / Selective Stash](110_become_selective_stash_comparision.en.md)
 
-LMX shows post/answer and owner state, Go the same state machine in a channel loop with nonblocking Compute/Schedule ports, and Erlang receive/send_after. This is application deadline policy, not a new blocking ask primitive.
+When a handler changes mode, it can defer work while continuing to accept commands, queries and replies.
 
-### 110. [Become / Selective Stash](110_become_selective_stash_comparision.md)
+After `become(1)` the jobs produce **4** and **6** in order. If the handler stops earlier, it processes `stop` immediately, rejects the remaining jobs and clears the queue.
 
-A behavior change defers only work; control, queries and replies remain serviceable.
+### 111. [Phased Message Lifecycle](111_phased_message_lifecycle_comparision.en.md)
 
-**Scenario:** While paused, accept work(1,2) and work(2,3), reject the third work at capacity two, and serve query/reply. become(1) pumps FIFO work one item per turn; stop rejects any remainder.
+A parent shuts down in stages. It must collect the results of its children and observe their termination while it can still process messages.
 
-**Observation:** Query observes phase 0/count 2 and reply runs through its own handler. Accepted work yields 4 then 6, with no repeated effect from extra pumps. Stop is never stashed and leaves count zero.
+The parent waits for both replies and requests shutdown of its children. Only after receiving two `stopped` notifications does it publish **one final result** and stop itself.
 
-Go uses a bounded slice and a separate wake channel; Erlang a bounded list and self message. gen_statem postpone is the conceptual analogue, but this queue is explicitly bounded and only work is deferred. Each listing includes its complete small FIFO.
+### 112. [External Blocking Adapter](112_external_blocking_adapter_comparision.en.md)
 
-### 111. [Phased Message Lifecycle](111_phased_message_lifecycle_comparision.md)
+A library call may occupy a thread for a long time. An external worker can make that call while the main handler continues to receive messages.
 
-A live parent drains children, then closes them, then closes itself.
-
-**Scenario:** Two current children receive drain. Each starts native flush and keeps serving query; flushed releases the completed native resource and sends drained. After both drained events the parent requests child close; after both stopped events it publishes the result and closes itself.
-
-**Observation:** Parent phases progress 0→1→2→3; duplicates and foreign epochs do not decrement counts. Query works in phases 1 and 2. Exactly one result is published, with no request or wait from a stopped parent/poststop.
-
-This complements 089 Supervision Tree; restart and its budget remain separate policy. Go stores phases/seen arrays, Erlang confirms termination through monitor references/DOWN, and LMX uses its ordinary lifecycle provider. Shutdown coordination never moves into poststop.
-
-### 112. [External Blocking Adapter](112_external_blocking_adapter_comparision.md)
-
-A physically blocking call runs in a native L2 worker; LMX receives an ordinary Message completion.
-
-**Scenario:** Admit one native job, serve query, begin close and reject new jobs. A native completion reports real ok/value after releasing native holds; then the owner releases the idle adapter and closes.
-
-**Observation:** While the native call runs, active is one and query remains serviceable. beginClose does not mark the job complete. One completion yields one result; a stale token changes nothing. releaseIdle/close occur only when inactive.
-
-Go starts one goroutine with the supplied blocking function and a bounded completion channel. Erlang starts a process, but native Call must use a port or correctly dirty-scheduled NIF; spawn alone does not make an arbitrary blocking NIF safe. The LMX state machine does not hide its missing physical adapter.
+`active` remains 1 until completion arrives. The handler accepts **exactly one result**, releases the adapter and closes. A message with a stale token has no effect.

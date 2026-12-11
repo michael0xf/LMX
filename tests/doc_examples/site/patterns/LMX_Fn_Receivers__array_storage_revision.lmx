@@ -1,0 +1,97 @@
+# PENDING LMX acceptance cases for Array instance/assignment and pointer RHS rules.
+# No interpreter/native execution is claimed. See the adjacent expectations JSON.
+
+FxArrayRevisionAssignment:
+    return: int
+    run:
+        [3]int: target [1 2 3]
+        [3]int: source [7 8 9]
+        @[]int: descriptor @target
+        target := source
+        return: @target = descriptor && target[0] = 7 && target[1] = 8 && target[2] = 9
+
+FxArrayRevisionPointer:
+    return: int
+    run:
+        [3]int: target [1 2 3]
+        [3]int: source [7 8 9]
+        [2]int: other [4 5]
+        @[]int: pointer @target
+        # Array RHS writes into target; the pointer retains its address.
+        pointer := source
+        if: pointer != @target || target[0] != 7 || target[2] != 9
+            return: 0
+        # Pointer RHS changes the selected reference and accepts another length.
+        pointer := @other
+        if: pointer != @other || length(pointer) != 2
+            return: 0
+        # Numeric RHS is an address; zero passes the same address admission.
+        pointer := 0
+        return: pointer = 0 && target[0] = 7 && other[0] = 4
+
+FxArrayRevisionDynamicResize:
+    return: int
+    run:
+        throws: copy(@sys\resize\throws)
+        []int: target [1]
+        [3]int: source [7 8 9]
+        @[]int: descriptor @target
+        sys\resize(target 3)
+        target := source
+        return: @target = descriptor && length(target) = 3 && target[0] = 7 && target[2] = 9
+
+FxArrayRevisionFixedReplaceRange:
+    return: int
+    run:
+        throws: copy(@FxThrows\mutation)
+        [3]int: target [1 2 3]
+        [2]int: replacement [8 9]
+        @[]int: descriptor @target
+        @: result FxSeqReplaceRange\replaceRange(@target, 1, 3, @replacement)
+        return: result = descriptor && target[0] = 1 && target[1] = 8 && target[2] = 9
+
+# The harness supplies target=[1 2 3] with fixed TYPE [3]int, and replacement=[9].
+# Observe target from the owning harness after the ordinary failure.
+FxArrayRevisionFixedSizeChange:
+    @[]int: target
+    @[]int: replacement
+    run:
+        throws: copy(@FxThrows\mutation)
+        FxSeqReplaceRange\replaceRange(target 1 1 replacement)
+
+# The harness supplies fixed target=[1 2 3] and source=[8 9].
+# Shape/length admission fails before the first element write.
+FxArrayRevisionLengthMismatch:
+    @[]int: target
+    @[]int: source
+    run:
+        target := \source
+
+# A statically named lmx-link is kept whole by @link; its value is the target
+# Structure address, not the address of a cell that stores another pointer.
+FxArrayRevisionLinkTarget:
+    int: marker 9
+
+FxArrayRevisionNamedLink:
+    return: int
+    run:
+        @: pointer @FxArrayRevisionLinkTarget
+        return: pointer = @FxArrayRevisionLinkTarget && pointer\marker = 9
+
+# A universal pointer admits every numeric address; this probe never dereferences it.
+FxArrayRevisionUniversalAddress:
+    return: @
+    run:
+        @: pointer 0
+        pointer := 16384
+        return: pointer
+
+# The harness selects an address and the applicable conversion/admission context.
+# 16384 is an address to check, not an int value to write through pointer.
+FxArrayRevisionTypedAddress:
+    int: address 16384
+    return: @int
+    run:
+        @int: pointer 0
+        pointer := address
+        return: pointer

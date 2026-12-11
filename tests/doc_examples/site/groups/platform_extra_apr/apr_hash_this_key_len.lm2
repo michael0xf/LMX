@@ -1,0 +1,5 @@
+ReadHashThisKeyLen:
+    @seq\apr\apr_hash_index_t: hi
+    return: seq\apr\apr_ssize_t
+    run:
+        return: seq\apr\hash_this_key_len(hi)

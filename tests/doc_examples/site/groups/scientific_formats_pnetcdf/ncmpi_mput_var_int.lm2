@@ -1,0 +1,2 @@
+int: status document\netcdf\pnetcdf\ncmpi_mput_var_int(ncid num varids buf)
+int: succeeded status = 0

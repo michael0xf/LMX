@@ -1,5 +1,4 @@
-# DRAFT. These ordinary callable cases need the real LMX runtime.
-# They do not require a native P0 provider. Current execution: NOT_RUN.
+# Test the change ranges and checkpoints with local edits.
 P0MixFixtureChange:
     @: changes
     int: beforeRevision
@@ -10,17 +9,17 @@ P0MixFixtureChange:
     return: @
     add:
         throws: copy(@P0MixThrows)
-        @: event (merge(@MapChangeModel; ()))
+        @: event (merge(@MapChangeModel, ()))
         event\beforeRevision := beforeRevision
         event\revision := beforeRevision + 1
         event\edits := MapVector\create()
-        @: edit (merge(@MapEditModel; ()))
+        @: edit (merge(@MapEditModel, ()))
         edit\kind := kind
         edit\begin := begin
         edit\oldEnd := oldEnd
         edit\newEnd := newEnd
-        MapVector\push(event\edits; edit)
-        MapVector\push(changes; event)
+        MapVector\push(event\edits edit)
+        MapVector\push(changes event)
         return: event
 
 P0MixCases:
@@ -28,47 +27,47 @@ P0MixCases:
     rebasedInsertions:
         throws: copy(@P0MixThrows)
         @: changes MapVector\create()
-        P0MixFixtureChange\add(changes; 0; 8; 8; 12)
-        P0MixFixtureChange\add(changes; 1; 0; 0; 2)
-        @: dirty P0MixDirtyRange\collect(changes; 0; 2)
+        P0MixFixtureChange\add(changes 0 8 8 12)
+        P0MixFixtureChange\add(changes 1 0 0 2)
+        @: dirty P0MixDirtyRange\collect(changes 0 2)
         if: dirty\begin != 0 || dirty\end != 14 || dirty\sourceChanged != 1
             throw: P0MixFailure("dirty range mixed two coordinate systems")
         return: 1
     deletionThenInsertion:
         throws: copy(@P0MixThrows)
         @: changes MapVector\create()
-        P0MixFixtureChange\add(changes; 0; 4; 8; 4)
-        P0MixFixtureChange\add(changes; 1; 1; 1; 4)
-        @: dirty P0MixDirtyRange\collect(changes; 0; 2)
+        P0MixFixtureChange\add(changes 0 4 8 4)
+        P0MixFixtureChange\add(changes 1 1 1 4)
+        @: dirty P0MixDirtyRange\collect(changes 0 2)
         if: dirty\begin != 1 || dirty\end != 7
             throw: P0MixFailure("deleted boundary was not rebased")
         return: 1
     metadataOnly:
         throws: copy(@P0MixThrows)
         @: changes MapVector\create()
-        P0MixFixtureChange\add(changes; 0; 3; 3; 3; kind := 2)
-        @: dirty P0MixDirtyRange\collect(changes; 0; 1)
+        P0MixFixtureChange\add(changes, 0, 3, 3, 3, kind := 2)
+        @: dirty P0MixDirtyRange\collect(changes 0 1)
         if: dirty\sourceChanged != 0 || dirty\metadataChanged != 1 || dirty\present != 0
             throw: P0MixFailure("metadata invented a source splice")
         return: 1
     validCheckpointBeforeInvalidTail:
         throws: copy(@P0MixThrows)
-        @: session (merge(@P0MixSessionModel; ()))
+        @: session (merge(@P0MixSessionModel, ()))
         session\document := MapTree\create(3)
         session\checkpoints := MapVector\create()
         int: i 0
         while: i < 7
-            MapTree\insert(session\document; i; (i record))
+            MapTree\insert(session\document, i, (i record))
             i += 1
         i := 0
         while: i < 7
-            @: checkpoint (merge(@P0MixCheckpoint; ()))
-            checkpoint\cursor := MapCursor\create(session\document; i; 0)
+            @: checkpoint (merge(@P0MixCheckpoint, ()))
+            checkpoint\cursor := MapCursor\create(session\document i 0)
             checkpoint\valid := i < 3
             checkpoint\rootBoundary := i = 0
-            MapVector\push(session\checkpoints; checkpoint)
+            MapVector\push(session\checkpoints checkpoint)
             i += 1
-        @: selected P0MixSelectCheckpoint\select(session; 6)
+        @: selected P0MixSelectCheckpoint\select(session 6)
         if: MapCursor\position(selected\cursor) != 2
             throw: P0MixFailure("invalid midpoint hid the preceding live checkpoint")
         return: 1

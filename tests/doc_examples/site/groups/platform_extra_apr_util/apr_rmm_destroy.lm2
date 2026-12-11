@@ -1,0 +1,2 @@
+os\memory\apr_util\apr_status_t: observed os\memory\apr_util\rmm_destroy(rmm)
+int: matched observed = expectedStatus

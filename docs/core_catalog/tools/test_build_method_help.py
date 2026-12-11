@@ -110,6 +110,67 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.assertEqual(build.run(self.root, generate=True)[1], 0)
         self.assertEqual(self.snapshot(), after)
 
+    def test_group_example_uses_the_same_fragment_in_both_views_and_languages(self):
+        self.record["binding_path"] = "io\\read_bytes"
+        self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
+        example = {
+            "method": "capi_test",
+            "code": ["Read:", "    @char: bytes", "    return: int", "    run:",
+                     "        return: io\\read_bytes(bytes)"],
+            "en": ["Read one byte.", "The result is one."],
+            "ru": ["Прочитаем один байт.", "Результат равен единице."],
+        }
+        data = build.json_bytes({"capi_test": example})
+        self.write(method_help.GROUP_EXAMPLES, data)
+        report, _ = build.run(self.root, generate=True)
+        self.assertEqual(report["coverage"]["group_examples"], 1)
+        self.assertEqual(report["inputs"][method_help.GROUP_EXAMPLES], build.digest(data))
+        record = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
+        translations = method_help.HelpTranslations(self.translation_document["translations"])
+        for language, suffix in (("ru", ".ru"), ("en", "")):
+            page = (self.root / ("bindings/help/test_lib" + suffix + ".md")).read_text()
+            compact = method_help.render_markdown(record, language, compact=True,
+                                                  translations=translations, group_example=example)
+            link = "[`read_bytes`](#worked-capi_test)"
+            self.assertIn(link, page)
+            self.assertNotIn(link, compact)
+            self.assertLess(page.index(link), page.index('id="method-capi_test"'))
+            for text in (page, compact):
+                anchor = '<a id="worked-capi_test"></a>'
+                self.assertEqual(text.count(anchor), 1)
+                self.assertLess(text.index("io\\read_bytes(input_buffer)"), text.index(anchor))
+                fragment = "\n".join([example[language][0], "", "```lm2", *example["code"],
+                                      "```", "", example[language][1]])
+                self.assertIn(fragment, text)
+        self.assertEqual(build.run(self.root)[1], 0)
+
+    def test_group_example_requires_a_matching_available_adapter_and_both_languages(self):
+        example = {"method": "capi_test", "code": ["io\\read_bytes(bytes)"],
+                   "ru": ["Вход.", "Выход."], "en": ["Input.", "Output."]}
+        record = dict(self.record, binding_path="io\\read_bytes")
+        for change, available in (({"method": "capi_other"}, True), ({"ru": ["Вход."]}, True),
+                                  ({"code": ["io\\write_bytes(bytes)"]}, True), ({}, False)):
+            with self.subTest(change=change, available=available), self.assertRaises(ValueError):
+                method_help.reader_material(
+                    {method_help.GROUP_EXAMPLES: build.json_bytes({"capi_test": dict(example, **change)})},
+                    {"capi_test": dict(record, available=available)})
+
+    def test_preparation_examples_do_not_call_an_unavailable_adapter(self):
+        def prepare(statement, available=False):
+            example = {"method": "capi_test", "preparation": True, "code": [statement],
+                       "ru": ["Вход.", "Выход."], "en": ["Input.", "Output."]}
+            record = dict(self.record, binding_path="io\\read", available=available)
+            return method_help.reader_material(
+                {method_help.GROUP_EXAMPLES: build.json_bytes({"capi_test": example})},
+                {"capi_test": record})
+
+        self.assertTrue(prepare("int: bytes 16 * 4")[2]["capi_test"]["preparation"])
+        for statement in ("io\\read(bytes)", "read (bytes)", "c.read_bytes(bytes)"):
+            with self.subTest(statement=statement), self.assertRaises(ValueError):
+                prepare(statement)
+        with self.assertRaises(ValueError):
+            prepare("int: bytes 16 * 4", available=True)
+
     def test_check_rejects_stale_output_without_writing(self):
         build.run(self.root, generate=True)
         self.write("bindings/help/test_lib.ru.md", b"stale\n")

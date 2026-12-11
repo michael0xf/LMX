@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sokol\sfetch_handle_valid(h)
+if: flag
+    matches += 1

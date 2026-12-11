@@ -1,0 +1,2 @@
+int: measured image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+int: atLeast16 measured >= 16

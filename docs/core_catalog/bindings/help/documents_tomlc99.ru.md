@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `62ce93ceb713`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `toml_array_nelem`
+
+Прочитаем TOML с записью `values = [1, 2, 3]`. Получим массив через `toml_array_in` и сохраним корневую таблицу на время чтения.
+
+```lm2
+ValuesCount:
+    @document\config\tomlc99\const_toml_array_t: values
+    return: int
+    run:
+        return: document\config\tomlc99\toml_array_nelem(values)
+```
+
+Длина массива равна 3, поэтому доступны индексы 0, 1 и 2. После работы с массивом освободите таблицу через `toml_free`.
+
+[`toml_array_nelem`](#method-capi_f17a05b71ce615c8)
+
+## Примеры вызовов
+
+[`toml_array_key`](#worked-capi_9f74ed88731bde31)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_9210f89c0c483df3"></a>
 ## `toml_array_at`
@@ -46,15 +69,13 @@ for (int i = 0; i < n; i++) {
     continue;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_array_at`](../document.lm2#L23744):**
 
 ```lm2
 document\config\tomlc99\toml_array_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1956)
 
@@ -101,15 +122,13 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_array_in`](../document.lm2#L23863):**
 
 ```lm2
 document\config\tomlc99\toml_array_in(input_tab input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1906)
 
@@ -143,7 +162,17 @@ TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 document\config\tomlc99\toml_array_key(input_arr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9f74ed88731bde31"></a>
+**Пример на LMX · `toml_array_key`**
+
+Сохраним адрес, возвращённый `toml_array_key`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address document\config\tomlc99\toml_array_key(arr)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [toml.c:1942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1942)
 
@@ -189,15 +218,13 @@ static void print_array(toml_array_t *curarr) {
   const char *raw;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_array_kind`](../document.lm2#L23987):**
 
 ```lm2
 document\config\tomlc99\toml_array_kind(input_arr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1928)
 
@@ -243,15 +270,13 @@ for (int i = 0; i < n; i++) {
   }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_array_nelem`](../document.lm2#L24014):**
 
 ```lm2
 document\config\tomlc99\toml_array_nelem(input_arr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1940)
 
@@ -284,8 +309,6 @@ TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 ```lm2
 document\config\tomlc99\toml_array_type(input_arr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1930)
 
@@ -330,15 +353,13 @@ if (d.ok) {
 d = toml_int_at(curarr, i);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_bool_at`](../document.lm2#L23766):**
 
 ```lm2
 document\config\tomlc99\toml_bool_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2272)
 
@@ -383,15 +404,13 @@ if (d.ok) {
 d = toml_int_in(curtab, key);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_bool_in`](../document.lm2#L23814):**
 
 ```lm2
 document\config\tomlc99\toml_bool_in(input_arr input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2333)
 
@@ -436,15 +455,13 @@ if (d.ok) {
 d = toml_timestamp_at(curarr, i);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_double_at`](../document.lm2#L23772):**
 
 ```lm2
 document\config\tomlc99\toml_double_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2286)
 
@@ -489,15 +506,13 @@ if (d.ok) {
 d = toml_timestamp_in(curtab, key);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_double_in`](../document.lm2#L23820):**
 
 ```lm2
 document\config\tomlc99\toml_double_in(input_arr input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2347)
 
@@ -541,15 +556,13 @@ int main(int argc, const char *argv[]) {
   } else {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_free`](../document.lm2#L24058):**
 
 ```lm2
 document\config\tomlc99\toml_free(input_tab)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1583)
 
@@ -594,15 +607,13 @@ if (d.ok) {
 d = toml_double_at(curarr, i);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_int_at`](../document.lm2#L23778):**
 
 ```lm2
 document\config\tomlc99\toml_int_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2279)
 
@@ -647,15 +658,13 @@ if (d.ok) {
 d = toml_double_in(curtab, key);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_int_in`](../document.lm2#L23826):**
 
 ```lm2
 document\config\tomlc99\toml_int_in(input_arr input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2340)
 
@@ -689,8 +698,6 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```lm2
 document\config\tomlc99\toml_key_exists(input_tab input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1880)
 
@@ -737,15 +744,13 @@ for (i = 0; 0 != (key = toml_key_in(curtab, i)); i++) {
     print_raw(raw);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_key_in`](../document.lm2#L23898):**
 
 ```lm2
 document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1865)
 
@@ -780,8 +785,6 @@ TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbuf
 ```lm2
 document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1402)
 
@@ -829,15 +832,13 @@ static void cat(FILE *fp) {
   printf("\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_parse_file`](../document.lm2#L23715):**
 
 ```lm2
 document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1480)
 
@@ -882,15 +883,13 @@ fflush(stdout);
 fprintf(stderr, "ERROR: unable to decode value in array\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_raw_at`](../document.lm2#L23802):**
 
 ```lm2
 document\config\tomlc99\toml_raw_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1924)
 
@@ -935,15 +934,13 @@ if (0 != (raw = toml_raw_in(curtab, key))) {
   abort();
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_raw_in`](../document.lm2#L23885):**
 
 ```lm2
 document\config\tomlc99\toml_raw_in(input_tab input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1897)
 
@@ -990,15 +987,13 @@ TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
     sprintf(millisec, ".%03d", *ts.millisec);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_rtob`](../document.lm2#L23939):**
 
 ```lm2
 document\config\tomlc99\toml_rtob(input_s input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2055)
 
@@ -1030,8 +1025,6 @@ TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )
 ```lm2
 document\config\tomlc99\toml_rtod(input_s input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2205)
 
@@ -1078,15 +1071,13 @@ TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int bu
     millisec[0] = 0;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_rtod_ex`](../document.lm2#L23926):**
 
 ```lm2
 document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2146)
 
@@ -1133,15 +1124,13 @@ if (0 == toml_rtos(s, &sval)) {
   char millisec[10];
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_rtoi`](../document.lm2#L23952):**
 
 ```lm2
 document\config\tomlc99\toml_rtoi(input_s input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2073)
 
@@ -1186,15 +1175,13 @@ if (0 == toml_rtos(s, &sval)) {
 } else if (0 == toml_rtob(s, &bval)) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_rtos`](../document.lm2#L23964):**
 
 ```lm2
 document\config\tomlc99\toml_rtos(input_s input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2210)
 
@@ -1239,15 +1226,13 @@ TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
     printf("{\"type\":\"%s\",\"value\":\"%04d-%02d-%02dT%02d:%02d:%02d%"
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_rtots`](../document.lm2#L23976):**
 
 ```lm2
 document\config\tomlc99\toml_rtots(input_s input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1966)
 
@@ -1277,8 +1262,6 @@ TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * 
 ```lm2
 document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-41)
 
@@ -1325,15 +1308,13 @@ if (d.ok) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_string_at`](../document.lm2#L23785):**
 
 ```lm2
 document\config\tomlc99\toml_string_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2265)
 
@@ -1380,15 +1361,13 @@ if (d.ok) {
   continue;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_string_in`](../document.lm2#L23833):**
 
 ```lm2
 document\config\tomlc99\toml_string_in(input_arr input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2323)
 
@@ -1433,15 +1412,13 @@ static void print_table_array(toml_array_t *curarr) {
 static void print_array(toml_array_t *curarr) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_table_at`](../document.lm2#L23755):**
 
 ```lm2
 document\config\tomlc99\toml_table_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1960)
 
@@ -1486,15 +1463,13 @@ TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_table_in`](../document.lm2#L23874):**
 
 ```lm2
 document\config\tomlc99\toml_table_in(input_tab input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1915)
 
@@ -1528,8 +1503,6 @@ TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 document\config\tomlc99\toml_table_key(input_tab)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [toml.c:1952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1952)
 
 Источник: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L150) · [toml.h:151](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
@@ -1561,8 +1534,6 @@ TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 ```lm2
 document\config\tomlc99\toml_table_narr(input_tab)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1948)
 
@@ -1596,8 +1567,6 @@ TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 document\config\tomlc99\toml_table_nkval(input_tab)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [toml.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1946)
 
 Источник: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L141) · [toml.h:142](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
@@ -1629,8 +1598,6 @@ TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 ```lm2
 document\config\tomlc99\toml_table_ntab(input_tab)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1950)
 
@@ -1675,15 +1642,13 @@ if (d.ok) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_timestamp_at`](../document.lm2#L23791):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2293)
 
@@ -1728,15 +1693,13 @@ if (d.ok) {
   continue;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
+Передайте TOML через стандартный ввод или укажите файл. Лицензия примера — MIT.
 
 **Форма вызова [`toml_timestamp_in`](../document.lm2#L23839):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2354)
 
@@ -1771,8 +1734,6 @@ TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [toml.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-198)
 
 Источник: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L193) · [toml.h:157](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
@@ -1806,8 +1767,6 @@ TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 ```lm2
 document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [toml.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-97)
 

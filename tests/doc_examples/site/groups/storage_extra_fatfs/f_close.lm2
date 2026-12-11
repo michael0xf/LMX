@@ -1,0 +1,5 @@
+ReadFClose:
+    @fs\fatfs\FIL: fp
+    return: fs\fatfs\FRESULT
+    run:
+        return: fs\fatfs\f_close(fp)

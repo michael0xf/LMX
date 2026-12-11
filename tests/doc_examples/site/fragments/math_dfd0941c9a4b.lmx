@@ -1,0 +1,23 @@
+L2:
+    include: "<math.h>"
+
+mathExample:
+    sqrtContext:
+        double: value
+        return: double
+        sqrt:
+            throws: NumericDomain
+            if: value < 0
+                throw: NumericDomain()
+            L2:
+                return: c.sqrt(value)
+    ---
+    @: sqrt @sqrtContext\sqrt
+
+SqrtExampleClient:
+    return: double
+    run:
+        return: mathExample\sqrt(9.0)
+        catch:
+            NumericDomain:
+                return: -1.0

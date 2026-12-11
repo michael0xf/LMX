@@ -1,0 +1,2 @@
+size_t: bytes crypto\libsodium\crypto_core_keccak1600_statebytes()
+size_t: hexDigits bytes * 2

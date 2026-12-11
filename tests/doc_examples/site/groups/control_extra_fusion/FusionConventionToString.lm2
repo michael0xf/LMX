@@ -1,0 +1,2 @@
+const_char_ptr: address sensor\fusion\FusionConventionToString(convention)
+int: hasAddress address != 0

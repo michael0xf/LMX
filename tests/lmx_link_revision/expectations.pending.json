@@ -1,24 +1,26 @@
 {
-  "revision": "2026-12-01-lmx-link",
+  "revision": "2026-12-11-lmx-link",
   "status": "semantic expectations; no LMX parser/runtime included or executed",
   "cases": [
     {
-      "id": "001_static_splice",
-      "source": "src/001_static_splice.lm3",
+      "id": "001_static_group",
+      "source": "src/001_static_group.lm3",
       "expected": {
         "entry": "Probe\\run()",
-        "result": 9,
-        "observation": "Bare nonoperator lmx expands to the one call actual array at its position."
+        "result": 50,
+        "observation": "Parts keeps its own expression boundary. The only argument is 10 * (2 + 3).",
+        "actual_count": 1
       },
       "runtime_status": "NOT_RUN"
     },
     {
-      "id": "002_computed_splice_once",
-      "source": "src/002_computed_splice_once.lm3",
+      "id": "002_computed_group_once",
+      "source": "src/002_computed_group_once.lm3",
       "expected": {
         "entry": "Probe\\run()",
-        "result": 91,
-        "observation": "Demanded computed lmx is expanded after production; producer executes once."
+        "result": 501,
+        "observation": "The producer runs once. The only argument is 50, and the final digit records the call count.",
+        "actual_count": 1
       },
       "runtime_status": "NOT_RUN"
     },

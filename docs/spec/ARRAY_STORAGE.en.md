@@ -1,11 +1,8 @@
 # Array dimensions, storage, and square values
 
-Revision 2 December 2026. An Array declaration creates its instance descriptor in
-`value`; there is no uninitialized Array. A complete normalized requirement has
-one shared immutable TYPE descriptor. The instance and TYPE descriptions are
-separate objects. An Array assignment copies elements into the destination's
-existing storage and preserves its descriptor, parent, TypeRef, length and storage
-pointer. The distinct TYPE `lmx` is an lmx-link to the Array representing an existing LMX Structure.
+An array has a **shape**, the lengths of its axes, and **storage** for its elements. Two rows of three numbers occupy six cells. Finding a cell takes both the coordinates and the shape.
+
+A declaration creates a **descriptor**, a record describing one particular array. Even an empty array has a descriptor. Many arrays can share a type description (TYPE). Assignment copies elements and preserves the destination descriptor, parent, type, length and storage address.
 
 <a id="rank"></a>
 <a id="array-declaration"></a>
@@ -45,7 +42,7 @@ element-storage contract.
 <a id="dynamic-postfix"></a>
 ### 1.1. Dynamic rank and pointer-depth spelling
 
-**DOC_SPEC_ADDITION — specification only.** `[](N)int` equals N repeated
+`[](N)int` equals N repeated
 `[]` prefixes before int; `@(N)int` equals N repeated `@` prefixes. For example:
 
 ```lmx
@@ -78,8 +75,6 @@ belong to the canonical type description. Dynamic instances have capacity, whose
 extra entry is optional; fixed instances have no capacity. Pointers gain no new Lmx fields. Composition order
 and the distinction from compact declarations are specified in the
 [complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix).
-No implementation or new tests are added; production P0/translator/runtime:
-**NOT_RUN**. The previous 14 host checks in this chapter do not test these forms.
 
 In `[](sizes)T`, the expression may yield a nonempty one-dimensional Array of
 exact axis sizes, ordered from outermost to innermost. Given
@@ -91,7 +86,7 @@ once and stores its values in the canonical type description.
 <a id="sized-postfix"></a>
 ### 1.2. Sizes in square type prefixes
 
-**DOC_SPEC_ADDITION_ONLY.** A nonempty prefix in a TYPE
+A nonempty prefix in a TYPE
 requirement fixes that axis's extent. An empty prefix leaves its size
 unspecified; it does not remove the axis. These four separate declarations
 produce the same length 6 and ordered values `[1,2,3,4,5,6]`, but their
@@ -230,8 +225,7 @@ The colon alone does not turn every `x[n]` head into TYPE; the common head
 resolution and receiving-role rules still apply.
 
 See [shape inference](#shape-inference) for flat streams, explicit row groups,
-zero extents, and diagnostics. This addition does not claim a production P0,
-translator, or LMX runtime implementation: **NOT_RUN**.
+zero extents, and diagnostics.
 
 <a id="side-metadata"></a>
 <a id="fixed-and-dynamic"></a>
@@ -469,8 +463,6 @@ resize do not replace it. A saved TypeRef continues to identify that same type
 under ordinary ownership/lifetime rules. The query creates no secondary Array
 descriptor even for compact multidimensional values. A TYPE description's own
 ordinary graph representation is not a disguised per-Array shape allocation.
-Production P0/translator/runtime acceptance of this documentation change is
-**NOT_RUN**; earlier integer-code/profile receipts do not validate the new ABI.
 
 The [descriptor receiver draft](../core_catalog/types/array_descriptors/README.ru.md)
 provides narrow actual-target-TypeRef, rank, written-axis, derived-extent and
@@ -795,8 +787,7 @@ Explicit constraints continue to govern mutation. `[2][3]int` cannot retain its
 type while an operation publishes length 7 or claims shape `[3,2]`. It has no
 capacity or reserve operation. Dynamic reserve may grow without changing TYPE. Known contradictions are translator
 diagnostics; genuinely dynamic contradictions are interpreter diagnostics.
-This addition supplies no new catchable shape-error family. Production parsing,
-translation, and LMX execution remain **NOT_RUN**.
+This addition supplies no new catchable shape-error family.
 
 <a id="mutation"></a>
 <a id="array-assignment"></a>
@@ -886,7 +877,7 @@ Frame agreement and actual operator admission are checked independently.
 <a id="examples"></a>
 ## 8. Examples and verification scope
 
-The sized declarations above preserve the canonical TypeRef rule. The [Array examples](examples/array_storage/README.md), [host storage model](tools/array_storage_reference.py) and [reference checks](validation/array_storage_reference_test.py) distinguish constructor validation, declared type constraints and available runtime access shape. They model selected contracts, not production P0, the complete TypeRef ABI or runtime retention. Old receipts are not proof for changed semantics; current host results and NOT_RUN production status must be reported separately.
+The sized declarations above preserve the canonical TypeRef rule. The [Array examples](examples/array_storage/README.md), [host storage model](tools/array_storage_reference.py) and [reference checks](validation/array_storage_reference_test.py) distinguish constructor validation, declared type constraints and available runtime access shape. They model selected contracts, not production P0, the complete TypeRef ABI or runtime retention.
 
 - [Type declaration forms](TYPE_DECLARATION_FORMS.md).
 - [Array expressions](ARRAY_EXPRESSIONS.en.md).

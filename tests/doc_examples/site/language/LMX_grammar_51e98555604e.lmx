@@ -1,0 +1,4 @@
+[](3)int: volume
+[](sizes)int: shaped
+[]([2 3])int: plane
+@(depth)Model: pointer

@@ -1,0 +1,5 @@
+ReadAsgramfCopy:
+    audio\dsp\liquid_dsp\asgramf: _q
+    return: audio\dsp\liquid_dsp\asgramf
+    run:
+        return: audio\dsp\liquid_dsp\asgramf_copy(_q)

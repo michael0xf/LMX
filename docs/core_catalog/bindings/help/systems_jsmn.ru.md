@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `v1.1.0`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `jsmn_parse`
+
+Подготовим разборщик через `jsmn_init`. Объект `{"a":1}` занимает семь байтов. Выделим три записи для описания частей этого объекта.
+
+```lm2
+ReadJsonObject:
+    @document\json\jsmn\jsmn_parser: parser
+    const_char_ptr: json
+    @document\json\jsmn\jsmntok_t: tokens
+    return: int
+    run:
+        const_size_t: length 7
+        const_uint: capacity 3
+        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
+```
+
+Результат 3 показывает, что места хватило для самого объекта, ключа `a` и числа 1. Границы частей указывают на исходный текст, поэтому сохраним его до конца чтения.
+
+[`jsmn_parse`](#method-capi_b68087f984a35ebb)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
@@ -30,8 +53,6 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 ```lm2
 document\json\jsmn\jsmn_init(input_parser)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456)
 
@@ -68,8 +89,6 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 ```lm2
 document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265)
 

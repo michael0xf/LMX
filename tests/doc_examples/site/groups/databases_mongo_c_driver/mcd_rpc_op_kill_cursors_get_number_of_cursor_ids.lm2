@@ -1,0 +1,2 @@
+int32_t: measured db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+int: atLeast16 measured >= 16

@@ -1,0 +1,7 @@
+SharedName:
+    const_char_ptr: letters
+    @@text\libwapcaplet\lwc_string: result
+    return: text\libwapcaplet\lwc_error
+    run:
+        size_t: length 3
+        return: text\libwapcaplet\lwc_intern_string(letters length result)

@@ -1,0 +1,2 @@
+int: observed math\spline\tinyspline\ts_knots_equal(x y)
+int: matches observed = expected

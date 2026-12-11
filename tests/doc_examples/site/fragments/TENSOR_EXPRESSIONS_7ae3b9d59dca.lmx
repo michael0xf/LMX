@@ -1,0 +1,3 @@
+x [distance ()] y             # все попарные расстояния
+x [distance 0=0] y            # расстояния соответствующих ячеек
+A [distance 1:0; reduce := min] B

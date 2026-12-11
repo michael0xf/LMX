@@ -1,0 +1,5 @@
+DoublingInterval:
+    return: double
+    run:
+        double: ratio 2.0
+        return: math\sdl\log(ratio)

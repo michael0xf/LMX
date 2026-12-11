@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+int: trailerReady status = 0

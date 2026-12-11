@@ -1,0 +1,3 @@
+int: version 3
+@os\apr_util\apr_ldap_err_t: detail
+int: status os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)

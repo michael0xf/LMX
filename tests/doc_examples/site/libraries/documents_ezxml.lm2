@@ -1,0 +1,6 @@
+OptionalIdentifier:
+    document\markup\ezxml\ezxml_t: root
+    const_char_ptr: attribute
+    return: const_char_ptr
+    run:
+        return: document\markup\ezxml\ezxml_attr(root attribute)

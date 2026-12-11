@@ -1,0 +1,2 @@
+net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+int: matched observed = expectedStatus

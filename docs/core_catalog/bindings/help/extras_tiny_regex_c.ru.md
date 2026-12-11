@@ -2,11 +2,32 @@
 
 Закреплённая версия исходников: `pinned upstream HEAD`. Лицензия: Unlicense.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `re_match`
+
+Найдём одно или несколько подряд идущих `a` в строке `caaab`. Передадим две строки C, `a+` и `caaab`, и место под длину совпадения.
+
+```lm2
+FindRun:
+    const_char_ptr: pattern
+    const_char_ptr: subject
+    @int: matchLength
+    return: int
+    run:
+        return: text\tiny_regex_c\re_match(pattern subject matchLength)
+```
+
+Функция возвращает смещение 1 и записывает в `matchLength` длину 3. Искомый участок — `aaa`.
+
+[`re_match`](#method-capi_25f09bf8f4ed9160)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
@@ -32,8 +53,6 @@ re_t re_compile ( const char * pattern )
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
 
@@ -71,8 +90,6 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73)
 
 Источник: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57) · [re.h:58](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
@@ -106,8 +123,6 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
 

@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glScaled(x y z)
+    calls += 1

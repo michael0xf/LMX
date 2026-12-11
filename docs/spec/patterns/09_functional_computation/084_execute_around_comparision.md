@@ -1,16 +1,16 @@
 # 084. Execute Around
 
-Полный локальный Around и функциональный bracket сохраняют один ресурсный жизненный цикл.
+Действию на время нужен ресурс. Общая операция получает ресурс, передаёт его действию и освобождает даже при отказе.
 
-## Общий сценарий
+## Пример
 
 Ресурс содержит42. acquire/action/release добавляют1/2/3 в журнал. Оба полных LMX-варианта сохраняют режимы успеха, отказа action и отказа acquire; освобождается только полученный ресурс.
 
-**Ожидается:** run(0) → 42123: результат 42, журнал 123. run(1) → −123: ошибка тела дошла до клиента и release выполнен. run(2) → −1: acquisition отказал, release не выполнен. Ресурс не используется после cleanup.
+**Результат** — run(0) → 42123: результат 42, журнал 123. run(1) → −123: ошибка тела дошла до клиента и release выполнен. run(2) → −1: acquisition отказал, release не выполнен. Ресурс не используется после cleanup.
 
 Общие реализации: [098. Execute Around implementation](098_execute_around_implementation_comparision.md). Они учитываются отдельно; иностранные клиенты не импортируют эти сравнительные модули.
 
-## Граница двух стилей
+## Чем отличаются решения
 
 Процедурный вариант содержит весь Around и использует finally/catch с исходным ResourceFailure. Функциональный вызывает общий bracket; его закрытый набор callback-ошибок обрабатывается без сравнения имени. Порядок acquire/action/release и журналы одинаковы. Общие Trace\lib\eval и Trace\lib\code имеют явные входы x и failureMode: acquire вызывает lib\code(1 2), action — lib\code(2 1), release — lib\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\events. Договор отказов и освобождение ресурса сохранены.
 
@@ -134,7 +134,6 @@ Trace:
 
 [Полный исходник](examples/lmx/084_execute_around.lm3). 623 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
-
 ## Haskell
 
 ```haskell
@@ -213,11 +212,9 @@ object ExecuteAroundExample {
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 
-Обе LMX-записи сравниваются самостоятельно. Полный текст включает все объявления, локальные helpers и Throws; заголовки и списки ошибок не вычитаются. Общие тела ядра учитываются один раз в отдельных сравнениях. Минимум сопоставимой строки подчёркивается в PDF и XLSX зелёным; при равенстве отмечаются все победители.
+Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
 
-Явные Throws и copy списка вызываемого метода сохраняют точный видимый договор отказов. У процедурной записи нет скрытых обходов через map/filter/fold/unique/pipe/bind или поэлементную Array-арифметику.
-
-## Семантические границы
+## Когда применять
 
 Общие наблюдения проверяют ошибку получения и действия. В 098 дополнительно описаны ошибка освобождения и остановка. Haskell маскирует асинхронные исключения при организации/освобождении ресурса; Scala объединяет два исключения по приоритету; LMX использует штатные finally и владение Message. Разные политики ошибок указаны явно.
 
@@ -225,23 +222,7 @@ LMX ловит оболочку только замкнутого набора {
 
 [Ошибки и Message/post](FAILURE_BOUNDARIES.md). [Общие зависимости](IMPLEMENTATION_DEPENDENCIES.md).
 
-## English explanation
-
-The complete local Around and functional bracket preserve one resource lifecycle.
-
-**Scenario.** The resource holds42. acquire/action/release append1/2/3 to the trace. Both complete LMX styles preserve success, action failure and acquisition failure; only an acquired resource is released.
-
-**Expected.** run(0) yields 42123: result 42 and log 123. run(1) yields −123: body failure reaches the client after release. run(2) yields −1: acquisition failed and no release ran. The resource is not used after cleanup.
-
-**Limits.** The shared observations exercise acquisition and action failure. The full comparison in 098 also specifies release failure and interruption. Haskell masks asynchronous exceptions during setup/cleanup; Scala combines dual failures by severity; LMX uses ordinary finally and Message ownership. These distinct error policies are disclosed, not silently treated as equivalent.
-
-Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
-
 ## Источники
 
 - [GHC Control.Exception.bracket](https://downloads.haskell.org/ghc/9.6.7.20250131/docs/libraries/base-4.18.3.0/Control-Exception.html)
 - [Scala Using.resource](https://www.scala-lang.org/api/2.13.16/scala/util/Using$.html)
-
-## Проверка
-
-[Проверка публикации](VALIDATION_2026-11-30.md) проверяет обе записи и зеркала. [Acceptance cases](acceptance_cases.json) — спецификация ожидаемых наблюдений, а не LMX execution receipt.

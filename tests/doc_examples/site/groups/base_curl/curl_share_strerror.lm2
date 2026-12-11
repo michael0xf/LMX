@@ -1,0 +1,2 @@
+const_char_ptr: address net\curl\curl_share_strerror(givenError)
+int: hasAddress address != 0

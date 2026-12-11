@@ -1,14 +1,14 @@
 # 014. Blackboard
 
-Независимые источники знаний читают общую доску и добавляют применимые факты.
+Несколько независимых участников читают общую доску. Тот, кому хватает сведений, дописывает свой результат, и им могут воспользоваться остальные.
 
-## Общий сценарий
+## Пример
 
 В доске raw=4. Эксперт A выводит normalized=5, эксперт B выводит result=10. Планировщик пробует B раньше A.
 
-**Ожидаемое наблюдение:** 10; требуется следующий проход после добавления normalized.
+**Результат** — 10; требуется следующий проход после добавления normalized.
 
-**Граница сравнения:** Ядро сценария. Два монотонных правила на положительном fixture. Для произвольных правил нужна политика agenda, конфликтов и завершения; zero служит доменным маркером отсутствующего факта, не LMX uninit.
+Два монотонных правила на положительном fixture. Для произвольных правил нужна политика agenda, конфликтов и завершения; zero служит доменным маркером отсутствующего факта, не LMX uninit.
 
 ## LMX
 
@@ -40,7 +40,7 @@ Experts:
         return: board\result
 ```
 
-Вызов Experts\demo(). Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.
+Вызов `Experts\demo()`. Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.
 
 [Отдельный листинг](examples/lmx/014_blackboard.lm3)
 
@@ -67,8 +67,6 @@ class Example {
 }
 ```
 
-Листинг ядра; внешний вызов Example.demo(), если он определён. Внешние порты описаны в границах сценария.
-
 [Отдельный листинг](examples/java/014_blackboard.java)
 
 ## Go
@@ -94,19 +92,13 @@ func demo() int {
 }
 ```
 
-Листинг пакета; внешний вызов demo(), если он определён. main и транспортный host не входят в подсчёт.
-
 [Отдельный листинг](examples/go/014_blackboard.go)
-
-## Разбор LMX
-
-Вызов Experts\demo(). Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.
 
 ## Сопоставление
 
 Порядок B→A показывает отличие от фиксированной цепочки фильтров. Источник знаний проверяет применимость; controller повторяет проход до отсутствия изменений.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -114,36 +106,10 @@ func demo() int {
 | Java | 351 | 18 |
 | Go | 325 | 18 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Independent knowledge sources read a common board and contribute applicable facts.
-
-**Scenario.** The board starts with raw=4. Expert A derives normalized=5, expert B derives result=10. The scheduler tries B before A.
-
-**Expected observation.** 10; another pass is required after normalized is added.
-
-**LMX.** Call Experts\demo(). The board and knowledge sources live in one Message; only its serial executor mutates the graph.
-
-**Comparison.** The B→A order distinguishes this from a fixed filter chain. Knowledge sources test applicability; the controller repeats until no change.
-
-**Scope and limitations.** Two monotone rules on a positive fixture. Arbitrary rules need agenda, conflict, and termination policies; zero is a domain sentinel, not LMX uninit.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Experts\demo(). The board and knowledge sources live in one Message; only its serial executor mutates the graph.
-- **Java:** Core listing; call Example.demo() when supplied. External ports are described in the scenario boundary.
-- **Go:** Package listing; call demo() when supplied. main and the transport host are excluded.
-
-## Источники / Sources
+## Источники
 
 - [Daniel D. Corkill — Blackboard Systems](https://dancorkill.com/pubs/ai-expert.pdf) — Авторская статья об источниках знаний, доске и управлении.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

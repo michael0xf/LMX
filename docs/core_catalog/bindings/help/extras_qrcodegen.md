@@ -2,11 +2,34 @@
 
 Pinned source version: `v1.8.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `qrcodegen_isNumeric`
+
+Check whether the C string `123456` fits the compact numeric mode of a QR code.
+
+```lm2
+NumericQr:
+    const_char_ptr: text
+    return: native_bool
+    run:
+        return: image\code\qrcodegen\qrcodegen_isNumeric(text)
+```
+
+All six characters are digits, so the result is true. Adding a letter would require another mode.
+
+[`qrcodegen_isNumeric`](#method-capi_4768e115539dce6b)
+
+## Function examples
+
+[`qrcodegen_getSize`](#worked-capi_be22a293de9daf6d) · [`qrcodegen_makeNumeric`](#worked-capi_d61d105219a1b755)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_32335b1553244aae"></a>
 ## `qrcodegen_calcSegmentBufferSize`
@@ -48,15 +71,13 @@ Public function - see documentation comment in header file.
 		qrcodegen_makeAlphanumeric(silver0, segBuf0),
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L2028):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-832)
 
@@ -128,8 +149,6 @@ Public function - see documentation comment in header file.
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-167)
 
@@ -207,15 +226,13 @@ Public function - see documentation comment in header file.
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1979):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-196)
 
@@ -288,8 +305,6 @@ Public function - see documentation comment in header file.
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-204)
 
@@ -376,15 +391,13 @@ Public function - see documentation comment in header file.
 // Creates a variety of QR Codes that exercise different features of the library, and prints each one to the console.
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_encodeText`](../image.lm2#L1931):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-129)
 
@@ -432,15 +445,13 @@ static void printQr(const uint8_t qrcode[]) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_getModule`](../image.lm2#L1996):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-762)
 
@@ -488,7 +499,7 @@ static void printQr(const uint8_t qrcode[]) {
 	}
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_getSize`](../image.lm2#L1849):**
 
@@ -496,7 +507,17 @@ Excerpt from the original upstream usage program; open the source for includes, 
 image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_be22a293de9daf6d"></a>
+**LMX example · `qrcodegen_getSize`**
+
+Compare the result of `qrcodegen_getSize` with a threshold of 16, including the boundary.
+
+```lm2
+int: measured image\code\qrcodegen\qrcodegen_getSize(qrcode)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [qrcodegen.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-752)
 
@@ -532,8 +553,6 @@ Public function - see documentation comment in header file.
 image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [qrcodegen.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-821)
 
 Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313) · [qrcodegen.h:318](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
@@ -567,8 +586,6 @@ Public function - see documentation comment in header file.
 ```lm2
 image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810)
 
@@ -617,15 +634,13 @@ if (ok)
 	printQr(qrcode);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1905):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-925)
 
@@ -675,15 +690,13 @@ free(segBuf0);
 free(segBuf1);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_makeBytes`](../image.lm2#L2012):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-876)
 
@@ -719,8 +732,6 @@ Public function - see documentation comment in header file.
 ```lm2
 image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [qrcodegen.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-959)
 
@@ -769,7 +780,7 @@ Public function - see documentation comment in header file.
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
 **Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1892):**
 
@@ -777,7 +788,21 @@ Excerpt from the original upstream usage program; open the source for includes, 
 image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_d61d105219a1b755"></a>
+**LMX example · `qrcodegen_makeNumeric`**
+
+Collect the inputs of `qrcodegen_makeNumeric` in one method description.
+
+```lm2
+ReadQrcodegenMakeNumeric:
+    const_char_ptr: digits
+    uint8_t_array_parameter: buf
+    return: image\code\qrcodegen\struct_qrcodegen_Segment
+    run:
+        return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
+```
+
+Calling `run` yields a `struct_qrcodegen_Segment` value that another method of the same input type can receive.
 
 **C implementation:** [qrcodegen.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-891)
 

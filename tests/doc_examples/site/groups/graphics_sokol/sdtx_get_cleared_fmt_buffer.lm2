@@ -1,0 +1,4 @@
+ReadSdtxGetClearedFmtBuffer:
+    return: image\gpu\sokol\sdtx_range
+    run:
+        return: image\gpu\sokol\sdtx_get_cleared_fmt_buffer()

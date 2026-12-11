@@ -1,0 +1,2 @@
+@document\schema\libxml2\xmlSchemaType: address document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+int: hasAddress address != 0

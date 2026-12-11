@@ -19,43 +19,36 @@ def expected_files():
     cases = metadata["cases"]
     positives = sum(not case["negative"] for case in cases)
     negatives = len(cases) - positives
-    readme = f"""# Присваивание := и транслирование срезу .:
+    readme = f"""# Присваивание и запись в срез
 
-{positives} положительных и {negatives} отрицательных примеров. Обычный :=
-присваивает поэлементно с полным снимком RHS и проверкой всех назначений до
-записи. Скалярное место @ принимает одно ссылочное значение по своему типу.
-Срезовое .: отдельно допускает транслирование RHS: оси выравниваются справа,
-каждая длина равна целевой либо 1. Обычный = сравнивает и ничего не записывает.
+Операция `=` сравнивает значения. Для записи служит `:=`. Она сначала вычисляет всю правую часть
+и проверяет места назначения. Поэтому при обмене значениями ни одно из них не теряется.
+Если слева одно поле ссылочного типа `@`, оно получает одну ссылку.
 
-Depth задаёт глубину обхода: 0 означает максимум, положительное N — N внешних
-осей. Пропуск depth сохраняется до выбора профиля. Модификатор — .(depth).
-Structure []@ не исключается из Arrays, а допуск проверяет фактические типы.
+У записи в срез `.:` есть дополнительное правило. Если длина одной оси справа равна 1,
+её единственное значение можно повторить вдоль этой оси. Остальные длины должны совпадать.
+Оси сопоставляются начиная с последней.
 
-Минимальный fuse создаёт свежий Scalar/Map результат; dest := fuse(expr)
-использует последующее обычное присваивание. Не обещаются streaming store,
-частичная запись при отказе внутри fuse или поддержка contraction в fuse.
-
-Нормы: [TENSOR_EXPRESSIONS](../../TENSOR_EXPRESSIONS.md),
-[depth](../../OPERATOR_DEPTH.ru.md), [fuse](../../FUSION.ru.md).
-Production parser/translator/LMX runtime: **NOT_RUN**.
+[Глубина обхода](../../OPERATOR_DEPTH.ru.md) определяет, какие элементы попадут в операцию.
+В `dest := fuse(expr)` сначала [создаётся результат](../../FUSION.ru.md), затем действует обычное
+[присваивание](../../TENSOR_EXPRESSIONS.md). При отказе внутри `fuse` запись не начинается.
 
 ## Содержание
 
-| Источник | Что проверяет | Статус |
+| Источник | Что показывает | Результат |
 | --- | --- | --- |
 """
     for case in cases:
-        state = "Ожидаемый отказ; NOT_RUN" if case["negative"] else "Ожидаемый результат; NOT_RUN"
+        state = "Отказ" if case["negative"] else "Значение"
         title = case["title"].replace("|", "\\|")
         readme += f"| [{case['source']}]({case['source']}) | {title} | {state} |\n"
-    readme += """
-## Границы проверки
+    readme += f"""
+## Как читать результаты
 
-Ожидания приведены для новой нормативной семантики. Синхронизация исходников,
-Markdown и doc_examples не означает выполнение production parser/runtime.
-Неподходящие rank/frame/axisRules и неподдержанный fuse — диагностика
-транслятора при известных данных или интерпретатора при достижении.
-Ошибки выбранных скалярных методов сохраняют обычные throws.
+В {positives} примерах получается значение. Ещё {negatives} показывают, при каких условиях запись невозможна.
+Если несовместимость размеров известна заранее, о ней сообщает транслятор.
+Иначе её обнаруживает интерпретатор, когда дойдёт до выражения.
+Возможные отказы методов, обрабатывающих отдельные числа, перечислены в `throws`.
 
 ## Полные положительные примеры
 """
@@ -66,16 +59,16 @@ Markdown и doc_examples не означает выполнение production p
     readme_path = EXAMPLES / "README.md"
     for block, case in enumerate(cases, 1):
         if case["negative"] and not negative_heading_written:
-            readme += "\n## Отдельные отрицательные fixtures\n"
+            readme += "\n## Примеры с отказом\n"
             negative_heading_written = True
         source = EXAMPLES / case["source"]
         code = normalized(source.read_text(encoding="utf-8"))
         ident = case["id"]
         readme += f"\n### {case['title']}\n\n"
-        readme += f"[Полный исходник]({case['source']}); вызов `{case['entrypoint']}`.\n\n"
+        readme += f"[Полный исходник]({case['source']}) · `{case['entrypoint']}`.\n\n"
         if case["inputs"]:
-            readme += "Входы: `" + json.dumps(case["inputs"], ensure_ascii=False) + "`.\n\n"
-        readme += "Ожидание: `" + json.dumps(case["expected"], ensure_ascii=False) + "`.\n\n"
+            readme += "На входе `" + json.dumps(case["inputs"], ensure_ascii=False) + "`.\n\n"
+        readme += "Ожидается `" + json.dumps(case["expected"], ensure_ascii=False) + "`.\n\n"
         readme += case["note"] + "\n\n```lmx\n"
         first_line = len(readme.splitlines()) + 1
         readme += code + "```\n"
@@ -100,34 +93,22 @@ Markdown и doc_examples не означает выполнение production p
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = f"""# Дополнительная группа doc_examples: присваивание
+    outputs[CATALOG / "README.md"] = """# Присваивание
 
-{len(cases)} самостоятельных текстов: {positives} положительных и {negatives}
-отрицательных. Формат — `src/<id>.lm3`, `index.tsv`, `places.tsv`.
-ID `assignment_forms__...` стабильны; группа добавляется к общему каталогу,
-не наследуя результаты старого Graph. Корневой doc_examples в загруженных
-docs отсутствовал; чужие тексты или старые PASS сюда не перенесены.
+В [разборе примеров](../README.md) рядом с каждым исходником приведён ожидаемый результат.
+В `src` находятся копии исходников. Для поиска примера по его коду используйте [указатель](places.tsv).
+В нём для каждого примера указаны файл и первая строка его текста в разборе.
 
-У каждого исходника два зарегистрированных места: отдельный `.lm3` и полный
-блок общего [README](../README.md). Пути `places.tsv` относительны каталогу,
-содержащему `docs`. Нормализация меняет только CRLF/CR на LF и завершающий LF.
-Значения p0/build/run — `-`, класс `не проверен`, Graph — `NOT_RUN`.
-
-Повторная регистрация: `python spec/tools/register_assignment_examples.py`
-из docs; проверка без записи: та же команда с `--check`.
-SHA-256, входы и ожидания: [текущий отчёт](../../../validation/assignment_forms_examples_20261202_v5.json).
-[Прежняя сверка](../../../validation/assignment_forms_examples_20261127.json)
-сохраняет входные байты и не распространяется на новую редакцию.
-Совпадение текстов не является запуском production LMX.
+Обновить копии из каталога `docs` можно командой `python spec/tools/register_assignment_examples.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
 """
     outputs[EXAMPLES / "negative/README.md"] = """# Отдельные ожидаемые отказы и диагностика
 
 Эти исходники преднамеренно не завершаются успешным результатом при указанных
 входах. Все тексты, вызовы, входы и ожидаемое состояние назначения приведены
-в [общем README](../README.md#отдельные-отрицательные-fixtures).
-Production parser/translator/runtime: **NOT_RUN**. Структурные ошибки ранга,
-формы и непригодное выражение fuse — диагностика транслятора/интерпретатора,
-а не введённые здесь языковые исключения.
+в [общем README](../README.md#примеры-с-отказом).
+Несовместимые формы массивов и выражения, которые нельзя объединить в `fuse`,
+вызывают диагностику транслятора или интерпретатора.
 
 """ + "".join(
         f"- [{Path(case['source']).name}]({Path(case['source']).name}): {case['title']}.\n"

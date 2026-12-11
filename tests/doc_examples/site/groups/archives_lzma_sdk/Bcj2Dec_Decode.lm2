@@ -1,0 +1,5 @@
+ReadBcj2DecDecode:
+    @archive\lzma_sdk\CBcj2Dec: p
+    return: archive\lzma_sdk\SRes
+    run:
+        return: archive\lzma_sdk\Bcj2Dec_Decode(p)

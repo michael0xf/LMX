@@ -5,7 +5,6 @@
 # MatrixExpression gives [59 66 142 158] with shape [2,2].
 # ElementwiseExpression instead requires all three full shapes to be equal
 # and rank two; ordinary operators select scalar cells at maximum depth (explicit depth zero).
-# Production parser/runtime: NOT_RUN.
 
 MatrixExpression:
     @: a

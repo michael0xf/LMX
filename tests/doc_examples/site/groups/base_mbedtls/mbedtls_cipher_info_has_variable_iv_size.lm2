@@ -1,0 +1,2 @@
+int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+int: matches observed = expected

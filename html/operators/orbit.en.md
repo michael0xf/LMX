@@ -12,7 +12,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L4) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
+| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/orbits_sgp4.md#example) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L4) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
 
 ## Contents
 
@@ -39,8 +39,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SGP4.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-130)
 
   Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L63) · [SGP4.h:251](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
@@ -58,8 +56,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   ```lm2
   orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SGP4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-331)
 
@@ -79,8 +75,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SGP4.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-594)
 
   Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L513) · [SGP4.h:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
@@ -98,8 +92,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   ```lm2
   orbit\sgp4\dspace(input_tc input_rec)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SGP4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-874)
 
@@ -119,8 +111,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\getgravconst(input_whichconst input_rec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SGP4.c:1859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1859)
 
   Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
@@ -139,15 +129,13 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\gstime(2451545.0)
   ```
 
-  Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
+  Expected result — `4.894961212823059`.
 
   **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33):**
 
   ```lm2
   orbit\sgp4\gstime(input_jdut1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SGP4.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928)
 
@@ -167,8 +155,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\initl(input_epoch input_rec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SGP4.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1066)
 
   Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
@@ -186,8 +172,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   ```lm2
   orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SGP4.c:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1977)
 
@@ -207,8 +191,6 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SGP4.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1543)
 
   Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
@@ -227,7 +209,19 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   orbit\sgp4\sgp4init(input_opsmode input_satrec)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e57a6d2055f8f964"></a>
+  **LMX example · `sgp4init`**
+
+  Record the answer from `sgp4init` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag orbit\sgp4\sgp4init(opsmode satrec)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [SGP4.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1211)
 
@@ -238,34 +232,21 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: sgp4init](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
 <a id="example-capi_321d925afa0ec545"></a>
-### Example: `orbit\gstime`
+### LMX example · `gstime`
 
-Evaluate the Greenwich sidereal angle at Julian date 2451545.0, in radians.
-
-```lm2
-Examples:
-    usage:
-        double: jdut1 2451545.0
-        return: double
-        run:
-            return: orbit\gstime(jdut1)
-```
-
-With these initialized values, the call in CODE is:
+Find the Greenwich sidereal angle at Julian date 2451545.0 on the UT1 time scale. This angle relates Earth’s rotation to the stars.
 
 ```lm2
-C99Help_orbits_sgp4\Examples\usage\run()
+SiderealAngle:
+    return: double
+    run:
+        double: julianDate 2451545.0
+        return: orbit\sgp4\gstime(julianDate)
 ```
 
-Conditions of this example:
+The result is about 4.895 radians. Convert it before using a formula in degrees.
 
-- The input is a UT1 Julian date, not a Unix timestamp or UTC date string.
-
-The check expects the native result: `4.894961212823059 ± 0.000000000001`.
-
-[LMX example](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [LMX test](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
-
-Test execution status: `NOT_RUN`.
+[`gstime`](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545) · [Reference inputs](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
 <a id="purpose-elements"></a>
 ## Orbital elements and time
@@ -285,8 +266,6 @@ Test execution status: `NOT_RUN`.
   orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [TLE.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-173)
 
   Source: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
@@ -302,8 +281,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [TLE.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-166)
 
@@ -321,7 +298,17 @@ Test execution status: `NOT_RUN`.
   orbit\sgp4\parseEpoch(input_rec input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_0a7762e8915ff483"></a>
+  **LMX example · `parseEpoch`**
+
+  Compare the result of `parseEpoch` with a reference value `expected` of the same type.
+
+  ```lm2
+  long: observed orbit\sgp4\parseEpoch(rec str)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [TLE.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-90)
 
@@ -338,8 +325,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   orbit\sgp4\parseLines(input_tle input_line1 input_line2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [TLE.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-16)
 

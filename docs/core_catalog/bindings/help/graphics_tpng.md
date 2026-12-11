@@ -2,11 +2,33 @@
 
 Pinned source version: `v1.0`. License: MIT including tinfl notices.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `tpng_get_rgba`
+
+Supply eight zero bytes in place of a PNG signature. Initialize the width and height outputs to 99.
+
+```lm2
+TryPng:
+    const_uint8_t_ptr: signature
+    @uint32_t: width
+    @uint32_t: height
+    return: @uint8_t
+    run:
+        uint32_t: size 8
+        return: image\tpng\tpng_get_rgba(signature size width height)
+```
+
+The decoder returns a null pointer and clears both dimensions. Sizes from an earlier image cannot leak into the result.
+
+[`tpng_get_rgba`](#method-capi_fccffc9fb2add23b)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_fccffc9fb2add23b"></a>
 ## `tpng_get_rgba`
@@ -35,8 +57,6 @@ Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 ```lm2
 image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tpng.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=en#line-262)
 

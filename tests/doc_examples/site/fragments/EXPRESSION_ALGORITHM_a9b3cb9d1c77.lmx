@@ -1,0 +1,4 @@
+S: 2 + 3
+Example:
+    code:
+        int: result 10 * S

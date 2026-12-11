@@ -1,8 +1,8 @@
 # Примеры исходного кода
 
-Примеры из `docs/spec/examples/` сгруппированы по теме. Ссылка на имя файла открывает полный исходник; «копия в документации» открывает тот же текст из `doc_examples/src/`.
+В каждом разделе собраны варианты одной задачи. Начните с описания и ожидаемого результата, затем откройте исходник по имени файла. В примерах с намеренной ошибкой указано, какое правило нарушено.
 
-Здесь перечислены все 184 исходника LMX: 94 основных файла и 90 копий. Многие файлы содержат фрагмент DATA с именованными методами, а не самостоятельную программу. Случаи с ожидаемой ошибкой отмечены отдельно. Ожидаемые результаты и имеющиеся проверки описаны в README соответствующего раздела; наличие примера в списке не означает, что он прошёл все стадии исполнения.
+Некоторые примеры показывают только часть программы. В них удобно сначала найти метод, затем посмотреть, какие данные ему доступны. Роль родительской структуры объясняет раздел [DATA и CODE](LMX_semantics.ru.md#data-code-roles).
 
 ## Темы
 
@@ -20,149 +20,149 @@
 <a id="data-frames"></a>
 ## DATA и кадры вызовов
 
-Повторное использование активного DATA, лексические связи и собственные локальные переменные вызова.
+Два вызова могут пользоваться общими данными родителя. Сравните их с локальными переменными, которые каждый вызов получает заново. Набор рабочих мест вызова называется кадром.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/data_frames/README.md).
 
-- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — Общий DATA и чтение или изменение сохранённого внешнего места. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
-- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Доступ к сохранённому DATA через несколько уровней вложенности. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
-- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Соседние вложенные методы используют места общего владельца DATA. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
-- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Рекурсивные вызовы разделяют DATA и сохраняют отдельные локальные переменные CODE. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
-- [005_independent_activations.lm3](../docs/spec/examples/data_frames/005_independent_activations.lm3) — Раздельные внешние активации сохраняют собственные значения. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3).
-- [006_inactive_intermediate.lm3](../docs/spec/examples/data_frames/006_inactive_intermediate.lm3) — Поиск внешнего места проходит мимо неактивного промежуточного DATA. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3).
-- [007_code_local_isolation.lm3](../docs/spec/examples/data_frames/007_code_local_isolation.lm3) — Явная передача локального значения и объекта; ожидаемый отказ при неявном захвате локала CODE. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3).
-- [008_raw_graph_modifiers.lm3](../docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3) — Различие между исходным графом, модификатором и значением активного кадра. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3).
-- [009_primitive_graph_records.lm3](../docs/spec/examples/data_frames/009_primitive_graph_records.lm3) — Примитивные записи значений в арене графа. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3).
-- [010_root_without_data.lm3](../docs/spec/examples/data_frames/010_root_without_data.lm3) — Выполнение корня R0 с локальными переменными CODE и без DATA. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3).
-- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Повторный приём аргументов в общий DATA, включая ожидаемый отказ неподходящего типа. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
-- [012_code_local_and_raw_record.lm3](../docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3) — Явный путь читает исходную запись CODE независимо от локального значения кадра. [Копия в документации](../docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3).
+- [001_own_and_retained_outer.lm3](../docs/spec/examples/data_frames/001_own_and_retained_outer.lm3) — Общий DATA и чтение или изменение сохранённого внешнего места. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3).
+- [002_multiple_depths.lm3](../docs/spec/examples/data_frames/002_multiple_depths.lm3) — Доступ к сохранённому DATA через несколько уровней вложенности. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3).
+- [003_sibling_branches.lm3](../docs/spec/examples/data_frames/003_sibling_branches.lm3) — Соседние вложенные методы используют места общего владельца DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3).
+- [004_recursive_own_data.lm3](../docs/spec/examples/data_frames/004_recursive_own_data.lm3) — Рекурсивные вызовы разделяют DATA и сохраняют отдельные локальные переменные CODE. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3).
+- [005_independent_activations.lm3](../docs/spec/examples/data_frames/005_independent_activations.lm3) — Раздельные внешние активации сохраняют собственные значения. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3).
+- [006_inactive_intermediate.lm3](../docs/spec/examples/data_frames/006_inactive_intermediate.lm3) — Поиск внешнего места проходит мимо неактивного промежуточного DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3).
+- [007_code_local_isolation.lm3](../docs/spec/examples/data_frames/007_code_local_isolation.lm3) — Явная передача локального значения и объекта; ожидаемый отказ при неявном захвате локала CODE. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3).
+- [008_raw_graph_modifiers.lm3](../docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3) — Различие между исходным графом, модификатором и значением активного кадра. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3).
+- [009_primitive_graph_records.lm3](../docs/spec/examples/data_frames/009_primitive_graph_records.lm3) — Примитивные записи значений в арене графа. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3).
+- [010_root_without_data.lm3](../docs/spec/examples/data_frames/010_root_without_data.lm3) — Выполнение корня R0 с локальными переменными CODE и без DATA. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3).
+- [011_repeated_argument_binding.lm3](../docs/spec/examples/data_frames/011_repeated_argument_binding.lm3) — Повторный приём аргументов в общий DATA, включая ожидаемый отказ неподходящего типа. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3).
+- [012_code_local_and_raw_record.lm3](../docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3) — Явный путь читает исходную запись CODE независимо от локального значения кадра. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3).
 
 <a id="dynamic-binding"></a>
 ## Лексическое и динамическое связывание
 
-Получение аргументов из доступных кадров, выбор источника и права на запись.
+Откуда берётся значение, если аргумент пропущен? В первом случае имя ищут по месту записи метода. Пометка `dynamic` позволяет дополнительно обратиться к окружению вызывающего. Проследите, когда найденное значение можно изменить.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/dynamic_binding/README.md).
 
-- [001_typed_own.lm3](../docs/spec/examples/dynamic_binding/001_typed_own.lm3) — Типизированный dynamic-вход получает значение, сохраняя собственное место. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__001_typed_own.lm3).
-- [002_computed_formal.lm3](../docs/spec/examples/dynamic_binding/002_computed_formal.lm3) — Вход dynamic без явного типа получает тип и значение из выбранного источника. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__002_computed_formal.lm3).
-- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — Объявление dynamic в CODE создаёт локальную переменную. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
-- [004_external_place.lm3](../docs/spec/examples/dynamic_binding/004_external_place.lm3) — Прямая динамическая запись в место вызывающего при `dynamic` у принимающего и исходного объявлений. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__004_external_place.lm3).
-- [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Лексическое связывание, собственное начальное значение и приоритет явного аргумента. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
-- [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Ожидается ошибка: локальная переменная вызывающего не заполняет обычный вход без dynamic. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
-- [007_source_write_permission.lm3](../docs/spec/examples/dynamic_binding/007_source_write_permission.lm3) — Чтение обычного источника разрешено; попытка прямой динамической записи в него должна отказать. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__007_source_write_permission.lm3).
-- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — Неявная и явная передача читают значение кадра; общий DATA допускает вызов без аргумента. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
-- [009_uninit_graph_write_rejected.lm3](../docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) — Ожидается ошибка: присваивание в кадре не создаёт значение в неинициализированной записи исходного графа. [Копия в документации](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__009_uninit_graph_write_rejected.lm3).
+- [001_typed_own.lm3](../docs/spec/examples/dynamic_binding/001_typed_own.lm3) — Типизированный dynamic-вход получает значение, сохраняя собственное место. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__001_typed_own.lm3).
+- [002_computed_formal.lm3](../docs/spec/examples/dynamic_binding/002_computed_formal.lm3) — Вход dynamic без явного типа получает тип и значение из выбранного источника. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__002_computed_formal.lm3).
+- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — Объявление dynamic в CODE создаёт локальную переменную. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
+- [004_external_place.lm3](../docs/spec/examples/dynamic_binding/004_external_place.lm3) — Прямая динамическая запись в место вызывающего при `dynamic` у принимающего и исходного объявлений. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__004_external_place.lm3).
+- [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Лексическое связывание, собственное начальное значение и приоритет явного аргумента. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
+- [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Ожидается ошибка: локальная переменная вызывающего не заполняет обычный вход без dynamic. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
+- [007_source_write_permission.lm3](../docs/spec/examples/dynamic_binding/007_source_write_permission.lm3) — Чтение обычного источника разрешено; попытка прямой динамической записи в него должна отказать. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__007_source_write_permission.lm3).
+- [008_frame_value_binding.lm3](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) — Неявная и явная передача читают значение кадра; общий DATA допускает вызов без аргумента. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__008_frame_value_binding.lm3).
+- [009_uninit_graph_write_rejected.lm3](../docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3) — Ожидается ошибка: присваивание в кадре не создаёт значение в неинициализированной записи исходного графа. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__009_uninit_graph_write_rejected.lm3).
 
 <a id="assignment-forms"></a>
 ## Присваивание и изменение мест
 
-Скалярные переменные, ссылки, массивы, перестановки и перекрывающиеся участки.
+При присваивании важно различать место записи и значение. Начните с одной переменной, затем проследите, что будет при обмене значений и при копировании между перекрывающимися участками массива.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/assignment_forms/README.md).
 
-- [001_scalar_place.lm3](../docs/spec/examples/assignment_forms/001_scalar_place.lm3) — Скалярное `:=` меняет существующую переменную. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__001_scalar_place.lm3).
-- [002_reference_rebinding.lm3](../docs/spec/examples/assignment_forms/002_reference_rebinding.lm3) — Присваивание меняет адрес, хранимый в переменной-ссылке. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__002_reference_rebinding.lm3).
-- [003_element_assignment_identity.lm3](../docs/spec/examples/assignment_forms/003_element_assignment_identity.lm3) — Поэлементная запись сохраняет массив назначения и действующие ссылки на него. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__003_element_assignment_identity.lm3).
-- [004_place_rotation.lm3](../docs/spec/examples/assignment_forms/004_place_rotation.lm3) — Перестановка трёх переменных с чтением источников до записи. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__004_place_rotation.lm3).
-- [005_scalar_fill.lm3](../docs/spec/examples/assignment_forms/005_scalar_fill.lm3) — Транслирование одноэлементного массива `[7]` на срез через `.:`. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__005_scalar_fill.lm3).
-- [006_compound_updates.lm3](../docs/spec/examples/assignment_forms/006_compound_updates.lm3) — `+=` обновляет скаляр и элементы массива. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__006_compound_updates.lm3).
-- [007_overlap_shift.lm3](../docs/spec/examples/assignment_forms/007_overlap_shift.lm3) — Сдвиг значений вправо при перекрытии источника и назначения. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__007_overlap_shift.lm3).
-- [008_reverse_places.lm3](../docs/spec/examples/assignment_forms/008_reverse_places.lm3) — Запись в места в обратном порядке после сохранения значений источника. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__008_reverse_places.lm3).
-- [009_returned_array.lm3](../docs/spec/examples/assignment_forms/009_returned_array.lm3) — Присваивание элементов массива, возвращённого вызовом. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__009_returned_array.lm3).
-- [010_sibling_groups.lm3](../docs/spec/examples/assignment_forms/010_sibling_groups.lm3) — Три соседние группы передаются как три структурных значения. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__010_sibling_groups.lm3).
-- [011_conditional_rhs.lm3](../docs/spec/examples/assignment_forms/011_conditional_rhs.lm3) — Правая часть выбирает массив или скаляр для заполнения. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__011_conditional_rhs.lm3).
-- [012_fused_assignment.lm3](../docs/spec/examples/assignment_forms/012_fused_assignment.lm3) — Присваивание нового результата объединённого поэлементного вычисления. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__012_fused_assignment.lm3).
-- [013_comparison_is_not_assignment.lm3](../docs/spec/examples/assignment_forms/013_comparison_is_not_assignment.lm3) — `=` сравнивает значения, `:=` записывает новое значение. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__013_comparison_is_not_assignment.lm3).
-- [017_nested_places.lm3](../docs/spec/examples/assignment_forms/017_nested_places.lm3) — Запись ссылочных элементов и отдельная перепривязка указателя. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__017_nested_places.lm3).
-- [018_dynamic_depth.lm3](../docs/spec/examples/assignment_forms/018_dynamic_depth.lm3) — Вычисляемая глубина обхода и скалярный множитель. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__018_dynamic_depth.lm3).
-- [021_flat_row_places.lm3](../docs/spec/examples/assignment_forms/021_flat_row_places.lm3) — Строки плоской матрицы служат областями назначения. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__021_flat_row_places.lm3).
-- [022_flat_fused_places.lm3](../docs/spec/examples/assignment_forms/022_flat_fused_places.lm3) — Новый поэлементный результат записывается в плоскую матрицу. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__022_flat_fused_places.lm3).
+- [001_scalar_place.lm3](../docs/spec/examples/assignment_forms/001_scalar_place.lm3) — Скалярное `:=` меняет существующую переменную. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__001_scalar_place.lm3).
+- [002_reference_rebinding.lm3](../docs/spec/examples/assignment_forms/002_reference_rebinding.lm3) — Присваивание меняет адрес, хранимый в переменной-ссылке. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__002_reference_rebinding.lm3).
+- [003_element_assignment_identity.lm3](../docs/spec/examples/assignment_forms/003_element_assignment_identity.lm3) — Поэлементная запись сохраняет массив назначения и действующие ссылки на него. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__003_element_assignment_identity.lm3).
+- [004_place_rotation.lm3](../docs/spec/examples/assignment_forms/004_place_rotation.lm3) — Перестановка трёх переменных с чтением источников до записи. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__004_place_rotation.lm3).
+- [005_scalar_fill.lm3](../docs/spec/examples/assignment_forms/005_scalar_fill.lm3) — Транслирование одноэлементного массива `[7]` на срез через `.:`. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__005_scalar_fill.lm3).
+- [006_compound_updates.lm3](../docs/spec/examples/assignment_forms/006_compound_updates.lm3) — `+=` обновляет скаляр и элементы массива. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__006_compound_updates.lm3).
+- [007_overlap_shift.lm3](../docs/spec/examples/assignment_forms/007_overlap_shift.lm3) — Сдвиг значений вправо при перекрытии источника и назначения. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__007_overlap_shift.lm3).
+- [008_reverse_places.lm3](../docs/spec/examples/assignment_forms/008_reverse_places.lm3) — Запись в места в обратном порядке после сохранения значений источника. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__008_reverse_places.lm3).
+- [009_returned_array.lm3](../docs/spec/examples/assignment_forms/009_returned_array.lm3) — Присваивание элементов массива, возвращённого вызовом. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__009_returned_array.lm3).
+- [010_sibling_groups.lm3](../docs/spec/examples/assignment_forms/010_sibling_groups.lm3) — Три соседние группы передаются как три структурных значения. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__010_sibling_groups.lm3).
+- [011_conditional_rhs.lm3](../docs/spec/examples/assignment_forms/011_conditional_rhs.lm3) — Правая часть выбирает массив или скаляр для заполнения. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__011_conditional_rhs.lm3).
+- [012_fused_assignment.lm3](../docs/spec/examples/assignment_forms/012_fused_assignment.lm3) — Присваивание нового результата объединённого поэлементного вычисления. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__012_fused_assignment.lm3).
+- [013_comparison_is_not_assignment.lm3](../docs/spec/examples/assignment_forms/013_comparison_is_not_assignment.lm3) — `=` сравнивает значения, `:=` записывает новое значение. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__013_comparison_is_not_assignment.lm3).
+- [017_nested_places.lm3](../docs/spec/examples/assignment_forms/017_nested_places.lm3) — Запись ссылочных элементов и отдельная перепривязка указателя. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__017_nested_places.lm3).
+- [018_dynamic_depth.lm3](../docs/spec/examples/assignment_forms/018_dynamic_depth.lm3) — Вычисляемая глубина обхода и скалярный множитель. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__018_dynamic_depth.lm3).
+- [021_flat_row_places.lm3](../docs/spec/examples/assignment_forms/021_flat_row_places.lm3) — Строки плоской матрицы служат областями назначения. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__021_flat_row_places.lm3).
+- [022_flat_fused_places.lm3](../docs/spec/examples/assignment_forms/022_flat_fused_places.lm3) — Новый поэлементный результат записывается в плоскую матрицу. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__022_flat_fused_places.lm3).
 
 ### Ожидаемые ошибки
 
-- [014_shape_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/014_shape_mismatch.lm3) — Несовместимые формы: массив из одного элемента не становится скаляром. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__014_shape_mismatch.lm3).
-- [015_admission_before_writes.lm3](../docs/spec/examples/assignment_forms/negative/015_admission_before_writes.lm3) — Недопустимый второй элемент должен остановить присваивание до первой записи. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__015_admission_before_writes.lm3).
-- [016_fuse_contraction.lm3](../docs/spec/examples/assignment_forms/negative/016_fuse_contraction.lm3) — Объединение проходов не превращает матричную свёртку в поэлементное умножение. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__016_fuse_contraction.lm3).
-- [019_frame_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/019_frame_mismatch.lm3) — Внешние размеры входов различаются при depth=1. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__019_depth_mismatch.lm3).
-- [020_excess_depth.lm3](../docs/spec/examples/assignment_forms/negative/020_excess_depth.lm3) — Глубина обхода превышает ранг входного массива. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__020_excess_depth.lm3).
-- [023_broadcast_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/023_broadcast_mismatch.lm3) — Форма правой части несовместима с формой среза назначения. [Копия в документации](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__023_scalar_to_row.lm3).
+- [014_shape_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/014_shape_mismatch.lm3) — Несовместимые формы: массив из одного элемента не становится скаляром. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__014_shape_mismatch.lm3).
+- [015_admission_before_writes.lm3](../docs/spec/examples/assignment_forms/negative/015_admission_before_writes.lm3) — Недопустимый второй элемент должен остановить присваивание до первой записи. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__015_admission_before_writes.lm3).
+- [016_fuse_contraction.lm3](../docs/spec/examples/assignment_forms/negative/016_fuse_contraction.lm3) — Объединение проходов не превращает матричную свёртку в поэлементное умножение. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__016_fuse_contraction.lm3).
+- [019_frame_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/019_frame_mismatch.lm3) — Внешние размеры входов различаются при depth=1. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__019_depth_mismatch.lm3).
+- [020_excess_depth.lm3](../docs/spec/examples/assignment_forms/negative/020_excess_depth.lm3) — Глубина обхода превышает ранг входного массива. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__020_excess_depth.lm3).
+- [023_broadcast_mismatch.lm3](../docs/spec/examples/assignment_forms/negative/023_broadcast_mismatch.lm3) — Форма правой части несовместима с формой среза назначения. [Копия](../docs/spec/examples/assignment_forms/doc_examples/src/assignment_forms__023_scalar_to_row.lm3).
 
 <a id="array-storage"></a>
 ## Массивы: хранение, форма и инициализация
 
-Плоский поток элементов, координаты, вложенные инициализаторы и различие между типом и экземпляром.
+Массив можно представить как ряд элементов в памяти. Форма задаёт, как по координатам найти элемент в этом ряду. Сравните объявления одного и того же типа с разными размерами.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/array_storage/README.md).
 
-- [001_flat_and_coordinates.lm3](../docs/spec/examples/array_storage/001_flat_and_coordinates.lm3) — Линейный индекс и координаты читают элементы одного массива. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__001_flat_and_coordinates.lm3).
-- [002_same_place.lm3](../docs/spec/examples/array_storage/002_same_place.lm3) — Запись через линейный индекс видна через координаты того же элемента. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__002_same_place.lm3).
-- [003_inline_whole_value.lm3](../docs/spec/examples/array_storage/003_inline_whole_value.lm3) — Массив как один целый элемент и присутствующий пустой массив. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__003_inline_whole_value.lm3).
-- [004_ordinary_structure_paths.lm3](../docs/spec/examples/array_storage/004_ordinary_structure_paths.lm3) — Именованные пути Structure и доступ к хранилищу ссылок. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__004_ordinary_structure_paths.lm3).
-- [005_axis_depth.lm3](../docs/spec/examples/array_storage/005_axis_depth.lm3) — Обход логических осей сохраняет форму плоско хранимого массива. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__005_axis_depth.lm3).
-- [006_rectangular_initializers.lm3](../docs/spec/examples/array_storage/006_rectangular_initializers.lm3) — Разные записи прямоугольных инициализаторов дают одинаковые плоские данные. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__006_rectangular_initializers.lm3).
-- [009_data_structure_groups.lm3](../docs/spec/examples/array_storage/009_data_structure_groups.lm3) — Обычные группы DATA могут иметь разные длины. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__009_data_structure_groups.lm3).
-- [012_flatten_rank1.lm3](../docs/spec/examples/array_storage/012_flatten_rank1.lm3) — Группы инициализатора раскрываются в поток элементов массива ранга 1. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__012_flatten_rank1.lm3).
-- [014_flat_lines_width3.lm3](../docs/spec/examples/array_storage/014_flat_lines_width3.lm3) — Двенадцать элементов образуют строки шириной три. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__014_flat_lines_width3.lm3).
-- [016_nested_rank3.lm3](../docs/spec/examples/array_storage/016_nested_rank3.lm3) — Полностью вложенный инициализатор массива формы 4×2×2. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__016_nested_rank3.lm3).
-- [017_partial_rank3.lm3](../docs/spec/examples/array_storage/017_partial_rank3.lm3) — Частично вложенный инициализатор массива ранга 3. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__017_partial_rank3.lm3).
-- [020_mixed_nesting_depth.lm3](../docs/spec/examples/array_storage/020_mixed_nesting_depth.lm3) — Полная и частичная вложенность в разных группах одного инициализатора. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__020_mixed_nesting_depth.lm3).
-- [021_declaration_and_array_copy.lm3](../docs/spec/examples/array_storage/021_declaration_and_array_copy.lm3) — Объявление создаёт экземпляр; присваивание копирует элементы в существующее назначение. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__021_declaration_and_array_copy.lm3).
-- [022_pointer_assignment_dispatch.lm3](../docs/spec/examples/array_storage/022_pointer_assignment_dispatch.lm3) — Присваивание через указатель различает массив, другой указатель и числовой адрес. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__022_pointer_assignment_dispatch.lm3).
-- [023_pointer_target_type_only.lm3](../docs/spec/examples/array_storage/023_pointer_target_type_only.lm3) — Целевой тип указателя описывает Array без создания экземпляра этого массива. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__023_pointer_target_type_only.lm3).
+- [001_flat_and_coordinates.lm3](../docs/spec/examples/array_storage/001_flat_and_coordinates.lm3) — Линейный индекс и координаты читают элементы одного массива. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__001_flat_and_coordinates.lm3).
+- [002_same_place.lm3](../docs/spec/examples/array_storage/002_same_place.lm3) — Запись через линейный индекс видна через координаты того же элемента. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__002_same_place.lm3).
+- [003_inline_whole_value.lm3](../docs/spec/examples/array_storage/003_inline_whole_value.lm3) — Массив как один целый элемент и присутствующий пустой массив. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__003_inline_whole_value.lm3).
+- [004_ordinary_structure_paths.lm3](../docs/spec/examples/array_storage/004_ordinary_structure_paths.lm3) — Именованные пути Structure и доступ к хранилищу ссылок. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__004_ordinary_structure_paths.lm3).
+- [005_axis_depth.lm3](../docs/spec/examples/array_storage/005_axis_depth.lm3) — Обход логических осей сохраняет форму плоско хранимого массива. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__005_axis_depth.lm3).
+- [006_rectangular_initializers.lm3](../docs/spec/examples/array_storage/006_rectangular_initializers.lm3) — Разные записи прямоугольных инициализаторов дают одинаковые плоские данные. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__006_rectangular_initializers.lm3).
+- [009_data_structure_groups.lm3](../docs/spec/examples/array_storage/009_data_structure_groups.lm3) — Обычные группы DATA могут иметь разные длины. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__009_data_structure_groups.lm3).
+- [012_flatten_rank1.lm3](../docs/spec/examples/array_storage/012_flatten_rank1.lm3) — Группы инициализатора раскрываются в поток элементов массива ранга 1. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__012_flatten_rank1.lm3).
+- [014_flat_lines_width3.lm3](../docs/spec/examples/array_storage/014_flat_lines_width3.lm3) — Двенадцать элементов образуют строки шириной три. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__014_flat_lines_width3.lm3).
+- [016_nested_rank3.lm3](../docs/spec/examples/array_storage/016_nested_rank3.lm3) — Полностью вложенный инициализатор массива формы 4×2×2. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__016_nested_rank3.lm3).
+- [017_partial_rank3.lm3](../docs/spec/examples/array_storage/017_partial_rank3.lm3) — Частично вложенный инициализатор массива ранга 3. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__017_partial_rank3.lm3).
+- [020_mixed_nesting_depth.lm3](../docs/spec/examples/array_storage/020_mixed_nesting_depth.lm3) — Полная и частичная вложенность в разных группах одного инициализатора. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__020_mixed_nesting_depth.lm3).
+- [021_declaration_and_array_copy.lm3](../docs/spec/examples/array_storage/021_declaration_and_array_copy.lm3) — Объявление создаёт экземпляр; присваивание копирует элементы в существующее назначение. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__021_declaration_and_array_copy.lm3).
+- [022_pointer_assignment_dispatch.lm3](../docs/spec/examples/array_storage/022_pointer_assignment_dispatch.lm3) — Присваивание через указатель различает массив, другой указатель и числовой адрес. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__022_pointer_assignment_dispatch.lm3).
+- [023_pointer_target_type_only.lm3](../docs/spec/examples/array_storage/023_pointer_target_type_only.lm3) — Целевой тип указателя описывает Array без создания экземпляра этого массива. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__023_pointer_target_type_only.lm3).
 
 ### Ожидаемые ошибки
 
-- [007_unequal_semicolon_rows.lm3](../docs/spec/examples/array_storage/negative/007_unequal_semicolon_rows.lm3) — Строки, разделённые точкой с запятой, имеют разную длину. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__007_unequal_semicolon_rows.lm3).
-- [008_unequal_grouped_rows.lm3](../docs/spec/examples/array_storage/negative/008_unequal_grouped_rows.lm3) — Явно сгруппированные строки имеют разную длину. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__008_unequal_grouped_rows.lm3).
-- [010_unequal_three_three_four.lm3](../docs/spec/examples/array_storage/negative/010_unequal_three_three_four.lm3) — Строки длиной 3, 3 и 4 не образуют прямоугольный типизированный массив. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__010_unequal_three_three_four.lm3).
-- [011_ragged_rank2.lm3](../docs/spec/examples/array_storage/negative/011_ragged_rank2.lm3) — Неровные вложенные группы несовместимы с массивом ранга 2. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__011_ragged_rank2.lm3).
-- [013_explicit_wrong_width.lm3](../docs/spec/examples/array_storage/negative/013_explicit_wrong_width.lm3) — Длина группы не совпадает с объявленной шириной оси. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__013_explicit_wrong_width.lm3).
-- [015_flat_lines_width5.lm3](../docs/spec/examples/array_storage/negative/015_flat_lines_width5.lm3) — Двенадцать элементов нельзя разбить на строки шириной пять. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__015_flat_lines_width5.lm3).
-- [018_partial_wrong_layer.lm3](../docs/spec/examples/array_storage/negative/018_partial_wrong_layer.lm3) — Общая длина подходит, но отдельные группы не соответствуют размерам слоя. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__018_partial_wrong_layer.lm3).
-- [019_explicit_groups_override_total.lm3](../docs/spec/examples/array_storage/negative/019_explicit_groups_override_total.lm3) — Явные границы групп должны соответствовать форме независимо от общей длины. [Копия в документации](../docs/spec/examples/array_storage/doc_examples/src/array_storage__019_explicit_groups_override_total.lm3).
+- [007_unequal_semicolon_rows.lm3](../docs/spec/examples/array_storage/negative/007_unequal_semicolon_rows.lm3) — Строки, разделённые точкой с запятой, имеют разную длину. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__007_unequal_semicolon_rows.lm3).
+- [008_unequal_grouped_rows.lm3](../docs/spec/examples/array_storage/negative/008_unequal_grouped_rows.lm3) — Явно сгруппированные строки имеют разную длину. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__008_unequal_grouped_rows.lm3).
+- [010_unequal_three_three_four.lm3](../docs/spec/examples/array_storage/negative/010_unequal_three_three_four.lm3) — Строки длиной 3, 3 и 4 не образуют прямоугольный типизированный массив. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__010_unequal_three_three_four.lm3).
+- [011_ragged_rank2.lm3](../docs/spec/examples/array_storage/negative/011_ragged_rank2.lm3) — Неровные вложенные группы несовместимы с массивом ранга 2. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__011_ragged_rank2.lm3).
+- [013_explicit_wrong_width.lm3](../docs/spec/examples/array_storage/negative/013_explicit_wrong_width.lm3) — Длина группы не совпадает с объявленной шириной оси. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__013_explicit_wrong_width.lm3).
+- [015_flat_lines_width5.lm3](../docs/spec/examples/array_storage/negative/015_flat_lines_width5.lm3) — Двенадцать элементов нельзя разбить на строки шириной пять. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__015_flat_lines_width5.lm3).
+- [018_partial_wrong_layer.lm3](../docs/spec/examples/array_storage/negative/018_partial_wrong_layer.lm3) — Общая длина подходит, но отдельные группы не соответствуют размерам слоя. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__018_partial_wrong_layer.lm3).
+- [019_explicit_groups_override_total.lm3](../docs/spec/examples/array_storage/negative/019_explicit_groups_override_total.lm3) — Явные границы групп должны соответствовать форме независимо от общей длины. [Копия](../docs/spec/examples/array_storage/doc_examples/src/array_storage__019_explicit_groups_override_total.lm3).
 
 <a id="array-expressions"></a>
 ## Выражения над массивами и матрицами
 
-Матричные операции, поэлементные вычисления и выбор глубины обхода.
+Операция может получать матрицу целиком, по строкам или по элементам. Определите, какие данные получит метод за один вызов и какой формы будет результат.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/array_expressions/README.md).
 
-- [matrix_and_elementwise.lm3](../docs/spec/examples/array_expressions/matrix_and_elementwise.lm3) — Матричное произведение и поэлементное вычисление с согласованными входами. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__001_matrix_and_elementwise.lm3).
-- [fused_update.lm3](../docs/spec/examples/array_expressions/fused_update.lm3) — Новый результат поэлементного прохода, последующее присваивание и ленивый выбор ветви. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__002_fused_update.lm3).
-- [place_rotation.lm3](../docs/spec/examples/array_expressions/place_rotation.lm3) — Сохранение значений перед перестановкой существующих переменных. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__003_place_rotation.lm3).
-- [flat_depth.lm3](../docs/spec/examples/array_expressions/flat_depth.lm3) — Обработка целой матрицы, строк или отдельных скалярных элементов. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__004_flat_depth.lm3).
-- [inline_array_chains.lm3](../docs/spec/examples/array_expressions/inline_array_chains.lm3) — Встроенные группы массивов в числовых и матричных выражениях. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__005_inline_array_chains.lm3).
-- [integer_matrix_power.lm3](../docs/spec/examples/array_expressions/integer_matrix_power.lm3) — Целая степень матрицы, отрицательный показатель и пустая матрица. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__007_integer_matrix_power.lm3).
-- [matrix_bridge_models.lm3](../docs/spec/examples/array_expressions/matrix_bridge_models.lm3) — Представления для обратного просмотра, комплексных и разреженных матриц. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__008_matrix_bridge_models.lm3).
+- [matrix_and_elementwise.lm3](../docs/spec/examples/array_expressions/matrix_and_elementwise.lm3) — Матричное произведение и поэлементное вычисление с согласованными входами. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__001_matrix_and_elementwise.lm3).
+- [fused_update.lm3](../docs/spec/examples/array_expressions/fused_update.lm3) — Новый результат поэлементного прохода, последующее присваивание и ленивый выбор ветви. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__002_fused_update.lm3).
+- [place_rotation.lm3](../docs/spec/examples/array_expressions/place_rotation.lm3) — Сохранение значений перед перестановкой существующих переменных. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__003_place_rotation.lm3).
+- [flat_depth.lm3](../docs/spec/examples/array_expressions/flat_depth.lm3) — Обработка целой матрицы, строк или отдельных скалярных элементов. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__004_flat_depth.lm3).
+- [inline_array_chains.lm3](../docs/spec/examples/array_expressions/inline_array_chains.lm3) — Встроенные группы массивов в числовых и матричных выражениях. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__005_inline_array_chains.lm3).
+- [integer_matrix_power.lm3](../docs/spec/examples/array_expressions/integer_matrix_power.lm3) — Целая степень матрицы, отрицательный показатель и пустая матрица. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__007_integer_matrix_power.lm3).
+- [matrix_bridge_models.lm3](../docs/spec/examples/array_expressions/matrix_bridge_models.lm3) — Представления для обратного просмотра, комплексных и разреженных матриц. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__008_matrix_bridge_models.lm3).
 
 ### Ожидаемые ошибки
 
-- [inline_singleton_mismatch.lm3](../docs/spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3) — Одноэлементная оболочка `[arr2]` несовместима при сложении с левым массивом длины 2. [Копия в документации](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__006_inline_singleton_mismatch.lm3).
+- [inline_singleton_mismatch.lm3](../docs/spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3) — Одноэлементная оболочка `[arr2]` несовместима при сложении с левым массивом длины 2. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__006_inline_singleton_mismatch.lm3).
 
 <a id="expression-slices"></a>
 ## Условные выражения и срезы
 
-Выбор ветви по условию, границы среза и чтение источника перед записью.
+Условие выбирает одну ветвь выражения. Срез выбирает часть массива. Когда условие входит в границу среза, сначала найдите пару `?` и `:`, затем читайте остальные границы.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/expression_slices/README.md).
 
-- [001_author_slices.lm3](../docs/spec/examples/expression_slices/001_author_slices.lm3) — Срезы с шагом, обратным направлением и разными границами. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__001_author_slices.lm3).
-- [002_slice_omission.lm3](../docs/spec/examples/expression_slices/002_slice_omission.lm3) — Пропущенные границы среза и пустой результат. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__002_slice_omission.lm3).
-- [003_lazy_conditional.lm3](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3) — Не выбранная условием ветвь с отказом не вызывается. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__003_lazy_conditional.lm3).
-- [004_conditional_receiver.lm3](../docs/spec/examples/expression_slices/004_conditional_receiver.lm3) — Та же ленивость при явном вызове метода `?:`. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__004_conditional_receiver.lm3).
-- [005_overlap_reverse.lm3](../docs/spec/examples/expression_slices/005_overlap_reverse.lm3) — Разворот массива при перекрытии источника и назначения. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__005_overlap_reverse.lm3).
-- [006_group_rotation.lm3](../docs/spec/examples/expression_slices/006_group_rotation.lm3) — Циклическая перестановка трёх переменных. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__006_group_rotation.lm3).
-- [007_pointer_neighbor.lm3](../docs/spec/examples/expression_slices/007_pointer_neighbor.lm3) — Чтение соседнего элемента через смещение указателя в L2. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__007_pointer_neighbor.lm3).
-- [008_nested_conditional.lm3](../docs/spec/examples/expression_slices/008_nested_conditional.lm3) — Вложенный выбор между тремя значениями. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__008_nested_conditional.lm3).
-- [009_conditional_bound.lm3](../docs/spec/examples/expression_slices/009_conditional_bound.lm3) — Условное выражение задаёт границу среза. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__009_conditional_bound.lm3).
-- [010_slice_zero_step.lm3](../docs/spec/examples/expression_slices/010_slice_zero_step.lm3) — Ожидается отказ `SequenceStep`: шаг среза равен нулю. [Копия в документации](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__010_slice_zero_step.lm3).
+- [001_author_slices.lm3](../docs/spec/examples/expression_slices/001_author_slices.lm3) — Срезы с шагом, обратным направлением и разными границами. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__001_author_slices.lm3).
+- [002_slice_omission.lm3](../docs/spec/examples/expression_slices/002_slice_omission.lm3) — Пропущенные границы среза и пустой результат. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__002_slice_omission.lm3).
+- [003_lazy_conditional.lm3](../docs/spec/examples/expression_slices/003_lazy_conditional.lm3) — Не выбранная условием ветвь с отказом не вызывается. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__003_lazy_conditional.lm3).
+- [004_conditional_receiver.lm3](../docs/spec/examples/expression_slices/004_conditional_receiver.lm3) — Та же ленивость при явном вызове метода `?:`. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__004_conditional_receiver.lm3).
+- [005_overlap_reverse.lm3](../docs/spec/examples/expression_slices/005_overlap_reverse.lm3) — Разворот массива при перекрытии источника и назначения. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__005_overlap_reverse.lm3).
+- [006_group_rotation.lm3](../docs/spec/examples/expression_slices/006_group_rotation.lm3) — Циклическая перестановка трёх переменных. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__006_group_rotation.lm3).
+- [007_pointer_neighbor.lm3](../docs/spec/examples/expression_slices/007_pointer_neighbor.lm3) — Чтение соседнего элемента через смещение указателя в L2. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__007_pointer_neighbor.lm3).
+- [008_nested_conditional.lm3](../docs/spec/examples/expression_slices/008_nested_conditional.lm3) — Вложенный выбор между тремя значениями. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__008_nested_conditional.lm3).
+- [009_conditional_bound.lm3](../docs/spec/examples/expression_slices/009_conditional_bound.lm3) — Условное выражение задаёт границу среза. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__009_conditional_bound.lm3).
+- [010_slice_zero_step.lm3](../docs/spec/examples/expression_slices/010_slice_zero_step.lm3) — Ожидается отказ `SequenceStep`: шаг среза равен нулю. [Копия](../docs/spec/examples/expression_slices/doc_examples/src/expression_slices__010_slice_zero_step.lm3).
 
 <a id="lmx-expression-revision"></a>
 ## Границы групп и формы операторов
 
-Именованные и вычисленные ссылки на группы данных, а также стороны операторов.
+Как определить, какие поля составят один аргумент? Сравните явно записанную группу со ссылкой на неё, а затем с вызовом, который возвращает эту ссылку.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/lmx_expression_revision/README.md).
 
@@ -173,15 +173,15 @@
 <a id="operator-depth"></a>
 ## Глубина поэлементного обхода
 
-Вход depth, его вычисление и передача в обычном или операторном вызове.
+Глубина `depth` задаёт, сколько внешних осей массива перебрать. Сопоставьте именованный аргумент метода с модификатором у знака операции.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/operator_depth/README.md).
 
-- [001_nested_values.lm3](../docs/spec/examples/operator_depth/001_nested_values.lm3) — Максимальная глубина обхода матрицы со скалярным правым аргументом. [Копия в документации](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3).
-- [002_assignment_levels.lm3](../docs/spec/examples/operator_depth/002_assignment_levels.lm3) — Групповая перестановка и последующее изменение одной переменной. [Копия в документации](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__002_assignment_levels.lm3).
-- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — Пользовательские infix и prefix получают вычисленную глубину один раз. [Копия в документации](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
-- [004_receiver_depth.lm3](../docs/spec/examples/operator_depth/004_receiver_depth.lm3) — Явный вызов `+` получает именованный аргумент depth. [Копия в документации](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__004_receiver_depth.lm3).
-- [005_lazy_depth.lm3](../docs/spec/examples/operator_depth/005_lazy_depth.lm3) — Невостребованная ветвь не вычисляет выражение глубины. [Копия в документации](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__005_lazy_depth.lm3).
+- [001_nested_values.lm3](../docs/spec/examples/operator_depth/001_nested_values.lm3) — Максимальная глубина обхода матрицы со скалярным правым аргументом. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__001_nested_values.lm3).
+- [002_assignment_levels.lm3](../docs/spec/examples/operator_depth/002_assignment_levels.lm3) — Групповая перестановка и последующее изменение одной переменной. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__002_assignment_levels.lm3).
+- [003_custom_dynamic_depth.lm3](../docs/spec/examples/operator_depth/003_custom_dynamic_depth.lm3) — Пользовательские infix и prefix получают вычисленную глубину один раз. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__003_custom_dynamic_depth.lm3).
+- [004_receiver_depth.lm3](../docs/spec/examples/operator_depth/004_receiver_depth.lm3) — Явный вызов `+` получает именованный аргумент depth. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__004_receiver_depth.lm3).
+- [005_lazy_depth.lm3](../docs/spec/examples/operator_depth/005_lazy_depth.lm3) — Невостребованная ветвь не вычисляет выражение глубины. [Копия](../docs/spec/examples/operator_depth/doc_examples/src/operator_depth__005_lazy_depth.lm3).
 
 <a id="catch"></a>
 ## Обработка отказов
@@ -193,4 +193,4 @@
 
 - [План производства через GNU GLPK](../docs/spec/examples/external_gpl_operators/README.md#план-производства-через-gnu-glpk) — оператор получает матрицу ограничений, запасы, типы переменных и лимит времени в одной группе аргумента.
 - [Минимальный разрез сети через igraph](../docs/spec/examples/external_gpl_operators/README.md#минимальный-разрез-сети-через-igraph) — оператор принимает вершины по имени или номеру и пропускные способности рёбер.
-- [run.py](../docs/spec/examples/external_gpl_operators/run.py) — исполняемый пример на Python: общий группировщик выражений вызывает нативные GLPK и igraph. Установка зависимостей описана в [README](../docs/spec/examples/external_gpl_operators/README.md#воспроизведение).
+- [Пример на Python](../docs/spec/examples/external_gpl_operators/run.py) связывает обе задачи с функциями GLPK и igraph. [Как подключены операции](../docs/spec/examples/external_gpl_operators/README.md#как-подключены-операции).

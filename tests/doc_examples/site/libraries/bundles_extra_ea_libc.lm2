@@ -1,0 +1,5 @@
+DistanceFromOrigin:
+    return: int
+    run:
+        int: coordinate -17
+        return: math\ea_libc\lmx_ea_abs(coordinate)

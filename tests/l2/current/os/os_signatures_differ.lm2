@@ -59,6 +59,6 @@ OsCase:
     end: os
     run:
         int: a Size\run(3)
-        int: b Pair\run(2; 1)
+        int: b Pair\run(2 1)
         return: a + b + 1
 end: OsCase

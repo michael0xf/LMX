@@ -7,17 +7,17 @@ Extra:
 Check:
     return: int
     run:
-        @: b immutable: (merge(@Integer; (int: value 7)))
+        @: b immutable: (merge(@Integer, (int: value 7)))
         if: b\value != 7
             return: 81
-        @: c (merge(b; @Extra))
+        @: c (merge(b, @Extra))
         c\value := 8
         if: c\value * 10 + c\more != 82 || b\value != 7
             return: 82
-        @: d immutable: (merge(@Integer; (int: value 9)))
+        @: d immutable: (merge(@Integer, (int: value 9)))
         if: d\value != 9
             return: 83
-        @: e const: immutable: (merge(@Integer; (int: value 4)))
+        @: e const: immutable: (merge(@Integer, (int: value 4)))
         if: e\value != 4
             return: 84
         return: 7

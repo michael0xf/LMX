@@ -12,7 +12,7 @@ TLS protects an underlying transport connection. Prepare settings and trusted ce
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L32247) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L32247) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 ## Contents
 
@@ -49,8 +49,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_ciphersuites.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1862)
 
   Source: [ssl_ciphersuites.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L464)
@@ -66,8 +64,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ciphersuites.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1842)
 
@@ -89,8 +85,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2895)
 
   Source: [ssl.h:4302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4302) · [ssl.h:4314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4314)
@@ -108,8 +102,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3121)
 
@@ -129,8 +121,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1910)
 
   Source: [ssl.h:3641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3641) · [ssl.h:3692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692)
@@ -148,8 +138,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1894)
 
@@ -173,8 +161,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-82)
 
   Source: [ssl_tls.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L80) · [ssl.h:3555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3555)
@@ -192,8 +178,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1800)
 
@@ -213,8 +197,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2765)
 
   Source: [ssl_tls.c:2757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2757) · [ssl.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3954)
@@ -232,8 +214,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1692)
 
@@ -255,8 +235,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2682)
 
   Source: [ssl.h:3910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3910) · [ssl.h:3923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3923)
@@ -277,8 +255,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2701)
 
   Source: [ssl.h:3927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3927) · [ssl.h:3936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3936)
@@ -296,8 +272,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2725)
 
@@ -317,8 +291,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633)
 
   Source: [ssl.h:3621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3621) · [ssl.h:3633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3633)
@@ -336,8 +308,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1642)
 
@@ -357,8 +327,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1648)
 
   Source: [ssl.h:3167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3167) · [ssl.h:3190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3190)
@@ -376,8 +344,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls12_server.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-68)
 
@@ -401,8 +367,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2952)
 
   Source: [ssl.h:4362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4362) · [ssl.h:4381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4381)
@@ -420,8 +384,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1814)
 
@@ -441,8 +403,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1631)
 
   Source: [ssl_tls.c:1628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1628) · [ssl.h:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2108)
@@ -461,8 +421,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3026)
 
   Source: [ssl.h:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4539) · [ssl.h:4550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550)
@@ -480,8 +438,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2777)
 
@@ -503,7 +459,17 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_045f75a2976a6e08"></a>
+  **LMX example · `mbedtls_ssl_conf_max_frag_len`**
+
+  Check whether `mbedtls_ssl_conf_max_frag_len` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3033)
 
@@ -523,8 +489,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls12_server.c:4306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-4306)
 
   Source: [ssl.h:4610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4610) · [ssl.h:4619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4619)
@@ -542,8 +506,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1684)
 
@@ -563,8 +525,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2745)
 
   Source: [ssl_tls.c:2744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2744) · [ssl.h:4077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4077)
@@ -583,8 +543,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2737)
 
   Source: [ssl_tls.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2734) · [ssl.h:4042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4042)
@@ -602,8 +560,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1636)
 
@@ -628,8 +584,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5599)
 
@@ -658,8 +612,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5127)
 
   Source: [ssl_tls.c:5089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5089) · [ssl.h:5604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5604)
@@ -675,8 +627,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation — source variants:** [ssl_ciphersuites.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1796) · [ssl_ciphersuites.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1814)
 
@@ -697,8 +647,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-469)
 
@@ -727,8 +675,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471)
 
   Source: [ssl_ciphersuites.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471)
@@ -744,8 +690,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466)
 
@@ -768,8 +712,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3136)
 
   Source: [ssl.h:3013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3013) · [ssl.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3021)
@@ -791,8 +733,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124)
 
   Source: [ssl.h:2116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2116) · [ssl.h:2124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2124)
@@ -812,8 +752,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906)
 
@@ -835,8 +773,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890)
 
   Source: [ssl.h:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2880) · [ssl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2890)
@@ -854,8 +790,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1821)
 
@@ -875,8 +809,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460)
 
   Source: [ssl.h:4448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4448) · [ssl.h:4460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4460)
@@ -894,8 +826,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2999)
 
@@ -915,8 +845,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517)
 
   Source: [ssl.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4505) · [ssl.h:4517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4517)
@@ -935,8 +863,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3004)
 
   Source: [ssl.h:4467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4467) · [ssl.h:4501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4501)
@@ -954,8 +880,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2929)
 
@@ -976,8 +900,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298)
 
@@ -1001,8 +923,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2935)
 
   Source: [ssl.h:4385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4385) · [ssl.h:4401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4401)
@@ -1022,8 +942,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2922)
 
@@ -1048,8 +966,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3141)
 
   Source: [ssl.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3023) · [ssl.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037)
@@ -1071,8 +987,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5588)
 
   Source: [ssl_msg.c:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5585) · [ssl.h:4852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4852)
@@ -1092,8 +1006,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3184)
 
@@ -1115,8 +1027,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_ciphersuites.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1890)
 
   Source: [ssl.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2043) · [ssl.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2051)
@@ -1137,8 +1047,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3175)
 
   Source: [ssl.h:4883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4883) · [ssl.h:4890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4890)
@@ -1158,8 +1066,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ciphersuites.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1877)
 
@@ -1199,8 +1105,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls13_client.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=en#line-2347)
 
   Source: [ssl.h:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5565) · [ssl.h:5591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5591)
@@ -1222,8 +1126,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-132)
 
   Source: [ssl.h:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2434) · [ssl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2463)
@@ -1239,8 +1141,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330)
 
@@ -1262,8 +1162,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969)
 
   Source: [ssl.h:2959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2959) · [ssl.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969)
@@ -1283,8 +1181,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953)
 
@@ -1306,7 +1202,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_02859286543d80c9"></a>
+  **LMX example · `mbedtls_ssl_get_version`**
+
+  Save the address returned by `mbedtls_ssl_get_version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [ssl_tls.c:3193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3193)
 
@@ -1327,8 +1233,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913)
 
@@ -1361,8 +1265,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873)
 
   Source: [ssl.h:2866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2866) · [ssl.h:2873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2873)
@@ -1380,8 +1282,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859)
 
@@ -1404,8 +1304,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:5927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5927)
 
   Source: [ssl_tls.c:5924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5924) · [ssl.h:5784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5784)
@@ -1423,8 +1321,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_cookie.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-80)
 
@@ -1444,8 +1340,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_cookie.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-104)
 
   Source: [ssl_cookie.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L69) · [ssl_cookie.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L72)
@@ -1464,8 +1358,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3150)
 
   Source: [ssl.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3039) · [ssl.h:3050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3050)
@@ -1483,8 +1375,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1700)
 
@@ -1508,8 +1398,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-100)
 
   Source: [ssl.h:2345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2345) · [ssl.h:2429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2429)
@@ -1532,8 +1420,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls12_server.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-48)
 
   Source: [ssl.h:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3123) · [ssl.h:3142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142)
@@ -1551,8 +1437,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1655)
 
@@ -1572,8 +1456,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1941)
 
   Source: [ssl.h:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4189) · [ssl.h:4200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200)
@@ -1591,8 +1473,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1950)
 
@@ -1614,8 +1494,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [ssl_tls.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2034) · [ssl_tls.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2093)
 
   Source: [ssl.h:4261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4261) · [ssl.h:4279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4279)
@@ -1636,7 +1514,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_696d0506754a164e"></a>
+  **LMX example · `mbedtls_ssl_set_hs_ecjpake_password_opaque`**
+
+  Check whether `mbedtls_ssl_set_hs_ecjpake_password_opaque` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2071)
 
@@ -1656,8 +1544,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1713)
 
   Source: [ssl.h:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2512) · [ssl.h:2551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2551)
@@ -1675,8 +1561,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1724)
 
@@ -1696,8 +1580,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936)
 
   Source: [ssl.h:2929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2929) · [ssl.h:2936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2936)
@@ -1715,8 +1597,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922)
 
@@ -1738,8 +1618,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1384)
 
@@ -1765,8 +1643,6 @@ Completion operations close an exchange or release resources owned by an object.
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6156)
 
   Source: [ssl_tls.c:6153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L6153) · [ssl.h:5802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5802)
@@ -1784,8 +1660,6 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_cookie.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-85)
 
@@ -1805,7 +1679,18 @@ Completion operations close an exchange or release resources owned by an object.
   net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_144d5377e6f3d506"></a>
+  **LMX example · `mbedtls_ssl_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      net\tls\mbedtls\mbedtls_ssl_free(ssl)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mbedtls_ssl_free`.
 
   **C implementation:** [ssl_tls.c:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5616)
 
@@ -1831,8 +1716,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:5691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5691)
 
   Source: [ssl_tls.c:5688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5688) · [ssl.h:5772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5772)
@@ -1850,8 +1733,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_cookie.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-61)
 
@@ -1871,7 +1752,18 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3b844e25a57e75b7"></a>
+  **LMX example · `mbedtls_ssl_init`**
+
+  Call `mbedtls_ssl_init` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      net\tls\mbedtls\mbedtls_ssl_init(ssl)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [ssl_tls.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1316)
 
@@ -1903,7 +1795,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c2247abdfd7ddbcf"></a>
+  **LMX example · `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`**
+
+  Compare the result of `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` with a reference value `expected` of the same type.
+
+  ```lm2
+  size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [ssl_ciphersuites.c:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1903)
 
@@ -1924,8 +1826,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142)
 
@@ -1951,8 +1851,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1926)
 
@@ -1981,8 +1879,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3407)
 
   Source: [ssl.h:4986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4986) · [ssl.h:5016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016)
@@ -2003,8 +1899,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-162)
 
@@ -2030,8 +1924,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3162)
 
@@ -2062,8 +1954,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1669)
 
   Source: [ssl.h:2145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2145) · [ssl.h:2171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2171)
@@ -2081,8 +1971,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680)
 
@@ -2102,8 +1990,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1832)
 
   Source: [ssl.h:3592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3592) · [ssl.h:3602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3602)
@@ -2121,8 +2007,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3011)
 
@@ -2143,8 +2027,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1887)
 
@@ -2169,8 +2051,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2196)
 
   Source: [ssl.h:3739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3739) · [ssl.h:3771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3771)
@@ -2188,8 +2068,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2362)
 
@@ -2214,7 +2092,17 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_86cda8e0f50add2e"></a>
+  **LMX example · `mbedtls_ssl_conf_psk_opaque`**
+
+  Check whether `mbedtls_ssl_conf_psk_opaque` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2319)
 
@@ -2234,8 +2122,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2884)
 
   Source: [ssl.h:4232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4232) · [ssl.h:4254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4254)
@@ -2254,8 +2140,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1807)
 
   Source: [ssl.h:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3506) · [ssl.h:3548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548)
@@ -2273,8 +2157,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1675)
 
@@ -2297,8 +2179,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:10190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-10190)
 
@@ -2328,8 +2208,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3112)
 
   Source: [ssl.h:2827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2827) · [ssl.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2845)
@@ -2356,8 +2234,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2839)
 
   Source: [ssl.h:4099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4099) · [ssl.h:4130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130)
@@ -2375,8 +2251,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1957)
 
@@ -2397,8 +2271,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1933)
 
@@ -2421,8 +2293,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2255)
 
   Source: [ssl.h:3819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3819) · [ssl.h:3835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3835)
@@ -2444,7 +2314,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_fd684eab918b6822"></a>
+  **LMX example · `mbedtls_ssl_set_hs_psk_opaque`**
+
+  Check whether `mbedtls_ssl_set_hs_psk_opaque` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2347)
 
@@ -2463,8 +2343,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1965)
 
@@ -2495,8 +2373,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1661)
 
   Source: [ssl.h:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3225) · [ssl.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256)
@@ -2514,8 +2390,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3046)
 
@@ -2535,8 +2409,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3052)
 
   Source: [ssl.h:4694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4694) · [ssl.h:4711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4711)
@@ -2554,8 +2426,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3057)
 
@@ -2575,8 +2445,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3062)
 
   Source: [ssl.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4783) · [ssl.h:4808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808)
@@ -2594,8 +2462,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2983)
 
@@ -2646,8 +2512,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4677)
 
   Source: [ssl_tls.c:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4674) · [ssl.h:5051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5051)
@@ -2667,8 +2531,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4588)
 
@@ -2690,7 +2552,19 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5287956b5db49442"></a>
+  **LMX example · `mbedtls_ssl_is_handshake_over`**
+
+  Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
+
+  ```lm2
+  int: matches 0
+  int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **Implementation in header:** [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146)
 
@@ -2713,8 +2587,6 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4788)
 
@@ -2745,7 +2617,18 @@ Completion operations close an exchange or release resources owned by an object.
   net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_795ffe3e44f5d086"></a>
+  **LMX example · `mbedtls_ssl_cache_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mbedtls_ssl_cache_free`.
 
   **C implementation:** [ssl_cache.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-390)
 
@@ -2765,8 +2648,6 @@ Completion operations close an exchange or release resources owned by an object.
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5011)
 
   Source: [ssl.h:5816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5816) · [ssl.h:5825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5825)
@@ -2784,8 +2665,6 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ticket.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-535)
 
@@ -2819,8 +2698,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_cache.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-74)
 
   Source: [ssl_cache.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L83) · [ssl_cache.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L99)
@@ -2840,8 +2717,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161)
 
@@ -2866,8 +2741,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3422)
 
   Source: [ssl.h:5020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5020) · [ssl.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5047)
@@ -2887,8 +2760,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822)
 
@@ -2910,7 +2781,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ef1f92a96f78ef03"></a>
+  **LMX example · `mbedtls_ssl_session_get_id_len`**
+
+  Compare the result of `mbedtls_ssl_session_get_id_len` with a reference value `expected` of the same type.
+
+  ```lm2
+  size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **Implementation in header:** [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810)
 
@@ -2932,8 +2813,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775)
 
@@ -2962,8 +2841,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_cache.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-24)
 
   Source: [ssl_cache.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cache.c#L7) · [ssl_cache.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L76)
@@ -2981,8 +2858,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3093)
 
@@ -3002,8 +2877,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3080)
 
   Source: [ssl.h:4636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4636) · [ssl.h:4661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4661)
@@ -3021,8 +2894,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1054)
 
@@ -3045,7 +2916,17 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_947631777c9cecc2"></a>
+  **LMX example · `mbedtls_ssl_session_reset`**
+
+  Check whether `mbedtls_ssl_session_reset` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1623)
 
@@ -3064,8 +2945,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ticket.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-36)
 
@@ -3101,7 +2980,17 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_162ac2f2b9b4b41d"></a>
+  **LMX example · `mbedtls_ssl_cache_remove`**
+
+  Check whether `mbedtls_ssl_cache_remove` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_cache.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-321)
 
@@ -3121,8 +3010,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1738)
 
   Source: [ssl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3260) · [ssl.h:3297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297)
@@ -3141,8 +3028,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3072)
 
   Source: [ssl.h:4623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4623) · [ssl.h:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4633)
@@ -3160,8 +3045,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3100)
 
@@ -3190,8 +3073,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:4536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4536)
 
   Source: [ssl_tls.c:4533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4533) · [ssl.h:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3353)
@@ -3216,8 +3097,6 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4459)
 
   Source: [ssl_tls.c:4456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4456) · [ssl.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3410)
@@ -3238,8 +3117,6 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ticket.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-154)
 
@@ -3272,8 +3149,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_cache.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-246)
 
   Source: [ssl_cache.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L104) · [ssl_cache.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L117)
@@ -3292,8 +3167,6 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_cache.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-381)
 
   Source: [ssl_cache.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L167) · [ssl_cache.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L174)
@@ -3311,8 +3184,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_cache.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-371)
 
@@ -3340,7 +3211,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b5c6e7cc0487f26a"></a>
+  **LMX example · `mbedtls_ssl_set_session`**
+
+  Check whether `mbedtls_ssl_set_session` succeeded.
+
+  ```lm2
+  int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+  int: succeeded status = 0
+  ```
+
+  Success gives 1. On failure `status` retains the original diagnostic code.
 
   **C implementation:** [ssl_tls.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1750)
 
@@ -3362,8 +3243,6 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_ticket.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-214)
 
@@ -3396,7 +3275,17 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8fa7b1f1b08677fa"></a>
+  **LMX example · `mbedtls_ssl_check_pending`**
+
+  Compare the result of `mbedtls_ssl_check_pending` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [ssl_msg.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5593)
 
@@ -3430,8 +3319,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-320)
 
   Source: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2596) · [ssl.h:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640)
@@ -3452,8 +3339,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6394)
 
   Source: [ssl.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5408) · [ssl.h:5421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421)
@@ -3472,8 +3357,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3019)
 
   Source: [ssl.h:4524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4524) · [ssl.h:4535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535)
@@ -3491,8 +3374,6 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_tls.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1719)
 
@@ -3515,8 +3396,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3387)
 
   Source: [ssl.h:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4965) · [ssl.h:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4983)
@@ -3538,8 +3417,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_tls.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3315)
 
   Source: [ssl.h:4938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4938) · [ssl.h:4963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4963)
@@ -3559,8 +3436,6 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_msg.c:5646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5646)
 
@@ -3627,8 +3502,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5989)
 
   Source: [ssl_msg.c:5986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5986) · [ssl.h:5215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5215)
@@ -3657,8 +3530,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:6163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6163)
 
   Source: [ssl.h:5426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5426) · [ssl.h:5473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473)
@@ -3678,8 +3549,6 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_msg.c:5344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5344)
 
@@ -3728,8 +3597,6 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ssl_msg.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6255)
 
   Source: [ssl_msg.c:6252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L6252) · [ssl.h:5314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5314)
@@ -3757,8 +3624,6 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ssl_msg.c:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6287)
 

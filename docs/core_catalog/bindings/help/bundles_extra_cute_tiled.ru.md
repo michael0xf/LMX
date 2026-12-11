@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `1.06`. Лицензия: zlib (выбранный вариант; вариант с передачей в общественное достояние также сохранён).
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `cute_tiled_unset_flags`
+
+Код плитки карты `0x40000007` объединяет номер 7 с признаком вертикального отражения. Для поиска изображения нужны только биты номера.
+
+```lm2
+TileNumber:
+    return: int
+    run:
+        int: encodedTile 0x40000007
+        return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
+```
+
+После удаления флагов получаем 7. Признак отражения можно прочитать из исходного кода перед отрисовкой.
+
+[`cute_tiled_unset_flags`](#method-capi_1ff8f679298e1845)
+
+## Примеры вызовов
+
+[`cute_tiled_free_map`](#worked-capi_b46b2bb3d9a209b6)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_e09e1a54bf4a5f1f"></a>
 ## `cute_tiled_free_external_tileset`
@@ -30,8 +53,6 @@ void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
 ```lm2
 document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3173)
 
@@ -63,7 +84,18 @@ void cute_tiled_free_map ( cute_tiled_map_t * map )
 document\map\cute_tiled\cute_tiled_free_map(input_map)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b46b2bb3d9a209b6"></a>
+**Пример на LMX · `cute_tiled_free_map`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    document\map\cute_tiled\cute_tiled_free_map(map)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `cute_tiled_free_map`.
 
 **Реализация в заголовке:** [cute_tiled.h:3140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3140)
 
@@ -97,8 +129,6 @@ static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * f
 ```lm2
 document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328)
 
@@ -134,8 +164,6 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , vo
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3146)
 
@@ -173,8 +201,6 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void
 document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cute_tiled.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3163)
 
 Источник: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L177) · [cute_tiled.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L184)
@@ -207,8 +233,6 @@ cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * me
 ```lm2
 document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-1445)
 
@@ -244,8 +268,6 @@ cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int s
 document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cute_tiled.h:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3091)
 
 Источник: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L152) · [cute_tiled.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155)
@@ -275,8 +297,6 @@ void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
 ```lm2
 document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3067)
 
@@ -310,15 +330,13 @@ static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
 document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
 ```
 
-Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 7. Пример не запускался (NOT_RUN).
+Ожидаемый результат — `7`.
 
 **Форма вызова [`cute_tiled_unset_flags`](../document.lm2#L66642):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318)
 

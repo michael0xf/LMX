@@ -1,0 +1,3 @@
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
+int: passed status = 0

@@ -1,0 +1,21 @@
+print(message)
+`print`(message)
+
+a + b
+`+`(a, b)
+
+a = b
+`=`(a, b)
+
+value <<< count
+`<<<`(value, count)
+
+m bind f
+bind(m, f)
+`bind`(m, f)
+
+A0 -> (A1 R)
+`->`(tokens := (A0 A1 R))
+
+Name :: (int: x; return: int)
+`::`(Name, (int: x; return: int))

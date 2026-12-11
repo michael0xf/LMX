@@ -1,0 +1,2 @@
+@: address document\hdf5\hdf5\H5VLobject(obj_id)
+int: hasAddress address != 0

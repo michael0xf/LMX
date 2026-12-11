@@ -2,11 +2,34 @@
 
 Pinned source version: `62ce93ceb713`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `toml_array_nelem`
+
+Read the TOML entry `values = [1, 2, 3]`. Obtain the array with `toml_array_in` and keep the root table alive.
+
+```lm2
+ValuesCount:
+    @document\config\tomlc99\const_toml_array_t: values
+    return: int
+    run:
+        return: document\config\tomlc99\toml_array_nelem(values)
+```
+
+The length is 3, so indices 0, 1 and 2 are available. Release the table with `toml_free` after using the array.
+
+[`toml_array_nelem`](#method-capi_f17a05b71ce615c8)
+
+## Function examples
+
+[`toml_array_key`](#worked-capi_9f74ed88731bde31)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_9210f89c0c483df3"></a>
 ## `toml_array_at`
@@ -46,15 +69,13 @@ for (int i = 0; i < n; i++) {
     continue;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_array_at`](../document.lm2#L23744):**
 
 ```lm2
 document\config\tomlc99\toml_array_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1956)
 
@@ -101,15 +122,13 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_array_in`](../document.lm2#L23863):**
 
 ```lm2
 document\config\tomlc99\toml_array_in(input_tab input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1906)
 
@@ -143,7 +162,17 @@ Return the key of an array
 document\config\tomlc99\toml_array_key(input_arr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_9f74ed88731bde31"></a>
+**LMX example · `toml_array_key`**
+
+Save the address returned by `toml_array_key` and check it before accessing the data.
+
+```lm2
+const_char_ptr: address document\config\tomlc99\toml_array_key(arr)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [toml.c:1942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1942)
 
@@ -189,15 +218,13 @@ static void print_array(toml_array_t *curarr) {
   const char *raw;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_array_kind`](../document.lm2#L23987):**
 
 ```lm2
 document\config\tomlc99\toml_array_kind(input_arr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1928)
 
@@ -243,15 +270,13 @@ for (int i = 0; i < n; i++) {
   }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_array_nelem`](../document.lm2#L24014):**
 
 ```lm2
 document\config\tomlc99\toml_array_nelem(input_arr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1940)
 
@@ -284,8 +309,6 @@ For array kind 'v'alue, return the type of values i:int, d:double, b:bool, s:str
 ```lm2
 document\config\tomlc99\toml_array_type(input_arr)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1930)
 
@@ -330,15 +353,13 @@ if (d.ok) {
 d = toml_int_at(curarr, i);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_bool_at`](../document.lm2#L23766):**
 
 ```lm2
 document\config\tomlc99\toml_bool_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2272)
 
@@ -383,15 +404,13 @@ if (d.ok) {
 d = toml_int_in(curtab, key);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_bool_in`](../document.lm2#L23814):**
 
 ```lm2
 document\config\tomlc99\toml_bool_in(input_arr input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2333)
 
@@ -436,15 +455,13 @@ if (d.ok) {
 d = toml_timestamp_at(curarr, i);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_double_at`](../document.lm2#L23772):**
 
 ```lm2
 document\config\tomlc99\toml_double_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2286)
 
@@ -489,15 +506,13 @@ if (d.ok) {
 d = toml_timestamp_in(curtab, key);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_double_in`](../document.lm2#L23820):**
 
 ```lm2
 document\config\tomlc99\toml_double_in(input_arr input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2347)
 
@@ -541,15 +556,13 @@ int main(int argc, const char *argv[]) {
   } else {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_free`](../document.lm2#L24058):**
 
 ```lm2
 document\config\tomlc99\toml_free(input_tab)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1583)
 
@@ -594,15 +607,13 @@ if (d.ok) {
 d = toml_double_at(curarr, i);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_int_at`](../document.lm2#L23778):**
 
 ```lm2
 document\config\tomlc99\toml_int_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2279)
 
@@ -647,15 +658,13 @@ if (d.ok) {
 d = toml_double_in(curtab, key);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_int_in`](../document.lm2#L23826):**
 
 ```lm2
 document\config\tomlc99\toml_int_in(input_arr input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2340)
 
@@ -689,8 +698,6 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```lm2
 document\config\tomlc99\toml_key_exists(input_tab input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1880)
 
@@ -737,15 +744,13 @@ for (i = 0; 0 != (key = toml_key_in(curtab, i)); i++) {
     print_raw(raw);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_key_in`](../document.lm2#L23898):**
 
 ```lm2
 document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1865)
 
@@ -780,8 +785,6 @@ Parse a string containing the full config. Return a table on success, or 0 other
 ```lm2
 document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1402)
 
@@ -829,15 +832,13 @@ static void cat(FILE *fp) {
   printf("\n");
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_parse_file`](../document.lm2#L23715):**
 
 ```lm2
 document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1480)
 
@@ -882,15 +883,13 @@ fflush(stdout);
 fprintf(stderr, "ERROR: unable to decode value in array\n");
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_raw_at`](../document.lm2#L23802):**
 
 ```lm2
 document\config\tomlc99\toml_raw_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1924)
 
@@ -935,15 +934,13 @@ if (0 != (raw = toml_raw_in(curtab, key))) {
   abort();
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_raw_in`](../document.lm2#L23885):**
 
 ```lm2
 document\config\tomlc99\toml_raw_in(input_tab input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1897)
 
@@ -990,15 +987,13 @@ Raw to boolean
     sprintf(millisec, ".%03d", *ts.millisec);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_rtob`](../document.lm2#L23939):**
 
 ```lm2
 document\config\tomlc99\toml_rtob(input_s input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2055)
 
@@ -1030,8 +1025,6 @@ TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )
 ```lm2
 document\config\tomlc99\toml_rtod(input_s input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2205)
 
@@ -1078,15 +1071,13 @@ TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int bu
     millisec[0] = 0;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_rtod_ex`](../document.lm2#L23926):**
 
 ```lm2
 document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2146)
 
@@ -1133,15 +1124,13 @@ if (0 == toml_rtos(s, &sval)) {
   char millisec[10];
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_rtoi`](../document.lm2#L23952):**
 
 ```lm2
 document\config\tomlc99\toml_rtoi(input_s input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2073)
 
@@ -1186,15 +1175,13 @@ if (0 == toml_rtos(s, &sval)) {
 } else if (0 == toml_rtob(s, &bval)) {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_rtos`](../document.lm2#L23964):**
 
 ```lm2
 document\config\tomlc99\toml_rtos(input_s input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2210)
 
@@ -1239,15 +1226,13 @@ TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
     printf("{\"type\":\"%s\",\"value\":\"%04d-%02d-%02dT%02d:%02d:%02d%"
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_rtots`](../document.lm2#L23976):**
 
 ```lm2
 document\config\tomlc99\toml_rtots(input_s input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1966)
 
@@ -1277,8 +1262,6 @@ TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * 
 ```lm2
 document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-41)
 
@@ -1325,15 +1308,13 @@ if (d.ok) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_string_at`](../document.lm2#L23785):**
 
 ```lm2
 document\config\tomlc99\toml_string_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2265)
 
@@ -1380,15 +1361,13 @@ if (d.ok) {
   continue;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_string_in`](../document.lm2#L23833):**
 
 ```lm2
 document\config\tomlc99\toml_string_in(input_arr input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2323)
 
@@ -1433,15 +1412,13 @@ static void print_table_array(toml_array_t *curarr) {
 static void print_array(toml_array_t *curarr) {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_table_at`](../document.lm2#L23755):**
 
 ```lm2
 document\config\tomlc99\toml_table_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1960)
 
@@ -1486,15 +1463,13 @@ TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_table_in`](../document.lm2#L23874):**
 
 ```lm2
 document\config\tomlc99\toml_table_in(input_tab input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1915)
 
@@ -1528,8 +1503,6 @@ Return the key of a table
 document\config\tomlc99\toml_table_key(input_tab)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [toml.c:1952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1952)
 
 Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L150) · [toml.h:151](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
@@ -1561,8 +1534,6 @@ Return the number of arrays in a table
 ```lm2
 document\config\tomlc99\toml_table_narr(input_tab)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1948)
 
@@ -1596,8 +1567,6 @@ Return the number of key-values in a table
 document\config\tomlc99\toml_table_nkval(input_tab)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [toml.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1946)
 
 Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L141) · [toml.h:142](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
@@ -1629,8 +1598,6 @@ Return the number of sub-tables in a table
 ```lm2
 document\config\tomlc99\toml_table_ntab(input_tab)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1950)
 
@@ -1675,15 +1642,13 @@ if (d.ok) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_timestamp_at`](../document.lm2#L23791):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2293)
 
@@ -1728,15 +1693,13 @@ if (d.ok) {
   continue;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+Supply TOML on standard input or name an input file. Example license — MIT.
 
 **Call shape [`toml_timestamp_in`](../document.lm2#L23839):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2354)
 
@@ -1771,8 +1734,6 @@ Convert a UCS char to utf8 code, and return it in buf. Return #bytes used in buf
 document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [toml.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-198)
 
 Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L193) · [toml.h:157](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
@@ -1806,8 +1767,6 @@ Convert a char in utf8 into UCS, and store it in *ret. Return #bytes consumed or
 ```lm2
 document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [toml.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-97)
 

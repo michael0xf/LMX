@@ -1,0 +1,2 @@
+@io\input\sdl\SDL_JoystickID: address io\input\sdl\GetGamepads(count)
+int: hasAddress address != 0

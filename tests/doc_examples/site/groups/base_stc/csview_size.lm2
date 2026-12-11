@@ -1,0 +1,5 @@
+ReadCsviewSize:
+    seq\stc\csview: sv
+    return: seq\stc\isize
+    run:
+        return: seq\stc\csview_size(sv)

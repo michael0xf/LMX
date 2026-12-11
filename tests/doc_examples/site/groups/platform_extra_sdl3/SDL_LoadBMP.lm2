@@ -1,0 +1,2 @@
+@image\sdl\SDL_Surface: address image\sdl\LoadBMP(file)
+int: hasAddress address != 0

@@ -1,0 +1,2 @@
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+int: matched observed = expectedStatus

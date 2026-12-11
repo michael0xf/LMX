@@ -1,0 +1,2 @@
+image\hdf5\hdf5\H5HL_DLL_herr_t: status image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+int: failed status < 0

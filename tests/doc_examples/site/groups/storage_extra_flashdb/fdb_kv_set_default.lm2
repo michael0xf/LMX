@@ -1,0 +1,2 @@
+db\flash\flashdb\fdb_err_t: status db\flash\flashdb\fdb_kv_set_default(testStore)
+int: restored status = 0

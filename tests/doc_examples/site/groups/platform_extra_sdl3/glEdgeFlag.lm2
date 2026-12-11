@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glEdgeFlag(flag)
+    calls += 1

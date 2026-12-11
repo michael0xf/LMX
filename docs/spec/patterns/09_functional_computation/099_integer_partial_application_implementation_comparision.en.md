@@ -2,11 +2,11 @@
 
 Shared partial(F prefix) implementation: an arbitrary mixed signature, 0≤k≤N, an exact residual contract, and the original return.
 
-## Common scenario
+## Example
 
 Implement an arbitrary typed prefix without restriction to int or two inputs: save k of N values in order and return a callable for N-k inputs without invoking the target. Haskell Args/Callable and Scala Tuple/Callable specify the type vector explicitly; LMX reflects the existing DATA and additionally preserves its defaults/binding.
 
-**Expected:** The general case preserves input order and types, the exact R, and declared failures. For the addition client, the result is 6,101,6. For N=0, the factory returns a nullary callable; for k>N, failure occurs before the result is published.
+**Result** — The general case preserves input order and types, the exact R, and declared failures. For the addition client, the result is 6,101,6. For N=0, the factory returns a nullary callable; for k>N, failure occurs before the result is published.
 
 Clients: [085. Currying](085_currying_comparision.en.md), [083. Trampoline](083_trampoline_comparision.en.md). One core body serves both forms.
 
@@ -81,8 +81,6 @@ object Partial {
 }
 ```
 
-A standalone, complete implementation of the API declared below for comparison with LMX; the client does not import it. This is not a copy of the entire standard library.
-
 [Source](examples/scala/099_integer_partial_application_implementation.scala)
 
 ## Complete text count
@@ -93,9 +91,7 @@ A standalone, complete implementation of the API declared below for comparison w
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 
-The two LMX forms are compared independently. The complete text includes all declarations, local helpers, and Throws; headers and error lists are not subtracted. Shared core bodies are counted once in separate comparisons. The minimum in a comparable row is underlined in green in PDF and XLSX; all winners are marked in a tie.
-
-Explicit Throws and copying a called method's list preserve the precise visible failure contract. The procedural form contains no hidden traversals through map/filter/fold/unique/pipe/bind or elementwise Array arithmetic.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Semantic boundaries
 
@@ -103,23 +99,7 @@ All three implementations support an empty/full prefix, heterogeneous values, in
 
 [Failures and Message/post](FAILURE_BOUNDARIES.md). [Shared dependencies](IMPLEMENTATION_DEPENDENCIES.md).
 
-## English explanation
-
-General partial(F prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
-
-**Scenario.** Implement arbitrary typed prefix binding with no int-only values or fixed binary arity. Capture k of N inputs in order and return an ordinary callable for N-k inputs without calling the target. Haskell Args/Callable and Scala Tuple/Callable encode input vectors explicitly; LMX reflects existing callable DATA and preserves its richer defaults/binding contract.
-
-**Expected.** The general case retains input order/types, exact R and declared failures. The addition client yields 6,101,6. N=0 produces a nullary callable; k>N fails before publishing a result.
-
-**Limits.** All three implementations cover empty/full prefixes, heterogeneous records, independent captures, reference identity and void/Unit results. Haskell and Scala reject incompatible prefix shapes statically and use Nil/EmptyTuple for nullary calls. LMX checks at runtime and also preserves declaration-specific defaults and receiver-side dynamic binding through its adapters. The typed foreign Callable is a comparison implementation, never an imported usage dependency.
-
-Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
-
 ## Sources
 
 - [GHC GADTs](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/gadt.html)
 - [Scala Tuple concatenation](https://www.scala-lang.org/api/3.x/scala/Tuple.html)
-
-## Validation
-
-[Publication validation](VALIDATION_2026-11-30.md) checks both forms and their mirrors. [Acceptance cases](acceptance_cases.json) specify expected observations; they are not an LMX execution receipt.

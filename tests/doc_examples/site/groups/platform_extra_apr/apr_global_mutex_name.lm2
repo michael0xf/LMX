@@ -1,0 +1,2 @@
+const_char_ptr: address os\thread\apr\global_mutex_name(mutex)
+int: hasAddress address != 0

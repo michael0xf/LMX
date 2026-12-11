@@ -1,0 +1,2 @@
+@document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+int: hasAddress address != 0

@@ -1,0 +1,5 @@
+ReadMpRatNumerRef:
+    number\bigint\imath\mp_rat: r
+    return: number\bigint\imath\mp_int
+    run:
+        return: number\bigint\imath\mp_rat_numer_ref(r)

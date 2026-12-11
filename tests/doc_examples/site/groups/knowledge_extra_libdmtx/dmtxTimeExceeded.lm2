@@ -1,0 +1,2 @@
+int: observed image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+int: matches observed = expected

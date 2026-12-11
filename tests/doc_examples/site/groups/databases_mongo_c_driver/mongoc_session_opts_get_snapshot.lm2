@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+if: flag
+    matches += 1

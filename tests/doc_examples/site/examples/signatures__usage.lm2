@@ -1,0 +1,29 @@
+# Load bindings/random.lm2 and signatures/components/base_sobol.lmx.
+HighestBitExample:
+    return: int
+    run:
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest random\sobol\lmx_sobol_i4_bit_hi1
+        return: highest(n := 7)
+
+# Load bindings/math.lm2 and signatures/components/platform_extra_sdl3.lmx.
+# sqrt and atan use the same double/x DATA and return the native double.
+MathSignatureExample:
+    double: x 81
+    return: double
+    squareRoot:
+        @C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt: operation math\sdl\sqrt
+        return: operation(x := x)
+    arcTangent:
+        @C99Signatures_platform_extra_sdl3\Facades\SDL_atan: operation math\sdl\atan
+        return: operation(x := x)
+
+# The local descriptor denotes const genann; @ preserves its native pointer.
+# Its qualified name resolves outside the ml\genann library scope.
+# ann must identify a live genann; the target retains its own DATA parent.
+GenannLinearExample:
+    @ml\genann\const_genann: ann
+    double: a
+    return: double
+    run:
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann\genann_act_linear
+        return: linear(ann := ann, a := a)

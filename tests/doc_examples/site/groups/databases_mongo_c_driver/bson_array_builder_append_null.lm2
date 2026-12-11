@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+if: flag
+    matches += 1

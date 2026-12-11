@@ -1,0 +1,5 @@
+ReadFirhilbfCopy:
+    audio\dsp\liquid_dsp\firhilbf: _q
+    return: audio\dsp\liquid_dsp\firhilbf
+    run:
+        return: audio\dsp\liquid_dsp\firhilbf_copy(_q)

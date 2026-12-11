@@ -1,0 +1,5 @@
+ReadDmtxByteListHasCapacity:
+    @image\barcode\libdmtx\DmtxByteList: list
+    return: image\barcode\libdmtx\DmtxBoolean
+    run:
+        return: image\barcode\libdmtx\dmtxByteListHasCapacity(list)

@@ -1,14 +1,14 @@
 # 019. Active Record
 
-Объект строки содержит её данные, доменную операцию и сохранение.
+Объект соответствует строке таблицы. Он хранит её поля, меняет их по правилам приложения и умеет сохранять изменения.
 
-## Общий сценарий
+## Пример
 
 Счёт id=7,cents=100 выполняет debit(30), затем save. Попытка debit(80) после этого отвергается.
 
-**Ожидаемое наблюдение:** После первого debit значение 70, save пишет (7,70). Неверное списание не меняет 70 и не пишет БД.
+**Результат** — после первого debit значение 70, save пишет (7,70). Неверное списание не меняет 70 и не пишет БД.
 
-**Граница сравнения:** Ядро сценария. Списание и save — отдельные вызовы. Пример не обещает автоматическую транзакцию, rollback локального объекта или конкурентную защиту.
+Списание и save — отдельные вызовы. Пример не обещает автоматическую транзакцию, rollback локального объекта или конкурентную защиту.
 
 ## LMX
 
@@ -44,8 +44,6 @@ class Account:
         self.db.upsert(self.id, self.cents)
 ```
 
-Списание и save — отдельные вызовы. Пример не обещает автоматическую транзакцию, rollback локального объекта или конкурентную защиту.
-
 [Отдельный листинг](examples/python/019_active_record.py)
 
 ## C#
@@ -63,19 +61,13 @@ public sealed class Account(IDb db,int id=7,int cents=100) {
 }
 ```
 
-Списание и save — отдельные вызовы. Пример не обещает автоматическую транзакцию, rollback локального объекта или конкурентную защиту.
-
 [Отдельный листинг](examples/csharp/019_active_record.cs)
-
-## Разбор LMX
-
-Состояние обновляется через node\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
 
 ## Сопоставление
 
 Active Record соединяет правила списания и сохранение в одном объекте. В отличие от Data Mapper, объект знает свой порт хранения.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -83,36 +75,10 @@ Active Record соединяет правила списания и сохран
 | Python | 229 | 8 |
 | C# | 300 | 10 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A row object owns data, domain behavior and persistence.
-
-**Scenario.** Account 7 starts with 100 cents: debit 30, save, then try to debit 80.
-
-**Expected observation.** 70 is persisted; the invalid second debit leaves 70 unchanged and performs no write.
-
-**LMX.** Persistent object state is updated through node. db explicitly supplies upsert. Debit and Save belong to the same actual DATA.
-
-**Comparison.** Unlike Data Mapper, the domain object knows its storage port.
-
-**Scope and limitations.** Debit and save are separate operations; no implicit transaction, in-memory rollback or concurrency protection is promised.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Persistent object state is updated through node. db explicitly supplies upsert. Debit and Save belong to the same actual DATA.
-- **Python:** Debit and save are separate operations; no implicit transaction, in-memory rollback or concurrency protection is promised.
-- **C#:** Debit and save are separate operations; no implicit transaction, in-memory rollback or concurrency protection is promised.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Active Record](https://martinfowler.com/eaaCatalog/activeRecord.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

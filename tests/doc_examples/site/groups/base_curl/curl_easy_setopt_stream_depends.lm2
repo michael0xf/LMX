@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+int: accepted status = 0

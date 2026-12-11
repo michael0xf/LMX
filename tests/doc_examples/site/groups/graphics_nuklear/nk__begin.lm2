@@ -1,0 +1,2 @@
+@ui\nuklear\const_struct_nk_command: address ui\nuklear\nk__begin(inputStructNkContext1)
+int: hasAddress address != 0

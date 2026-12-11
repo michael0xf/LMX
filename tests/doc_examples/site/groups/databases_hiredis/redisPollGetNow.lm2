@@ -1,0 +1,2 @@
+double: observed db\redis\hiredis\redisPollGetNow()
+double: difference observed - reference

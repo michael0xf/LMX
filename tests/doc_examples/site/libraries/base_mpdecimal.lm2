@@ -1,0 +1,5 @@
+HundredsPlace:
+    return: long
+    run:
+        long: base number\decimal\mpdecimal\radix()
+        return: base * base

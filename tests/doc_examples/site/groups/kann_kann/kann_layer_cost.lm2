@@ -1,0 +1,2 @@
+@ml\kann\kad_node_t: address ml\kann\kann_layer_cost(t n_out cost_type)
+int: hasAddress address != 0

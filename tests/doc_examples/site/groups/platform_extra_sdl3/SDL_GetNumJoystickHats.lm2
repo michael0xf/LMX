@@ -1,0 +1,2 @@
+int: measured io\input\sdl\GetNumJoystickHats(joystick)
+int: atLeast16 measured >= 16

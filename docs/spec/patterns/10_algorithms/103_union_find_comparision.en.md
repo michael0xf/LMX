@@ -24,8 +24,6 @@ C++ vector(n,value) and Java Arrays.fill specify initial values. LMX uses the sh
 
 Local path compression and merging themselves form one shared mutable body. The procedural form contains initialization, union, and result-output loops; the functional form expresses these passes through map/foldl/map. This makes the fullest use of the existing shared traversals while preserving this algorithm; turning the working forest into a persistent value would change the representation contract and cost, so no such claim is made here.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `UnionFind\run(n pairs DsuProcedural\run)` |
@@ -229,12 +227,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `dsu_tie_and_repeat` | `{"n":6,"pairs":[[0,1],[2,3],[1,3],[4,4],[0,2]]}` | `[0,0,0,0,4,5]` |
 | `dsu_size_wins` | `{"n":5,"pairs":[[1,2],[1,3],[0,3]]}` | `[1,1,1,1,4]` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -244,4 +236,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

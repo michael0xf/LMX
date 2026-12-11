@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\stb\stbte_set_sidewidths(left right)
+    settingsChanged := 0

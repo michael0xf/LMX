@@ -1,0 +1,4 @@
+[]int: short [1 2]
+[]int: longer [1 2 3]
+@: shortType sys\typeof(short)
+@: longerType sys\typeof(longer)

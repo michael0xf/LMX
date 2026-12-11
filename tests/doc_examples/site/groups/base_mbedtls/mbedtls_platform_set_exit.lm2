@@ -1,0 +1,2 @@
+int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+int: succeeded status = 0

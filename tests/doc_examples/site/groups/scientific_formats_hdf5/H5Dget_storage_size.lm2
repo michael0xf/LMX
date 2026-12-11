@@ -1,0 +1,5 @@
+ReadH5DgetStorageSize:
+    document\hdf5\hdf5\hid_t: dset_id
+    return: document\hdf5\hdf5\hsize_t
+    run:
+        return: document\hdf5\hdf5\H5Dget_storage_size(dset_id)

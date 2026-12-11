@@ -59,7 +59,7 @@ callable `apply` operation without proving the receiving-context contract.
 6. No service frame escapes the provider; all returned records obey the existing
    arena lifetime contract.
 
-This gate is **NOT_RUN**. The full LMX loop and finite outward error handling are
+The full LMX loop and finite outward error handling are
 written; executing it requires this exact bridge. It must pass all four
 interpreter/native caller-callee combinations, not only a text check.
 

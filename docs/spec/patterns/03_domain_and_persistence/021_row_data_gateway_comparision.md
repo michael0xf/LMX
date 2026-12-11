@@ -1,14 +1,14 @@
 # 021. Row Data Gateway
 
-Шлюз одной строки хранит её ключ и значения, но не доменные правила.
+Шлюз строки хранит ключ и поля одной записи. Приложение решает, что изменить, а шлюз записывает изменения.
 
-## Общий сценарий
+## Пример
 
 Шлюз строки id=7 получает новое значение cents=150 и вызывает update.
 
-**Ожидаемое наблюдение:** UPDATE получает параметры (150,7). В шлюзе нет правила доступного баланса или списания.
+**Результат** — UPDATE получает параметры (150,7). В шлюзе нет правила доступного баланса или списания.
 
-**Граница сравнения:** Ядро сценария. Отдельный finder и получение результата SQL не показаны. Конкурентное обновление без версии может перезаписать чужое изменение.
+Отдельный finder и получение результата SQL не показаны. Конкурентное обновление без версии может перезаписать чужое изменение.
 
 ## LMX
 
@@ -36,8 +36,6 @@ class RowGateway:
         return self.db.execute('UPDATE account SET cents = ? WHERE id = ?', self.cents, self.id)
 ```
 
-Отдельный finder и получение результата SQL не показаны. Конкурентное обновление без версии может перезаписать чужое изменение.
-
 [Отдельный листинг](examples/python/021_row_data_gateway.py)
 
 ## C#
@@ -50,19 +48,13 @@ public sealed class RowGateway(IDb db,int id,int cents) {
 }
 ```
 
-Отдельный finder и получение результата SQL не показаны. Конкурентное обновление без версии может перезаписать чужое изменение.
-
 [Отдельный листинг](examples/csharp/021_row_data_gateway.cs)
-
-## Разбор LMX
-
-node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
 
 ## Сопоставление
 
 Один экземпляр на строку отличает этот вариант от Table Data Gateway; отсутствие доменного debit отличает его от Active Record.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -70,36 +62,10 @@ node выбирает хранимые id/cents шлюза. Внешний ко�
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A gateway for one row stores its key and values, without domain rules.
-
-**Scenario.** For row 7, set cents to 150 and call update.
-
-**Expected observation.** UPDATE receives (150,7); there is no balance validation or debit rule.
-
-**LMX.** node selects the stored row fields. Client code explicitly edits cents before update.
-
-**Comparison.** One gateway per row distinguishes this from Table Data Gateway; the absence of business operations distinguishes it from Active Record.
-
-**Scope and limitations.** Finder construction and query results are omitted. Without a version check, concurrent updates can overwrite each other.
-
-### Dependencies and execution boundaries
-
-- **LMX:** node selects the stored row fields. Client code explicitly edits cents before update.
-- **Python:** Finder construction and query results are omitted. Without a version check, concurrent updates can overwrite each other.
-- **C#:** Finder construction and query results are omitted. Without a version check, concurrent updates can overwrite each other.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Row Data Gateway](https://martinfowler.com/eaaCatalog/rowDataGateway.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

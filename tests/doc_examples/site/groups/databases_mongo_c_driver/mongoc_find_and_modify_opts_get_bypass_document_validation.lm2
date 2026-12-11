@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+if: flag
+    matches += 1

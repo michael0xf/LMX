@@ -40,7 +40,6 @@ export const comparisonCases = [
   {
     "language": "ebnf",
     "path": "docs/spec/LMX_grammar.en.md",
-    "fenceIndex": 62,
     "label": "ebnf"
   },
   {
@@ -158,9 +157,13 @@ export const rawLanguageCases = [
 export function loadComparisonCase(definition) {
   const bytes = readFileSync(resolve(project, definition.path));
   const fences = md.parse(bytes.toString("utf8"), {}).filter(token => token.type === "fence");
-  const token = fences[definition.fenceIndex];
-  assert.ok(token, "Missing comparison fence: " + definition.path + " #" + definition.fenceIndex);
+  // Grammar examples can be inserted before the formal productions.
+  const fenceIndex = definition.fenceIndex ?? fences.findIndex(
+    item => item.info.trim().split(/\s+/)[0] === definition.label
+  );
+  const token = fences[fenceIndex];
+  assert.ok(token, "Missing comparison fence: " + definition.path + " #" + (definition.fenceIndex ?? definition.label));
   assert.equal(token.info.trim().split(/\s+/)[0], definition.label, "Comparison fence label changed");
-  return { ...definition, text: token.content, openingLine: token.map[0] + 1,
+  return { ...definition, fenceIndex, text: token.content, openingLine: token.map[0] + 1,
     fileSha256: sha256(bytes), sourceSha256: sha256(token.content) };
 }

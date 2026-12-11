@@ -1,0 +1,6 @@
+ReadQCBOREncodeFinishGetSize:
+    @document\binary\qcbor\QCBOREncodeContext: pCtx
+    @size_t: uEncodedLen
+    return: document\binary\qcbor\QCBORError
+    run:
+        return: document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx uEncodedLen)

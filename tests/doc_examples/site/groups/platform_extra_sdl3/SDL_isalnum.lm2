@@ -1,0 +1,6 @@
+WordCharacter:
+    return: int
+    run:
+        int: code 55
+        int: result text\sdl\isalnum(code)
+        return: result != 0

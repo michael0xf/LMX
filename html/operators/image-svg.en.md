@@ -10,7 +10,7 @@ Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80350) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L80350) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
 ## Parsing SVG into vector shapes
@@ -36,7 +36,17 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
   image\svg\libsvgtiny\svgtiny_create()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_6cf4d2e35be6982c"></a>
+  **LMX example · `svgtiny_create`**
+
+  Save the address returned by `svgtiny_create` and check it before accessing the data.
+
+  ```lm2
+  @image\svg\libsvgtiny\struct_svgtiny_diagram: address image\svg\libsvgtiny\svgtiny_create()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [svgtiny.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1300)
 
@@ -56,8 +66,6 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
   image\svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1356)
 
   Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
@@ -76,8 +84,6 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313)
 
   Source: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
@@ -87,51 +93,23 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [Repository: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
-### Call template: `image\svg\svgtiny_parse`
+### LMX example · `svgtiny_parse`
 
-Parse one rectangle in a 16 by 8 SVG and obtain one shape.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Create an empty diagram with `svgtiny_create`. Supply the name `lmx-test.svg` and the 108 bytes of `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg>`.
 
 ```lm2
-Examples:
-    usage:
-        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-        const_char_ptr: buffer
-        size_t: size
-        const_char_ptr: url
-        int: width
-        int: height
-        return: image\svg\libsvgtiny\svgtiny_code
-        run:
-            return: image\svg\svgtiny_parse(diagram buffer size url width height)
+ReadRectangle:
+    @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+    const_char_ptr: svg
+    const_char_ptr: url
+    return: image\svg\libsvgtiny\svgtiny_code
+    run:
+        size_t: length 108
+        int: width 16
+        int: height 8
+        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
-Native inputs of this example:
+Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram with `svgtiny_free` after use.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `diagram` | Fresh diagram from svgtiny_create; require non-null before parsing. |
-| `buffer` | Exactly the 108 ASCII bytes: <svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg> |
-| `size` | `108` — Actual SVG byte count, excluding any NUL. |
-| `url` | NUL-terminated fixture identifier "lmx-test.svg"; the retained implementation does not fetch this URL. |
-| `width` | `16` — Viewport fallback width. |
-| `height` | `8` — Viewport fallback height. |
-
-Conditions of this example:
-
-- Admit the svgtiny_code enum projection and release the diagram with svgtiny_free after observing its shapes.
-
-The check expects the native result: `0`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Observe diagram.shape_count after successful parsing. | `1` |
-| Observe diagram.width. | `16` |
-| Observe diagram.height. | `8` |
-
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
-
-Test execution status: `NOT_RUN`.
+[`svgtiny_parse`](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.md#method-capi_58bd4a7e8160fa7a) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)

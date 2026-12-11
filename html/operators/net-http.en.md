@@ -12,7 +12,7 @@ The HTTP parser accepts successive message chunks and calls handlers for parsed 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| llhttp | [Help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18282) | Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks. |
+| llhttp | [Help](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18282) | Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks. |
 
 ## Contents
 
@@ -38,8 +38,6 @@ Execute advances parsing; state queries read the parsed method or response statu
   net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [llhttp.c:10162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-10162)
 
   Source: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
@@ -58,8 +56,6 @@ Execute advances parsing; state queries read the parsed method or response statu
   net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-125)
 
   Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
@@ -76,8 +72,6 @@ Execute advances parsing; state queries read the parsed method or response statu
   net\http\llhttp\llhttp_get_method(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-97)
 
   Source: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
@@ -93,8 +87,6 @@ Execute advances parsing; state queries read the parsed method or response statu
   ```lm2
   net\http\llhttp\llhttp_get_status_code(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-101)
 
@@ -114,7 +106,17 @@ Execute advances parsing; state queries read the parsed method or response statu
   net\http\llhttp\llhttp_method_name(input_method)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ce7f75bb3e5c46ef"></a>
+  **LMX example · `llhttp_method_name`**
+
+  Save the address returned by `llhttp_method_name` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address net\http\llhttp\llhttp_method_name(method)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [api.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-218)
 
@@ -133,8 +135,6 @@ Execute advances parsing; state queries read the parsed method or response statu
   ```lm2
   net\http\llhttp\llhttp_status_name(input_status)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-227)
 
@@ -161,8 +161,6 @@ These parameters control parser allowances for header and chunked-body formats.
   net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-246)
 
   Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
@@ -180,8 +178,6 @@ These parameters control parser allowances for header and chunked-body formats.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-319)
 
@@ -201,8 +197,6 @@ These parameters control parser allowances for header and chunked-body formats.
   net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-237)
 
   Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
@@ -220,8 +214,6 @@ These parameters control parser allowances for header and chunked-body formats.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-295)
 
@@ -241,7 +233,18 @@ These parameters control parser allowances for header and chunked-body formats.
   net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f59ed200d23fba79"></a>
+  **LMX example · `llhttp_set_lenient_spaces_after_chunk_size`**
+
+  Call `llhttp_set_lenient_spaces_after_chunk_size` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [api.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-311)
 
@@ -270,8 +273,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\http\llhttp\llhttp__internal_init(input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [llhttp.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-1214)
 
   Source: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
@@ -288,8 +289,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\http\llhttp\llhttp_alloc(input_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-71)
 
   Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
@@ -305,8 +304,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\http\llhttp\llhttp_free(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-77)
 
@@ -326,8 +323,6 @@ Creation and initialization prepare working state; reset returns it to the start
   net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-33)
 
   Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
@@ -346,7 +341,18 @@ Creation and initialization prepare working state; reset returns it to the start
   net\http\llhttp\llhttp_reset(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_131c4ec415023bfc"></a>
+  **LMX example · `llhttp_reset`**
+
+  Call `llhttp_reset` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_reset(parser)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [api.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-110)
 
@@ -365,8 +371,6 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\http\llhttp\llhttp_settings_init(input_settings)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-130)
 
@@ -392,8 +396,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_errno_name(input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-208)
 
   Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
@@ -412,7 +414,20 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_get_errno(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8c3ca10bcbee7957"></a>
+  **LMX example · `llhttp_get_errno`**
+
+  Collect the inputs of `llhttp_get_errno` in one method description.
+
+  ```lm2
+  ReadLlhttpGetErrno:
+      @net\http\llhttp\const_llhttp_t: parser
+      return: net\http\llhttp\llhttp_errno_t
+      run:
+          return: net\http\llhttp\llhttp_get_errno(parser)
+  ```
+
+  Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
 
   **C implementation:** [api.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-188)
 
@@ -432,8 +447,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-203)
 
   Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
@@ -452,8 +465,6 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-193)
 
   Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
@@ -471,8 +482,6 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-198)
 
@@ -498,7 +507,20 @@ The parser preserves progress between input chunks and reports parsed message el
   net\http\llhttp\llhttp_finish(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9dded0483d0a4c93"></a>
+  **LMX example · `llhttp_finish`**
+
+  Collect the inputs of `llhttp_finish` in one method description.
+
+  ```lm2
+  ReadLlhttpFinish:
+      @net\http\llhttp\llhttp_t: parser
+      return: net\http\llhttp\llhttp_errno_t
+      run:
+          return: net\http\llhttp\llhttp_finish(parser)
+  ```
+
+  Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
 
   **C implementation:** [api.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-135)
 
@@ -518,8 +540,6 @@ The parser preserves progress between input chunks and reports parsed message el
   net\http\llhttp\llhttp_pause(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-160)
 
   Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
@@ -538,8 +558,6 @@ The parser preserves progress between input chunks and reports parsed message el
   net\http\llhttp\llhttp_resume(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-170)
 
   Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
@@ -557,8 +575,6 @@ The parser preserves progress between input chunks and reports parsed message el
   ```lm2
   net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-179)
 
@@ -582,8 +598,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-89)
 
   Source: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
@@ -599,8 +613,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\http\llhttp\llhttp_get_http_minor(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-93)
 
@@ -620,7 +632,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\http\llhttp\llhttp_get_type(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a7b3dc8ff7a08572"></a>
+  **LMX example · `llhttp_get_type`**
+
+  Compare the result of `llhttp_get_type` with a reference value `expected` of the same type.
+
+  ```lm2
+  uint8_t: observed net\http\llhttp\llhttp_get_type(parser)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [api.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-85)
 
@@ -637,8 +659,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\http\llhttp\llhttp_get_upgrade(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-105)
 
@@ -658,8 +678,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [http.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-129)
 
   Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
@@ -678,8 +696,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [http.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-156)
 
   Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
@@ -689,36 +705,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_should_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
 
 <a id="example-capi_1a66d89f3f5099e5"></a>
-#### Call template: `net\http\llhttp_get_http_major`
+#### LMX example · `llhttp_get_http_major`
 
-Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Parse a complete HTTP/1.1 GET request. Read the major version while the parser still refers to this request.
 
 ```lm2
-Examples:
-    usage:
-        @net\http\llhttp\llhttp_t: parser
-        return: uint8_t
-        run:
-            return: net\http\llhttp_get_http_major(parser)
+HttpSeries:
+    @net\http\llhttp\llhttp_t: parser
+    return: uint8_t
+    run:
+        return: net\http\llhttp\llhttp_get_http_major(parser)
 ```
 
-Native inputs of this example:
+The result is 1. Distinguishing 1.1 from 1.0 also requires the minor version.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `parser` | Live LLHTTP request parser after successful llhttp_execute of ASCII "GET / HTTP/1.1\r\nHost: example\r\n\r\n" using initialized settings. |
-
-Conditions of this example:
-
-- The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing.
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L60)
-
-Test execution status: `NOT_RUN`.
+[`llhttp_get_http_major`](../../docs/core_catalog/bindings/help/http_parser_llhttp.md#method-capi_1a66d89f3f5099e5) · [Reference inputs](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/http_parser_llhttp.help.lm2#L60)
 
 ### Message-format allowances
 
@@ -735,8 +736,6 @@ These settings allow specific deviations from the usual HTTP message format.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-279)
 
@@ -756,8 +755,6 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-255)
 
   Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
@@ -775,8 +772,6 @@ These settings allow specific deviations from the usual HTTP message format.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-303)
 
@@ -796,8 +791,6 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-287)
 
   Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
@@ -815,8 +808,6 @@ These settings allow specific deviations from the usual HTTP message format.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-263)
 
@@ -836,7 +827,18 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7b71ad9fa2ab275f"></a>
+  **LMX example · `llhttp_set_lenient_version`**
+
+  Call `llhttp_set_lenient_version` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      net\http\llhttp\llhttp_set_lenient_version(parser enabled)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [api.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-271)
 

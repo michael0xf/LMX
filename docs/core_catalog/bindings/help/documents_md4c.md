@@ -2,11 +2,33 @@
 
 Pinned source version: `v0.6.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `md_parse`
+
+Pass the three bytes `# H` to MD4C. Configure the parser callbacks to collect events in `events` and return 0 to continue.
+
+```lm2
+ReadHeading:
+    @document\markup\md4c\const_MD_CHAR: markdown
+    @document\markup\md4c\const_MD_PARSER: parser
+    @: events
+    return: int
+    run:
+        document\markup\md4c\MD_SIZE: length 3
+        return: document\markup\md4c\md_parse(markdown length parser events)
+```
+
+Result 0 means success. Five events open the document and heading, deliver H and close the two structures.
+
+[`md_parse`](#method-capi_30bf1b1fd3228f1f)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
@@ -64,15 +86,13 @@ if(ret != 0) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
+Read Markdown from the named file or standard input. Example license — MIT.
 
 **Call shape [`md_html`](../document.lm2#L68719):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=en#line-618)
 
@@ -116,8 +136,6 @@ returning non-zero, the return value of the callback is returned.
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339)
 

@@ -1,0 +1,2 @@
+@: address document\hdf5\hdf5\H5resize_memory(mem size)
+int: hasAddress address != 0

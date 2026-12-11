@@ -10,7 +10,7 @@ Check:
         p := c.strdup(s)
         if: p = 0
             return: 80
-        if: c.strcmp(p; "abc") != 0
+        if: c.strcmp(p "abc") != 0
             c.free(p)
             return: 81
         q := c.malloc(4U)
@@ -19,7 +19,7 @@ Check:
             return: 82
         q[0] := p[2]
         q[1] := (cast: (char) 0)
-        if: c.strcmp(q; "c") != 0
+        if: c.strcmp(q "c") != 0
             c.free(q)
             c.free(p)
             return: 83

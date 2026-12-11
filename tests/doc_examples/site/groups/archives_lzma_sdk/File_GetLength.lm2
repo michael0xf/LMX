@@ -1,0 +1,6 @@
+ReadFileGetLength:
+    @archive\lzma_sdk\CSzFile: p
+    @archive\lzma_sdk\UInt64: length
+    return: archive\lzma_sdk\WRes
+    run:
+        return: archive\lzma_sdk\File_GetLength(p length)

@@ -1,0 +1,10 @@
+SelectSignature :: (int: count; []char: text; return: int)
+
+First:
+    int: n
+    []char: s
+    return: int
+    select:
+        return: n
+
+@SelectSignature: chosen @First\select

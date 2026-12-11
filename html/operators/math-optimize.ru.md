@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37659) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37659) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -37,8 +37,6 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [lbfgs.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
 
   Источник: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
@@ -56,8 +54,6 @@ L-BFGS минимизирует функцию нескольких переме
   ```lm2
   math\optimize\liblbfgs\lbfgs_free(input_x)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [lbfgs.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
 
@@ -77,7 +73,17 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_malloc(input_n)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_8e3faacc08ad183c"></a>
+  **Пример на LMX · `lbfgs_malloc`**
+
+  Сохраним адрес, возвращённый `lbfgs_malloc`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @math\optimize\liblbfgs\lbfgsfloatval_t: address math\optimize\liblbfgs\lbfgs_malloc(n)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [lbfgs.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
@@ -97,8 +103,6 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [lbfgs.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 
   Источник: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
@@ -117,8 +121,6 @@ L-BFGS минимизирует функцию нескольких переме
   math\optimize\liblbfgs\lbfgs_strerror(input_err)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [lbfgs.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)
 
   Источник: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
@@ -128,51 +130,24 @@ L-BFGS минимизирует функцию нескольких переме
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Limited-memory BFGS (англ.)](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Википедия: Оптимизация (математика)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: liblbfgs: lbfgs_strerror](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
 
 <a id="example-capi_3269b6dba5e31cab"></a>
-### Шаблон вызова: `math\optimize\lbfgs`
+### Пример на LMX · `lbfgs`
 
-Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Минимизируем сумму квадратов 16 чисел. Начальная точка из `lbfgs_malloc` заполнена нулями. Функция `evaluate` возвращает сумму и записывает удвоенные координаты как градиент. Подготовим место под значение и стандартные параметры, необязательные обработчик и контекст оставим пустыми.
 
 ```lm2
-Examples:
-    usage:
-        int: n
-        @math\optimize\liblbfgs\lbfgsfloatval_t: x
-        @math\optimize\liblbfgs\lbfgsfloatval_t: ptr_fx
-        math\optimize\liblbfgs\lbfgs_evaluate_t: proc_evaluate
-        math\optimize\liblbfgs\lbfgs_progress_t: proc_progress
-        @: instance
-        @math\optimize\liblbfgs\lbfgs_parameter_t: param
-        return: int
-        run:
-            return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
+AtMinimum:
+    @math\optimize\liblbfgs\lbfgsfloatval_t: point
+    @math\optimize\liblbfgs\lbfgsfloatval_t: value
+    math\optimize\liblbfgs\lbfgs_evaluate_t: evaluate
+    math\optimize\liblbfgs\lbfgs_progress_t: progress
+    @: context
+    @math\optimize\liblbfgs\lbfgs_parameter_t: options
+    return: int
+    run:
+        int: count 16
+        return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 
-Нативные входы этого примера:
+Код 2 означает, что минимум достигнут уже в начальной точке. Сумма равна нулю. Освободите точку через `lbfgs_free`.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `n` | `16` — Number of variables, also compatible with the retained SSE alignment/count rules. |
-| `x` | Sixteen zero lbfgsfloatval_t values allocated with lbfgs_malloc and kept suitably aligned. |
-| `ptr_fx` | Writable lbfgsfloatval_t initialized to a sentinel. |
-| `proc_evaluate` | Admitted synchronous callback returning sum(x[i]*x[i]) and writing g[i]=2*x[i] for all n entries; no asynchronous Message exchange is used to produce its return. |
-| `proc_progress` | Admitted null progress callback; no progress notifications are requested. |
-| `instance` | Admitted null user pointer; the stated objective needs no external state. |
-| `param` | Live parameter struct initialized with lbfgs_parameter_init, leaving default epsilon and orthantwise_c=0. |
-
-Условия этого примера:
-
-- Use the actual configured lbfgsfloatval_t representation in all buffers and callbacks; release x with lbfgs_free.
-
-Проверка ожидает нативный результат: `2`.
-
-Проверка наблюдает результат и выходные данные:
-
-| Наблюдение | Ожидается |
-| --- | --- |
-| Observe ptr_fx through a projection for configured lbfgsfloatval_t; the retained default is double. | `0.0` |
-
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L102)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`lbfgs`](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_3269b6dba5e31cab) · [Исходные данные](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L77) · [Проверка вызова](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L102)

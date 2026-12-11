@@ -1,0 +1,3 @@
+int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
+int: present status = 0
+int: checkUnavailable status = -2

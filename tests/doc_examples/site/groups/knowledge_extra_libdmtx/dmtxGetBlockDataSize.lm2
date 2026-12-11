@@ -1,0 +1,2 @@
+int: measured image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+int: atLeast16 measured >= 16

@@ -1,0 +1,3 @@
+if: settingsChanged
+    document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx)
+    settingsChanged := 0

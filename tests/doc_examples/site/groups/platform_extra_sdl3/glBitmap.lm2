@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glBitmap(width height xorig yorig xmove ymove bitmap)
+    calls += 1

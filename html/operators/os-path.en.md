@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6423) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6632) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6499) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5999) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6423) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_whereami.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6632) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_tinydir.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6499) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5999) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -49,8 +49,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
   Source: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
@@ -72,8 +70,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
   Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
@@ -93,8 +89,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
@@ -117,8 +111,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
   Source: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
@@ -137,8 +129,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
   Source: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
@@ -156,8 +146,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_dirname(input_path input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
@@ -179,8 +167,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
   Source: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
@@ -200,8 +186,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
@@ -223,8 +207,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
   Source: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
@@ -244,8 +226,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_next_segment(input_segment)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
@@ -268,8 +248,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_previous_segment(input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
   Source: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
@@ -287,8 +265,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_root(input_path input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
@@ -310,8 +286,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_segment_type(input_segment)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
   Source: [cwalk.h:412](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L412) · [cwalk.h:423](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
@@ -332,7 +306,19 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_has_extension(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3b21db6a7aba0a1a"></a>
+  **LMX example · `cwk_path_has_extension`**
+
+  Record the answer from `cwk_path_has_extension` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag os\path\cwalk\cwk_path_has_extension(path)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [cwalk.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
@@ -350,8 +336,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\gb\path_extension(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107)
 
   Source: [gb.h:2076](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
@@ -367,8 +351,6 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\gb\path_is_root(input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089)
 
@@ -401,8 +383,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
   Source: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
@@ -422,8 +402,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
@@ -445,7 +423,19 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_is_absolute(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_57429dc8c975e83d"></a>
+  **LMX example · `cwk_path_is_absolute`**
+
+  Record the answer from `cwk_path_is_absolute` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag os\path\cwalk\cwk_path_is_absolute(path)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [cwalk.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
@@ -467,8 +457,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_is_relative(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
   Source: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L202) · [cwalk.h:211](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
@@ -489,8 +477,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
   Source: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
@@ -510,8 +496,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cwalk.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
@@ -534,8 +518,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
   Source: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L318) · [cwalk.h:340](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
@@ -551,8 +533,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\gb\path_is_absolute(input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074)
 
@@ -570,8 +550,6 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\gb\path_is_relative(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087)
 
   Source: [gb.h:2073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
@@ -581,48 +559,23 @@ Joining respects a path root, while normalization simplifies its textual compone
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_relative](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
 
 <a id="example-capi_1470bbef0221734d"></a>
-### Call template: `os\path\cwk_path_normalize`
+### LMX example · `cwk_path_normalize`
 
-Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Use Unix path rules. Provide C string `/a/./b/../c` and a separate eight-byte output buffer.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: path
-        @char: buffer
-        size_t: buffer_size
-        return: size_t
-        run:
-            return: os\path\cwk_path_normalize(path buffer buffer_size)
+SimplifyPath:
+    const_char_ptr: path
+    @char: buffer
+    return: size_t
+    run:
+        size_t: capacity 8
+        return: os\path\cwalk\cwk_path_normalize(path buffer capacity)
 ```
 
-Native inputs of this example:
+The dot keeps the current directory and `..` cancels the step into `b`. The result `/a/c` has length 4 excluding its terminator.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `path` | A readable NUL-terminated string /a/./b/../c. |
-| `buffer` | A distinct writable destination buffer with capacity at least eight bytes. |
-| `buffer_size` | `8` — Destination byte capacity, including room for a NUL terminator. |
-
-Conditions of this example:
-
-- Select CWK_STYLE_UNIX for this fixture, independent of the host OS, and restore the previous library path style after the isolated test.
-- The bound adapter profile must admit nonoverlapping input/output regions; do not rely on upstream in-place support where the LMX bridge is stricter.
-- The caller owns both buffers. The returned length excludes the terminator and reports required untruncated length even if capacity were insufficient.
-
-The check expects the native result: `4`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| The normalized NUL-terminated path /a/c. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[47, 97, 47, 99, 0]` |
-
-[LMX example](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L67) · [LMX test](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L88)
-
-Test execution status: `NOT_RUN`.
+[`cwk_path_normalize`](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d) · [Reference inputs](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L67) · [Call check](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L88)
 
 <a id="purpose-comparison"></a>
 ## Path checking and comparison
@@ -652,8 +605,6 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
   Source: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
@@ -673,8 +624,6 @@ This group combines path comparison with queries about actual files or directori
   ```lm2
   os\path\cwalk\cwk_path_get_style()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [cwalk.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
@@ -696,8 +645,6 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_guess_style(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
   Source: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L459) · [cwalk.h:469](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
@@ -718,7 +665,19 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_is_separator(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_670ea66024d36ce0"></a>
+  **LMX example · `cwk_path_is_separator`**
+
+  Record the answer from `cwk_path_is_separator` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag os\path\cwalk\cwk_path_is_separator(str)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **C implementation:** [cwalk.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
@@ -738,8 +697,6 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_set_style(input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cwalk.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
   Source: [cwalk.h:471](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L471) · [cwalk.h:482](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
@@ -756,8 +713,6 @@ This group combines path comparison with queries about actual files or directori
   os\path\gb\path_base_name(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100)
 
   Source: [gb.h:2075](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
@@ -773,8 +728,6 @@ This group combines path comparison with queries about actual files or directori
   ```lm2
   os\path\gb\path_get_full_name(input_a input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120)
 
@@ -799,15 +752,13 @@ This group combines path comparison with queries about actual files or directori
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594):**
 
   ```lm2
   os\path\tinydir\tinydir_close(input_dir)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424)
 
@@ -837,15 +788,13 @@ This group combines path comparison with queries about actual files or directori
              file.is_dir?"yes":"no", file.is_reg?"yes":"no");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576):**
 
   ```lm2
   os\path\tinydir\tinydir_file_open(input_file input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640)
 
@@ -875,15 +824,13 @@ This group combines path comparison with queries about actual files or directori
   bail:
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586):**
 
   ```lm2
   os\path\tinydir\tinydir_next(input_dir)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457)
 
@@ -915,15 +862,13 @@ This group combines path comparison with queries about actual files or directori
           {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546):**
 
   ```lm2
   os\path\tinydir\tinydir_open(input_dir input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270)
 
@@ -953,15 +898,13 @@ This group combines path comparison with queries about actual files or directori
           {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552):**
 
   ```lm2
   os\path\tinydir\tinydir_open_sorted(input_dir input_path)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361)
 
@@ -978,8 +921,6 @@ This group combines path comparison with queries about actual files or directori
   ```lm2
   os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614)
 
@@ -1009,15 +950,13 @@ This group combines path comparison with queries about actual files or directori
           if (file.is_dir)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile(input_dir input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504)
 
@@ -1047,15 +986,13 @@ This group combines path comparison with queries about actual files or directori
           if (file.is_dir)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
+  Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
   **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594)
 
@@ -1085,15 +1022,13 @@ This group combines path comparison with queries about actual files or directori
     printf("executable path: %s\n", path);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644):**
 
   ```lm2
   os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [whereami.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-152) · [whereami.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-203) · [whereami.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-391) · [whereami.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-499) · [whereami.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-607) · [whereami.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-712)
 
@@ -1123,15 +1058,13 @@ This group combines path comparison with queries about actual files or directori
     printf("module path: %s\n", path);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651):**
 
   ```lm2
   os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [whereami.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-158) · [whereami.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-265) · [whereami.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-442) · [whereami.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-548) · [whereami.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-764)
 
@@ -1142,74 +1075,41 @@ This group combines path comparison with queries about actual files or directori
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [Repository: whereami: wai_getModulePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63)
 
 <a id="example-capi_5f8b741ff264264e"></a>
-### Call template: `os\path\wai_getExecutablePath`
+### LMX example · `wai_getExecutablePath`
 
-Probe the exact executable-path byte length without writing a destination buffer.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Measure the running program’s path by supplying zero capacity and null pointers for the path and directory length.
 
 ```lm2
-Examples:
-    usage:
-        @char: out
-        int: capacity
-        @int: dirname_length
-        return: int
-        run:
-            return: os\path\wai_getExecutablePath(out capacity dirname_length)
+PathBufferSize:
+    @char: destination
+    @int: directoryLength
+    return: int
+    run:
+        int: capacity 0
+        int: length os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
+        if: length < 0
+            return: length
+        return: length + 1
 ```
 
-Native inputs of this example:
+Add one byte to the positive length for a terminator the caller can write. Preserve the negative error code on failure.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `out` | Admitted null char pointer; this is the documented length-probe form. |
-| `capacity` | `0` — No destination buffer is supplied. |
-| `dirname_length` | Admitted null int pointer; the dirname length is not requested. |
-
-Conditions of this example:
-
-- The host fixture supplies the independently known executable-path byte length as a positive int.
-- Use an explicitly supported native host; this operation cannot be made OS-independent.
-
-The check expects the native result: `expectedPathLength`.
-
-`expectedPathLength`: Byte length of the exact executable path recorded independently by the host test harness; excludes NUL. Reject negative or zero expectations.
-
-[LMX example](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L74)
-
-Test execution status: `NOT_RUN`.
+[`wai_getExecutablePath`](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e) · [Reference inputs](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L74)
 
 <a id="example-capi_a1cfc64ca51a6dae"></a>
-### Call template: `os\path\tinydir_open`
+### LMX example · `tinydir_open`
 
-Reject the empty directory path with return value -1.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Pass an empty C string as the path to TinyDir and supply storage for a directory object.
 
 ```lm2
-Examples:
-    usage:
-        @os\path\tinydir\tinydir_dir: dir
-        const_char_ptr: path
-        return: int
-        run:
-            return: os\path\tinydir_open(dir path)
+EmptyDirectoryName:
+    @os\path\tinydir\tinydir_dir: directory
+    const_char_ptr: path
+    return: int
+    run:
+        return: os\path\tinydir\tinydir_open(directory path)
 ```
 
-Native inputs of this example:
+Result −1 signals failure. The directory object is not ready for reading files.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `dir` | An admitted writable tinydir_dir object; this invalid-path branch does not initialize or allocate its directory handle. |
-| `path` | `""` — A readable empty NUL-terminated path. |
-
-Conditions of this example:
-
-- No directory is opened on this branch. The fixture owns the output object and should not treat the failed call as a successfully opened iterator.
-
-The check expects the native result: `-1`.
-
-[LMX example](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L66)
-
-Test execution status: `NOT_RUN`.
+[`tinydir_open`](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae) · [Reference inputs](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L66)

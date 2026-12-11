@@ -1,0 +1,5 @@
+RemainingShare:
+    return: double
+    run:
+        double: exponent -1.0
+        return: math\sdl\exp(exponent)

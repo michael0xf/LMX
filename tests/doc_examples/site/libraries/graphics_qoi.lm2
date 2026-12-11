@@ -1,0 +1,8 @@
+DecodeInvalidHeader:
+    const_void_ptr: data
+    @image\qoi\qoi_desc: descriptor
+    return: @
+    run:
+        int: size 22
+        int: channels 4
+        return: image\qoi\qoi_decode(data size descriptor channels)

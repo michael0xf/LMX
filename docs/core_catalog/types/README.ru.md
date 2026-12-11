@@ -4,11 +4,9 @@
 [type_table.lmx](type_table.lmx). Источники моделей этого раздела —
 [common_models.lmx](common_models.lmx),
 [converters.lmx](converters.lmx) и [backend_models.lmx](backend_models.lmx).
-Здесь объясняется, как агенту использовать эти данные при подготовке каждой
-обёртки. Модели являются **предложенными обычными LMX Structures**; наличие
-описания не означает, что проверки уже встроены в текущее ядро.
+При вызове библиотеки адаптер сопоставляет значение LMX с типом C. Обратное преобразование возвращает результат в программу.
 
-Дополнение от 29 ноября: [типовые планы C ABI](abi_registry.lmx),
+См. также [типовые планы C ABI](abi_registry.lmx),
 [общие подтипы и проверка целого](abi_types.lmx),
 [90 тел преобразователей на LMX](native_adapters/README.md) и
 [разбор состояния C-типов ядра](../../spec/C_ABI_TYPES_2026-11-29.md).
@@ -21,23 +19,21 @@
 
 ## Каталог общих типов
 
-Редактируемая [type_table.lmx](type_table.lmx) задаёт 237 приведённых ниже имён, точные C-объявления, описания и связи с реализацией. DATA адаптеров и этот справочник используют одни настройки. Размер, выравнивание и соглашение вызова нативного типа определяются выбранными заголовками и ABI.
+В объявлении метода найдите тип аргумента LMX. По его имени в таблице можно узнать, что означает значение, как оно объявлено в C и где реализованы операции над ним. Все 237 имён адаптеры и справочник берут из [общей таблицы](type_table.lmx).
 
-Полный тип использует обычный [договор TypeRef](../../spec/TYPE_REFERENCES.md). [Граница L2 с C](../../spec/L2_spec_ru.md#c-argument-types) сохраняет квалификаторы, глубину указателя, форму массива и точное исходное объявление. Одинаковый размер хранения не устанавливает тождество типов.
+[TypeRef](../../spec/TYPE_REFERENCES.md) — ссылка на полное описание типа. Два значения могут занимать одинаковое число байтов и иметь разные типы. При [обращении к C](../../spec/L2_spec_ru.md#c-argument-types) учитываются число уровней указателя, уточнения вроде `const` и размеры массива. Размер, выравнивание и способ передачи аргументов зависят от платформы.
 
 ### Где объявлен тип
 
 | Вид | Объявление и применение |
 | --- | --- |
 | Общий тип | Строка [type_table.lmx](type_table.lmx), например `uint`, `native_bool`, `const_char_ptr` или `va_list`. Простые указатели образуются обычным образом: `@int`, `@@char`, `@FILE`; `@` — нетипизированный нативный адрес. |
-| Библиотечный тип | Именованное обычное описание рядом с адаптерами этой библиотеки, например `LIBSSH2_SESSION` или `SDL_CompareCallback`. Его поля сохраняют нативное объявление и определяющий заголовок. Имя разрешает генератор адаптеров в области библиотеки; регистрация соответствующего TypeRef в ядре — отдельный договор интеграции. |
+| Библиотечный тип | Объявлен рядом с методами своей библиотеки. Например, у `LIBSSH2_SESSION` и `SDL_CompareCallback` указаны заголовочные файлы, в которых определены эти типы. |
 | Числовое семейство | Одно общее описание `bigint`, `decimal` или `real` с конкретной библиотекой, целью сборки и операциями. Похожее имя хранимого библиотечного значения требует собственного допущенного преобразования. |
 
 Например, `@LIBSSH2_SESSION` адресует непрозрачную сессию, описанную в [libssh2.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h). Тип `SDL_CompareCallback` уже содержит указатель на функцию и сохраняет SDL-соглашение `SDLCALL` из [SDL_stdinc.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h); дополнительный `@` адресовал бы ячейку указателя на функцию. Аннотация вроде `SDL_OUT_Z_CAP(maxlen)` задаёт сведения о границах, а не ещё один тип.
 
-**Состояние интеграции.** Машинные строки dev описывают текущий профиль компилятора. Строки нативных типов задают настройки генератора адаптеров и сохраняют объявления для трансляции. Связь с полным TypeRef — проектируемый договор интеграции; регистрация в ядре и допуск каждого вызова проверяются отдельно. Обычные описания сохраняют своё представление в графе. Для числовых библиотек проверен код примера на C99; подключение к текущей среде исполнения с TypeRef отмечено `LMX_INTEGRATION_NOT_RUN`.
-
-**Разделы:** [Машинные типы](#machine-types) · [Существующие профили и синонимы dev](#bootstrap-profiles) · [Общие стандартные и платформенные типы](#native-standard-types) · [Обычные значения LMX](#language-types) · [Нативные типы с квалификаторами](#compound-types) · [Нативные массивы и указатели на массивы](#native-arrays) · [Общие виды функций обратного вызова](#native-callbacks) · [Числовые семейства с библиотечной реализацией](#numeric-types)
+**Разделы:** [Машинные типы](#machine-types) · [Машинные представления и синонимы](#bootstrap-profiles) · [Общие стандартные и платформенные типы](#native-standard-types) · [Обычные значения LMX](#language-types) · [Нативные типы с квалификаторами](#compound-types) · [Нативные массивы и указатели на массивы](#native-arrays) · [Общие виды функций обратного вызова](#native-callbacks) · [Числовые семейства с библиотечной реализацией](#numeric-types)
 
 <a id="machine-types"></a>
 
@@ -45,47 +41,47 @@
 
 | Тип LMX | Точное нативное представление | Смысл и договор | Реализация и доступность |
 | --- | --- | --- | --- |
-| <a id="type-void"></a>`void` | `void` | Отсутствие результата; единственный void в списке параметров C означает отсутствие параметров. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-char"></a>`char` | `char` | Обычный C char. CHAR_BIT, знаковость и диапазон задаёт выбранная цель; signed char и unsigned char — отдельные C-типы. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-schar"></a>`schar` | `signed char` | Знаковое значение C signed char; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-uchar"></a>`uchar` | `unsigned char` | Беззнаковое значение C unsigned char; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-short"></a>`short` | `short` | Знаковое значение C short; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-ushort"></a>`ushort` | `unsigned short` | Беззнаковое значение C unsigned short; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-int"></a>`int` | `int` | Знаковое значение C int; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-uint"></a>`uint` | `unsigned int` | Беззнаковое значение C unsigned int; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-long"></a>`long` | `long` | Знаковое значение C long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-ulong"></a>`ulong` | `unsigned long` | Беззнаковое значение C unsigned long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-longlong"></a>`longlong` | `long long` | Знаковое значение C long long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-ulonglong"></a>`ulonglong` | `unsigned long long` | Беззнаковое значение C unsigned long long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-float"></a>`float` | `float` | Машинное число с FLT_RADIX и точностью float выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-double"></a>`double` | `double` | Машинный double; binary64 допустим только при подтверждённом представлении выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-ldouble"></a>`ldouble` | `long double` | Точность и диапазон экспоненты нативного long double, без промежуточного преобразования через double. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-size_t"></a>`size_t` | `size_t` | Беззнаковый тип размеров и количества объектов выбранной реализации C; единица измерения остаётся свойством аргумента. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
-| <a id="type-ptrdiff_t"></a>`ptrdiff_t` | `ptrdiff_t` | Знаковый результат допустимого вычитания указателей с PTRDIFF_MIN и PTRDIFF_MAX выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
-| <a id="type-intptr_t"></a>`intptr_t` | `intptr_t` | Опциональный нативный целый тип для допустимого обратимого преобразования указателя на объект; сам по себе не даёт происхождения указателя или преобразования указатель на функцию. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-uintptr_t"></a>`uintptr_t` | `uintptr_t` | Опциональный нативный целый тип для допустимого обратимого преобразования указателя на объект; сам по себе не даёт происхождения указателя или преобразования указатель на функцию. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-wchar_t"></a>`wchar_t` | `wchar_t` | Целый тип широкого символа выбранной цели; ширина, знаковость и кодировка не угадываются по имени. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
-| <a id="type-int8_t"></a>`int8_t` | `int8_t` | Опциональное знаковое C-целое ровно из 8 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-uint8_t"></a>`uint8_t` | `uint8_t` | Опциональное беззнаковое C-целое ровно из 8 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-int16_t"></a>`int16_t` | `int16_t` | Опциональное знаковое C-целое ровно из 16 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-uint16_t"></a>`uint16_t` | `uint16_t` | Опциональное беззнаковое C-целое ровно из 16 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-int32_t"></a>`int32_t` | `int32_t` | Опциональное знаковое C-целое ровно из 32 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-uint32_t"></a>`uint32_t` | `uint32_t` | Опциональное беззнаковое C-целое ровно из 32 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-int64_t"></a>`int64_t` | `int64_t` | Опциональное знаковое C-целое ровно из 64 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
-| <a id="type-uint64_t"></a>`uint64_t` | `uint64_t` | Опциональное беззнаковое C-целое ровно из 64 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-void"></a>`void` | `void` | Отсутствие результата; единственный void в списке параметров C означает отсутствие параметров. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-char"></a>`char` | `char` | Обычный C char. CHAR_BIT, знаковость и диапазон задаёт выбранная цель; signed char и unsigned char — отдельные C-типы. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-schar"></a>`schar` | `signed char` | Знаковое значение C signed char; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-uchar"></a>`uchar` | `unsigned char` | Беззнаковое значение C unsigned char; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-short"></a>`short` | `short` | Знаковое значение C short; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-ushort"></a>`ushort` | `unsigned short` | Беззнаковое значение C unsigned short; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-int"></a>`int` | `int` | Знаковое значение C int; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-uint"></a>`uint` | `unsigned int` | Беззнаковое значение C unsigned int; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-long"></a>`long` | `long` | Знаковое значение C long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-ulong"></a>`ulong` | `unsigned long` | Беззнаковое значение C unsigned long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-longlong"></a>`longlong` | `long long` | Знаковое значение C long long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-ulonglong"></a>`ulonglong` | `unsigned long long` | Беззнаковое значение C unsigned long long; ранг, диапазон и представление задаёт выбранная цель, фиксированная ширина не предполагается. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-float"></a>`float` | `float` | Машинное число с FLT_RADIX и точностью float выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-double"></a>`double` | `double` | Машинный double; binary64 допустим только при подтверждённом представлении выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-ldouble"></a>`ldouble` | `long double` | Точность и диапазон экспоненты нативного long double, без промежуточного преобразования через double. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-size_t"></a>`size_t` | `size_t` | Беззнаковый тип размеров и количества объектов выбранной реализации C; единица измерения остаётся свойством аргумента. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
+| <a id="type-ptrdiff_t"></a>`ptrdiff_t` | `ptrdiff_t` | Знаковый результат допустимого вычитания указателей с PTRDIFF_MIN и PTRDIFF_MAX выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
+| <a id="type-intptr_t"></a>`intptr_t` | `intptr_t` | Опциональный нативный целый тип для допустимого обратимого преобразования указателя на объект; сам по себе не даёт происхождения указателя или преобразования указатель на функцию. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-uintptr_t"></a>`uintptr_t` | `uintptr_t` | Опциональный нативный целый тип для допустимого обратимого преобразования указателя на объект; сам по себе не даёт происхождения указателя или преобразования указатель на функцию. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-wchar_t"></a>`wchar_t` | `wchar_t` | Целый тип широкого символа выбранной цели; ширина, знаковость и кодировка не угадываются по имени. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
+| <a id="type-int8_t"></a>`int8_t` | `int8_t` | Опциональное знаковое C-целое ровно из 8 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-uint8_t"></a>`uint8_t` | `uint8_t` | Опциональное беззнаковое C-целое ровно из 8 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-int16_t"></a>`int16_t` | `int16_t` | Опциональное знаковое C-целое ровно из 16 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-uint16_t"></a>`uint16_t` | `uint16_t` | Опциональное беззнаковое C-целое ровно из 16 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-int32_t"></a>`int32_t` | `int32_t` | Опциональное знаковое C-целое ровно из 32 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-uint32_t"></a>`uint32_t` | `uint32_t` | Опциональное беззнаковое C-целое ровно из 32 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-int64_t"></a>`int64_t` | `int64_t` | Опциональное знаковое C-целое ровно из 64 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
+| <a id="type-uint64_t"></a>`uint64_t` | `uint64_t` | Опциональное беззнаковое C-целое ровно из 64 бит, без добавочных разрядов; typedef должен существовать на выбранной цели. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stdint.h`; `OPTIONAL_C99` |
 
 <a id="bootstrap-profiles"></a>
 
-### Существующие профили и синонимы dev (4)
+### Машинные представления и синонимы (4)
 
-Эти существующие имена dev сохраняют указанную C-проекцию. В частности, `bool` транслируется в `int`, а имя адаптера `native_bool` сохраняет C `bool`; `ssize_t` транслируется в `ptrdiff_t`, а `native_ssize_t` сохраняет фактический POSIX typedef.
+Для похожих имён проверьте столбец с типом C. Например, `bool` переводится в `int`, а `native_bool` сохраняет тип `bool` языка C. Аналогично `ssize_t` соответствует `ptrdiff_t`, а `native_ssize_t` сохраняет определение POSIX.
 
 | Тип LMX | Точное нативное представление | Смысл и договор | Реализация и доступность |
 | --- | --- | --- | --- |
-| <a id="type-byte"></a>`byte` | `unsigned char` | Существующее имя bootstrap с C-представлением uchar; автоматическое сопоставление C выбирает uchar. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-sbyte"></a>`sbyte` | `signed char` | Существующее имя bootstrap с C-представлением schar; автоматическое сопоставление C выбирает schar. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-bool"></a>`bool` | `int` | Существующий логический тип bootstrap с C-проекцией int. Нативные C-типы bool и _Bool используют отдельные точные описания. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
-| <a id="type-ssize_t"></a>`ssize_t` | `ptrdiff_t` | Существующее имя bootstrap с C-проекцией ptrdiff_t. Точный POSIX ssize_t отдельно описан как native_ssize_t. | C-проекция dev; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
+| <a id="type-byte"></a>`byte` | `unsigned char` | Существующее имя bootstrap с C-представлением uchar; автоматическое сопоставление C выбирает uchar. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-sbyte"></a>`sbyte` | `signed char` | Существующее имя bootstrap с C-представлением schar; автоматическое сопоставление C выбирает schar. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-bool"></a>`bool` | `int` | Существующий логический тип bootstrap с C-проекцией int. Нативные C-типы bool и _Bool используют отдельные точные описания. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `C99` |
+| <a id="type-ssize_t"></a>`ssize_t` | `ptrdiff_t` | Существующее имя bootstrap с C-проекцией ptrdiff_t. Точный POSIX ssize_t отдельно описан как native_ssize_t. | Тип C; [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py); `stddef.h`; `C99` |
 
 <a id="native-standard-types"></a>
 
@@ -334,7 +330,7 @@
 
 ### Числовые семейства с библиотечной реализацией (3)
 
-Следующие привязки указывают реальный код библиотечных реализаций и цели сборки. Точность, округление, владение и преобразования заданы явно. [Руководство интеграции](../new_primitives/README.ru.md) описывает прежний ABI примера с целыми кодами типов и оставшуюся работу с TypeRef; внутренний double-слот `roots\real` чернового ядра — отдельная деталь реализации.
+Для больших целых выберите `bigint`, для десятичных дробей — `decimal`, для двоичной арифметики с заданной точностью — `real`. В [разделе о числах](../new_primitives/README.ru.md) разобраны выбор точности, округление и владение результатом.
 
 | Тип LMX | Точное нативное представление | Смысл и договор | Реализация и доступность |
 | --- | --- | --- | --- |
@@ -342,9 +338,9 @@
 | <a id="type-decimal"></a>`decimal` | `LmxRefDecimal` | Десятичное значение с принадлежащим ему MPDecimal mpd_t, явными точностью, округлением, пределами экспоненты и десятичным квантом; без промежуточного double. | `base:mpdecimal`; `LMX::mpdec`; [numeric_provider.c](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/numeric_provider.c); `numeric_provider.h`, `mpdecimal.h` |
 | <a id="type-real"></a>`real` | `LmxRefReal` | Произвольная двоичная точность на LibBF bf_t с явным контекстом владельца. Точность, округление и пределы экспоненты принадлежат профилю; double — отдельное проверяемое сужение. | `numeric_extra:libbf`; `LMX::real`; [real_provider.c](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/real_provider.c); `real_provider.h`, `libbf.h` |
 
-- `bigint`: `lmx_ref_bigint_parse`, `lmx_ref_bigint_add`, `lmx_ref_bigint_text`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt); `C99_REFERENCE_TESTED; LMX_INTEGRATION_NOT_RUN`.
-- `decimal`: `lmx_ref_decimal_parse`, `lmx_ref_decimal_add`, `lmx_ref_decimal_text`. Контекст: `BridgeData\DecimalContext`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt); `C99_REFERENCE_TESTED; LMX_INTEGRATION_NOT_RUN`.
-- `real`: `lmx_ref_real_parse`, `lmx_ref_real_add`, `lmx_ref_real_sqrt`, `lmx_ref_real_text`, `lmx_ref_real_to_binary64`. Контекст: `BridgeData\RealContext`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt); `C99_REFERENCE_TESTED; LMX_INTEGRATION_NOT_RUN`.
+- `bigint`: `lmx_ref_bigint_parse`, `lmx_ref_bigint_add`, `lmx_ref_bigint_text`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt).
+- `decimal`: `lmx_ref_decimal_parse`, `lmx_ref_decimal_add`, `lmx_ref_decimal_text`. Контекст: `BridgeData\DecimalContext`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt).
+- `real`: `lmx_ref_real_parse`, `lmx_ref_real_add`, `lmx_ref_real_sqrt`, `lmx_ref_real_text`, `lmx_ref_real_to_binary64`. Контекст: `BridgeData\RealContext`. Сборка: [CMakeLists.txt](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/new_primitives/CMakeLists.txt).
 
 Нативный `va_list` отличается от числовых семейств и обычного аргумента-массива `[]lmx`. На высокой границе существующая [модель BridgeAbi\VaList](abi_types.lmx) хранит владельца и действительную активацию.
 

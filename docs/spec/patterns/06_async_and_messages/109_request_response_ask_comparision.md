@@ -1,19 +1,19 @@
 # 109. Request-Response / Ask
 
-Запрос завершается поздним reply либо deadline; owner продолжает обслуживать сообщения.
+Клиент отправляет запрос и продолжает принимать сообщения. Что произойдёт, если ответ придёт уже после истечения срока ожидания?
 
-## Общий сценарий
+## Пример
 
-Один запрос с token=1 истекает. После этого начинается token=2. Поздний reply token=1 игнорируется; reply token=2 со значением 12 принимается. Query обслуживается при active=1.
+Срок первого запроса истёк. Клиент начал второй запрос и только теперь получил ответ на первый. Во время ожидания запрос состояния `query` по-прежнему должен получать ответ.
 
-**Ожидаемое наблюдение:** Для token=1 один terminal timeout, для token=2 один результат 12; повторный reply/deadline не создаёт нового результата. Busy и исчерпание i64 counter дают отдельный отказ.
-
-**Граница сравнения:** Протокол и порты. Один in-flight request на экземпляр; durable retries, exactly-once effect, service cancellation и общий multiplexed pending map не обещаны. Token counter не переиспользуется; новая owner identity отделяет следующий запуск. Все значения примера малы и не переполняют арифметику service.
+У каждого запроса свой номер `token`. Ответ с номером 1 уже опоздал, а ответ с номером 2 содержит нужное значение **12**. В итоге первый запрос получает один отказ по времени, второй — один результат.
 
 ## LMX
 
+Таймер посылает `expire(token)` отдельным сообщением. Ответ службы попадает в `received`. Оба обработчика сверяют номер с активным запросом. В `finished` код 0 означает успех, 1 — истечение срока. Во втором случае поле значения читать не нужно.
+
 ```lmx
-# DRAFT. One pending business request; ordinary post owns transport correlation.
+# Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
     i64: token 0
     int: value 0
@@ -69,11 +69,11 @@ AskServiceMessage:
         return: result
 ```
 
-Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) только регистрирует поздний expire(token), не вызывает его внутри start. Service возвращает AskReply, answer выбирает received. Timeout переводит только локальный запрос в terminal state и не отменяет совершённый сервисом эффект. finished(token,status,value): status=0 success, status=1 timeout; при timeout value не является результатом. Host сохраняет ожидаемый failure route обычного post при transport rejection; здесь service/timer admission заранее принят.
-
-[Отдельный листинг](examples/lmx/109_request_response_ask.lm3)
+[Исходник](examples/lmx/109_request_response_ask.lm3)
 
 ## Go
+
+В Go ответы и события таймера попадают в цикл чтения каналов. В Erlang их получает процесс клиента, а `send_after` планирует сообщение об истечении срока.
 
 ```go
 type AskReply struct { Token int64; Value int }
@@ -116,9 +116,7 @@ func DoubleReply(token int64, value int) AskReply {
 }
 ```
 
-Полный channel loop. Compute ставит DoubleReply в отдельный service; Schedule публикует позднее событие Kind=2. Оба supplied ports возвращаются сразу. Finished/Rejected/Status — nonblocking observer. Host wiring и физический таймер перечислены отдельно.
-
-[Отдельный листинг](examples/go/109_request_response_ask.go)
+[Исходник](examples/go/109_request_response_ask.go)
 
 ## Erlang
 
@@ -158,23 +156,13 @@ ask_service() ->
     end.
 ```
 
-Функции одного обычного модуля; module/export и launcher вне фрагмента. Service и client — разные процессы; send_after — настоящий timer. Fixture задаёт порядок событий; timeout не доказывает отсутствие эффекта сервиса.
+[Исходник](examples/erlang/109_request_response_ask.erl)
 
-[Отдельный листинг](examples/erlang/109_request_response_ask.erl)
+## Вывод
 
-## Разбор LMX
+У клиента может быть один активный запрос. Пока он занят или если исчерпаны номера, новый запрос отклоняется. Повторное событие не создаёт второго результата. Истечение срока завершает ожидание клиента, но служба может успеть выполнить свою работу. При перезапуске нужен новый адрес получателя, чтобы старые ответы не попали к нему.
 
-Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) только регистрирует поздний expire(token), не вызывает его внутри start. Service возвращает AskReply, answer выбирает received. Timeout переводит только локальный запрос в terminal state и не отменяет совершённый сервисом эффект. finished(token,status,value): status=0 success, status=1 timeout; при timeout value не является результатом. Host сохраняет ожидаемый failure route обычного post при transport rejection; здесь service/timer admission заранее принят.
-
-## Сопоставление
-
-LMX показывает post/answer и owner state; Go — тот же автомат в channel loop с явными nonblocking Compute/Schedule ports; Erlang — process receive и send_after. Это прикладное управление deadline, а не новый блокирующий ask primitive.
-
-### Асинхронная граница
-
-Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -182,39 +170,11 @@ LMX показывает post/answer и owner state; Go — тот же авто
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+[Как считать символы](../COMPARISON_METHODOLOGY.ru.md)
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
+## Источники
 
-## English explanation
+- [Go specification: channel and select](https://go.dev/ref/spec)
+- [Erlang gen_statem: asynchronous requests](https://www.erlang.org/doc/apps/stdlib/gen_statem.html)
 
-A request finishes through a later reply or deadline while its owner continues serving messages.
-
-**Scenario.** Request token 1 expires, then token 2 starts. A late reply for token 1 is ignored; token 2 accepts value 12. Query remains serviceable while active.
-
-**Expected observation.** Token 1 has one terminal timeout and token 2 one result 12; repeated replies/deadlines create no further result. Busy and i64 counter exhaustion are separate rejections.
-
-**LMX.** Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) registers a later expire(token), never reenters start. The service returns AskReply and answer selects received. Timeout ends only the local request and does not undo a service effect. finished status 0 means success and 1 timeout; the timeout value is inactive. The ordinary post failure route handles transport rejection; this fixture pre-admits service/timer delivery.
-
-**Comparison.** LMX shows post/answer and owner state, Go the same state machine in a channel loop with nonblocking Compute/Schedule ports, and Erlang receive/send_after. This is application deadline policy, not a new blocking ask primitive.
-
-**Scope and limitations.** One in-flight request per instance. No durable retry, exactly-once effect, service cancellation or general multiplexed pending map. Tokens are not reused; a new owner identity separates restarts. Fixture values do not overflow service arithmetic.
-
-Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. timer.schedule(token,selfAddress) registers a later expire(token), never reenters start. The service returns AskReply and answer selects received. Timeout ends only the local request and does not undo a service effect. finished status 0 means success and 1 timeout; the timeout value is inactive. The ordinary post failure route handles transport rejection; this fixture pre-admits service/timer delivery.
-- **Go:** Go channel loop is complete; Compute queues DoubleReply on a separate service, Schedule queues a later Kind=2 event. Both supplied ports return immediately. Finished/Rejected/Status are nonblocking observers. Host wiring and timer implementation are outside the measured listing.
-- **Erlang:** Functions belong to one ordinary Erlang module; module/export and launcher are outside the fragment. The service and client are separate processes. send_after is an actual timer. The fixture injects controlled completion order; it does not assert a timed-out operation never ran.
-
-## Источники / Sources
-
-- [Go specification: channel and select](https://go.dev/ref/spec) — Channel loop и порядок событий.
-- [Erlang gen_statem: asynchronous requests](https://www.erlang.org/doc/apps/stdlib/gen_statem.html) — Поздний reply и явный request identity.
-
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Передача сообщений в LMX](../MESSAGE_HTTP_PROFILE.md)

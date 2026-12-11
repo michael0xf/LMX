@@ -1,0 +1,3 @@
+if: hasItem
+    net\can\libcanard\canard_refcount_dec(self obj)
+    calls += 1

@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_window_is_closed(ctx name)
+if: flag
+    matches += 1

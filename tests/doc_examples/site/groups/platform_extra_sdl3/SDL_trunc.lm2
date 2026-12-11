@@ -1,0 +1,5 @@
+WholeDisplacement:
+    return: double
+    run:
+        double: displacement -3.8
+        return: math\sdl\trunc(displacement)

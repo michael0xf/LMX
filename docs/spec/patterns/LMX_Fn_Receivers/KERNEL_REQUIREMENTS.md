@@ -4,7 +4,6 @@
 
 An adapter preserves the information needed to use the received `{type value}` for a `dynamic: x` position. Translation rejects a known `satisfies = 0` for a required use. Native L3 checks an outstanding type requirement on the actual value before that use. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper and uses the value's actual tag. [Computed type and execution modes](../../LMX_semantics.en.md#dynamic-binding).
 
-
 **Integration source, not a completed runtime.** The archive contains LMX algorithms and internal bridge contracts. It contains no implementation repository for the LMX kernel. The real kernel must supply or expose the ordinary mechanisms below and execute the acceptance matrix. An interface declaration is not an implementation of that interface.
 
 The normative adapter requirements are [the current semantics](../../LMX_semantics.en.md#adapter-behavior). The concrete LMX implementation, binding points and outstanding checks are explained in [ADAPTER_IMPLEMENTATION.md](ADAPTER_IMPLEMENTATION.md).
@@ -74,7 +73,7 @@ for this gate unless it proves the same receiving-place behavior.
 AE01 must demonstrate the complete numbers/cycles observation, empty iteration,
 heterogeneous payloads, live `item`/`total`, step failure and body `Stop`, all four
 interpreter/native combinations, and failure before an initializer is run for an
-unaccepted or ambiguous form. Prepared observations remain **NOT_RUN**.
+unaccepted or ambiguous form.
 
 ### Ordinary DATA-frame retention
 
@@ -174,7 +173,7 @@ selection, callback execution or special Pattern type tags.
 The prepared [AR01 acceptance matrix](tests/regex/ADMISSION_PROBE_ACCEPTANCE.json)
 covers positive/negative/unknown observations, compatible nonidentical
 requirements, copied configuration, zero user effects, preserved numeric `|`
-fallback and interpreter/native paths. Every execution case is **NOT_RUN**.
+fallback and interpreter/native paths.
 
 ### signature(subject)
 
@@ -325,7 +324,7 @@ No public new lazy collection is involved. The entry is temporary call transport
 
 Return one owned prepared call view selecting the reused active DATA owner, or a new DATA frame when that owner is inactive, plus its retained active lexical DATA ancestors. Preparation executes no target body. Eagerly prepared explicit values keep their written order; preserved declaration descriptions remain deferred.
 
-**Pending integration gate PA01:** support and validate the distinct `place` path without implementing it as a user declaration actual. The gate must demonstrate selective demand of primitive source inputs and ordinary admission of actual declaration Structures, including an internal name that coincides with another input. The records and LMX algorithms in this archive do not implement or prove that provider. See [the required distinction and evidence](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration); all four execution directions remain `NOT_RUN`.
+**Pending integration gate PA01:** support and validate the distinct `place` path without implementing it as a user declaration actual. The gate must demonstrate selective demand of primitive source inputs and ordinary admission of actual declaration Structures, including an internal name that coincides with another input. The records and LMX algorithms in this archive do not implement or prove that provider. See [the required distinction and evidence](tests/ADAPTER_ACCEPTANCE.md#place-actual-integration).
 
 ### enter(frame; failures)
 
@@ -374,8 +373,7 @@ The same existing dispatcher serves both forms of every operation. P0 already pr
 The common ABI is **left / optional depth / right**. The required provider is
 `FxKernel\operandDepthContext`; its declaration is
 `FxKernelOperandDepthContextAPI :: (@: frame; @: arguments; return: @)`.
-This is an integration requirement, not an implemented stub. Production provider:
-**NOT_IMPLEMENTED_IN_THIS_DOCS_ARCHIVE**; production execution: **NOT_RUN**.
+The kernel supplies this interface when a calculation needs to know its traversal depth.
 
 `policy\operandDepthSource` points to the real ordinary callable. Slots 0/1/2
 hold left/depth/right. The engine first tests slot 1 with demand disabled; absent

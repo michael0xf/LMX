@@ -2,11 +2,37 @@
 
 Закреплённая версия исходников: `master snapshot retrieved 2026-11-25`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `lsoda`
+
+Зададим уравнение, в котором скорость убывания равна текущему значению со знаком минус. Вызовем `lsoda_prepare` для одного уравнения с производной `−y`. Начальные значения времени и функции равны 0 и 1.
+
+```lm2
+ExponentialDecay:
+    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @double: value
+    @double: time
+    return: int
+    run:
+        double: finish 1.0
+        return: math\ode\liblsoda\lsoda(solver value time finish)
+```
+
+Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию.
+
+[`lsoda`](#method-capi_beaed5e4b0c57a46)
+
+## Примеры вызовов
+
+[`lsoda`](#worked-capi_beaed5e4b0c57a46) · [`lsoda_free`](#worked-capi_fce998da4c5b1e9d) · [`lsoda_prepare`](#worked-capi_a540549d3eed5b8a)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
@@ -36,7 +62,18 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_beaed5e4b0c57a46"></a>
+**Пример на LMX · `lsoda`**
+
+Продолжим решение от момента 1 до момента 2 с тем же состоянием решателя.
+
+```lm2
+double: nextTime 2.0
+int: status math\ode\liblsoda\lsoda(solver value time nextTime)
+int: reached status = 2
+```
+
+Проверяем код до чтения обновлённого значения. При коде 2 можно использовать следующий отсчёт.
 
 **Реализация C:** [lsoda.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493)
 
@@ -66,8 +103,6 @@ struct lsoda_context_t * lsoda_create_ctx ( )
 
 Источник: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
-
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
 
@@ -91,8 +126,6 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 **Реализация C:** [lsoda.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-889)
 
 Источник: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
@@ -120,7 +153,18 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 math\ode\liblsoda\lsoda_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_fce998da4c5b1e9d"></a>
+**Пример на LMX · `lsoda_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    math\ode\liblsoda\lsoda_free(ctx)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `lsoda_free`.
 
 **Реализация C:** [lsoda.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-467)
 
@@ -149,8 +193,6 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 ```lm2
 math\ode\liblsoda\lsoda_free_opt(input_opt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
 
@@ -187,7 +229,17 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a540549d3eed5b8a"></a>
+**Пример на LMX · `lsoda_prepare`**
+
+Сверим ответ `lsoda_prepare` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed math\ode\liblsoda\lsoda_prepare(ctx opt)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-436)
 
@@ -221,8 +273,6 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-457)
 

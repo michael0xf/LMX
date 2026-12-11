@@ -1,0 +1,2 @@
+db\apr_util\apr_status_t: observed db\apr_util\dbm_delete(dbm key)
+int: matched observed = expectedStatus

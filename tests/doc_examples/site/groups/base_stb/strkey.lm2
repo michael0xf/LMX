@@ -1,0 +1,2 @@
+@char: address image\stb\strkey(n)
+int: hasAddress address != 0

@@ -48,7 +48,7 @@ FxCompose:
 
 [Исходник](source/lmx/093_pipe_implementation_generalized.lm3)
 
-Точные общие определения FxCompositionState, FxCompositionEngine, FxCompose из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.
+Точные общие определения FxCompositionState, FxCompositionEngine, FxCompose из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы.
 
 ## Java
 

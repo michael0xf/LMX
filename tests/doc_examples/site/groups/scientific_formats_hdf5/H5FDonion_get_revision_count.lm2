@@ -1,0 +1,2 @@
+document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+int: failed status < 0

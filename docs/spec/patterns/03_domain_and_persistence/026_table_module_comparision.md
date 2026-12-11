@@ -1,14 +1,14 @@
 # 026. Table Module
 
-Один модуль вычисляет бизнес-логику над всеми строками набора.
+Вместо отдельной операции над каждой строкой модуль принимает таблицу и применяет общее правило ко всему набору данных.
 
-## Общий сценарий
+## Пример
 
 Таблица содержит строки quantity=2,price=10 и quantity=3,price=7. Модуль вычисляет сумму заказа.
 
-**Ожидаемое наблюдение:** Итог 41; строки остаются неизменными.
+**Результат** — итог 41; строки остаются неизменными.
 
-**Граница сравнения:** Ядро сценария. Налог, округление и переполнение исключены согласованным диапазоном целых входов. SQL и DataTable не обязательны для демонстрации Table Module.
+Налог, округление и переполнение исключены согласованным диапазоном целых входов. SQL и DataTable не обязательны для демонстрации Table Module.
 
 ## LMX
 
@@ -42,8 +42,6 @@ class OrderTable:
         return result
 ```
 
-Налог, округление и переполнение исключены согласованным диапазоном целых входов. SQL и DataTable не обязательны для демонстрации Table Module.
-
 [Отдельный листинг](examples/python/026_table_module.py)
 
 ## C#
@@ -60,19 +58,13 @@ public sealed class OrderTable(IReadOnlyList<Row> rows) {
 }
 ```
 
-Налог, округление и переполнение исключены согласованным диапазоном целых входов. SQL и DataTable не обязательны для демонстрации Table Module.
-
 [Отдельный листинг](examples/csharp/026_table_module.cs)
-
-## Разбор LMX
-
-rows — массив структур quantity/price. Один метод обслуживает весь набор, не создавая доменный объект на каждую строку.
 
 ## Сопоставление
 
 LMX и Python обходят строки, C# использует цикл с тем же умножением и сложением. Здесь важна единица организации логики, а не тип коллекции.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -80,36 +72,10 @@ LMX и Python обходят строки, C# использует цикл с �
 | Python | 142 | 7 |
 | C# | 224 | 9 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-One module applies business logic to a complete row set.
-
-**Scenario.** Rows (quantity=2,price=10) and (quantity=3,price=7) form an order.
-
-**Expected observation.** Total is 41; input rows remain unchanged.
-
-**LMX.** rows is an Array of quantity/price Structures. One module owns the operation over the table.
-
-**Comparison.** All versions perform the same multiply-and-sum loop; organization, not collection syntax, defines the pattern.
-
-**Scope and limitations.** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
-
-### Dependencies and execution boundaries
-
-- **LMX:** rows is an Array of quantity/price Structures. One module owns the operation over the table.
-- **Python:** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
-- **C#:** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Table Module](https://martinfowler.com/eaaCatalog/tableModule.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

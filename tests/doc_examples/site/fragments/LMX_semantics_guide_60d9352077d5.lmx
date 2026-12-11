@@ -1,0 +1,11 @@
+@: D (
+    return: int
+    const:
+        Inner(return: 7)
+    end: const
+    Call(return: Inner())
+)
+int: a 0
+a := D\Call()
+send: exit(exit_code: a; stdout: ""; stderr: "")
+return

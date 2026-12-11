@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
+if: flag
+    matches += 1

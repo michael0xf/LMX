@@ -1,0 +1,2 @@
+@tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
+int: hasAddress address != 0

@@ -1,0 +1,5 @@
+ReadIirdecimCccfCopy:
+    audio\dsp\liquid_dsp\iirdecim_cccf: _q
+    return: audio\dsp\liquid_dsp\iirdecim_cccf
+    run:
+        return: audio\dsp\liquid_dsp\iirdecim_cccf_copy(_q)

@@ -2,11 +2,37 @@
 
 Pinned source version: `3.00`. License: zlib (selected alternative; public-domain alternative also retained).
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `cs_get_channel_count`
+
+Inspect a loaded audio source before choosing a processing path.
+
+```lm2
+MonoSource:
+    @audio\cute_sound\const_cs_audio_source_t: recording
+    return: int
+    run:
+        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        return: channels = 1
+```
+
+A mono recording reports one channel. The method identifies sources suitable for single-channel processing.
+
+[`cs_get_channel_count`](#method-capi_148441c4effa8003)
+
+## Function examples
+
+[`cs_free_audio_source`](#worked-capi_03bdf989d069450c) · [`cs_init`](#worked-capi_4f9d26ab9acf7975) · [`cs_load_ogg`](#worked-capi_4ad2585d388c7fbc) · [`cs_set_global_pan`](#worked-capi_b76b4c8473298edc)
+
+[`cs_sound_get_pan`](#worked-capi_2f4fc24a5d806b69) · [`cs_sound_get_pitch`](#worked-capi_36985fb4bc066506)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_1202d70e8bc15d9d"></a>
 ## `cs_error_as_string`
@@ -30,8 +56,6 @@ const char * cs_error_as_string ( cs_error_t error )
 ```lm2
 audio\cute_sound\cs_error_as_string(input_error)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-833)
 
@@ -61,7 +85,18 @@ void cs_free_audio_source ( cs_audio_source_t * audio )
 audio\cute_sound\cs_free_audio_source(input_audio)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_03bdf989d069450c"></a>
+**LMX example · `cs_free_audio_source`**
+
+Release a sound source once when leaving a scene, even if cleanup runs twice.
+
+```lm2
+if: ownsSource
+    audio\cute_sound\cs_free_audio_source(soundSource)
+    ownsSource := 0
+```
+
+The scene gives up ownership after the first call. If the sound is still playing, the library defers freeing its memory.
 
 **Implementation in header:** [cute_sound.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1712)
 
@@ -92,8 +127,6 @@ int cs_get_channel_count ( const cs_audio_source_t * audio )
 ```lm2
 audio\cute_sound\cs_get_channel_count(input_audio)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1748)
 
@@ -149,8 +182,6 @@ void * cs_get_global_context ( )
 
 Source: [cute_sound.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L344)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -174,8 +205,6 @@ void * cs_get_global_user_allocator_context ( )
 **Implementation in header:** [cute_sound.h:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2428)
 
 Source: [cute_sound.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L347)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -202,8 +231,6 @@ int cs_get_sample_count ( const cs_audio_source_t * audio )
 ```lm2
 audio\cute_sound\cs_get_sample_count(input_audio)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1743)
 
@@ -234,8 +261,6 @@ int cs_get_sample_rate ( const cs_audio_source_t * audio )
 ```lm2
 audio\cute_sound\cs_get_sample_rate(input_audio)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1738)
 
@@ -270,7 +295,21 @@ play_frequency_in_Hz depends on your audio files, 44100 is typical.
 audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4f9d26ab9acf7975"></a>
+**LMX example · `cs_init`**
+
+Collect the inputs of `cs_init` in one method description.
+
+```lm2
+ReadCsInit:
+    uint: play_frequency_in_Hz
+    @: user_allocator_context
+    return: audio\cute_sound\cs_error_t
+    run:
+        return: audio\cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
+```
+
+Calling `run` yields a `cs_error_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [cute_sound.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-996)
 
@@ -305,7 +344,17 @@ If stb_vorbis was included *before* cute_sound go ahead and create some function
 audio\cute_sound\cs_load_ogg(input_path input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4ad2585d388c7fbc"></a>
+**LMX example · `cs_load_ogg`**
+
+Save the address returned by `cs_load_ogg` and check it before accessing the data.
+
+```lm2
+@audio\cute_sound\cs_audio_source_t: address audio\cute_sound\cs_load_ogg(path err)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [cute_sound.h:1872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1872)
 
@@ -339,8 +388,6 @@ Provides the ability to use cs_load_ogg with an SDL_RWops object.
 ```lm2
 audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1884)
 
@@ -385,8 +432,6 @@ Only mono and stereo channel configurations are supported.
 audio\cute_sound\cs_load_wav(input_path input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1573)
 
 Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L226) · [cute_sound.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L239)
@@ -420,8 +465,6 @@ Provides the ability to use cs_load_wav with an SDL_RWops object.
 audio\cute_sound\cs_load_wav_rw(input_context input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1783)
 
 Source: [cute_sound.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L255) · [cute_sound.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L256)
@@ -451,8 +494,6 @@ void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
 audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2170)
 
 Source: [cute_sound.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L285)
@@ -481,8 +522,6 @@ double cs_music_get_time ( )
 
 Source: [cute_sound.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L286)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -504,8 +543,6 @@ void cs_music_pause ( )
 **Implementation in header:** [cute_sound.h:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2075)
 
 Source: [cute_sound.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L279)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
@@ -531,8 +568,6 @@ void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
 ```lm2
 audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1965)
 
@@ -560,8 +595,6 @@ void cs_music_resume ( )
 
 Source: [cute_sound.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L280)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -585,8 +618,6 @@ void cs_music_set_loop ( bool true_to_loop )
 ```lm2
 audio\cute_sound\cs_music_set_loop(input_true_to_loop)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2068)
 
@@ -615,8 +646,6 @@ void cs_music_set_pitch ( float pitch )
 ```lm2
 audio\cute_sound\cs_music_set_pitch(input_pitch)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2061)
 
@@ -648,8 +677,6 @@ cs_error_t cs_music_set_time ( double time_in_seconds )
 audio\cute_sound\cs_music_set_time(input_time_in_seconds)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2247)
 
 Source: [cute_sound.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L287)
@@ -678,8 +705,6 @@ void cs_music_set_volume ( float volume_0_to_1 )
 audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2053)
 
 Source: [cute_sound.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L281)
@@ -707,8 +732,6 @@ void cs_music_stop ( float fade_out_time )
 ```lm2
 audio\cute_sound\cs_music_stop(input_fade_out_time)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1985)
 
@@ -739,8 +762,6 @@ void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , floa
 ```lm2
 audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2093)
 
@@ -773,8 +794,6 @@ Setup a callback for whenever the current song finishes playing. This will get c
 audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2289)
 
 Source: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L316) · [cute_sound.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L321)
@@ -806,8 +825,6 @@ Setup a callback for whenever a sound finishes playing. This will get called fro
 audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2283)
 
 Source: [cute_sound.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L309) · [cute_sound.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L314)
@@ -838,8 +855,6 @@ cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t
 ```lm2
 audio\cute_sound\cs_play_sound(input_audio input_params)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2276)
 
@@ -875,8 +890,6 @@ If stb_vorbis was included *before* cute_sound go ahead and create some function
 audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1799)
 
 Source: [cute_sound.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L1795) · [cute_sound.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L248)
@@ -909,8 +922,6 @@ cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_err
 audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1592)
 
 Source: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
@@ -938,8 +949,6 @@ void cs_set_context_ptr ( void * ctx )
 ```lm2
 audio\cute_sound\cs_set_context_ptr(input_ctx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1511)
 
@@ -969,8 +978,6 @@ void cs_set_global_context ( void * context )
 audio\cute_sound\cs_set_global_context(input_context)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2423)
 
 Source: [cute_sound.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L345)
@@ -999,7 +1006,18 @@ void cs_set_global_pan ( float pan_0_to_1 )
 audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_b76b4c8473298edc"></a>
+**LMX example · `cs_set_global_pan`**
+
+Place the sound at the centre of the stereo field.
+
+```lm2
+float: left 0.0
+float: right 1.0
+audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
+```
+
+Position 0.5 is halfway between the two extremes.
 
 **Implementation in header:** [cute_sound.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1160)
 
@@ -1029,8 +1047,6 @@ void cs_set_global_pause ( bool true_for_paused )
 audio\cute_sound\cs_set_global_pause(input_true_for_paused)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1167)
 
 Source: [cute_sound.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L213)
@@ -1058,8 +1074,6 @@ void cs_set_global_user_allocator_context ( void * user_allocator_context )
 ```lm2
 audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2433)
 
@@ -1089,8 +1103,6 @@ void cs_set_global_volume ( float volume_0_to_1 )
 audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1154)
 
 Source: [cute_sound.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L211)
@@ -1119,8 +1131,6 @@ void cs_set_playing_sounds_volume ( float volume_0_to_1 )
 audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2400)
 
 Source: [cute_sound.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L338)
@@ -1147,8 +1157,6 @@ void cs_shutdown ( )
 
 Source: [cute_sound.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1174,8 +1182,6 @@ bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
 ```lm2
 audio\cute_sound\cs_sound_get_is_looped(input_sound)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2309)
 
@@ -1207,8 +1213,6 @@ bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_get_is_paused(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2302)
 
 Source: [cute_sound.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L324)
@@ -1239,7 +1243,17 @@ float cs_sound_get_pan ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_get_pan(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_2f4fc24a5d806b69"></a>
+**LMX example · `cs_sound_get_pan`**
+
+Measure how far the result of `cs_sound_get_pan` lies from `reference`.
+
+```lm2
+float: observed audio\cute_sound\cs_sound_get_pan(sound)
+float: difference observed - reference
+```
+
+The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **Implementation in header:** [cute_sound.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2330)
 
@@ -1271,7 +1285,17 @@ float cs_sound_get_pitch ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_get_pitch(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_36985fb4bc066506"></a>
+**LMX example · `cs_sound_get_pitch`**
+
+Measure how far the result of `cs_sound_get_pitch` lies from `reference`.
+
+```lm2
+float: observed audio\cute_sound\cs_sound_get_pitch(sound)
+float: difference observed - reference
+```
+
+The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **Implementation in header:** [cute_sound.h:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2323)
 
@@ -1303,8 +1327,6 @@ double cs_sound_get_time ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_get_time(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2337)
 
 Source: [cute_sound.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L329)
@@ -1334,8 +1356,6 @@ float cs_sound_get_volume ( cs_playing_sound_t sound )
 ```lm2
 audio\cute_sound\cs_sound_get_volume(input_sound)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2316)
 
@@ -1367,8 +1387,6 @@ bool cs_sound_is_active ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_is_active(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2295)
 
 Source: [cute_sound.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L323)
@@ -1397,8 +1415,6 @@ cs_sound_params_t cs_sound_params_default ( )
 
 Source: [cute_sound.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1423,8 +1439,6 @@ void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
 ```lm2
 audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2351)
 
@@ -1455,8 +1469,6 @@ void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
 audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2344)
 
 Source: [cute_sound.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L330)
@@ -1486,8 +1498,6 @@ void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
 audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2373)
 
 Source: [cute_sound.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L333)
@@ -1516,8 +1526,6 @@ void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
 ```lm2
 audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2366)
 
@@ -1550,8 +1558,6 @@ cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds
 audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2383)
 
 Source: [cute_sound.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L335)
@@ -1581,8 +1587,6 @@ void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
 audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2358)
 
 Source: [cute_sound.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L332)
@@ -1611,8 +1615,6 @@ void cs_sound_stop ( cs_playing_sound_t sound )
 audio\cute_sound\cs_sound_stop(input_sound)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [cute_sound.h:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2393)
 
 Source: [cute_sound.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L336)
@@ -1639,8 +1641,6 @@ void cs_stop_all_playing_sounds ( )
 
 Source: [cute_sound.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L339)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
-
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 
@@ -1666,8 +1666,6 @@ Call this function once per game-tick.
 ```lm2
 audio\cute_sound\cs_update(input_dt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [cute_sound.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1070)
 

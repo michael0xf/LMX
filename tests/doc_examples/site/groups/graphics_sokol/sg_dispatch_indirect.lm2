@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sokol\sg_dispatch_indirect(buf offset)
+    calls += 1

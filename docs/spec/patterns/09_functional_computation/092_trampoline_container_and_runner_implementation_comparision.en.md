@@ -2,11 +2,11 @@
 
 A generic Bounce stores a record of an arbitrary result or a nullary thunk; the runner does not know the result type or the original step arity.
 
-## Common scenario
+## Example
 
 Implement done(record), more(thunk), and trampoline(bounce). more saves the function without calling it; the runner invokes it exactly once per iteration and returns the done result. Partial argument binding is delegated to the shared partial.
 
-**Expected:** trampoline(done(record)) returns the same result record without calling a continuation. Each more runs its saved thunk once. The parity example yields 1,0,0 in LMX and true,false,false in the reference versions, without accumulating a recursive stack of steps.
+**Result** — trampoline(done(record)) returns the same result record without calling a continuation. Each more runs its saved thunk once. The parity example yields 1,0,0 in LMX and true,false,false in the reference versions, without accumulating a recursive stack of steps.
 
 Clients: [083. Trampoline](083_trampoline_comparision.en.md). One core body serves both forms.
 
@@ -95,8 +95,6 @@ object Bounce {
 }
 ```
 
-A standalone, complete implementation of the API declared below for comparison with LMX; the client does not import it. This is not a copy of the entire standard library.
-
 [Source](examples/scala/092_trampoline_container_and_runner_implementation.scala)
 
 ## Complete text count
@@ -107,9 +105,7 @@ A standalone, complete implementation of the API declared below for comparison w
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 
-The two LMX forms are compared independently. The complete text includes all declarations, local helpers, and Throws; headers and error lists are not subtracted. Shared core bodies are counted once in separate comparisons. The minimum in a comparable row is underlined in green in PDF and XLSX; all winners are marked in a tie.
-
-Explicit Throws and copying a called method's list preserve the precise visible failure contract. The procedural form contains no hidden traversals through map/filter/fold/unique/pipe/bind or elementwise Array arithmetic.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Semantic boundaries
 
@@ -117,25 +113,9 @@ The container is generic in its result, but the step protocol is deliberately nu
 
 [Failures and Message/post](FAILURE_BOUNDARIES.md). [Shared dependencies](IMPLEMENTATION_DEPENDENCIES.md).
 
-## English explanation
-
-Generic Bounce holds an arbitrary result record or a nullary thunk; the runner does not know the result type or the original step arity.
-
-**Scenario.** Implement done(record), more(thunk) and trampoline(bounce). more stores the function without calling it; the runner calls it exactly once per iteration and returns the done result. Argument binding belongs to generic partial.
-
-**Expected.** trampoline(done(record)) returns that result record without invoking a continuation. Each more invokes the retained thunk once. Parity yields 1,0,0 in LMX and true,false,false in the controls without accumulating a recursive step stack.
-
-**Limits.** The result is generic, while the step protocol intentionally remains nullary→Bounce. That is the trampoline protocol, not accidental specialization to one int argument. partial binds arguments of an arbitrary original signature. The scoped API is the complete constructor/bind or done/more/runner component shown here, not every method of Maybe, Option, Free or TailCalls.
-
-Both complete LMX client styles are counted in full. Foreign controls retain the same scenario; 085 removes unused and single-use locals consistently across languages. Implementation comparisons retain one canonical body. Revised LMX source has not been executed.
-
 ## Sources
 
 - [Scala TailCalls API](https://www.scala-lang.org/api/current/scala/util/control/TailCalls%24.html)
 - [Haskell 2010 Report, declarations and bindings](https://www.haskell.org/onlinereport/haskell2010/haskellch4.html)
 - [Scala 3 Book, Algebraic Data Types](https://docs.scala-lang.org/scala3/book/types-adts-gadts.html)
 - [Scala tailrec annotation](https://www.scala-lang.org/api/current/scala/annotation/tailrec.html)
-
-## Validation
-
-[Publication validation](VALIDATION_2026-11-30.md) checks both forms and their mirrors. [Acceptance cases](acceptance_cases.json) specify expected observations; they are not an LMX execution receipt.

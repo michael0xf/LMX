@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_button_image(inputStructNkContext1 img)
+if: flag
+    matches += 1

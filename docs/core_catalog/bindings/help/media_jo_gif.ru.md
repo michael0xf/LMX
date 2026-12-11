@@ -2,11 +2,34 @@
 
 Закреплённая версия исходников: `1.00 (2015-11-03)`. Лицензия: LicenseRef-Public-Domain-Jon-Olick.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `jo_gif_start`
+
+Передадим имя нового файла GIF строкой C. Создадим изображение 16 × 16 с палитрой из 32 цветов. Нуль в поле повторения задаёт бесконечный цикл.
+
+```lm2
+CreateSmallGif:
+    const_char_ptr: filename
+    return: image\jo_gif\jo_gif_t
+    run:
+        short: width 16
+        short: height 16
+        short: repeat 0
+        int: colors 32
+        return: image\jo_gif\jo_gif_start(filename width height repeat colors)
+```
+
+Результат хранит состояние записи. Проверьте поле `fp`, затем добавьте кадр через `jo_gif_frame` и завершите файл вызовом `jo_gif_end`.
+
+[`jo_gif_start`](#method-capi_004a3b6330597532)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_b51b879aeb0dccae"></a>
 ## `jo_gif_end`
@@ -30,8 +53,6 @@ extern void jo_gif_end ( jo_gif_t * gif )
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
 
@@ -63,8 +84,6 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
 
@@ -99,8 +118,6 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
 

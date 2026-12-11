@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_socket_check_closed(sock)
+if: flag
+    matches += 1

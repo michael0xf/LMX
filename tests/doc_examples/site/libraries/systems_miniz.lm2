@@ -1,0 +1,7 @@
+ZipChecksum:
+    const_uchar_ptr: bytes
+    return: archive\miniz\mz_ulong
+    run:
+        archive\miniz\mz_ulong: initial 0
+        size_t: count 9
+        return: archive\miniz\mz_crc32(initial bytes count)

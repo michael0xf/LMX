@@ -21,26 +21,26 @@ observer:
         return: node\total
 ```
 
-**Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
+In `demo` two **observers** receive the numbers 3 and 8. The first remembers the latest number. The second adds each number to a running total. After `notify(8)`, `last` holds 8 and `demo` returns 11.
 
-**Cross-platform support and bootstrapping.** LMX is implemented entirely in LMX. Porting it to a new platform requires only a compact, automatically generated C99 snapshot of the core: it is compiled on the target system and then bootstraps the rest of the environment itself.
+Why can `notify` work without knowing what to do with a number? The fields `first` and `second` hold references to `remember` and `accumulate`. Replacing a reference changes the response to the next number while keeping the notification mechanism intact.
 
-**Built-in AI integration.** The LMX runtime provides a full-featured textual API for LLM agents and also acts as an MCP server compatible with the Model Context Protocol developed by Anthropic. It indexes its current state in a database to help models navigate it.
+In **Lingvamyxa (LMX)** data and code have the same structure. One record can hold a number, a reference to a method and the method itself. These records make up the program. While running, it can inspect and change its parts and save its new state as source text.
 
-**Architecture and data model.** Code and data in LMX are isomorphic: they are represented by the same universal primitive arrays, and every executable body is a complete abstract expression. Structurally, a program is a lexical forest of these arrays connected into a dynamic graph. This architecture scales uniformly from local actors, with direct physical addressing in memory, to distributed interactions between machines, with compound network addressing.
+## From one structure to a program
 
-**A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
+References connect structures into a graph. Each independent participant in a program, called an **actor**, has its own data. It handles messages one at a time. Different actors can work in parallel, even on different machines.
 
-**Analytical typing.** `satisfies` checks the used fields at every nesting level explicitly accessed by the receiving expression (`Consumer`) and primitive compatibility under the actor’s conversion table. A child actor inherits that table. `satisfies` then runs the specified `test`, the analytical check of behavior. The `satisfies` result is cached, including checks made during compilation.
+How can a method tell whether it can use the data? `satisfies` checks the fields the method accesses and the permitted conversions of their values. A `test` can check behaviour as well. The method can therefore state requirements for just the part of the structure it uses.
 
-**Two levels of abstraction and hybrid execution.** The language combines two subsets:
+## How the program runs
 
-- *Low-level* — for systems programming, direct memory access, resource management, and latency-critical tasks, at the level of C99.
-- *High-level* — for rapid development of business logic, working with dynamic structures, metaprogramming, and orchestration, at the level of Python.
+- At **L3**, operations check their requirements on data. This makes it convenient to combine methods into an application.
+- At **L2**, code can access memory directly and call C functions. This is where libraries connect to LMX.
 
-The runtime can switch on the fly between two execution modes for the same code: a **safe sandbox** (strictly controlled interpretation) and **native mode** (maximally optimized execution of compiled machine code).
+The same method can be interpreted or compiled to machine code. LMX is designed to express its own core. A compact C99 version of the core provides the starting point on a new platform.
 
-Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — LMX code across a set of 23 basic GoF patterns is, on average, 10.8% shorter than Python code without type annotations:
+**Where to go next**. To trace a call such as `notify(3)` through to its result, start with Semantics through examples. To compare solutions to the same problem across languages, open the design patterns. The example at the top of this page is called Observer.
 
 1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 2. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.

@@ -1,0 +1,17 @@
+struct:
+    struct2:
+        field:
+            int: first 10
+            int: second 20
+
+Replacement:
+    int: second 21
+
+Example:
+    return: @
+    run:
+        @: named @struct\struct2\field
+        @[]@: indexed @struct[0]\[0]
+        @[]@: replacement @Replacement
+        indexed[1] := replacement[0]
+        return: (named\second struct\struct2\field\second indexed\second)

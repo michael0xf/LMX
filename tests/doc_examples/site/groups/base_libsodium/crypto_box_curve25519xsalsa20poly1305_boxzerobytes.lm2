@@ -1,0 +1,2 @@
+size_t: measured crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+int: atLeast16 measured >= 16

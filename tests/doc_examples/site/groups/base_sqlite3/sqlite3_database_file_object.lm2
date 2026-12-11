@@ -1,0 +1,2 @@
+@db\sql\sqlite3\sqlite3_file: address db\sql\sqlite3\database_file_object(inputCharPtr1)
+int: hasAddress address != 0

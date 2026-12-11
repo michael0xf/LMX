@@ -1,0 +1,2 @@
+@code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label: address code\jit\sljit\sljit_emit_label(compiler)
+int: hasAddress address != 0

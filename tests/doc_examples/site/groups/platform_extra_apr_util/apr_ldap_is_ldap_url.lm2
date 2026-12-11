@@ -1,0 +1,4 @@
+int: matches 0
+int: flag os\apr_util\ldap_is_ldap_url(url)
+if: flag
+    matches += 1

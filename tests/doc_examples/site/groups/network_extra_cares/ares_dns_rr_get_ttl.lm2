@@ -1,0 +1,2 @@
+uint: observed net\dns\cares\ares_dns_rr_get_ttl(rr)
+int: matches observed = expected

@@ -1,0 +1,5 @@
+BitWidth:
+    return: int
+    run:
+        int: number 1024
+        return: random\sobol\lmx_sobol_i4_bit_hi1(number)

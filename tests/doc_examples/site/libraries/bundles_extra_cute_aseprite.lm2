@@ -1,0 +1,6 @@
+OpenMissingSprite:
+    const_char_ptr: filename
+    @: allocator
+    return: @image\sprite\cute_aseprite\ase_t
+    run:
+        return: image\sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)

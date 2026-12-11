@@ -1,0 +1,6 @@
+ReadSHPOpen:
+    const_char_ptr: pszShapeFile
+    const_char_ptr: pszAccess
+    return: geo\shapelib\SHPHandle
+    run:
+        return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)

@@ -1,0 +1,2 @@
+@db\redis\hiredis\redisAsyncContext: address db\redis\hiredis\redisAsyncConnectWithOptions(options)
+int: hasAddress address != 0

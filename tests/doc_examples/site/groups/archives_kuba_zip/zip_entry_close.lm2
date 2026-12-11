@@ -1,0 +1,2 @@
+int: status archive\kuba_zip\zip_entry_close(zip)
+int: succeeded status = 0

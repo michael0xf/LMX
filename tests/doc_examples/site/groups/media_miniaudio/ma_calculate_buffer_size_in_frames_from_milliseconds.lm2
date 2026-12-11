@@ -1,0 +1,6 @@
+TenMilliseconds:
+    return: audio\miniaudio\ma_uint32
+    run:
+        audio\miniaudio\ma_uint32: duration 10
+        audio\miniaudio\ma_uint32: rate 48000
+        return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)

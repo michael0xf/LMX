@@ -1,0 +1,5 @@
+TryAccess:
+    @os\thread\sdl\SDL_Mutex: mutex
+    return: native_bool
+    run:
+        return: os\thread\sdl\TryLockMutex(mutex)

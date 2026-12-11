@@ -12,7 +12,7 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libfixkalman | [Help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1442) | Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. |
+| libfixkalman | [Help](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1442) | Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. |
 
 ## Contents
 
@@ -38,8 +38,6 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
   math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-297)
 
   Source: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L158) · [fixkalman.h:165](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L165)
@@ -58,7 +56,18 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
   math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_406ef932083b3559"></a>
+  **LMX example · `kalman_filter_initialize_uc`**
+
+  Call `kalman_filter_initialize_uc` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      math\filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [fixkalman.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-350)
 
@@ -77,8 +86,6 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
   ```lm2
   math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fixkalman.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-381)
 
@@ -109,8 +116,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_x_uc(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-439)
 
   Source: [fixkalman.h:401](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L401) · [fixkalman.h:409](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
@@ -129,7 +134,18 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_x(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_1f78aa14d54ea612"></a>
+  **LMX example · `kalman_predict_x`**
+
+  Count calls to `kalman_predict_x` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      math\filter\fixkalman\kalman_predict_x(kf)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [fixkalman.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-406)
 
@@ -149,8 +165,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_uc(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468)
 
   Source: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L457) · [fixkalman.h:468](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L468)
@@ -168,8 +182,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526)
 
@@ -189,8 +201,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242)
 
   Source: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L231) · [fixkalman.h:242](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L242)
@@ -208,8 +218,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_P_uc(input_kf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fixkalman.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-529)
 
@@ -229,8 +237,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-637)
 
   Source: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L632) · [fixkalman.h:445](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L445)
@@ -248,8 +254,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fixkalman.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-580)
 
@@ -269,8 +273,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_P(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-489)
 
   Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L177) · [fixkalman.h:185](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L185)
@@ -288,8 +290,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict(input_kf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212)
 
@@ -309,8 +309,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-459)
 
   Source: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L454) · [fixkalman.h:411](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L411)
@@ -328,8 +326,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496)
 
@@ -349,8 +345,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fixkalman.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-552)
 
   Source: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L546) · [fixkalman.h:432](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L432)
@@ -369,8 +363,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550)
 
   Source: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L545) · [fixkalman.h:550](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L550)
@@ -388,8 +380,6 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_correct(input_kf input_kfm)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fixkalman.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-680)
 
@@ -418,8 +408,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595)
 
   Source: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L589) · [fixkalman.h:595](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L595)
@@ -439,8 +427,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   ```lm2
   math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382)
 
@@ -462,8 +448,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_input_covariance(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333)
 
   Source: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L327) · [fixkalman.h:333](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L333)
@@ -483,8 +467,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   ```lm2
   math\filter\fixkalman\kalman_get_input_transition(input_kf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322)
 
@@ -506,7 +488,17 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_input_vector(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_dc9d63e9766d5445"></a>
+  **LMX example · `kalman_get_input_vector`**
+
+  Save the address returned by `kalman_get_input_vector` and check it before accessing the data.
+
+  ```lm2
+  @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address math\filter\fixkalman\kalman_get_input_vector(kf)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [fixkalman.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311)
 
@@ -528,8 +520,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371)
 
   Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L365) · [fixkalman.h:371](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L371)
@@ -549,8 +539,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   ```lm2
   math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360)
 
@@ -572,8 +560,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_state_transition(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289)
 
   Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L283) · [fixkalman.h:289](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L289)
@@ -593,8 +579,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   ```lm2
   math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573)
 
@@ -616,8 +600,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_state_vector(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278)
 
   Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L272) · [fixkalman.h:278](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L278)
@@ -637,8 +619,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   ```lm2
   math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fixkalman.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562)
 
@@ -660,8 +640,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_system_covariance(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300)
 
   Source: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L294) · [fixkalman.h:300](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L300)
@@ -682,8 +660,6 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fixkalman.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584)
 
   Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L578) · [fixkalman.h:584](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
@@ -693,42 +669,18 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_system_covariance_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
 
 <a id="example-capi_a9346de9013bf90a"></a>
-### Call template: `math\filter\kalman_get_state_vector`
+### LMX example · `kalman_get_state_vector`
 
-Obtain the borrowed two-by-one state-vector matrix of an initialized filter.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+A Kalman filter tracks two quantities such as position and velocity. Both estimates start at zero.
 
 ```lm2
-Examples:
-    usage:
-        @math\filter\fixkalman\kalman16_t: kf
-        return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
-        run:
-            return: math\filter\kalman_get_state_vector(kf)
+CurrentEstimate:
+    @math\filter\fixkalman\kalman16_t: filter
+    return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+    run:
+        return: math\filter\fixkalman\kalman_get_state_vector(filter)
 ```
 
-Native inputs of this example:
+The result points to a two-element column inside the filter. Keep the filter alive while reading it. Copy the values to preserve an earlier estimate.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `kf` | A live kalman16_t initialized for 2 states and 1 input; x has rows 2, columns 1, errors 0 and both fixed-point entries zero. |
-
-Conditions of this example:
-
-- Keep the filter alive; the returned pointer aliases kf.x and is not an allocated matrix copy. Admit mf16 layout and compare both alias identity and the two zero entries.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Return 1 exactly when the returned native pointer aliases the kf.x subobject of the same initialized input filter. Preserve its borrowed lifetime. | `1` |
-| Read rows from the returned matrix through its admitted native layout. | `2` |
-| Read columns from the returned matrix through its admitted native layout. | `1` |
-| Read the matrix error flags through the admitted native layout. | `0` |
-| Read the first state coordinate as its raw Q16.16 signed value. | `0` |
-| Read the second state coordinate as its raw Q16.16 signed value. | `0` |
-
-[LMX example](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L106)
-
-Test execution status: `NOT_RUN`.
+[`kalman_get_state_vector`](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L106)

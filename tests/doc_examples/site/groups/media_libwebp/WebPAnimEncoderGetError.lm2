@@ -1,0 +1,2 @@
+const_char_ptr: address image\libwebp\WebPAnimEncoderGetError(enc)
+int: hasAddress address != 0

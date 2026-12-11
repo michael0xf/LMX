@@ -1,0 +1,2 @@
+int: observed math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+int: matches observed = expected

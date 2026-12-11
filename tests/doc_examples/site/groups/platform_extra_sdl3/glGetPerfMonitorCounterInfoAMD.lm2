@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(group counter pname data)
+    calls += 1

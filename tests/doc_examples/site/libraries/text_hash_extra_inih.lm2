@@ -1,0 +1,7 @@
+ErrorLine:
+    const_char_ptr: text
+    document\config\inih\ini_handler: handler
+    @: context
+    return: int
+    run:
+        return: document\config\inih\ini_parse_string(text handler context)

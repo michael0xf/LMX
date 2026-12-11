@@ -1,0 +1,6 @@
+UpperHalf:
+    return: double
+    run:
+        double: offset 0.0
+        double: tail seq\klib\kf_erfc(offset)
+        return: tail / 2.0

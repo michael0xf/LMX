@@ -10,13 +10,13 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67081) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_libspng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_lodepng.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73183) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67081) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
 
 <a id="purpose-utilities"></a>
 ## Contexts, memory and diagnostics
@@ -45,8 +45,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_hexwave.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-287)
 
   Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
@@ -64,8 +62,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   ```lm2
   image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_hexwave.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-297)
 
@@ -85,8 +81,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\hexwave_init(input_width input_oversample input_user_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_hexwave.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-557)
 
   Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L556) · [stb_hexwave.h:228](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L228)
@@ -104,8 +98,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   ```lm2
   image\stb\hexwave_shutdown(input_user_buffer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_hexwave.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-546)
 
@@ -125,7 +117,18 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_16f4cf6b52e69e2f"></a>
+  **LMX example · `hexwave_generate_samples`**
+
+  Count calls to `hexwave_generate_samples` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      image\stb\hexwave_generate_samples(output num_samples hex freq)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **Implementation in header:** [stb_hexwave.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-418)
 
@@ -152,8 +155,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_divide.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-115)
 
   Source: [stb_divide.h:83](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L83)
@@ -169,8 +170,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   ```lm2
   image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_divide.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-106)
 
@@ -188,8 +187,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_divide.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-101)
 
   Source: [stb_divide.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L81)
@@ -206,7 +203,17 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_fb06337e95c622d7"></a>
+  **LMX example · `stb_mod_eucl`**
+
+  Compare the result of `stb_mod_eucl` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **Implementation in header:** [stb_divide.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-138)
 
@@ -224,8 +231,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_divide.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-129)
 
   Source: [stb_divide.h:85](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L85)
@@ -242,8 +247,6 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_divide.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-124)
 
   Source: [stb_divide.h:84](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L84)
@@ -253,34 +256,23 @@ Contexts hold decoder settings and working storage. The same source collection a
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="example-capi_6da1feb467611d74"></a>
-#### Call template: `image\stb_div_eucl`
+#### LMX example · `stb_div_eucl`
 
-Use Euclidean integer division so the remainder is nonnegative.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Map index −7 into a ring of three slots. Euclidean division gives a remainder from zero up to but excluding the divisor.
 
 ```lm2
-Examples:
-    usage:
-        int: value_to_be_divided
-        int: value_to_divide_by
-        return: int
-        run:
-            return: image\stb_div_eucl(value_to_be_divided value_to_divide_by)
+PositiveRemainder:
+    return: int
+    run:
+        int: dividend -7
+        int: divisor 3
+        int: quotient image\stb\stb_div_eucl(dividend divisor)
+        return: dividend - quotient * divisor
 ```
 
-Native inputs of this example:
+The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `value_to_be_divided` | `-7` — Signed dividend. |
-| `value_to_divide_by` | `3` — Nonzero positive divisor. |
-
-The check expects the native result: `-3`.
-
-[LMX example](../../docs/core_catalog/bindings/base_stb.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/base_stb.help.lm2#L70)
-
-Test execution status: `NOT_RUN`.
+[`stb_div_eucl`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6da1feb467611d74) · [Reference inputs](../../docs/core_catalog/bindings/base_stb.help.lm2#L56) · [Call check](../../docs/core_catalog/bindings/base_stb.help.lm2#L70)
 
 <a id="family-utilities-errors"></a>
 ### Error messages
@@ -311,7 +303,7 @@ Test execution status: `NOT_RUN`.
   /* Get the internal buffer of the finished PNG */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L67606):**
 
@@ -319,7 +311,17 @@ Test execution status: `NOT_RUN`.
   image\libspng\spng_strerror(input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_62a2bb3ea6e3219e"></a>
+  **LMX example · `spng_strerror`**
+
+  Save the address returned by `spng_strerror` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address image\libspng\spng_strerror(err)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [spng.c:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6041)
 
@@ -336,8 +338,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_failure_reason()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [stb_image.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1033)
 
@@ -381,7 +381,7 @@ Test execution status: `NOT_RUN`.
   #define MAX_ARGC 16384
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPFree`](../../docs/core_catalog/bindings/image.lm2#L71102):**
 
@@ -389,7 +389,18 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPFree(input_ptr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3cb9e938104f69fa"></a>
+  **LMX example · `WebPFree`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      image\libwebp\WebPFree(ptr)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `WebPFree`.
 
   **C implementation:** [utils.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Futils%2Futils.c&lang=en#line-230)
 
@@ -421,15 +432,13 @@ Test execution status: `NOT_RUN`.
   for (cur = strtok((char*)args->argv_data.bytes, sep);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L71499):**
 
   ```lm2
   image\libwebp\WebPMalloc(input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Futils%2Futils.c&lang=en#line-226)
 
@@ -449,8 +458,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\bmp_finalise(input_bmp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
   Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1377) · [libnsbmp.h:234](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L234)
@@ -467,8 +474,6 @@ Test execution status: `NOT_RUN`.
   image\cute_png\cp_free_indexed_png(input_img)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_png.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1544)
 
   Source: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
@@ -484,8 +489,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\cute_png\cp_free_png(input_img)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_png.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1352)
 
@@ -505,8 +508,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\ico_finalise(input_ico)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
   Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1389) · [libnsbmp.h:241](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L241)
@@ -524,8 +525,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_info_cleanup(input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3404)
 
@@ -557,15 +556,13 @@ Test execution status: `NOT_RUN`.
     decodeOneStep(filename);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72799):**
 
   ```lm2
   image\lodepng\lodepng_state_cleanup(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5656)
 
@@ -584,8 +581,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\nanojpeg\njDone()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [nanojpeg.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-873)
 
@@ -615,15 +610,13 @@ Test execution status: `NOT_RUN`.
       switch(color_type)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L68317):**
 
   ```lm2
   image\libspng\spng_ctx_free(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:4949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4949)
 
@@ -643,8 +636,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_include_free(input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_include.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-108)
 
   Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L80) · [stb_include.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L81)
@@ -660,8 +651,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_leakcheck.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-53)
 
@@ -679,8 +668,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_leakcheck_dumpmem()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header:** [stb_leakcheck.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-128)
 
   Source: [stb_leakcheck.h:161](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L161)
@@ -696,8 +683,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stb_leakcheck_free(input_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_leakcheck.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-62)
 
@@ -715,8 +700,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_leakcheck.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-38)
 
   Source: [stb_leakcheck.h:157](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L157) · [stb_leakcheck.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_leakcheck.h#L38)
@@ -732,8 +715,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_leakcheck.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-80)
 
@@ -752,8 +733,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_image_free(input_retval_from_stbi_load)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1164)
 
@@ -789,8 +768,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\bmp_create(input_bmp input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
   Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142)
@@ -811,8 +788,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\ico_collection_create(input_ico input_callbacks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
   Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1225) · [libnsbmp.h:151](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L151)
@@ -830,8 +805,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_clear_icc(input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3326)
 
@@ -851,8 +824,6 @@ Test execution status: `NOT_RUN`.
   image\lodepng\lodepng_crc32(input_buf input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation in original .cpp:** [lodepng.cpp:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2650)
 
   Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
@@ -870,8 +841,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_info_init(input_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3357)
 
@@ -891,8 +860,6 @@ Test execution status: `NOT_RUN`.
   image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation in original .cpp:** [lodepng.cpp:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-4403)
 
   Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
@@ -910,8 +877,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3298)
 
@@ -943,15 +908,13 @@ Test execution status: `NOT_RUN`.
   free(png);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
+  Pass input and output filenames as command arguments. Example license — zlib.
 
   **Call shape [`lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L72805):**
 
   ```lm2
   image\lodepng\lodepng_state_init(input_state)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation in original .cpp:** [lodepng.cpp:5644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5644)
 
@@ -971,7 +934,17 @@ Test execution status: `NOT_RUN`.
   image\nanojpeg\njGetHeight()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_37f50cffca86a3bb"></a>
+  **LMX example · `njGetHeight`**
+
+  Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured image\nanojpeg\njGetHeight()
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [nanojpeg.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-912)
 
@@ -991,8 +964,6 @@ Test execution status: `NOT_RUN`.
   image\nanojpeg\njGetImage()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [nanojpeg.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-914)
 
   Source: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L153) · [nanojpeg.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L160)
@@ -1011,8 +982,6 @@ Test execution status: `NOT_RUN`.
   image\nanojpeg\njGetWidth()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [nanojpeg.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-911)
 
   Source: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L140) · [nanojpeg.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L142)
@@ -1030,8 +999,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\nanojpeg\njInit()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [nanojpeg.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-869)
 
@@ -1061,15 +1028,13 @@ Test execution status: `NOT_RUN`.
   /* Set image properties, this determines the destination image format */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L67615):**
 
   ```lm2
   image\libspng\spng_ctx_new(input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4878)
 
@@ -1086,8 +1051,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_ctx_new2(input_alloc input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:4891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4891)
 
@@ -1117,15 +1080,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67970):**
 
   ```lm2
   image\libspng\spng_get_ihdr(input_ctx input_ihdr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5373)
 
@@ -1142,8 +1103,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_get_image_limits(input_ctx input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5150)
 
@@ -1163,8 +1122,6 @@ Test execution status: `NOT_RUN`.
   image\libspng\spng_get_offs(input_ctx input_offs)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [spng.c:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5586)
 
   Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
@@ -1180,8 +1137,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_get_option(input_ctx input_option input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5285)
 
@@ -1211,15 +1166,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L68026):**
 
   ```lm2
   image\libspng\spng_get_plte(input_ctx input_plte)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5385)
 
@@ -1249,15 +1202,13 @@ Test execution status: `NOT_RUN`.
   /* User owns the buffer after a successful call */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L67822):**
 
   ```lm2
   image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5113)
 
@@ -1289,15 +1240,13 @@ Test execution status: `NOT_RUN`.
   if(ret != SPNG_EOI)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L68045):**
 
   ```lm2
   image\libspng\spng_get_row_info(input_ctx input_row_info)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4009)
 
@@ -1327,15 +1276,13 @@ Test execution status: `NOT_RUN`.
   /* Set source PNG */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L67729):**
 
   ```lm2
   image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5182)
 
@@ -1365,15 +1312,13 @@ Test execution status: `NOT_RUN`.
   ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L67976):**
 
   ```lm2
   image\libspng\spng_set_ihdr(input_ctx input_ihdr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5604)
 
@@ -1390,8 +1335,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_set_image_limits(input_ctx input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5138)
 
@@ -1410,8 +1353,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_set_offs(input_ctx input_offs)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:6011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6011)
 
@@ -1441,15 +1382,13 @@ Test execution status: `NOT_RUN`.
   ihdr.color_type = color_type;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L67701):**
 
   ```lm2
   image\libspng\spng_set_option(input_ctx input_option input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5198)
 
@@ -1467,8 +1406,6 @@ Test execution status: `NOT_RUN`.
   image\libspng\spng_set_plte(input_ctx input_plte)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [spng.c:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5621)
 
   Source: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508) · [spng.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L508)
@@ -1484,8 +1421,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5048)
 
@@ -1515,15 +1450,13 @@ Test execution status: `NOT_RUN`.
       printf("spng_get_ihdr() error: %s\n", spng_strerror(ret));
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
+  Supply a PNG image. Example license — BSD-2-Clause.
 
   **Call shape [`spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L67755):**
 
   ```lm2
   image\libspng\spng_set_png_file(input_ctx input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [spng.c:5104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5104)
 
@@ -1541,8 +1474,6 @@ Test execution status: `NOT_RUN`.
   image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [spng.c:5068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5068)
 
   Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447) · [spng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L447)
@@ -1558,8 +1489,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libspng\spng_version_string()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [spng.c:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6137)
 
@@ -1579,8 +1508,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_c_lexer.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-308)
 
   Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L164) · [stb_c_lexer.h:172](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L172)
@@ -1598,8 +1525,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stb_c_lexer_get_token(input_lexer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_c_lexer.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-599)
 
@@ -1619,8 +1544,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_c_lexer.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-298)
 
   Source: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L297) · [stb_c_lexer.h:150](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L150)
@@ -1630,34 +1553,21 @@ Test execution status: `NOT_RUN`.
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="example-capi_ce856e10ad48ded1"></a>
-#### Example: `image\njGetWidth`
+#### LMX example · `njGetWidth`
 
-Read width 16 after successfully decoding a valid 16 by 8 baseline JPEG fixture.
-
-```lm2
-Examples:
-    usage:
-        return: int
-        run:
-            return: image\njGetWidth()
-```
-
-With these initialized values, the call in CODE is:
+After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary between the two halves.
 
 ```lm2
-C99Help_graphics_nanojpeg\Examples\usage\run()
+ImageCentre:
+    return: int
+    run:
+        int: width image\nanojpeg\njGetWidth()
+        return: width / 2
 ```
 
-Conditions of this example:
+The decoder reports a width of 16. The right half starts at zero-based column 8.
 
-- The fixture runs njInit and successfully decodes a complete 16x8 baseline JPEG before calling this no-argument getter.
-- Isolate the global decoder from concurrent decode/done calls and release its buffers with njDone.
-
-The check expects the native result: `16`.
-
-[LMX example](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L43) · [LMX test](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L55)
-
-Test execution status: `NOT_RUN`.
+[`njGetWidth`](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_ce856e10ad48ded1) · [Reference inputs](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L55)
 
 <a id="family-utilities-source"></a>
 ### Assembling text from included fragments
@@ -1680,8 +1590,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_include.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-361)
 
   Source: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L76) · [stb_include.h:78](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L78)
@@ -1700,7 +1608,17 @@ Test execution status: `NOT_RUN`.
   image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c5643ba4d958ca38"></a>
+  **LMX example · `stb_include_string`**
+
+  Save the address returned by `stb_include_string` and check it before accessing the data.
+
+  ```lm2
+  @char: address image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [stb_include.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-266)
 
@@ -1719,8 +1637,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_include.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-342)
 
@@ -1751,8 +1667,6 @@ Test execution status: `NOT_RUN`.
   image\libnsbmp\ico_find(input_ico input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [libnsbmp.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 
   Source: [libnsbmp.c:1351](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1351) · [libnsbmp.h:222](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L222)
@@ -1768,8 +1682,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_info(input_filename input_x input_y input_comp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7449)
 
@@ -1787,8 +1699,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_info2(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7470)
 
   Source: [stb_image.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L553)
@@ -1804,8 +1714,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_info2_from_callbacks(input_clbk input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7542)
 
@@ -1823,8 +1731,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_info2_from_file(input_f)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7484)
 
   Source: [stb_image.h:554](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L554)
@@ -1840,8 +1746,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_info2_from_memory(input_buffer input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7535)
 
@@ -1859,8 +1763,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7525)
 
   Source: [stb_image.h:559](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L559)
@@ -1876,8 +1778,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7459)
 
@@ -1897,8 +1797,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7518)
 
   Source: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L557) · [stb_image.h:558](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
@@ -1914,8 +1812,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_is_16_bit(input_filename)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7495)
 
@@ -1933,8 +1829,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7558)
 
   Source: [stb_image.h:561](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L561)
@@ -1950,8 +1844,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_is_16_bit_from_file(input_f)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7505)
 
@@ -1969,8 +1861,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:7549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7549)
 
   Source: [stb_image.h:560](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560) · [stb_image.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L560)
@@ -1987,7 +1877,19 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_is_hdr(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5957a98128561320"></a>
+  **LMX example · `stbi_is_hdr`**
+
+  Record the answer from `stbi_is_hdr` and count true results.
+
+  ```lm2
+  int: matches 0
+  int: flag image\stb\stbi_is_hdr(filename)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **Implementation in header:** [stb_image.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1592)
 
@@ -2005,8 +1907,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1619)
 
   Source: [stb_image.h:520](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L520)
@@ -2022,8 +1922,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\stb\stbi_is_hdr_from_file(input_f)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_image.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1603)
 
@@ -2041,8 +1939,6 @@ Test execution status: `NOT_RUN`.
   image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_image.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1578)
 
   Source: [stb_image.h:521](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521) · [stb_image.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image.h#L521)
@@ -2052,47 +1948,23 @@ Test execution status: `NOT_RUN`.
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_hdr_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521)
 
 <a id="example-capi_f7586062245cbde5"></a>
-#### Call template: `image\ico_find`
+#### LMX example · `ico_find`
 
-Select the exact 32 by 32 image from an analyzed ICO containing 16 by 16 and 32 by 32 images.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for a 32 × 32 area.
 
 ```lm2
-Examples:
-    usage:
-        @image\libnsbmp\ico_collection: ico
-        uint16_t: width
-        uint16_t: height
-        return: @image\libnsbmp\bmp_image
-        run:
-            return: image\ico_find(ico width height)
+SelectIcon:
+    @image\libnsbmp\ico_collection: icons
+    return: @image\libnsbmp\bmp_image
+    run:
+        uint16_t: width 32
+        uint16_t: height 32
+        return: image\libnsbmp\ico_find(icons width height)
 ```
 
-Native inputs of this example:
+The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `ico` | Live ico_collection initialized with valid bitmap callbacks and successfully analyzed with ico_analyse on a complete two-image 16x16/32x32 ICO fixture. |
-| `width` | `32` — Requested icon width. |
-| `height` | `32` — Requested icon height. |
-
-Conditions of this example:
-
-- The returned bmp_image is borrowed from the collection; keep the ICO bytes and collection live and finalize the collection afterwards.
-
-The check expects the native result: `!= NULL`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Project the selected bmp_image.width through its admitted layout. | `32` |
-| Project the selected bmp_image.height through its admitted layout. | `32` |
-
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L63) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L90)
-
-Test execution status: `NOT_RUN`.
+[`ico_find`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_f7586062245cbde5) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L90)
 
 <a id="family-utilities-keys"></a>
 ### String keys
@@ -2111,7 +1983,17 @@ Test execution status: `NOT_RUN`.
   image\stb\strkey(input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_106a58ff7d7712fd"></a>
+  **LMX example · `strkey`**
+
+  Save the address returned by `strkey` and check it before accessing the data.
+
+  ```lm2
+  @char: address image\stb\strkey(n)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [stb_ds.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1672)
 

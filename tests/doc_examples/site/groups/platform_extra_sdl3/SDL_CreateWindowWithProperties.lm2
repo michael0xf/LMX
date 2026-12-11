@@ -1,0 +1,2 @@
+@ui\window\sdl\SDL_Window: address ui\window\sdl\CreateWindowWithProperties(props)
+int: hasAddress address != 0

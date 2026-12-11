@@ -1,0 +1,2 @@
+int: observed number\decimal\mpdecimal\exp_digits(exp)
+int: matches observed = expected

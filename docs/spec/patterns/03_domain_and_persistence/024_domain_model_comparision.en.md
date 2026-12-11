@@ -2,13 +2,13 @@
 
 Place the business invariant alongside the domain state.
 
-## Shared scenario
+## Example
 
 An account with 100 units accepts debit(30), then debit(80). Only a nonnegative amount within the remaining balance is permitted.
 
-**Expected observation:** The first operation leaves 70; the second ends with Funds/an exception and leaves 70.
+**Result** — The first operation leaves 70; the second ends with Funds/an exception and leaves 70.
 
-**Comparison boundary:** Scenario core. Integer units eliminate rounding. Concurrent access requires a Message owner or a chosen synchronization mechanism; the example is single-threaded.
+Integer units eliminate rounding. Concurrent access requires a Message owner or a chosen synchronization mechanism; the example is single-threaded.
 
 ## LMX
 
@@ -40,8 +40,6 @@ class Account:
         return self.balance
 ```
 
-Integer units eliminate rounding. Concurrent access requires a Message owner or a chosen synchronization mechanism; the example is single-threaded.
-
 [Standalone listing](examples/python/024_domain_model.py)
 
 ## C#
@@ -58,19 +56,13 @@ public sealed class Account(int balance=100) {
 }
 ```
 
-Integer units eliminate rounding. Concurrent access requires a Message owner or a chosen synchronization mechanism; the example is single-threaded.
-
 [Standalone listing](examples/csharp/024_domain_model.cs)
-
-## LMX walkthrough
-
-node\balance is the explicit domain state of the selected instance. An ordinary balance := ... would change the local call location.
 
 ## Comparison
 
 The data and the rule belong to one domain component in every language; there is no database dependency.
 
-## Size of the displayed source
+## Source size
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
@@ -78,36 +70,10 @@ The data and the rule belong to one domain component in every language; there is
 | Python | 179 | 6 |
 | C# | 224 | 9 |
 
-The count includes all displayed code and comments; only whitespace characters are excluded. This is the size of the listing, not its speed or the size of the complete system. [Methodology](../COMPARISON_METHODOLOGY.ru.md).
-
-The author considers explicit finite failure lists and shared Throws/copy(@Throws) an advantage of LMX: they make it clear which method produces which outcomes. The primary sizes and ratios retain all the text. All declarations, arguments, and references to the shared error bank are counted in full.
-
-## English explanation
-
-Keep a business invariant with domain state.
-
-**Scenario.** An account starts at 100; debit 30, then attempt 80. Only nonnegative amounts within the balance are valid.
-
-**Expected observation.** The first debit returns 70; the second raises Funds/an exception and leaves 70 unchanged.
-
-**LMX.** node\balance selects instance state. An unqualified assignment would update the invocation local.
-
-**Comparison.** Every version combines data and the invariant without a persistence dependency.
-
-**Scope and limitations.** Integer units avoid rounding. Concurrent access needs an owner Message or another explicit synchronization policy; this is a serial core.
-
-### Dependencies and execution boundaries
-
-- **LMX:** node\balance selects instance state. An unqualified assignment would update the invocation local.
-- **Python:** Integer units avoid rounding. Concurrent access needs an owner Message or another explicit synchronization policy; this is a serial core.
-- **C#:** Integer units avoid rounding. Concurrent access needs an owner Message or another explicit synchronization policy; this is a serial core.
+Each count includes all non-whitespace characters, including comments. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Sources
 
 - [Martin Fowler — Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) — Pattern definition and boundaries.
 
-**LMX specification:** [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Validation
-
-The LMX runtime is absent from the documentation archive; execution is not claimed. Applicable separate checks of the reference languages and source files are recorded in the [shared report](../VALIDATION.md).
+[Calls and binding](../../LMX_semantics.en.md#binding-places) · [Examples of LMX semantics](../../LMX_semantics_guide.en.md)

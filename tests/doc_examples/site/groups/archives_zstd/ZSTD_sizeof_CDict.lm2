@@ -1,0 +1,2 @@
+size_t: measured archive\zstd\sizeof_CDict(cdict)
+int: atLeast16 measured >= 16

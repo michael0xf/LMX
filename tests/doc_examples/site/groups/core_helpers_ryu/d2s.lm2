@@ -1,0 +1,2 @@
+@char: address text\ryu\d2s(f)
+int: hasAddress address != 0

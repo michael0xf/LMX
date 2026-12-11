@@ -1,0 +1,2 @@
+net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketdata(multi context)
+int: contextSet status = 0

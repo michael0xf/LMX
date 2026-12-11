@@ -10,8 +10,8 @@ Group: `document\sheet`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105108) | Read legacy XLS workbooks and interpret their formatting and cell data. |
-| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105695) | Reading and writing XLSX worksheets, rows and cells. |
+| libxls | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105108) | Read legacy XLS workbooks and interpret their formatting and cell data. |
+| XLSX I/O | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L105695) | Reading and writing XLSX worksheets, rows and cells. |
 
 ## Contents
 
@@ -37,8 +37,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1616)
 
   Source: [xls.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L94)
@@ -55,8 +53,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\libxls\xls_getColor(input_color input_def)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-465)
 
   Source: [xlstool.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L46)
@@ -72,8 +68,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-650)
 
@@ -93,8 +87,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\libxls\xls_row(input_pWS input_cellRow)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1605)
 
   Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L92) · [xls.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L93)
@@ -110,8 +102,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\libxls\xls_showCell(input_cell)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-581)
 
@@ -129,8 +119,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\libxls\xls_showColinfo(input_col)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-563)
 
   Source: [xlstool.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50)
@@ -146,8 +134,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\libxls\xls_showROW(input_row)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-551)
 
@@ -167,8 +153,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1311)
 
   Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L235) · [xlsxio_read.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L239)
@@ -186,8 +170,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1306)
 
@@ -209,8 +191,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1525)
 
   Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L270) · [xlsxio_read.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L276)
@@ -230,8 +210,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1634)
 
@@ -253,8 +231,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1623)
 
   Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L297) · [xlsxio_read.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L304)
@@ -274,8 +250,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1607)
 
@@ -297,8 +271,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1595)
 
   Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L278) · [xlsxio_read.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L286)
@@ -319,8 +291,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1502)
 
   Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L263) · [xlsxio_read.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L268)
@@ -338,8 +308,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1054)
 
@@ -359,8 +327,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_write.c:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1049)
 
   Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L140) · [xlsxio_write.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L145)
@@ -378,8 +344,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1044)
 
@@ -399,8 +363,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_write.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1032)
 
   Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L126) · [xlsxio_write.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L131)
@@ -418,8 +380,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1015)
 
@@ -439,8 +399,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_write.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1071)
 
   Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L1059) · [xlsxio_write.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L154)
@@ -458,8 +416,6 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-998)
 
@@ -479,7 +435,18 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_4157a6593ace0f67"></a>
+  **LMX example · `xlsxiowrite_set_row_height`**
+
+  Call `xlsxiowrite_set_row_height` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      document\sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [xlsxio_write.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1010)
 
@@ -490,68 +457,39 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML) · [Repository: xlsxio](https://github.com/brechtsanders/xlsxio)
 
 <a id="example-capi_ae34785fdcd44863"></a>
-### Call template: `document\sheet\xls_getColor`
+### LMX example · `xls_getColor`
 
-Map palette index 8 to black RGB value 0.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Read an XLS cell colour at palette index 8, using 0 as the fallback.
 
 ```lm2
-Examples:
-    usage:
-        document\sheet\libxls\const_WORD: color
-        document\sheet\libxls\WORD: def
-        return: document\sheet\libxls\DWORD
-        run:
-            return: document\sheet\xls_getColor(color def)
+PaletteColour:
+    return: document\sheet\libxls\DWORD
+    run:
+        document\sheet\libxls\const_WORD: index 8
+        document\sheet\libxls\WORD: fallback 0
+        return: document\sheet\libxls\xls_getColor(index fallback)
 ```
 
-Native inputs of this example:
+In the standard palette index 8 denotes black, with red, green and blue all zero.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `color` | `8` — BIFF palette index of black in this retained default table. |
-| `def` | `0` — Valid fallback table slot, unused for this index. |
-
-The check expects the native result: `0`.
-
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L66)
-
-Test execution status: `NOT_RUN`.
+[`xls_getColor`](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.md#method-capi_ae34785fdcd44863) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L66)
 
 <a id="example-capi_85ce5360743d7f46"></a>
-### Call template: `document\sheet\xlsxioread_sheet_last_column_index`
+### LMX example · `xlsxioread_sheet_last_column_index`
 
-Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Open an XLSX worksheet and read the first two populated cells, A1 and B1. Query the position before moving to the next row.
 
 ```lm2
-Examples:
-    usage:
-        document\sheet\xlsxio\xlsxioreadersheet: sheethandle
-        return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
-        run:
-            return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
+CurrentColumn:
+    document\sheet\xlsxio\xlsxioreadersheet: sheet
+    return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+    run:
+        return: document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)
 ```
 
-Native inputs of this example:
+Columns start at one. For B1 the function returns 2.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `sheethandle` | A live xlsxioreadersheet opened with flags=0 on a fixture workbook whose first row contains A1=7 and B1=LMX, after a successful next-row operation and two successful next-cell reads. |
-
-Conditions of this example:
-
-- The fixture checks the reader, sheet and cell-read results before this accessor. Both cells are present, so no padding or skip-extra-cell behavior is involved.
-- Use the retained MiniZip/Expat stack and matching XLSXIO character profile.
-- The fixture frees returned cell strings with xlsxioread_free, keeps the sheet and reader open through the query, then closes the sheet before its reader.
-
-The check expects the native result: `2`.
-
-[LMX example](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L49) · [LMX test](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L62)
-
-Test execution status: `NOT_RUN`.
+[`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_85ce5360743d7f46) · [Reference inputs](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L49) · [Call check](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L62)
 
 <a id="purpose-sheets"></a>
 ## Worksheets and workbooks
@@ -571,8 +509,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1445)
 
   Source: [xls.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86)
@@ -588,8 +524,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\libxls\xls_parseWorkSheet(input_pWS)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xls.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1268)
 
@@ -609,8 +543,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-804)
 
   Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c#L803) · [xlsxio_read.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L136)
@@ -629,8 +561,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1486)
 
   Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L257) · [xlsxio_read.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L261)
@@ -648,8 +578,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1316)
 
@@ -671,8 +599,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1471)
 
   Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L247) · [xlsxio_read.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L255)
@@ -690,8 +616,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1439)
 
@@ -713,7 +637,17 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a10b1e417d45444b"></a>
+  **LMX example · `xlsxioread_sheetlist_next`**
+
+  Save the address returned by `xlsxioread_sheetlist_next` and check it before accessing the data.
+
+  ```lm2
+  @document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR: address document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [xlsxio_read.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1456)
 
@@ -732,8 +666,6 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1408)
 
@@ -763,8 +695,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-327)
 
   Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L325) · [xlstool.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L42)
@@ -782,8 +712,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-392)
 
@@ -803,8 +731,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-353)
 
   Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L352) · [xlstool.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L44)
@@ -822,8 +748,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-361)
 
@@ -843,8 +767,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\verbose(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-141)
 
   Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L140) · [xlstool.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L40)
@@ -860,8 +782,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls(input_debug)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xls.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-121)
 
@@ -879,8 +799,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_close_WB(input_pWB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1629)
 
   Source: [xls.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80)
@@ -896,8 +814,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_close_WS(input_pWS)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xls.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1708)
 
@@ -915,8 +831,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_close_summaryInfo(input_pSI)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1775)
 
   Source: [xls.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90)
@@ -932,8 +846,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_getCSS(input_pWB)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-737)
 
@@ -951,8 +863,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_getError(input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1738)
 
   Source: [xls.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L67)
@@ -969,7 +879,17 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_getVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_30011475b41714eb"></a>
+  **LMX example · `xls_getVersion`**
+
+  Save the address returned by `xls_getVersion` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address document\sheet\libxls\xls_getVersion()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [xls.c:1733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1733)
 
@@ -989,8 +909,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_open(input_file input_charset)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1574)
 
   Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L82) · [xls.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L83)
@@ -1006,8 +924,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xls.c:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1592)
 
@@ -1027,8 +943,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1579)
 
   Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77)
@@ -1044,8 +958,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_parseWorkBook(input_pWB)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xls.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-863)
 
@@ -1063,8 +975,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_set_formula_hander(input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1912)
 
   Source: [xls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70)
@@ -1080,8 +990,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_showBOF(input_bof)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-513)
 
@@ -1099,8 +1007,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_showBookInfo(input_pWB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-482)
 
   Source: [xlstool.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48)
@@ -1116,8 +1022,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_showFont(input_font)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-599)
 
@@ -1135,8 +1039,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_showFormat(input_format)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlstool.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-627)
 
   Source: [xlstool.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54)
@@ -1152,8 +1054,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\libxls\xls_showXF(input_xf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlstool.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-633)
 
@@ -1173,8 +1073,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\libxls\xls_summaryInfo(input_pWB)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xls.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1762)
 
   Source: [xls.c:1757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xls.c#L1757) · [xls.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L89)
@@ -1192,8 +1090,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_close(input_handle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-646)
 
@@ -1213,8 +1109,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_free(input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1650)
 
   Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L315) · [xlsxio_read.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L320)
@@ -1232,8 +1126,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-140)
 
@@ -1271,8 +1163,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_open(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-379)
 
   Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L97) · [xlsxio_read.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L102)
@@ -1292,8 +1182,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-464)
 
@@ -1315,8 +1203,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_read.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-605)
 
   Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L111) · [xlsxio_read.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L118)
@@ -1336,8 +1222,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_read.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1321)
 
@@ -1359,8 +1243,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxiowrite_close(input_handle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xlsxio_write.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-790)
 
   Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L90) · [xlsxio_write.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L95)
@@ -1378,8 +1260,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-74)
 
@@ -1416,8 +1296,6 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xlsxio_write.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-713)
 

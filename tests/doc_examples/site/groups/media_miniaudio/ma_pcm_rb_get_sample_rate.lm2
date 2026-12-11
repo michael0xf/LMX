@@ -1,0 +1,6 @@
+SameRate:
+    @audio\miniaudio\const_ma_pcm_rb: ring
+    return: int
+    run:
+        audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+        return: rate = 48000

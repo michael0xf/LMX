@@ -1,0 +1,4 @@
+int: matches 0
+int: flag image\stb\stbi_is_hdr(filename)
+if: flag
+    matches += 1

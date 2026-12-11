@@ -2,11 +2,36 @@
 
 Закреплённая версия исходников: `v1.3`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `fast_obj_read_with_callbacks`
+
+Передадим путь `unused.obj` и пустые указатели на таблицу функций чтения и их контекст. Такой вызов позволяет проверить поведение загрузчика без доступа к файлу.
+
+```lm2
+MissingFileHandlers:
+    const_char_ptr: filename
+    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    @: context
+    return: @image\scene\fast_obj\fastObjMesh
+    run:
+        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
+```
+
+Загрузчик возвращает пустой указатель ещё до открытия файла. Для чтения модели нужна таблица функций.
+
+[`fast_obj_read_with_callbacks`](#method-capi_5849ffce6b154bdf)
+
+## Примеры вызовов
+
+[`fast_obj_read`](#worked-capi_41fe1c6e5be4d9fe)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_9b483bfca972ec7c"></a>
 ## `fast_obj_destroy`
@@ -28,8 +53,6 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 ```lm2
 image\scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378)
 
@@ -61,7 +84,17 @@ fastObjMesh * fast_obj_read ( const char * path )
 image\scene\fast_obj\fast_obj_read(input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_41fe1c6e5be4d9fe"></a>
+**Пример на LMX · `fast_obj_read`**
+
+Сохраним адрес, возвращённый `fast_obj_read`, и проверим его перед обращением к данным.
+
+```lm2
+@image\scene\fast_obj\fastObjMesh: address image\scene\fast_obj\fast_obj_read(path)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411)
 
@@ -94,8 +127,6 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 ```lm2
 image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423)
 

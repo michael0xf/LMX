@@ -1,0 +1,5 @@
+HighestBitExample:
+    return: int
+    run:
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest random\lmx_sobol_i4_bit_hi1
+        return: highest(n := 7)

@@ -1,0 +1,2 @@
+double: observed math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+double: difference observed - reference

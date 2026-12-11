@@ -1,0 +1,6 @@
+ReadXXHMult32to64:
+    hash\xxhash_modern\xxh_u64: x
+    hash\xxhash_modern\xxh_u64: y
+    return: hash\xxhash_modern\xxh_u64
+    run:
+        return: hash\xxhash_modern\XXH_mult32to64(x y)

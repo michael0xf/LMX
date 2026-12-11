@@ -1,0 +1,2 @@
+int32_t: observed number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+int: matches observed = expected

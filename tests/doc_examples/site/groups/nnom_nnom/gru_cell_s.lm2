@@ -1,0 +1,2 @@
+@ml\nnom\nnom_rnn_cell_t: address ml\nnom\gru_cell_s(config)
+int: hasAddress address != 0

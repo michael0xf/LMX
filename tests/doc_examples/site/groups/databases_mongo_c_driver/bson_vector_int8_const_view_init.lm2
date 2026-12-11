@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+if: flag
+    matches += 1

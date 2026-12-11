@@ -12,9 +12,9 @@
     {
       "id": "array_expressions__001_matrix_and_elementwise",
       "source": "spec/examples/array_expressions/matrix_and_elementwise.lm3",
-      "title": "Матричное произведение и выбранные scalar cells",
+      "title": "Два способа умножить матрицы",
       "negative": false,
-      "note": "MatrixExpression получает a shape(2,3)=[1,2,3,4,5,6], b shape(3,2)=[7,8,9,10,11,12], e shape(2,2)=[1,2,3,4]. ElementwiseExpression, напротив, получает три согласованных матрицы ранга 2; SameCoordinates в приведённом ожидании — два вектора. Все аргументы имеют свои полные реальные описания.",
+      "note": "Для `MatrixExpression` возьмём матрицу `a` формы 2 × 3 с элементами от 1 до 6 и матрицу `b` формы 3 × 2 с элементами от 7 до 12. К произведению прибавим матрицу `e` формы 2 × 2 с элементами от 1 до 4. В `ElementwiseExpression` все три матрицы имеют форму 2 × 2. В `SameCoordinates` сравниваются два вектора.",
       "entries": [
         {
           "call": "MatrixExpression\\run(a b e)",
@@ -44,10 +44,10 @@
           ]
         }
       ],
-      "sha256": "54d876e498b871ed8154a0b88e080506821f668210e884244542b34ed96da761",
+      "sha256": "1bcfcd4b8abcecd282f9b7629e7456683f3acd5b9eceedf265c6c5d7de80c15a",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 1,
-      "line": 22,
+      "line": 25,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -56,9 +56,9 @@
     {
       "id": "array_expressions__002_fused_update",
       "source": "spec/examples/array_expressions/fused_update.lm3",
-      "title": "Свежий Scalar/Map результат, последующее присваивание и ленивая ветвь",
+      "title": "Объединение вычислений и присваивание",
       "negative": false,
-      "note": "Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
       "entries": [
         {
           "call": "FusedUpdate\\run([1 2 3], 2, 1)",
@@ -85,10 +85,10 @@
           ]
         }
       ],
-      "sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
+      "sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 2,
-      "line": 69,
+      "line": 71,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -97,9 +97,9 @@
     {
       "id": "array_expressions__003_place_rotation",
       "source": "spec/examples/array_expressions/place_rotation.lm3",
-      "title": "Снимок значений перед перестановкой реальных переменных",
+      "title": "Как поменять значения местами",
       "negative": false,
-      "note": "Левая группа содержит настоящие PLACE. Все правые значения готовы до первой записи.",
+      "note": "Перед первой записью вычисляются все значения справа. Поэтому новое значение одного поля не затирает старое значение, которое ещё нужно передать соседнему полю.",
       "entries": [
         {
           "call": "Rotation\\run()",
@@ -110,10 +110,10 @@
           ]
         }
       ],
-      "sha256": "330ca943c96eafb6be66f1bf6ad19eeabcd4a0bc5b53a2b85749f7a2b90a5924",
+      "sha256": "7c28e87569efef2d820e92055bbd79bcc2523b27dab9aa768108b6c16751cf9b",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 3,
-      "line": 106,
+      "line": 107,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -122,9 +122,9 @@
     {
       "id": "array_expressions__004_flat_depth",
       "source": "spec/examples/array_expressions/flat_depth.lm3",
-      "title": "Целая матрица, обход строк depth=1 и максимальный поэлементный обход",
+      "title": "Что меняет глубина обхода",
       "negative": false,
-      "note": "Array формы 2×2 задан левым TYPE. [*] даёт матричное произведение, .(1)[*] — по одному скалярному произведению строк, обычный * — координатное умножение. Минимальный fuse поддерживает последнее с последующим Map.",
+      "note": "При форме 2 × 2 операция `[*]` даёт матричное произведение, `.(1)[*]` даёт скалярные произведения соответствующих строк, а `*` попарно перемножает числа. Последний вариант можно объединить со следующей поэлементной операцией при помощи `fuse`.",
       "entries": [
         {
           "call": "FlatDepth\\run()",
@@ -194,9 +194,9 @@
     {
       "id": "array_expressions__005_inline_array_chains",
       "source": "spec/examples/array_expressions/inline_array_chains.lm3",
-      "title": "Inline Array в числовой цепочке и typed initializer в матричной цепочке",
+      "title": "Порядок сложения",
       "negative": false,
-      "note": "InlineChain сохраняет скалярный a+b и порядок цепочки. InlineMatrixChain складывает три плоские матрицы формы 1×2 посредством whole [+]; последний actual создаётся inline TYPE-конструктором. Вложенный Array не передаётся скалярному + в надежде на повторный автоматический Map. Нет автоматической переассоциации или FMA.",
+      "note": "В `InlineChain` сначала вычисляется сумма чисел `a + b`. В `InlineMatrixChain` три матрицы формы 1 × 2 складываются операцией `[+]`, принимающей матрицы целиком. Последняя строится прямо в выражении. В обоих случаях сохраняется заданный порядок действий.",
       "entries": [
         {
           "call": "InlineChain\\run()",
@@ -231,9 +231,9 @@
     {
       "id": "array_expressions__006_inline_singleton_mismatch",
       "source": "spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3",
-      "title": "Отдельный отказ: whole child не означает singleton broadcast",
+      "title": "Массив из одного элемента",
       "negative": true,
-      "note": "Первое сложение двух числовых векторов даёт [11 22]. Затем внешний Array длины 2 не согласуется с [arr2] длины 1: ordinary + требует равные frames. [arr2] остаётся контейнером из одной ссылки на целый arr2, не становится скаляром и не включает broadcasting.",
+      "note": "Первое сложение векторов даёт `[11 22]`. Следующее требует одинаковой длины массивов, но слева два элемента, а справа один. В `[arr2]` единственный элемент содержит ссылку на весь `arr2`. Автоматического повторения этого элемента не происходит.",
       "entries": [
         {
           "call": "InlineSingletonMismatch\\run()",
@@ -255,9 +255,9 @@
     {
       "id": "array_expressions__007_integer_matrix_power",
       "source": "spec/examples/array_expressions/integer_matrix_power.lm3",
-      "title": "Целая степень, отрицательный показатель и пустая матрица",
+      "title": "Целая степень матрицы",
       "negative": false,
-      "note": "Публичный [**] использует один FxMatrixPower\\power в ../../patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx после общего square/type/exponent admission. Нулевая степень создаёт identity без проверки обратимости; первая возвращает fresh VALUE. Отрицательная степень выполняет одно решение A X = I и тот же binary order; signed q/2 и q%2!=0 не вычисляют -MIN_INT. Нет лишнего I*A или последнего неиспользуемого квадрата. MinimumIntegerMatrixPower получает минимальный int от target harness; число бит не зафиксировано. Эти ожидания не являются отчётом о запуске LMX.",
+      "note": "[Метод возведения в степень](../../patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx) проверяет, что матрица квадратная, а тип и показатель подходят. При степени 0 результатом служит единичная матрица, даже если исходная необратима. При степени 1 возвращается самостоятельное значение.\n\nДля отрицательной степени метод один раз решает уравнение `A X = I`, затем применяет то же возведение в степень последовательным делением показателя пополам. Операции `q / 2` и `q % 2` позволяют обработать и наименьшее целое, для которого смена знака вызвала бы переполнение. Его передают в `MinimumIntegerMatrixPower` с учётом разрядности типа `int`.",
       "entries": [
         {
           "call": "MatrixPowerValues\\run()",
@@ -405,10 +405,10 @@
           ]
         }
       ],
-      "sha256": "7c0f0fe66cfc3c62672289c1b6de8e3abb82462c845085686d7f09e76a2fc30c",
+      "sha256": "75626fb3d6d19a7a3a1cb9976db83cf03b102a128bed9bfd43fe8c52a982d238",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 7,
-      "line": 208,
+      "line": 210,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",
@@ -417,9 +417,9 @@
     {
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "title": "Общие bridge-модели: reverse view, complex и sparse",
+      "title": "Как читать массив в обратном порядке",
       "negative": false,
-      "note": "Независимые mutable fields создаются глубоким merge(@Model, ()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.",
+      "note": "Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.",
       "entries": [
         {
           "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
@@ -520,10 +520,10 @@
           }
         }
       ],
-      "sha256": "00f8131f9c7afc282adb504bcb61a56b791c399f00a95bb8d8fc2d4c33a1695a",
+      "sha256": "81f7791291ae6cc76597219706fbcf4dc6284c63b7f3621e7f2b34cac0131abd",
       "markdown": "spec/examples/array_expressions/README.md",
       "block": 8,
-      "line": 257,
+      "line": 258,
       "source_markdown_sync": "PASS",
       "production_p0": "NOT_RUN",
       "production_translator": "NOT_RUN",

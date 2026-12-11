@@ -1,0 +1,3 @@
+if: hasItem
+    crypto\libsodium\memzero(pnt len)
+    calls += 1

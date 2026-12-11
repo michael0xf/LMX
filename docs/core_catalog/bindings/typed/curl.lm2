@@ -1,0 +1,914 @@
+include: "curl/curl.h"
+
+net:
+    curl:
+        CURL:
+            []char: lmxType "CURL"
+            []char: cType "CURL"
+            []char: cRole "any"
+            []char: header "curl/curl.h|curl/easy.h|curl/header.h|curl/multi.h|curl/websockets.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/header.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        CURLM:
+            []char: lmxType "CURLM"
+            []char: cType "CURLM"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        CURLMcode:
+            []char: lmxType "CURLMcode"
+            []char: cType "CURLMcode"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        CURLSH:
+            []char: lmxType "CURLSH"
+            []char: cType "CURLSH"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        CURLU:
+            []char: lmxType "CURLU"
+            []char: cType "CURLU"
+            []char: cRole "any"
+            []char: header "curl/urlapi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        CURLcode:
+            []char: lmxType "CURLcode"
+            []char: cType "CURLcode"
+            []char: cRole "any"
+            []char: header "curl/curl.h|curl/easy.h|curl/websockets.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_mime:
+            []char: lmxType "curl_mime"
+            []char: cType "curl_mime"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_off_t:
+            []char: lmxType "curl_off_t"
+            []char: cType "curl_off_t"
+            []char: cRole "any"
+            []char: header "curl/curl.h|curl/multi.h|curl/websockets.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h|third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h|third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_read_callback:
+            []char: lmxType "curl_read_callback"
+            []char: cType "curl_read_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_seek_callback:
+            []char: lmxType "curl_seek_callback"
+            []char: cType "curl_seek_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_socket_t:
+            []char: lmxType "curl_socket_t"
+            []char: cType "curl_socket_t"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        struct_curl_httppost:
+            []char: lmxType "struct_curl_httppost"
+            []char: cType "struct curl_httppost"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        struct_curl_slist:
+            []char: lmxType "struct_curl_slist"
+            []char: cType "struct curl_slist"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_chunk_bgn_callback:
+            []char: lmxType "curl_chunk_bgn_callback"
+            []char: cType "curl_chunk_bgn_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_chunk_end_callback:
+            []char: lmxType "curl_chunk_end_callback"
+            []char: cType "curl_chunk_end_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_closesocket_callback:
+            []char: lmxType "curl_closesocket_callback"
+            []char: cType "curl_closesocket_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_conv_callback:
+            []char: lmxType "curl_conv_callback"
+            []char: cType "curl_conv_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_debug_callback:
+            []char: lmxType "curl_debug_callback"
+            []char: cType "curl_debug_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_fnmatch_callback:
+            []char: lmxType "curl_fnmatch_callback"
+            []char: cType "curl_fnmatch_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_hstsread_callback:
+            []char: lmxType "curl_hstsread_callback"
+            []char: cType "curl_hstsread_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_hstswrite_callback:
+            []char: lmxType "curl_hstswrite_callback"
+            []char: cType "curl_hstswrite_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_ioctl_callback:
+            []char: lmxType "curl_ioctl_callback"
+            []char: cType "curl_ioctl_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_multi_timer_callback:
+            []char: lmxType "curl_multi_timer_callback"
+            []char: cType "curl_multi_timer_callback"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_notify_callback:
+            []char: lmxType "curl_notify_callback"
+            []char: cType "curl_notify_callback"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_opensocket_callback:
+            []char: lmxType "curl_opensocket_callback"
+            []char: cType "curl_opensocket_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_prereq_callback:
+            []char: lmxType "curl_prereq_callback"
+            []char: cType "curl_prereq_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_progress_callback:
+            []char: lmxType "curl_progress_callback"
+            []char: cType "curl_progress_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_push_callback:
+            []char: lmxType "curl_push_callback"
+            []char: cType "curl_push_callback"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_resolver_start_callback:
+            []char: lmxType "curl_resolver_start_callback"
+            []char: cType "curl_resolver_start_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_socket_callback:
+            []char: lmxType "curl_socket_callback"
+            []char: cType "curl_socket_callback"
+            []char: cRole "any"
+            []char: header "curl/multi.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_sockopt_callback:
+            []char: lmxType "curl_sockopt_callback"
+            []char: cType "curl_sockopt_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_sshhostkeycallback:
+            []char: lmxType "curl_sshhostkeycallback"
+            []char: cType "curl_sshhostkeycallback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_sshkeycallback:
+            []char: lmxType "curl_sshkeycallback"
+            []char: cType "curl_sshkeycallback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_ssl_ctx_callback:
+            []char: lmxType "curl_ssl_ctx_callback"
+            []char: cType "curl_ssl_ctx_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_trailer_callback:
+            []char: lmxType "curl_trailer_callback"
+            []char: cType "curl_trailer_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_write_callback:
+            []char: lmxType "curl_write_callback"
+            []char: cType "curl_write_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        curl_xferinfo_callback:
+            []char: lmxType "curl_xferinfo_callback"
+            []char: cType "curl_xferinfo_callback"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        struct_curl_certinfo:
+            []char: lmxType "struct_curl_certinfo"
+            []char: cType "struct curl_certinfo"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        struct_curl_tlssessioninfo:
+            []char: lmxType "struct_curl_tlssessioninfo"
+            []char: cType "struct curl_tlssessioninfo"
+            []char: cRole "any"
+            []char: header "curl/curl.h"
+            []char: binding "native_alias"
+            []char: component "base:curl"
+            []char: target "LMX::curl"
+            []char: source "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        easy_getinfo_certinfo_args:
+            @CURL: easy
+            @@struct_curl_certinfo: certificates
+            return: CURLcode
+            # Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.
+            # Usage and sources: ../help/base_curl.md#method-capi_71867c21a4060fd2
+            curl_easy_getinfo_certinfo:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_CERTINFO certificates)
+        easy_getinfo_size_download_t_args:
+            @CURL: easy
+            @curl_off_t: bytes
+            return: CURLcode
+            # Stores the size of the downloaded data in bytes, excluding headers.
+            # Usage and sources: ../help/base_curl.md#method-capi_46f10466f2814998
+            curl_easy_getinfo_size_download_t:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_SIZE_DOWNLOAD_T bytes)
+        easy_getinfo_cookielist_args:
+            @CURL: easy
+            @@struct_curl_slist: cookies
+            return: CURLcode
+            # Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.
+            # Usage and sources: ../help/base_curl.md#method-capi_5bd8bd198bc578b7
+            curl_easy_getinfo_cookielist:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_COOKIELIST cookies)
+        easy_getinfo_activesocket_args:
+            @CURL: easy
+            @curl_socket_t: socket
+            return: CURLcode
+            # Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.
+            # Usage and sources: ../help/base_curl.md#method-capi_041bb469d3981de5
+            curl_easy_getinfo_activesocket:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_ACTIVESOCKET socket)
+        easy_getinfo_tls_ssl_ptr_args:
+            @CURL: easy
+            @@struct_curl_tlssessioninfo: session
+            return: CURLcode
+            # Provides details of the current TLS session through a pointer owned by libcurl.
+            # Usage and sources: ../help/base_curl.md#method-capi_1c543750085015d0
+            curl_easy_getinfo_tls_ssl_ptr:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_TLS_SSL_PTR session)
+        easy_getinfo_total_time_args:
+            @CURL: easy
+            @double: seconds
+            return: CURLcode
+            # Stores the total duration of the last transfer in seconds, including connection setup.
+            # Usage and sources: ../help/base_curl.md#method-capi_24ad6ec9182dd704
+            curl_easy_getinfo_total_time:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_TOTAL_TIME seconds)
+        easy_getinfo_response_code_args:
+            @CURL: easy
+            @long: status
+            return: CURLcode
+            # Stores the last server response code. The field is zero if no response has arrived.
+            # Usage and sources: ../help/base_curl.md#method-capi_cf6f10ba3fefb776
+            curl_easy_getinfo_response_code:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_RESPONSE_CODE status)
+        easy_getinfo_effective_url_args:
+            @CURL: easy
+            @@char: url
+            return: CURLcode
+            # Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.
+            # Usage and sources: ../help/base_curl.md#method-capi_7b203014f78d8912
+            curl_easy_getinfo_effective_url:
+                return: c.curl_easy_getinfo(easy c.CURLINFO_EFFECTIVE_URL url)
+        easy_setopt_share_args:
+            @CURL: easy
+            @CURLSH: share
+            return: CURLcode
+            # Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.
+            # Usage and sources: ../help/base_curl.md#method-capi_02e8c04c6270368e
+            curl_easy_setopt_share:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SHARE share)
+        easy_setopt_stderr_args:
+            @CURL: easy
+            @FILE: stream
+            return: CURLcode
+            # Directs libcurl diagnostics to an open stream.
+            # Usage and sources: ../help/base_curl.md#method-capi_a73dcead24380559
+            curl_easy_setopt_stderr:
+                return: c.curl_easy_setopt(easy c.CURLOPT_STDERR stream)
+        easy_setopt_writedata_args:
+            @CURL: easy
+            @: context
+            return: CURLcode
+            # Supplies application data to the write callback. Keep the context alive while the callback can run.
+            # Usage and sources: ../help/base_curl.md#method-capi_39d6a2a49c67622e
+            curl_easy_setopt_writedata:
+                return: c.curl_easy_setopt(easy c.CURLOPT_WRITEDATA context)
+        easy_setopt_chunk_bgn_function_args:
+            @CURL: easy
+            curl_chunk_bgn_callback: onBegin
+            return: CURLcode
+            # Installs a callback for the start of each file in a wildcard transfer.
+            # Usage and sources: ../help/base_curl.md#method-capi_2586e6260bf390c4
+            curl_easy_setopt_chunk_bgn_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_CHUNK_BGN_FUNCTION onBegin)
+        easy_setopt_chunk_end_function_args:
+            @CURL: easy
+            curl_chunk_end_callback: onEnd
+            return: CURLcode
+            # Installs a callback for the end of each file in a wildcard transfer.
+            # Usage and sources: ../help/base_curl.md#method-capi_62f13ac2eff6708f
+            curl_easy_setopt_chunk_end_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_CHUNK_END_FUNCTION onEnd)
+        easy_setopt_closesocketfunction_args:
+            @CURL: easy
+            curl_closesocket_callback: closeSocket
+            return: CURLcode
+            # Asks the application to close sockets that libcurl no longer needs.
+            # Usage and sources: ../help/base_curl.md#method-capi_e42afc6b152f409e
+            curl_easy_setopt_closesocketfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_CLOSESOCKETFUNCTION closeSocket)
+        easy_setopt_conv_from_network_function_args:
+            @CURL: easy
+            curl_conv_callback: convert
+            return: CURLcode
+            # Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.
+            # Usage and sources: ../help/base_curl.md#method-capi_92b588d04ba30ab4
+            curl_easy_setopt_conv_from_network_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_CONV_FROM_NETWORK_FUNCTION convert)
+        easy_setopt_stream_depends_args:
+            @CURL: easy
+            @CURL: parentTransfer
+            return: CURLcode
+            # Passes the former dependency on another transfer. This version accepts the option without changing priorities.
+            # Usage and sources: ../help/base_curl.md#method-capi_4abbf7a853f41760
+            curl_easy_setopt_stream_depends:
+                return: c.curl_easy_setopt(easy c.CURLOPT_STREAM_DEPENDS parentTransfer)
+        easy_setopt_httppost_args:
+            @CURL: easy
+            @struct_curl_httppost: form
+            return: CURLcode
+            # Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.
+            # Usage and sources: ../help/base_curl.md#method-capi_ad73eb4bd142e7b3
+            curl_easy_setopt_httppost:
+                return: c.curl_easy_setopt(easy c.CURLOPT_HTTPPOST form)
+        easy_setopt_mimepost_args:
+            @CURL: easy
+            @curl_mime: form
+            return: CURLcode
+            # Sets the MIME parts to send. Keep the form alive until the transfer ends.
+            # Usage and sources: ../help/base_curl.md#method-capi_7c8e58db67765ab8
+            curl_easy_setopt_mimepost:
+                return: c.curl_easy_setopt(easy c.CURLOPT_MIMEPOST form)
+        easy_setopt_infilesize_large_args:
+            @CURL: easy
+            curl_off_t: bytes
+            return: CURLcode
+            # Specifies the upload file size in bytes. The curl_off_t type accommodates large files.
+            # Usage and sources: ../help/base_curl.md#method-capi_cb22c5eb1211a1a3
+            curl_easy_setopt_infilesize_large:
+                return: c.curl_easy_setopt(easy c.CURLOPT_INFILESIZE_LARGE bytes)
+        easy_setopt_httpheader_args:
+            @CURL: easy
+            @struct_curl_slist: headers
+            return: CURLcode
+            # Supplies HTTP request headers. Keep the list alive while a transfer uses it.
+            # Usage and sources: ../help/base_curl.md#method-capi_cd8c5be376c57fe5
+            curl_easy_setopt_httpheader:
+                return: c.curl_easy_setopt(easy c.CURLOPT_HTTPHEADER headers)
+        easy_setopt_curlu_args:
+            @CURL: easy
+            @CURLU: address
+            return: CURLcode
+            # Sets the request address from an existing CURLU handle.
+            # Usage and sources: ../help/base_curl.md#method-capi_1faa1ea1b41eda07
+            curl_easy_setopt_curlu:
+                return: c.curl_easy_setopt(easy c.CURLOPT_CURLU address)
+        easy_setopt_debugfunction_args:
+            @CURL: easy
+            curl_debug_callback: onDebug
+            return: CURLcode
+            # Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.
+            # Usage and sources: ../help/base_curl.md#method-capi_dddcfdf81bdd6edd
+            curl_easy_setopt_debugfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_DEBUGFUNCTION onDebug)
+        easy_setopt_errorbuffer_args:
+            @CURL: easy
+            @char: buffer
+            return: CURLcode
+            # Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.
+            # Usage and sources: ../help/base_curl.md#method-capi_2c770dc064774799
+            curl_easy_setopt_errorbuffer:
+                return: c.curl_easy_setopt(easy c.CURLOPT_ERRORBUFFER buffer)
+        easy_setopt_fnmatch_function_args:
+            @CURL: easy
+            curl_fnmatch_callback: match
+            return: CURLcode
+            # Supplies the filename matcher for wildcard transfers.
+            # Usage and sources: ../help/base_curl.md#method-capi_d1a8d3c433beab28
+            curl_easy_setopt_fnmatch_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_FNMATCH_FUNCTION match)
+        easy_setopt_hstsreadfunction_args:
+            @CURL: easy
+            curl_hstsread_callback: readEntry
+            return: CURLcode
+            # Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.
+            # Usage and sources: ../help/base_curl.md#method-capi_e183e38a563c16a1
+            curl_easy_setopt_hstsreadfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_HSTSREADFUNCTION readEntry)
+        easy_setopt_hstswritefunction_args:
+            @CURL: easy
+            curl_hstswrite_callback: writeEntry
+            return: CURLcode
+            # Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.
+            # Usage and sources: ../help/base_curl.md#method-capi_42f6fb76f9a66ed1
+            curl_easy_setopt_hstswritefunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_HSTSWRITEFUNCTION writeEntry)
+        easy_setopt_interleavefunction_args:
+            @CURL: easy
+            curl_write_callback: receiveFrame
+            return: CURLcode
+            # Delivers RTP data interleaved with RTSP commands on the same connection.
+            # Usage and sources: ../help/base_curl.md#method-capi_b62388d25c4691ec
+            curl_easy_setopt_interleavefunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_INTERLEAVEFUNCTION receiveFrame)
+        easy_setopt_ioctlfunction_args:
+            @CURL: easy
+            curl_ioctl_callback: onControl
+            return: CURLcode
+            # Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.
+            # Usage and sources: ../help/base_curl.md#method-capi_eb3aaa15c7b77d2b
+            curl_easy_setopt_ioctlfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_IOCTLFUNCTION onControl)
+        easy_setopt_timeout_ms_args:
+            @CURL: easy
+            long: milliseconds
+            return: CURLcode
+            # Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.
+            # Usage and sources: ../help/base_curl.md#method-capi_4917216838ac4ff3
+            curl_easy_setopt_timeout_ms:
+                return: c.curl_easy_setopt(easy c.CURLOPT_TIMEOUT_MS milliseconds)
+        easy_setopt_opensocketfunction_args:
+            @CURL: easy
+            curl_opensocket_callback: openSocket
+            return: CURLcode
+            # Asks the application to create a socket for a connection to the given address.
+            # Usage and sources: ../help/base_curl.md#method-capi_b9f3ab5aa48bb728
+            curl_easy_setopt_opensocketfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_OPENSOCKETFUNCTION openSocket)
+        easy_setopt_postfields_args:
+            @CURL: easy
+            @char: body
+            return: CURLcode
+            # Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.
+            # Usage and sources: ../help/base_curl.md#method-capi_df65aac35b6dd71d
+            curl_easy_setopt_postfields:
+                return: c.curl_easy_setopt(easy c.CURLOPT_POSTFIELDS body)
+        easy_setopt_prereqfunction_args:
+            @CURL: easy
+            curl_prereq_callback: beforeRequest
+            return: CURLcode
+            # Installs a callback that runs after connection setup and before the request is sent.
+            # Usage and sources: ../help/base_curl.md#method-capi_851ec29a8dbf6da2
+            curl_easy_setopt_prereqfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_PREREQFUNCTION beforeRequest)
+        easy_setopt_progressfunction_args:
+            @CURL: easy
+            curl_progress_callback: onProgress
+            return: CURLcode
+            # Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.
+            # Usage and sources: ../help/base_curl.md#method-capi_f8c099c40fe319ba
+            curl_easy_setopt_progressfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_PROGRESSFUNCTION onProgress)
+        easy_setopt_readfunction_args:
+            @CURL: easy
+            curl_read_callback: readBody
+            return: CURLcode
+            # Installs a callback to fill the upload buffer with data to send.
+            # Usage and sources: ../help/base_curl.md#method-capi_a84a3d416eff9faa
+            curl_easy_setopt_readfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_READFUNCTION readBody)
+        easy_setopt_resolver_start_function_args:
+            @CURL: easy
+            curl_resolver_start_callback: beforeResolve
+            return: CURLcode
+            # Sets the callback that runs before a host name is resolved to a network address.
+            # Usage and sources: ../help/base_curl.md#method-capi_bb21757badaa54e4
+            curl_easy_setopt_resolver_start_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_RESOLVER_START_FUNCTION beforeResolve)
+        easy_setopt_seekfunction_args:
+            @CURL: easy
+            curl_seek_callback: seek
+            return: CURLcode
+            # Allows libcurl to reposition the upload source when it needs to resend data.
+            # Usage and sources: ../help/base_curl.md#method-capi_f66d72a3126c2e4c
+            curl_easy_setopt_seekfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SEEKFUNCTION seek)
+        easy_setopt_sockoptfunction_args:
+            @CURL: easy
+            curl_sockopt_callback: configureSocket
+            return: CURLcode
+            # Installs a socket setup callback that runs after socket creation and before connection.
+            # Usage and sources: ../help/base_curl.md#method-capi_fff172a9e68896d7
+            curl_easy_setopt_sockoptfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SOCKOPTFUNCTION configureSocket)
+        easy_setopt_ssh_hostkeyfunction_args:
+            @CURL: easy
+            curl_sshhostkeycallback: checkHostKey
+            return: CURLcode
+            # Asks the application to check an SSH server key before the connection proceeds.
+            # Usage and sources: ../help/base_curl.md#method-capi_1655242d77493420
+            curl_easy_setopt_ssh_hostkeyfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SSH_HOSTKEYFUNCTION checkHostKey)
+        easy_setopt_ssh_keyfunction_args:
+            @CURL: easy
+            curl_sshkeycallback: compareKeys
+            return: CURLcode
+            # Installs a callback to compare an SSH server key against the known-host record.
+            # Usage and sources: ../help/base_curl.md#method-capi_cba389d5d1d9133d
+            curl_easy_setopt_ssh_keyfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SSH_KEYFUNCTION compareKeys)
+        easy_setopt_ssl_ctx_function_args:
+            @CURL: easy
+            curl_ssl_ctx_callback: configureTls
+            return: CURLcode
+            # Allows the application to configure the TLS context before the handshake.
+            # Usage and sources: ../help/base_curl.md#method-capi_20bddeea57719574
+            curl_easy_setopt_ssl_ctx_function:
+                return: c.curl_easy_setopt(easy c.CURLOPT_SSL_CTX_FUNCTION configureTls)
+        easy_setopt_url_args:
+            @CURL: easy
+            @char: url
+            return: CURLcode
+            # Sets the URL for the next transfer. Libcurl copies the null-terminated string.
+            # Usage and sources: ../help/base_curl.md#method-capi_979a7bf098201461
+            curl_easy_setopt_url:
+                return: c.curl_easy_setopt(easy c.CURLOPT_URL url)
+        easy_setopt_trailerfunction_args:
+            @CURL: easy
+            curl_trailer_callback: appendHeaders
+            return: CURLcode
+            # Supplies a callback to build trailing headers sent after the request body.
+            # Usage and sources: ../help/base_curl.md#method-capi_fc270ae18b6eaf82
+            curl_easy_setopt_trailerfunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_TRAILERFUNCTION appendHeaders)
+        easy_setopt_writefunction_args:
+            @CURL: easy
+            curl_write_callback: receiveBody
+            return: CURLcode
+            # Installs the callback that receives each block of downloaded data.
+            # Usage and sources: ../help/base_curl.md#method-capi_f3bffa7b9a42dd97
+            curl_easy_setopt_writefunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_WRITEFUNCTION receiveBody)
+        easy_setopt_xferinfofunction_args:
+            @CURL: easy
+            curl_xferinfo_callback: onProgress
+            return: CURLcode
+            # Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.
+            # Usage and sources: ../help/base_curl.md#method-capi_7dc95a54224e822a
+            curl_easy_setopt_xferinfofunction:
+                return: c.curl_easy_setopt(easy c.CURLOPT_XFERINFOFUNCTION onProgress)
+        multi_setopt_socketdata_args:
+            @CURLM: multi
+            @: context
+            return: CURLMcode
+            # Supplies the socket callback with application data shared by the transfer group.
+            # Usage and sources: ../help/base_curl.md#method-capi_6d10a95f27f1aaf7
+            curl_multi_setopt_socketdata:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_SOCKETDATA context)
+        multi_setopt_pipelining_site_bl_args:
+            @CURLM: multi
+            @@char: sites
+            return: CURLMcode
+            # Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.
+            # Usage and sources: ../help/base_curl.md#method-capi_64fb6b4273df88e3
+            curl_multi_setopt_pipelining_site_bl:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_PIPELINING_SITE_BL sites)
+        multi_setopt_content_length_penalty_size_args:
+            @CURLM: multi
+            curl_off_t: bytes
+            return: CURLMcode
+            # Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.
+            # Usage and sources: ../help/base_curl.md#method-capi_190857a67dbf4492
+            curl_multi_setopt_content_length_penalty_size:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE bytes)
+        multi_setopt_max_total_connections_args:
+            @CURLM: multi
+            long: limit
+            return: CURLMcode
+            # Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.
+            # Usage and sources: ../help/base_curl.md#method-capi_0df37b342782d84a
+            curl_multi_setopt_max_total_connections:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_MAX_TOTAL_CONNECTIONS limit)
+        multi_setopt_notifyfunction_args:
+            @CURLM: multi
+            curl_notify_callback: onNotify
+            return: CURLMcode
+            # Registers a notification callback for the transfer group. Select the events of interest separately.
+            # Usage and sources: ../help/base_curl.md#method-capi_ff9b392e35f0d885
+            curl_multi_setopt_notifyfunction:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_NOTIFYFUNCTION onNotify)
+        multi_setopt_pushfunction_args:
+            @CURLM: multi
+            curl_push_callback: onPush
+            return: CURLMcode
+            # Lets the application accept or decline a transfer offered by an HTTP/2 server.
+            # Usage and sources: ../help/base_curl.md#method-capi_c0d61211967ca896
+            curl_multi_setopt_pushfunction:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_PUSHFUNCTION onPush)
+        multi_setopt_socketfunction_args:
+            @CURLM: multi
+            curl_socket_callback: onSocket
+            return: CURLMcode
+            # Tells the event loop when to start or stop monitoring a socket.
+            # Usage and sources: ../help/base_curl.md#method-capi_ee648cfb5e74f23a
+            curl_multi_setopt_socketfunction:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_SOCKETFUNCTION onSocket)
+        multi_setopt_timerfunction_args:
+            @CURLM: multi
+            curl_multi_timer_callback: onTimer
+            return: CURLMcode
+            # Tells the event loop when to schedule the timer for its next call to libcurl.
+            # Usage and sources: ../help/base_curl.md#method-capi_43d9c9c1dd3b5942
+            curl_multi_setopt_timerfunction:
+                return: c.curl_multi_setopt(multi c.CURLMOPT_TIMERFUNCTION onTimer)
+        curl_easy_getinfo_certinfo_args :: net\curl\easy_getinfo_certinfo_args
+        curl_easy_getinfo_size_download_t_args :: net\curl\easy_getinfo_size_download_t_args
+        curl_easy_getinfo_cookielist_args :: net\curl\easy_getinfo_cookielist_args
+        curl_easy_getinfo_activesocket_args :: net\curl\easy_getinfo_activesocket_args
+        curl_easy_getinfo_tls_ssl_ptr_args :: net\curl\easy_getinfo_tls_ssl_ptr_args
+        curl_easy_getinfo_total_time_args :: net\curl\easy_getinfo_total_time_args
+        curl_easy_getinfo_response_code_args :: net\curl\easy_getinfo_response_code_args
+        curl_easy_getinfo_effective_url_args :: net\curl\easy_getinfo_effective_url_args
+        curl_easy_setopt_share_args :: net\curl\easy_setopt_share_args
+        curl_easy_setopt_stderr_args :: net\curl\easy_setopt_stderr_args
+        curl_easy_setopt_writedata_args :: net\curl\easy_setopt_writedata_args
+        curl_easy_setopt_chunk_bgn_function_args :: net\curl\easy_setopt_chunk_bgn_function_args
+        curl_easy_setopt_chunk_end_function_args :: net\curl\easy_setopt_chunk_end_function_args
+        curl_easy_setopt_closesocketfunction_args :: net\curl\easy_setopt_closesocketfunction_args
+        curl_easy_setopt_conv_from_network_function_args :: net\curl\easy_setopt_conv_from_network_function_args
+        curl_easy_setopt_stream_depends_args :: net\curl\easy_setopt_stream_depends_args
+        curl_easy_setopt_httppost_args :: net\curl\easy_setopt_httppost_args
+        curl_easy_setopt_mimepost_args :: net\curl\easy_setopt_mimepost_args
+        curl_easy_setopt_infilesize_large_args :: net\curl\easy_setopt_infilesize_large_args
+        curl_easy_setopt_httpheader_args :: net\curl\easy_setopt_httpheader_args
+        curl_easy_setopt_curlu_args :: net\curl\easy_setopt_curlu_args
+        curl_easy_setopt_debugfunction_args :: net\curl\easy_setopt_debugfunction_args
+        curl_easy_setopt_errorbuffer_args :: net\curl\easy_setopt_errorbuffer_args
+        curl_easy_setopt_fnmatch_function_args :: net\curl\easy_setopt_fnmatch_function_args
+        curl_easy_setopt_hstsreadfunction_args :: net\curl\easy_setopt_hstsreadfunction_args
+        curl_easy_setopt_hstswritefunction_args :: net\curl\easy_setopt_hstswritefunction_args
+        curl_easy_setopt_interleavefunction_args :: net\curl\easy_setopt_interleavefunction_args
+        curl_easy_setopt_ioctlfunction_args :: net\curl\easy_setopt_ioctlfunction_args
+        curl_easy_setopt_timeout_ms_args :: net\curl\easy_setopt_timeout_ms_args
+        curl_easy_setopt_opensocketfunction_args :: net\curl\easy_setopt_opensocketfunction_args
+        curl_easy_setopt_postfields_args :: net\curl\easy_setopt_postfields_args
+        curl_easy_setopt_prereqfunction_args :: net\curl\easy_setopt_prereqfunction_args
+        curl_easy_setopt_progressfunction_args :: net\curl\easy_setopt_progressfunction_args
+        curl_easy_setopt_readfunction_args :: net\curl\easy_setopt_readfunction_args
+        curl_easy_setopt_resolver_start_function_args :: net\curl\easy_setopt_resolver_start_function_args
+        curl_easy_setopt_seekfunction_args :: net\curl\easy_setopt_seekfunction_args
+        curl_easy_setopt_sockoptfunction_args :: net\curl\easy_setopt_sockoptfunction_args
+        curl_easy_setopt_ssh_hostkeyfunction_args :: net\curl\easy_setopt_ssh_hostkeyfunction_args
+        curl_easy_setopt_ssh_keyfunction_args :: net\curl\easy_setopt_ssh_keyfunction_args
+        curl_easy_setopt_ssl_ctx_function_args :: net\curl\easy_setopt_ssl_ctx_function_args
+        curl_easy_setopt_url_args :: net\curl\easy_setopt_url_args
+        curl_easy_setopt_trailerfunction_args :: net\curl\easy_setopt_trailerfunction_args
+        curl_easy_setopt_writefunction_args :: net\curl\easy_setopt_writefunction_args
+        curl_easy_setopt_xferinfofunction_args :: net\curl\easy_setopt_xferinfofunction_args
+        curl_multi_setopt_socketdata_args :: net\curl\multi_setopt_socketdata_args
+        curl_multi_setopt_pipelining_site_bl_args :: net\curl\multi_setopt_pipelining_site_bl_args
+        curl_multi_setopt_content_length_penalty_size_args :: net\curl\multi_setopt_content_length_penalty_size_args
+        curl_multi_setopt_max_total_connections_args :: net\curl\multi_setopt_max_total_connections_args
+        curl_multi_setopt_notifyfunction_args :: net\curl\multi_setopt_notifyfunction_args
+        curl_multi_setopt_pushfunction_args :: net\curl\multi_setopt_pushfunction_args
+        curl_multi_setopt_socketfunction_args :: net\curl\multi_setopt_socketfunction_args
+        curl_multi_setopt_timerfunction_args :: net\curl\multi_setopt_timerfunction_args
+        @curl_easy_getinfo_certinfo_args: curl_easy_getinfo_certinfo net\curl\easy_getinfo_certinfo_args\curl_easy_getinfo_certinfo
+        @curl_easy_getinfo_size_download_t_args: curl_easy_getinfo_size_download_t net\curl\easy_getinfo_size_download_t_args\curl_easy_getinfo_size_download_t
+        @curl_easy_getinfo_cookielist_args: curl_easy_getinfo_cookielist net\curl\easy_getinfo_cookielist_args\curl_easy_getinfo_cookielist
+        @curl_easy_getinfo_activesocket_args: curl_easy_getinfo_activesocket net\curl\easy_getinfo_activesocket_args\curl_easy_getinfo_activesocket
+        @curl_easy_getinfo_tls_ssl_ptr_args: curl_easy_getinfo_tls_ssl_ptr net\curl\easy_getinfo_tls_ssl_ptr_args\curl_easy_getinfo_tls_ssl_ptr
+        @curl_easy_getinfo_total_time_args: curl_easy_getinfo_total_time net\curl\easy_getinfo_total_time_args\curl_easy_getinfo_total_time
+        @curl_easy_getinfo_response_code_args: curl_easy_getinfo_response_code net\curl\easy_getinfo_response_code_args\curl_easy_getinfo_response_code
+        @curl_easy_getinfo_effective_url_args: curl_easy_getinfo_effective_url net\curl\easy_getinfo_effective_url_args\curl_easy_getinfo_effective_url
+        @curl_easy_setopt_share_args: curl_easy_setopt_share net\curl\easy_setopt_share_args\curl_easy_setopt_share
+        @curl_easy_setopt_stderr_args: curl_easy_setopt_stderr net\curl\easy_setopt_stderr_args\curl_easy_setopt_stderr
+        @curl_easy_setopt_writedata_args: curl_easy_setopt_writedata net\curl\easy_setopt_writedata_args\curl_easy_setopt_writedata
+        @curl_easy_setopt_chunk_bgn_function_args: curl_easy_setopt_chunk_bgn_function net\curl\easy_setopt_chunk_bgn_function_args\curl_easy_setopt_chunk_bgn_function
+        @curl_easy_setopt_chunk_end_function_args: curl_easy_setopt_chunk_end_function net\curl\easy_setopt_chunk_end_function_args\curl_easy_setopt_chunk_end_function
+        @curl_easy_setopt_closesocketfunction_args: curl_easy_setopt_closesocketfunction net\curl\easy_setopt_closesocketfunction_args\curl_easy_setopt_closesocketfunction
+        @curl_easy_setopt_conv_from_network_function_args: curl_easy_setopt_conv_from_network_function net\curl\easy_setopt_conv_from_network_function_args\curl_easy_setopt_conv_from_network_function
+        @curl_easy_setopt_stream_depends_args: curl_easy_setopt_stream_depends net\curl\easy_setopt_stream_depends_args\curl_easy_setopt_stream_depends
+        @curl_easy_setopt_httppost_args: curl_easy_setopt_httppost net\curl\easy_setopt_httppost_args\curl_easy_setopt_httppost
+        @curl_easy_setopt_mimepost_args: curl_easy_setopt_mimepost net\curl\easy_setopt_mimepost_args\curl_easy_setopt_mimepost
+        @curl_easy_setopt_infilesize_large_args: curl_easy_setopt_infilesize_large net\curl\easy_setopt_infilesize_large_args\curl_easy_setopt_infilesize_large
+        @curl_easy_setopt_httpheader_args: curl_easy_setopt_httpheader net\curl\easy_setopt_httpheader_args\curl_easy_setopt_httpheader
+        @curl_easy_setopt_curlu_args: curl_easy_setopt_curlu net\curl\easy_setopt_curlu_args\curl_easy_setopt_curlu
+        @curl_easy_setopt_debugfunction_args: curl_easy_setopt_debugfunction net\curl\easy_setopt_debugfunction_args\curl_easy_setopt_debugfunction
+        @curl_easy_setopt_errorbuffer_args: curl_easy_setopt_errorbuffer net\curl\easy_setopt_errorbuffer_args\curl_easy_setopt_errorbuffer
+        @curl_easy_setopt_fnmatch_function_args: curl_easy_setopt_fnmatch_function net\curl\easy_setopt_fnmatch_function_args\curl_easy_setopt_fnmatch_function
+        @curl_easy_setopt_hstsreadfunction_args: curl_easy_setopt_hstsreadfunction net\curl\easy_setopt_hstsreadfunction_args\curl_easy_setopt_hstsreadfunction
+        @curl_easy_setopt_hstswritefunction_args: curl_easy_setopt_hstswritefunction net\curl\easy_setopt_hstswritefunction_args\curl_easy_setopt_hstswritefunction
+        @curl_easy_setopt_interleavefunction_args: curl_easy_setopt_interleavefunction net\curl\easy_setopt_interleavefunction_args\curl_easy_setopt_interleavefunction
+        @curl_easy_setopt_ioctlfunction_args: curl_easy_setopt_ioctlfunction net\curl\easy_setopt_ioctlfunction_args\curl_easy_setopt_ioctlfunction
+        @curl_easy_setopt_timeout_ms_args: curl_easy_setopt_timeout_ms net\curl\easy_setopt_timeout_ms_args\curl_easy_setopt_timeout_ms
+        @curl_easy_setopt_opensocketfunction_args: curl_easy_setopt_opensocketfunction net\curl\easy_setopt_opensocketfunction_args\curl_easy_setopt_opensocketfunction
+        @curl_easy_setopt_postfields_args: curl_easy_setopt_postfields net\curl\easy_setopt_postfields_args\curl_easy_setopt_postfields
+        @curl_easy_setopt_prereqfunction_args: curl_easy_setopt_prereqfunction net\curl\easy_setopt_prereqfunction_args\curl_easy_setopt_prereqfunction
+        @curl_easy_setopt_progressfunction_args: curl_easy_setopt_progressfunction net\curl\easy_setopt_progressfunction_args\curl_easy_setopt_progressfunction
+        @curl_easy_setopt_readfunction_args: curl_easy_setopt_readfunction net\curl\easy_setopt_readfunction_args\curl_easy_setopt_readfunction
+        @curl_easy_setopt_resolver_start_function_args: curl_easy_setopt_resolver_start_function net\curl\easy_setopt_resolver_start_function_args\curl_easy_setopt_resolver_start_function
+        @curl_easy_setopt_seekfunction_args: curl_easy_setopt_seekfunction net\curl\easy_setopt_seekfunction_args\curl_easy_setopt_seekfunction
+        @curl_easy_setopt_sockoptfunction_args: curl_easy_setopt_sockoptfunction net\curl\easy_setopt_sockoptfunction_args\curl_easy_setopt_sockoptfunction
+        @curl_easy_setopt_ssh_hostkeyfunction_args: curl_easy_setopt_ssh_hostkeyfunction net\curl\easy_setopt_ssh_hostkeyfunction_args\curl_easy_setopt_ssh_hostkeyfunction
+        @curl_easy_setopt_ssh_keyfunction_args: curl_easy_setopt_ssh_keyfunction net\curl\easy_setopt_ssh_keyfunction_args\curl_easy_setopt_ssh_keyfunction
+        @curl_easy_setopt_ssl_ctx_function_args: curl_easy_setopt_ssl_ctx_function net\curl\easy_setopt_ssl_ctx_function_args\curl_easy_setopt_ssl_ctx_function
+        @curl_easy_setopt_url_args: curl_easy_setopt_url net\curl\easy_setopt_url_args\curl_easy_setopt_url
+        @curl_easy_setopt_trailerfunction_args: curl_easy_setopt_trailerfunction net\curl\easy_setopt_trailerfunction_args\curl_easy_setopt_trailerfunction
+        @curl_easy_setopt_writefunction_args: curl_easy_setopt_writefunction net\curl\easy_setopt_writefunction_args\curl_easy_setopt_writefunction
+        @curl_easy_setopt_xferinfofunction_args: curl_easy_setopt_xferinfofunction net\curl\easy_setopt_xferinfofunction_args\curl_easy_setopt_xferinfofunction
+        @curl_multi_setopt_socketdata_args: curl_multi_setopt_socketdata net\curl\multi_setopt_socketdata_args\curl_multi_setopt_socketdata
+        @curl_multi_setopt_pipelining_site_bl_args: curl_multi_setopt_pipelining_site_bl net\curl\multi_setopt_pipelining_site_bl_args\curl_multi_setopt_pipelining_site_bl
+        @curl_multi_setopt_content_length_penalty_size_args: curl_multi_setopt_content_length_penalty_size net\curl\multi_setopt_content_length_penalty_size_args\curl_multi_setopt_content_length_penalty_size
+        @curl_multi_setopt_max_total_connections_args: curl_multi_setopt_max_total_connections net\curl\multi_setopt_max_total_connections_args\curl_multi_setopt_max_total_connections
+        @curl_multi_setopt_notifyfunction_args: curl_multi_setopt_notifyfunction net\curl\multi_setopt_notifyfunction_args\curl_multi_setopt_notifyfunction
+        @curl_multi_setopt_pushfunction_args: curl_multi_setopt_pushfunction net\curl\multi_setopt_pushfunction_args\curl_multi_setopt_pushfunction
+        @curl_multi_setopt_socketfunction_args: curl_multi_setopt_socketfunction net\curl\multi_setopt_socketfunction_args\curl_multi_setopt_socketfunction
+        @curl_multi_setopt_timerfunction_args: curl_multi_setopt_timerfunction net\curl\multi_setopt_timerfunction_args\curl_multi_setopt_timerfunction

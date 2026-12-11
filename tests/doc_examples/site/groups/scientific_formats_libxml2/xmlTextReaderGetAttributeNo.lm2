@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+int: hasAddress address != 0

@@ -10,10 +10,10 @@ Group: `document\json`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L64734) | Parse, build and serialize JSON with reference-counted values. |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66020) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63618) | JSON parsing and construction use an owned tree of cJSON nodes. |
-| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65966) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
+| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) · [Example](../../docs/core_catalog/bindings/help/acoustic_jansson.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L64734) | Parse, build and serialize JSON with reference-counted values. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66020) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_cjson.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63618) | JSON parsing and construction use an owned tree of cJSON nodes. |
+| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_jsmn.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65966) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -49,8 +49,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-143)
 
   Source: [ncjson.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L71) · [ncjson.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L72)
@@ -68,8 +66,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   ```lm2
   document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-150)
 
@@ -89,8 +85,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\cjson\Parse(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1222)
 
   Source: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L153) · [cJSON.h:154](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
@@ -107,7 +101,17 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\cjson\ParseWithLength(input_value input_buffer_length)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_38d234b288ea6b0c"></a>
+  **LMX example · `cJSON_ParseWithLength`**
+
+  Save the address returned by `ParseWithLength` and check it before accessing the data.
+
+  ```lm2
+  @document\json\cjson\cJSON: address document\json\cjson\ParseWithLength(givenValue buffer_length)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [cJSON.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1227)
 
@@ -124,8 +128,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   ```lm2
   document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1142)
 
@@ -145,8 +147,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1126)
 
   Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L157) · [cJSON.h:158](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
@@ -165,8 +165,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jsmn.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265)
 
   Source: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
@@ -182,8 +180,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   ```lm2
   document\json\jansson\load_callback(input_callback input_data input_flags input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [load.c:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1081)
 
@@ -201,8 +197,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\jansson\load_file(input_path input_flags input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [load.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1031)
 
   Source: [jansson.h:374](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L374)
@@ -218,8 +212,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   ```lm2
   document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [load.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-943)
 
@@ -237,8 +229,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\jansson\loadf(input_input input_flags input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [load.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-968)
 
   Source: [jansson.h:370](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L370)
@@ -254,8 +244,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   ```lm2
   document\json\jansson\loadfd(input_input input_flags input_error)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [load.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1003)
 
@@ -273,8 +261,6 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   document\json\jansson\loads(input_input input_flags input_error)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [load.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-902)
 
   Source: [jansson.h:366](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
@@ -284,58 +270,25 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
 <a id="example-capi_b68087f984a35ebb"></a>
-### Call template: `document\json\jsmn_parse`
+### LMX example · `jsmn_parse`
 
-Tokenize the seven-byte JSON object {"a":1}; expect object, key and primitive tokens.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Initialize the parser with `jsmn_init`. The object `{"a":1}` occupies seven bytes. Reserve three token records to describe its parts.
 
 ```lm2
-Examples:
-    usage:
-        @document\json\jsmn\jsmn_parser: parser
-        const_char_ptr: js
-        const_size_t: len
-        @document\json\jsmn\jsmntok_t: tokens
-        const_uint: num_tokens
-        return: int
-        run:
-            return: document\json\jsmn_parse(parser js len tokens num_tokens)
+ReadJsonObject:
+    @document\json\jsmn\jsmn_parser: parser
+    const_char_ptr: json
+    @document\json\jsmn\jsmntok_t: tokens
+    return: int
+    run:
+        const_size_t: length 7
+        const_uint: capacity 3
+        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
-Native inputs of this example:
+Result 3 means the object, key `a` and number 1 all fit. Token offsets refer to the input text, so keep it while reading the values.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `parser` | A jsmn_parser freshly initialized by jsmn_init. |
-| `js` | A readable buffer containing exactly the seven UTF-8 bytes of {"a":1}. |
-| `len` | `7` — Input byte count, excluding any NUL terminator. |
-| `tokens` | An admitted writable array of at least three jsmntok_t objects with the selected JSMN_PARENT_LINKS layout. |
-| `num_tokens` | `3` — Token capacity. |
-
-Conditions of this example:
-
-- The parser does not allocate or copy text. Keep the original bytes and token array live while consumers interpret token start/end offsets.
-
-The check expects the native result: `3`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read tokens[0].type from the actual parsed token array. The outer token spans the complete object. | `1` |
-| Read tokens[0].start from the actual parsed token array. The outer token spans the complete object. | `0` |
-| Read tokens[0].end from the actual parsed token array. The outer token spans the complete object. | `7` |
-| Read tokens[1].type from the actual parsed token array. The key token points to a without the quote bytes. | `3` |
-| Read tokens[1].start from the actual parsed token array. The key token points to a without the quote bytes. | `2` |
-| Read tokens[1].end from the actual parsed token array. The key token points to a without the quote bytes. | `3` |
-| Read tokens[2].type from the actual parsed token array. The value token points to the digit 1. | `4` |
-| Read tokens[2].start from the actual parsed token array. The value token points to the digit 1. | `5` |
-| Read tokens[2].end from the actual parsed token array. The value token points to the digit 1. | `6` |
-
-[LMX example](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L78) · [LMX test](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L149)
-
-Test execution status: `NOT_RUN`.
+[`jsmn_parse`](../../docs/core_catalog/bindings/help/systems_jsmn.md#method-capi_b68087f984a35ebb) · [Reference inputs](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L78) · [Call check](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L149)
 
 <a id="purpose-objects"></a>
 ## Objects and fields
@@ -360,8 +313,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\cJSONUtils_SortObject(input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1311)
 
   Source: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L80) · [cJSON_Utils.h:81](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
@@ -378,8 +329,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\AddArrayToObject(input_object input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2231)
 
   Source: [cJSON.h:278](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
@@ -395,8 +344,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2171)
 
@@ -426,15 +373,13 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63945):**
 
   ```lm2
   document\json\cjson\AddFalseToObject(input_object input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2159)
 
@@ -451,8 +396,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2125)
 
@@ -482,15 +425,13 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L64264):**
 
   ```lm2
   document\json\cjson\AddItemToObject(input_object input_string input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2104)
 
@@ -510,8 +451,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2110)
 
   Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L230) · [cJSON.h:233](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
@@ -529,8 +468,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\AddNullToObject(input_object input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2135)
 
@@ -560,7 +497,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
       cJSON_Delete(root);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L64036):**
 
@@ -568,7 +505,17 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\AddNumberToObject(input_object input_name input_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_baa5a20a052977bd"></a>
+  **LMX example · `cJSON_AddNumberToObject`**
+
+  Save the address returned by `AddNumberToObject` and check it before accessing the data.
+
+  ```lm2
+  @document\json\cjson\cJSON: address document\json\cjson\AddNumberToObject(object name number)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [cJSON.c:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2183)
 
@@ -586,8 +533,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\AddObjectToObject(input_object input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2219)
 
   Source: [cJSON.h:277](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
@@ -603,8 +548,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\AddRawToObject(input_object input_name input_raw)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2207)
 
@@ -634,15 +577,13 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   if (print_preallocated(root) != 0) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L64006):**
 
   ```lm2
   document\json\cjson\AddStringToObject(input_object input_name input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2195)
 
@@ -659,8 +600,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\AddTrueToObject(input_object input_name)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2147)
 
@@ -690,15 +629,13 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   cJSON_AddNumberToObject(fmt, "frame rate", 24);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L64464):**
 
   ```lm2
   document\json\cjson\CreateObject()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [cJSON.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2594)
 
@@ -718,8 +655,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\CreateObjectReference(input_child)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2545)
 
   Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L215) · [cJSON.h:217](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
@@ -735,8 +670,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\DeleteItemFromObject(input_object input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2308)
 
@@ -754,8 +687,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\DetachItemFromObject(input_object input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2294)
 
   Source: [cJSON.h:242](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
@@ -772,8 +703,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\IsObject(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3037)
 
   Source: [cJSON.h:197](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
@@ -789,8 +718,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2435)
 
@@ -810,8 +737,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [value.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-65)
 
   Source: [jansson.h:93](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L93) · [jansson.h:95](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L95)
@@ -827,8 +752,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_set(input_object input_key input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248)
 
@@ -846,8 +769,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_set_new(input_object input_key input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-146)
 
   Source: [jansson.h:193](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L193)
@@ -863,8 +784,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-117)
 
@@ -882,8 +801,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_set_nocheck(input_object input_key input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257)
 
   Source: [jansson.h:257](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L257)
@@ -899,8 +816,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_setn(input_object input_key input_key_len input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252)
 
@@ -918,8 +833,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-155)
 
   Source: [jansson.h:194](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L194)
@@ -935,8 +848,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-125)
 
@@ -954,8 +865,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262)
 
   Source: [jansson.h:262](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L262)
@@ -971,8 +880,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_update(input_object input_other)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-193)
 
@@ -990,8 +897,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_update_existing(input_object input_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-209)
 
   Source: [jansson.h:202](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L202)
@@ -1007,8 +912,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_update_existing_new(input_object input_other)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277)
 
@@ -1026,8 +929,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_update_missing(input_object input_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-225)
 
   Source: [jansson.h:203](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L203)
@@ -1043,8 +944,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_update_missing_new(input_object input_other)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283)
 
@@ -1062,8 +961,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_update_new(input_object input_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271)
 
   Source: [jansson.h:271](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L271)
@@ -1079,8 +976,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_update_recursive(input_object input_other)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-276)
 
@@ -1107,8 +1002,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\GetObjectItem(input_object input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1968)
 
   Source: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L177) · [cJSON.h:178](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
@@ -1124,8 +1017,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1973)
 
@@ -1143,8 +1034,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\HasObjectItem(input_object input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1978)
 
   Source: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
@@ -1160,8 +1049,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_get(input_object input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-100)
 
@@ -1179,8 +1066,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_getn(input_object input_key input_key_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-107)
 
   Source: [jansson.h:191](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L191)
@@ -1196,8 +1081,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_iter(input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-288)
 
@@ -1215,8 +1098,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_iter_at(input_object input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-298)
 
   Source: [jansson.h:206](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L206)
@@ -1232,8 +1113,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_iter_key(input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-318)
 
@@ -1251,8 +1130,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_iter_key_len(input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-325)
 
   Source: [jansson.h:210](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
@@ -1268,8 +1145,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_iter_next(input_object input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-308)
 
@@ -1287,8 +1162,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_iter_set(input_object input_iter input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267)
 
   Source: [jansson.h:267](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L267)
@@ -1304,8 +1177,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_iter_set_new(input_object input_iter input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-339)
 
@@ -1323,8 +1194,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_iter_value(input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-332)
 
   Source: [jansson.h:211](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
@@ -1340,8 +1209,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_key_to_iter(input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-349)
 
@@ -1359,7 +1226,17 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_size(input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7a1ab211076e92c9"></a>
+  **LMX example · `json_object_size`**
+
+  Compare the result of `object_size` with a threshold of 16, including the boundary.
+
+  ```lm2
+  size_t: measured document\json\jansson\object_size(object)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [value.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-90)
 
@@ -1386,8 +1263,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-198)
 
   Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L77) · [cJSON_Utils.h:78](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
@@ -1403,8 +1278,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1316)
 
@@ -1422,8 +1295,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2313)
 
   Source: [cJSON.h:245](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
@@ -1439,8 +1310,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2301)
 
@@ -1458,8 +1327,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2440)
 
   Source: [cJSON.h:252](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
@@ -1475,8 +1342,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_clear(input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-181)
 
@@ -1494,8 +1359,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_del(input_object input_key)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-164)
 
   Source: [jansson.h:198](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L198)
@@ -1511,8 +1374,6 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   ```lm2
   document\json\jansson\object_deln(input_object input_key input_key_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-171)
 
@@ -1532,7 +1393,18 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   document\json\jansson\object_seed(input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_907532dff4e6022c"></a>
+  **LMX example · `json_object_seed`**
+
+  Count calls to `object_seed` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      document\json\jansson\object_seed(seed)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation — source variants:** [hashtable_seed.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-199) · [hashtable_seed.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-220) · [hashtable_seed.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-247) · [hashtable_seed.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-267)
 
@@ -1563,8 +1435,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1136)
 
   Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L41) · [cJSON_Utils.h:42](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
@@ -1582,8 +1452,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\AddItemReferenceToArray(input_array input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2115)
 
@@ -1615,15 +1483,13 @@ An array stores ordered values. An index selects an element and size counts elem
       exit(EXIT_FAILURE);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L64499):**
 
   ```lm2
   document\json\cjson\AddItemToArray(input_array input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2046)
 
@@ -1653,15 +1519,13 @@ An array stores ordered values. An index selects an element and size counts elem
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L64448):**
 
   ```lm2
   document\json\cjson\CreateArray()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [cJSON.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2583)
 
@@ -1679,8 +1543,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\CreateArrayReference(input_child)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2556)
 
   Source: [cJSON.h:218](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
@@ -1697,8 +1559,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\CreateDoubleArray(input_numbers input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2686)
 
   Source: [cJSON.h:224](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
@@ -1714,8 +1574,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\CreateFloatArray(input_numbers input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2646)
 
@@ -1747,15 +1605,13 @@ An array stores ordered values. An index selects an element and size counts elem
       exit(EXIT_FAILURE);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L64165):**
 
   ```lm2
   document\json\cjson\CreateIntArray(input_numbers input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2606)
 
@@ -1785,15 +1641,13 @@ An array stores ordered values. An index selects an element and size counts elem
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L64099):**
 
   ```lm2
   document\json\cjson\CreateStringArray(input_strings input_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2726)
 
@@ -1811,8 +1665,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\DeleteItemFromArray(input_array input_which)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2289)
 
   Source: [cJSON.h:241](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
@@ -1828,8 +1680,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\DetachItemFromArray(input_array input_which)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2279)
 
@@ -1849,8 +1699,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\DetachItemViaPointer(input_parent input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2243)
 
   Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L238) · [cJSON.h:239](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
@@ -1868,8 +1716,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\GetArrayItem(input_array input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1926)
 
@@ -1889,8 +1735,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\GetArraySize(input_array)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1884)
 
   Source: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L173) · [cJSON.h:174](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
@@ -1909,8 +1753,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2319)
 
   Source: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L247) · [cJSON.h:248](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
@@ -1926,8 +1768,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\IsArray(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3027)
 
@@ -1945,8 +1785,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2402)
 
   Source: [cJSON.h:250](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
@@ -1962,8 +1800,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2353)
 
@@ -1983,8 +1819,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [value.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-433)
 
   Source: [value.c:431](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L431) · [jansson.h:96](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L96)
@@ -2000,8 +1834,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\jansson\array_append(input_array input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303)
 
@@ -2019,8 +1851,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_append_new(input_array input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-533)
 
   Source: [jansson.h:293](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L293)
@@ -2036,8 +1866,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\jansson\array_clear(input_array)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-607)
 
@@ -2055,8 +1883,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_extend(input_array input_other)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-622)
 
   Source: [jansson.h:297](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L297)
@@ -2072,8 +1898,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\jansson\array_get(input_array input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-468)
 
@@ -2091,8 +1915,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_insert(input_array input_ind input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307)
 
   Source: [jansson.h:307](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L307)
@@ -2108,8 +1930,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\jansson\array_insert_new(input_array input_index input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-556)
 
@@ -2127,8 +1947,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_remove(input_array input_index)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-586)
 
   Source: [jansson.h:295](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L295)
@@ -2144,8 +1962,6 @@ An array stores ordered values. An index selects an element and size counts elem
   ```lm2
   document\json\jansson\array_set(input_array input_ind input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299)
 
@@ -2163,8 +1979,6 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_set_new(input_array input_index input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-480)
 
   Source: [jansson.h:292](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L292)
@@ -2181,7 +1995,17 @@ An array stores ordered values. An index selects an element and size counts elem
   document\json\jansson\array_size(input_array)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_304891d655ed20f0"></a>
+  **LMX example · `json_array_size`**
+
+  Compare the result of `array_size` with a threshold of 16, including the boundary.
+
+  ```lm2
+  size_t: measured document\json\jansson\array_size(array)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [value.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-461)
 
@@ -2192,37 +2016,22 @@ An array stores ordered values. An index selects an element and size counts elem
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_size](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L289)
 
 <a id="example-capi_7996a557560719f4"></a>
-### Call template: `document\json\GetArraySize`
+### LMX example · `cJSON_GetArraySize`
 
-Parse [1,2,3] and count the three child items.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Parse JSON `[1,2,3]` and verify that the result is an array. Find the zero-based index of its last item.
 
 ```lm2
-Examples:
-    usage:
-        @document\json\cjson\const_cJSON: array
-        return: int
-        run:
-            return: document\json\GetArraySize(array)
+LastItemIndex:
+    @document\json\cjson\const_cJSON: items
+    return: int
+    run:
+        int: length document\json\cjson\GetArraySize(items)
+        return: length - 1
 ```
 
-Native inputs of this example:
+The array has three items, giving last index 2. An empty array gives −1.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `array` | A nonnull cJSON array returned by a successful parse of the complete JSON text [1,2,3]. |
-
-Conditions of this example:
-
-- The fixture checks parsing and the array kind before calling the accessor.
-- The root owns its array children. Delete the root once with cJSON_Delete after the accessor returns; do not independently delete owned children.
-
-The check expects the native result: `3`.
-
-[LMX example](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L65)
-
-Test execution status: `NOT_RUN`.
+[`cJSON_GetArraySize`](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7996a557560719f4) · [Reference inputs](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L65)
 
 <a id="purpose-values"></a>
 ## Values and types
@@ -2245,8 +2054,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\netcdf\NCJaddstring(input_json input_sort input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-957)
 
   Source: [ncjson.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L98) · [ncjson.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L99)
@@ -2264,8 +2071,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\netcdf\NCJappendstring(input_object input_sort input_s)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1071)
 
@@ -2285,8 +2090,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1016)
 
   Source: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1014) · [ncjson.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L113)
@@ -2304,8 +2107,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-599)
 
@@ -2325,8 +2126,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-605)
 
   Source: [ncjson.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L86) · [ncjson.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L87)
@@ -2343,8 +2142,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\CreateBool(input_boolean)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2479)
 
   Source: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
@@ -2360,8 +2157,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\CreateFalse()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [cJSON.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2468)
 
@@ -2381,8 +2176,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\CreateNull()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [cJSON.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2446)
 
   Source: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L200) · [cJSON.h:201](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
@@ -2398,8 +2191,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\CreateNumber(input_num)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2490)
 
@@ -2429,15 +2220,13 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63849):**
 
   ```lm2
   document\json\cjson\CreateString(input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2516)
 
@@ -2457,8 +2246,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\CreateStringReference(input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2533)
 
   Source: [cJSON.h:212](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L212) · [cJSON.h:214](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
@@ -2474,8 +2261,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\CreateTrue()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [cJSON.c:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2457)
 
@@ -2493,7 +2278,17 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\GetNumberValue(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_298964f847a81abd"></a>
+  **LMX example · `cJSON_GetNumberValue`**
+
+  The number node item stores a unit price of 12.5. Find the cost of three items.
+
+  ```lm2
+  double: unitPrice document\json\cjson\GetNumberValue(item)
+  double: total 3.0 * unitPrice
+  ```
+
+  The total is 37.5. Check the node type first because other types yield NaN.
 
   **C implementation:** [cJSON.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-109)
 
@@ -2513,8 +2308,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\GetStringValue(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-99)
 
   Source: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L184) · [cJSON.h:185](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
@@ -2531,8 +2324,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\IsBool(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2988)
 
   Source: [cJSON.h:192](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
@@ -2548,8 +2339,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\IsFalse(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2967)
 
@@ -2569,8 +2358,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\IsInvalid(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2957)
 
   Source: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L188) · [cJSON.h:189](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
@@ -2586,8 +2373,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\IsNull(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2997)
 
@@ -2605,8 +2390,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\IsNumber(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3007)
 
   Source: [cJSON.h:194](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
@@ -2622,8 +2405,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\IsRaw(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3047)
 
@@ -2641,8 +2422,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\IsString(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3017)
 
   Source: [cJSON.h:195](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
@@ -2658,8 +2437,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\cjson\IsTrue(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2977)
 
@@ -2679,8 +2456,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\SetNumberHelper(input_object input_number)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-411)
 
   Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L282) · [cJSON.h:283](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
@@ -2699,8 +2474,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\cjson\SetValuestring(input_object input_valuestring)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-430)
 
   Source: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L285) · [cJSON.h:286](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
@@ -2716,8 +2489,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\false()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [value.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-981)
 
@@ -2737,8 +2508,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\integer(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-884)
 
   Source: [value.c:882](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L882) · [jansson.h:101](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L101)
@@ -2754,8 +2523,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\integer_set(input_integer input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-901)
 
@@ -2773,8 +2540,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\integer_value(input_integer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-894)
 
   Source: [jansson.h:313](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L313)
@@ -2790,8 +2555,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\null()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [value.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-986)
 
@@ -2811,8 +2574,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\number_value(input_json)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-965)
 
   Source: [value.c:963](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L963) · [jansson.h:315](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L315)
@@ -2831,8 +2592,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\real(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-922)
 
   Source: [value.c:920](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L920) · [jansson.h:102](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L102)
@@ -2848,8 +2607,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\real_set(input_real input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-944)
 
@@ -2867,8 +2624,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\real_value(input_real)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-937)
 
   Source: [jansson.h:314](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L314)
@@ -2884,8 +2639,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\string(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-751)
 
@@ -2903,8 +2656,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\string_length(input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-772)
 
   Source: [jansson.h:312](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L312)
@@ -2920,8 +2671,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\string_nocheck(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-735)
 
@@ -2939,8 +2688,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\string_set(input_string input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-805)
 
   Source: [jansson.h:317](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L317)
@@ -2956,8 +2703,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\string_set_nocheck(input_string input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-779)
 
@@ -2975,8 +2720,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\string_setn(input_string input_value input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-812)
 
   Source: [jansson.h:318](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L318)
@@ -2992,8 +2735,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\string_setn_nocheck(input_string input_value input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-786)
 
@@ -3011,8 +2752,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\string_value(input_string)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-765)
 
   Source: [jansson.h:311](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L311)
@@ -3029,8 +2768,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   document\json\jansson\stringn(input_value input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-758)
 
   Source: [jansson.h:98](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
@@ -3046,8 +2783,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\stringn_nocheck(input_value input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-742)
 
@@ -3066,8 +2801,6 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\jansson\true()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [value.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-976)
 
@@ -3098,8 +2831,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\netcdf\NCJdump(input_json input_flags input_arg3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1301)
 
   Source: [ncjson.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L130) · [ncjson.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L131)
@@ -3117,8 +2848,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1108)
 
@@ -3150,7 +2879,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L64566):**
 
@@ -3158,7 +2887,17 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\cjson\Print(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_daa1ad85f1c3d335"></a>
+  **LMX example · `cJSON_Print`**
+
+  Save the address returned by `Print` and check it before accessing the data.
+
+  ```lm2
+  @char: address document\json\cjson\Print(item)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [cJSON.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1302)
 
@@ -3177,8 +2916,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1312)
 
@@ -3210,15 +2947,13 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
       free(out);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L64369):**
 
   ```lm2
   document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1343)
 
@@ -3238,8 +2973,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\cjson\PrintUnformatted(input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1307)
 
   Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
@@ -3255,8 +2988,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dump.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-483)
 
@@ -3274,8 +3005,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\jansson\dump_file(input_json input_path input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dump.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-468)
 
   Source: [jansson.h:398](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L398)
@@ -3291,8 +3020,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dump.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-451)
 
@@ -3310,8 +3037,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\jansson\dumpf(input_json input_output input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dump.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-460)
 
   Source: [jansson.h:396](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L396)
@@ -3328,8 +3053,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\jansson\dumpfd(input_json input_output input_flags)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dump.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-464)
 
   Source: [jansson.h:397](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L397)
@@ -3345,8 +3068,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\jansson\dumps(input_json input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dump.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-428)
 
@@ -3378,8 +3099,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\jansson\vsprintf(input_fmt input_ap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-839)
 
   Source: [jansson.h:344](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L344)
@@ -3397,8 +3116,6 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   ```lm2
   document\json\netcdf\NCJunparse(input_json input_flags input_textp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1143)
 
@@ -3431,8 +3148,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJappend(input_object input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1054)
 
   Source: [ncjson.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1052) · [ncjson.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L101)
@@ -3450,8 +3165,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJappendint(input_object input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1090)
 
@@ -3471,8 +3184,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJclone(input_json input_clonep)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-882)
 
   Source: [ncjson.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L125) · [ncjson.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L126)
@@ -3490,8 +3201,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-731)
 
@@ -3511,8 +3220,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-626)
 
   Source: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L89) · [ncjson.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L90)
@@ -3530,8 +3237,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJdictlookup(input_dict input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-649)
 
@@ -3551,8 +3256,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJdictsort(input_jdict)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1318)
 
   Source: [ncjson.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L136) · [ncjson.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L137)
@@ -3570,8 +3273,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-977)
 
@@ -3591,8 +3292,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ncjson.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1033)
 
   Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1031) · [ncjson.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L119)
@@ -3610,8 +3309,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJnew(input_sort input_objectp)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-569)
 
@@ -3631,7 +3328,18 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJreclaim(input_json)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_09723d711859db97"></a>
+  **LMX example · `NCJreclaim`**
+
+  Count calls to `NCJreclaim` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      document\json\netcdf\NCJreclaim(json)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [ncjson.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-526)
 
@@ -3650,8 +3358,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJtotext(input_json input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ncjson.c:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1287)
 
@@ -3678,8 +3384,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1038)
 
   Source: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L43) · [cJSON_Utils.h:44](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
@@ -3695,8 +3399,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1067)
 
@@ -3716,8 +3418,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1473)
 
   Source: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L73) · [cJSON_Utils.h:74](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
@@ -3733,8 +3433,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1478)
 
@@ -3754,7 +3452,17 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_da0dc2df211ea13d"></a>
+  **LMX example · `cJSONUtils_GeneratePatches`**
+
+  Save the address returned by `cJSONUtils_GeneratePatches` and check it before accessing the data.
+
+  ```lm2
+  @document\json\cjson\cJSON: address document\json\cjson\cJSONUtils_GeneratePatches(from to)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [cJSON_Utils.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1281)
 
@@ -3771,8 +3479,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1296)
 
@@ -3792,8 +3498,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1381)
 
   Source: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L69) · [cJSON_Utils.h:70](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
@@ -3809,8 +3513,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1386)
 
@@ -3830,8 +3532,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\Compare(input_a input_b input_case_sensitive)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3057)
 
   Source: [cJSON.h:259](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L259) · [cJSON.h:261](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
@@ -3849,8 +3549,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\Duplicate(input_item input_recurse)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2769)
 
@@ -3870,8 +3568,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\copy(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1058)
 
   Source: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1056) · [jansson.h:351](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L351)
@@ -3887,8 +3583,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\deep_copy(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1082)
 
@@ -3907,8 +3601,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\equal(input_value1 input_value2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [value.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1022)
 
@@ -3935,8 +3627,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON_Utils.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-348)
 
   Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L33) · [cJSON_Utils.h:34](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
@@ -3952,8 +3642,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON_Utils.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-353)
 
@@ -3972,8 +3660,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\CreateRaw(input_raw)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2566)
 
@@ -4005,15 +3691,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L64508):**
 
   ```lm2
   document\json\cjson\Delete(input_item)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-253)
 
@@ -4033,8 +3717,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\GetErrorPtr()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [cJSON.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-94)
 
   Source: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L181) · [cJSON.h:182](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
@@ -4053,8 +3735,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\InitHooks(input_hooks)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-209)
 
   Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L149) · [cJSON.h:150](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
@@ -4072,8 +3752,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\Minify(input_json)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2909)
 
@@ -4104,7 +3782,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+  Example license — MIT.
 
   **Call shape [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L64440):**
 
@@ -4112,7 +3790,17 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\Version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_f06f233d0a8ebb48"></a>
+  **LMX example · `cJSON_Version`**
+
+  Save the address returned by `Version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address document\json\cjson\Version()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [cJSON.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-124)
 
@@ -4129,8 +3817,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\cjson\free(input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cJSON.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3187)
 
@@ -4150,8 +3836,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\cjson\malloc(input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cJSON.c:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3182)
 
   Source: [cJSON.h:298](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L298) · [cJSON.h:299](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)
@@ -4168,15 +3852,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\jansson_version_cmp(2 15 1)
   ```
 
-  Source-grounded example from the component help. Expected result: 0. Execution: NOT_RUN.
+  Expected result — `0`.
 
   **Call shape [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64811):**
 
   ```lm2
   document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [version.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16)
 
@@ -4196,8 +3878,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\jansson_version_str()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [version.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-14)
 
   Source: [jansson.h:416](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L416) · [jansson.h:418](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L418)
@@ -4216,8 +3896,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jsmn\jsmn_init(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jsmn.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456)
 
   Source: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L89) · [jsmn.h:92](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
@@ -4234,8 +3912,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\decref(input_json)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131)
 
   Source: [jansson.h:131](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L131)
@@ -4251,8 +3927,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\decrefp(input_json)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137)
 
@@ -4272,8 +3946,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\delete(input_json)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [value.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-993)
 
   Source: [value.c:991](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L991) · [jansson.h:128](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L128)
@@ -4289,8 +3961,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\error_code(input_e)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181)
 
@@ -4308,8 +3978,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [memory.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-89)
 
   Source: [jansson.h:409](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
@@ -4326,8 +3994,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [memory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-95)
 
   Source: [jansson.h:413](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
@@ -4343,8 +4009,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\incref(input_json)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122)
 
@@ -4388,8 +4052,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [memory.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-76)
 
   Source: [jansson.h:408](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
@@ -4405,8 +4067,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [memory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-82)
 
@@ -4448,8 +4108,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pack_unpack.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-839)
 
   Source: [jansson.h:329](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L329)
@@ -4466,8 +4124,6 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pack_unpack.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-896)
 
   Source: [jansson.h:337](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)
@@ -4477,36 +4133,21 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_vunpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)
 
 <a id="example-capi_49f65f3906c14e7d"></a>
-#### Example: `document\json\jansson_version_cmp`
+#### LMX example · `jansson_version_cmp`
 
-Compare the pinned Jansson version with 2.15.1.
+The application needs Jansson 2.15.1 or later. Compare the loaded version with that minimum.
 
 ```lm2
-Examples:
-    usage:
+HasRequiredJansson:
+    return: int
+    run:
         int: major 2
         int: minor 15
-        int: micro 1
-        return: int
-        run:
-            return: document\json\jansson_version_cmp(major minor micro)
+        int: patch 1
+        int: order document\json\jansson\jansson_version_cmp(major minor patch)
+        return: order >= 0
 ```
 
-With these initialized values, the call in CODE is:
+Zero means an exact match. A newer version gives a positive result. Either satisfies the requirement.
 
-```lm2
-C99Help_acoustic_jansson\Examples\usage\run()
-```
-
-The check expects the native result: `0`.
-
-[LMX example](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L60)
-
-Test execution status: `NOT_RUN`.
-
-The source checks cover these cases:
-
-| Arguments | Result |
-| --- | --- |
-| `2 15 1` | `0` |
-| `2 15 0` | `1` |
+[`jansson_version_cmp`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_49f65f3906c14e7d) · [Reference inputs](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L60)

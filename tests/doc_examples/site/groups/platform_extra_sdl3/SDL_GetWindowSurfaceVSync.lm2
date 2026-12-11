@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+if: flag
+    matches += 1

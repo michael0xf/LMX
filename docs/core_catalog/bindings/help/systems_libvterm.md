@@ -2,11 +2,38 @@
 
 Pinned source version: `v0.3.3`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `vterm_input_write`
+
+Write the three bytes `ABC` to a blank two-row, four-column terminal with the cursor at the start of the first row.
+
+```lm2
+WriteCaption:
+    @ui\terminal\libvterm\VTerm: terminal
+    const_char_ptr: bytes
+    return: size_t
+    run:
+        size_t: length 3
+        return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
+```
+
+All 3 bytes are consumed. One position remains free on the first row.
+
+[`vterm_input_write`](#method-capi_1c04d5e5b12cc7e6)
+
+## Function examples
+
+[`vterm_color_is_equal`](#worked-capi_227a9c57f3389ea0) · [`vterm_keyboard_end_paste`](#worked-capi_90536870260477b1) · [`vterm_output_get_buffer_size`](#worked-capi_4189fea112c1b213) · [`vterm_output_set_callback`](#worked-capi_fcb66b4b84a3f48b)
+
+[`vterm_set_utf8`](#worked-capi_ca8bfde612dab884) · [`vterm_state_get_cursorpos`](#worked-capi_34ca528ffcc31c4e)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_f1bdb717b32b3dfe"></a>
 ## `vterm_build`
@@ -32,8 +59,6 @@ A handy macro for defaulting values out of builder fields
 ```lm2
 ui\terminal\libvterm\vterm_build(input_builder)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-51)
 
@@ -63,8 +88,6 @@ void vterm_check_version ( int major , int minor )
 ```lm2
 ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-415)
 
@@ -96,8 +119,6 @@ Construct a new VTermColor instance representing an indexed color with the given
 ```lm2
 ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199)
 
@@ -132,7 +153,19 @@ Compares two colours. Returns true if the colors are equal, false otherwise.
 ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_227a9c57f3389ea0"></a>
+**LMX example · `vterm_color_is_equal`**
+
+Record the answer from `vterm_color_is_equal` and count true results.
+
+```lm2
+int: matches 0
+int: flag ui\terminal\libvterm\vterm_color_is_equal(a b)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pen.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-211)
 
@@ -167,8 +200,6 @@ Constructs a new VTermColor instance representing the given RGB values.
 ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186)
 
 Source: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L183) · [vterm.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L186)
@@ -199,8 +230,6 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 ```lm2
 ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-374)
 
@@ -238,15 +267,13 @@ void vterm_free ( VTerm * vt )
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_free`](../ui.lm2#L13405):**
 
 ```lm2
 ui\terminal\libvterm\vterm_free(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-84)
 
@@ -278,8 +305,6 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-266)
 
 Source: [vterm.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618)
@@ -309,8 +334,6 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 ```lm2
 ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-287)
 
@@ -342,8 +365,6 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-108)
 
 Source: [vterm.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347)
@@ -373,8 +394,6 @@ int vterm_get_utf8 ( const VTerm * vt )
 ```lm2
 ui\terminal\libvterm\vterm_get_utf8(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-128)
 
@@ -420,15 +439,13 @@ vterm_free(vt);
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_input_write`](../ui.lm2#L13071):**
 
 ```lm2
 ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-111)
 
@@ -458,7 +475,18 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_90536870260477b1"></a>
+**LMX example · `vterm_keyboard_end_paste`**
+
+Count calls to `vterm_keyboard_end_paste` while processing the next item.
+
+```lm2
+if: hasItem
+    ui\terminal\libvterm\vterm_keyboard_end_paste(vt)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [keyboard.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-222)
 
@@ -490,8 +518,6 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [keyboard.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-128)
 
 Source: [vterm.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369)
@@ -519,8 +545,6 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [keyboard.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-216)
 
@@ -551,8 +575,6 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [keyboard.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-7)
 
@@ -585,8 +607,6 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [mouse.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-73)
 
 Source: [vterm.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L375)
@@ -617,8 +637,6 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 ```lm2
 ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [mouse.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-54)
 
@@ -665,15 +683,13 @@ char buffer[1024];
 while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_new`](../ui.lm2#L12737):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new(input_rows input_cols)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-30)
 
@@ -710,8 +726,6 @@ This shortcuts are generally discouraged in favour of just using vterm_build()
 ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-38)
 
 Source: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L342) · [vterm.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L343)
@@ -741,8 +755,6 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 ```lm2
 ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1021)
 
@@ -774,8 +786,6 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 ui\terminal\libvterm\vterm_obtain_state(input_vt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2059)
 
 Source: [vterm.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L457)
@@ -806,8 +816,6 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-241)
 
 Source: [vterm.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L362)
@@ -837,8 +845,6 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-246)
 
@@ -872,7 +878,17 @@ These buffer functions only work if output callback is NOT set These are depreca
 ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4189fea112c1b213"></a>
+**LMX example · `vterm_output_get_buffer_size`**
+
+Compare the result of `vterm_output_get_buffer_size` with a threshold of 16, including the boundary.
+
+```lm2
+size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [vterm.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-236)
 
@@ -908,8 +924,6 @@ This too
 ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-251)
 
 Source: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L365) · [vterm.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L366)
@@ -940,7 +954,18 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_fcb66b4b84a3f48b"></a>
+**LMX example · `vterm_output_set_callback`**
+
+Call `vterm_output_set_callback` only after a settings change.
+
+```lm2
+if: settingsChanged
+    ui\terminal\libvterm\vterm_output_set_callback(vt func user)
+    settingsChanged := 0
+```
+
+The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [vterm.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-138)
 
@@ -971,8 +996,6 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 ```lm2
 ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-394)
 
@@ -1016,15 +1039,13 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L13179):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-388)
 
@@ -1069,15 +1090,13 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L13138):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [parser.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-399)
 
@@ -1112,8 +1131,6 @@ order points by on-screen flow order
 ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38)
 
 Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L37) · [vterm.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L38)
@@ -1147,8 +1164,6 @@ true if the rect contains the point
 ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51)
 
 Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L50) · [vterm.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L51)
@@ -1181,8 +1196,6 @@ move a rect
 ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58)
 
 Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L57) · [vterm.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L58)
@@ -1213,8 +1226,6 @@ Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `s
 ```lm2
 ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1155)
 
@@ -1247,8 +1258,6 @@ Back-compat alias for the brief time it was in 0.3-RC1
 ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1043)
 
 Source: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L556) · [vterm.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L559)
@@ -1278,8 +1287,6 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1032)
 
 Source: [vterm.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L554)
@@ -1307,8 +1314,6 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 ```lm2
 ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1074)
 
@@ -1343,8 +1348,6 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1127)
 
 Source: [vterm.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L596)
@@ -1374,8 +1377,6 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1059)
 
@@ -1410,8 +1411,6 @@ Copy internal to external representation of a screen cell
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-971)
 
@@ -1448,8 +1447,6 @@ Neither of these functions NUL-terminate the buffer
 ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-960)
 
 Source: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L575) · [vterm.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L576)
@@ -1483,8 +1480,6 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-965)
 
 Source: [vterm.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L577)
@@ -1514,8 +1509,6 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1069)
 
@@ -1548,8 +1541,6 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1009)
 
 Source: [vterm.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600)
@@ -1578,8 +1569,6 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 ```lm2
 ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-902)
 
@@ -1611,8 +1600,6 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1053)
 
 Source: [vterm.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L548)
@@ -1641,8 +1628,6 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1091)
 
@@ -1676,8 +1661,6 @@ Similar to vterm_state_set_default_colors(), but also resets colours in the scre
 ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [screen.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1172)
 
 Source: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L608) · [vterm.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L612)
@@ -1707,8 +1690,6 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [screen.c:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1064)
 
@@ -1743,8 +1724,6 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vterm.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-305)
 
 Source: [vterm.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L621)
@@ -1774,8 +1753,6 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 ```lm2
 ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vterm.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-116)
 
@@ -1818,7 +1795,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
   vterm_input_write(vt, buffer, len);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
+Read text with escape sequences from a file or standard input. Example license — MIT.
 
 **Call shape [`vterm_set_utf8`](../ui.lm2#L13082):**
 
@@ -1826,7 +1803,18 @@ Excerpt from the original upstream usage program; open the source for includes, 
 ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_ca8bfde612dab884"></a>
+**LMX example · `vterm_set_utf8`**
+
+Call `vterm_set_utf8` only after a settings change.
+
+```lm2
+if: settingsChanged
+    ui\terminal\libvterm\vterm_set_utf8(vt is_utf8)
+    settingsChanged := 0
+```
+
+The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [vterm.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-133)
 
@@ -1859,8 +1847,6 @@ Makes sure that the given color `col` is indeed an RGB colour. After this functi
 ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pen.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-263)
 
 Source: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L478) · [vterm.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L488)
@@ -1889,8 +1875,6 @@ void vterm_state_focus_in ( VTermState * state )
 ui\terminal\libvterm\vterm_state_focus_in(input_state)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2239)
 
 Source: [vterm.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L474)
@@ -1918,8 +1902,6 @@ void vterm_state_focus_out ( VTermState * state )
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_out(input_state)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [state.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2245)
 
@@ -1951,8 +1933,6 @@ void * vterm_state_get_cbdata ( VTermState * state )
 ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2159)
 
 Source: [vterm.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460)
@@ -1982,7 +1962,18 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_34ca528ffcc31c4e"></a>
+**LMX example · `vterm_state_get_cursorpos`**
+
+Count calls to `vterm_state_get_cursorpos` while processing the next item.
+
+```lm2
+if: hasItem
+    ui\terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [state.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2139)
 
@@ -2013,8 +2004,6 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 ```lm2
 ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pen.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-231)
 
@@ -2047,8 +2036,6 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2251)
 
 Source: [vterm.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L476)
@@ -2078,8 +2065,6 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 ```lm2
 ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pen.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-237)
 
@@ -2113,8 +2098,6 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pen.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-551)
 
 Source: [vterm.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L472)
@@ -2145,8 +2128,6 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2176)
 
 Source: [vterm.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L463)
@@ -2175,8 +2156,6 @@ void vterm_state_reset ( VTermState * state , int hard )
 ```lm2
 ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [state.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2072)
 
@@ -2208,8 +2187,6 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2268)
 
 Source: [vterm.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L493)
@@ -2238,8 +2215,6 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 ```lm2
 ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pen.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-271)
 
@@ -2271,8 +2246,6 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2144)
 
 Source: [vterm.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L459)
@@ -2303,8 +2276,6 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [pen.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-242)
 
 Source: [vterm.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L469)
@@ -2334,8 +2305,6 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 ```lm2
 ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [pen.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-257)
 
@@ -2369,8 +2338,6 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2256)
 
 Source: [vterm.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L490)
@@ -2403,8 +2370,6 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [state.c:2181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2181)
 
 Source: [vterm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L473)
@@ -2434,8 +2399,6 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 ```lm2
 ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [state.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2164)
 

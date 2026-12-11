@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\thread\sdl\ShouldInit(state)
+if: flag
+    matches += 1

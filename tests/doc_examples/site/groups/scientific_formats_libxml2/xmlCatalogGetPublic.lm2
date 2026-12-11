@@ -1,0 +1,2 @@
+@document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address document\xml\libxml2\xmlCatalogGetPublic(pubID)
+int: hasAddress address != 0

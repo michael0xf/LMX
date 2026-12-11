@@ -1,0 +1,4 @@
+Pixels:
+    size_t: width 2
+    size_t: height 1
+    [8]u8: rgba [255 0 0 255 0 255 0 255]

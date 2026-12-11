@@ -1,0 +1,3 @@
+if: hasItem
+    number\real\libbf\bfdec_neg(r)
+    calls += 1

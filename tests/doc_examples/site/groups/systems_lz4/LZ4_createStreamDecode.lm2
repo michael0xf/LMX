@@ -1,0 +1,2 @@
+@archive\lz4\LZ4_streamDecode_t: address archive\lz4\createStreamDecode()
+int: hasAddress address != 0

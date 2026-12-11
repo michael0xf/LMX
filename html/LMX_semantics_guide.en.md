@@ -1,10 +1,10 @@
 # Lingvamyxa (LMX): semantics through examples
 
-LMX uses one notation for data and programs. A **Structure** is an ordered set of fields holding values or references. It can hold a configuration, an expression or a **method**, an operation on arguments. When called, a method determines what to obtain from each argument: for example, a number, a variable name or a body to execute.
+What happens when you read `f(5)`? In data you can store the form intact. In a program body it calls a method named `f`. To follow `5` all the way to the result, start with where a value lives and how to refer to it.
 
-The parser builds the clean graph by grammar, preserving Structures, literals and other data. The compiler or interpreter checks the declarations and calls it uses. Merely storing a form in the graph neither calls a method nor requires that form to be a valid call.
+In LMX a **Structure** collects fields in a specified order. Each field can hold a value or a reference to another Structure. The linked Structures form a graph. The parser builds it from text according to the [grammar](LMX_grammar.en.md).
 
-This guide starts with values and written forms, then follows a call from its arguments to its result. Addresses, arrays and composition build on those foundations. Messages and changes to a running program come afterwards, once the local execution model is clear. The [grammar](LMX_grammar.en.md) gives the detailed rules for writing source; the [semantics](LMX_semantics.en.md) explains how the written data are used.
+A **method** determines how to use each argument. It may need the number itself, a variable name or an entire form for later execution. This distinction will help us pass arrays, combine methods and change a running program. See [semantics](LMX_semantics.en.md) for the full rules.
 
 LMX has two source profiles. **L2** includes low-level machine operations and direct address access. **L3** provides higher-level operations with checked contracts. Either profile can be interpreted or compiled to native machine code.
 
@@ -64,7 +64,9 @@ A ready primitive value needs only its type, bytes and field name. Compare these
 
 In the first case, `S\value` reaches the value directly. The type int is stored before the number’s bytes. The type, value bytes and field name allow the source form `int: value 5` to be reconstructed. In the second case, the name other appears in place of a ready value. The graph retains the entire int Structure to preserve that name and its position in the declaration.
 
-Suppose Structure S contains `int: x` without an initial value. In the clean graph, `type` refers to a separate description of an uninitialized int, and `value` has size 0: no cell is reserved for the number. During a call, x can bind to an available working place, including through lexical binding, or acquire its own working value. The path `S\x` selects the source record. Consequently, `S\x := 5` has nowhere to store the number: that record contains no value bytes.
+Suppose `S` contains `int: x`. The field has a type, but its source record reserves no space for the number. When a method runs, `x` can acquire a working place and a value.
+
+Now try `S\x := 5`. The path leads straight to the source field, which has no storage for the value. The write fails. This is why we distinguish a declaration in the graph from the place used during a call.
 
 If S instead contains `int: x -1`, the number's bytes are already present in `value`. An admissible `S\x := 0` writes zero there while retaining the declared type. An omitted initial value and an explicit zero therefore produce different graph records.
 
@@ -147,7 +149,7 @@ In a short line form `head: ...`, a semicolon ends that form. In a block or brac
 
 ### 2.2 Names and text
 
-An ordinary identifier can name a field, declaration or method. Backticks specify an exact identifier: its name retains the entire written token, so ordinary `x` and exact `` `x` `` are different names. A string literal specifies a text value.
+The [name rules](LMX_grammar.en.md#identifiers) depend on whether you are describing data or declaring a variable in a method. Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quotes in `"x"` mark text.
 
 In a method call, the **NAME** role requests the identifier itself, rather than its bound value. A string can supply a name when the method supports it. For example, `sys\priority("+")` finds the operation by the bytes of the string `+` and returns its priority. This governs argument use; grammar retains identifiers and strings as distinct kinds of data. [Querying priority](LMX_semantics.en.md#expression-priority)
 
@@ -683,7 +685,9 @@ Both signature descriptions—DATA and type sequences—use the same positional 
 
 Without special permission, a name is resolved **lexically**, following the written nesting of declarations. A declaration is visible from its position onward in the same scope and nested scopes. An earlier bare name cannot see a later declaration. An explicit path from an already accessible Structure can still refer to a later field or form a cycle, because that path selects graph fields directly.
 
-A distinct declaration at a nested lexical level creates its own place and shadows an outer one. Leaving the nested level reveals the outer place again. When a call is compiled or executed, its frame cannot have two distinct declarations of one variable at the same lexical level, even when their types agree or the later declaration has no initializer. This includes preparing the selected call's DATA, as the [paired example](#graph-data-and-call-validation) shows. The clean graph admits repeated fields of any kind. Reexecuting one source declaration remains ordinary execution.
+A nested block can declare a variable with the same name. The inner declaration is visible inside the block. On leaving it, the outer declaration becomes visible again. This is called **shadowing**.
+
+A variable can have only one declaration in a block. Another loop iteration executes the same declaration again. Stored data can contain two fields of the same name. Compare the [two cases](#graph-data-and-call-validation).
 
 During execution, the operator `node` supplies the start of a path in the lexical space above the selected method. This starting point stays fixed throughout the activation, including control bodies. The path `D\x` addresses the explicitly named graph object D. [§5.5](#dynamic-binding) describes access to the caller's context.
 
@@ -731,7 +735,9 @@ The modifier remains part of the physical graph: a path to the nested x has the 
 <a id="binding-autofill"></a>
 #### Own input or local
 
-An empty source record does not cancel binding to an applicable active lexical DATA place. For a new input or local belonging to the receiver with no such source, sources are considered in order: an explicit argument, then an established value or written initializer. Only when no such source exists may a receiving dynamic declaration be filled from the caller. If that also fails, the value remains absent or the name unresolved. A computed initializer already counts as a source even before it runs.
+A nested method can use an active place in its parent DATA even when the source field is empty. For its own input the method takes an explicit argument first. If omitted, an existing value or initializer applies.
+
+Only when there is no such source can `dynamic` take a value from the caller. A deferred initializer still counts as a source. If no source exists, the place stays empty or the name remains unresolved.
 
 After filling, the place belongs to the receiver, and subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. The required and `satisfies` rules still apply according to the [execution mode](#admission-stages). An applicable active lexical DATA place is accessible without dynamic; permission is needed for the additional search in another caller's namespace.
 
@@ -845,7 +851,9 @@ A supplied declaration and body retain the context needed to execute them. This 
 
 #### Repeated evaluation of a condition
 
-Like a supplied iteration step, a loop condition runs repeatedly: it is evaluated at every check. In `(c := getchar()) != EOF`, getchar reads the next character, assignment stores it in c, and the result is compared. With A, B and the end-of-input marker EOF, there are three reads and two body executions; c ends with EOF. Grouping differs in `c := getchar() != EOF`: c receives the comparison's Boolean result. In a method argument, that form must also obey named-assignment rules.
+Each condition check starts a fresh read. In `(c := getchar()) != EOF`, `getchar` reads a character, the assignment stores it in `c`, and the comparison checks the result against the end-of-input marker `EOF`.
+
+Supply `A` and `B`. The third read returns `EOF`. The body runs twice and `c` ends up holding `EOF`. Remove the parentheses and `c := getchar() != EOF` stores the comparison result. The parentheses determine what gets saved.
 
 <a id="guide-storage"></a>
 ## 6. Addresses, Arrays and graph fields
@@ -1093,7 +1101,9 @@ OccurrenceProbe:
 
 #### Changing a reference and a parent
 
-Let newField be an existing named Structure. `struct[5] := @newField` places a reference to it in struct's sixth cell while retaining newField's existing parent. To change only the parent, use `sys\changeParent(@Struct, @Parent)`, where Struct names the Structure being changed and Parent names its new parent. `moveField` moves the field, updating its placement and parent while retaining its existing name. Moving an already named Structure therefore needs no new name registration; associating an address with a new name is a separate core operation.
+Suppose `newField` already exists. Writing `struct[5] := @newField` puts a reference into the sixth cell of `struct`. The parent of `newField` stays the same.
+
+Use `sys\changeParent(@Struct, @Parent)` to change the parent alone. To move the field and update its parent together, use `moveField`. The field keeps its name.
 
 <a id="data-name-and-explicit-path"></a>
 ### 6.7 Visibility does not replace a parent
@@ -1171,7 +1181,9 @@ The example uses two kinds of write: `destination\x := 9` preserves the selected
 `@Source` supplies the source Structure’s address as one argument. If the lmx source is computed, the method reads the resulting Structure’s fields as data. A raw `[]@` does not automatically become lmx. `copy` requires one source, merge at least two and import at least one; grouping does not change those counts.
 
 <a id="import-selection"></a>
-`import` selects original root constant declarations and retains their targets and parents. Preparing or executing a call rejects a second distinct declaration of one variable at the same lexical level in its DATA or CODE, including declarations consumed from import or another received field sequence. The clean graph itself can store repeated Structures, literals and other fields; `struct\[index]field` selects an occurrence with any size_t-valued expression as index. This differs from compatible replacement of one model slot during merge.
+With `import` the source’s root constants keep their targets and parents. A call fails if two sources introduce two variables with the same name into the same scope. This applies to DATA and CODE alike.
+
+In stored data names can repeat. Select an occurrence with `struct\[index]field`. The task of `merge` is different. It can replace a compatible model field.
 
 <a id="copy-relations"></a>
 A copied method pointer still calls the original target with its actual DATA owner. Putting it in another container does not reparent it or capture its activation. An explicit `sys\changeParent` changes the one existing target observed through all its aliases.
@@ -1208,7 +1220,9 @@ Demo\run returns 30: first reads its own 10, and second its own 20. The later so
 
 In each result, the copied read uses its own copied DATA owner, whose payload is 10 or 20. The outer result group only holds references in its own cells. It neither repeats the deep copy nor becomes those methods' parent.
 
-An already qualified `independent: immutable` branch may share its original address: that branch is immutable and has no external lexical parent. Reuse is subject to the required preliminary checks. Mutable methods and required lexical owners are copied; reusable native implementations can remain machine references. `copy` and merge operate on the graph: they do not capture a stack frame, prolong stack-address lifetimes or start compilation.
+Why copy something that nobody can change? An `independent: immutable` branch has no external parent and cannot change. After validation both results may refer to it at the same address.
+
+Mutable methods and the parents they need are copied. References to suitable native code can be retained. Both `copy` and `merge` operate on the graph. They do not capture a call frame, extend the lifetime of its addresses or trigger compilation.
 
 A returned lmx is consumed according to its receiving role: as an Expression, with the grouping rules in §3.4; as data, under the reading method's contract. If the result is a pointer, its use follows the pointer rules and the receiving operation's contract. `@pointerVariable` addresses that variable's cell; it does not read the target already stored there.
 
@@ -1248,7 +1262,9 @@ int: answer \trampoline(first)
 
 The call binds more tightly than prefix dereference: trampoline first obtains its result, then the leading backslash reads the returned typed record.
 
-A declared failure must either be handled by an applicable catch or propagated through the caller's throws. `throws: copy(@Steps\throws)` reuses a ready finite failure list from Steps without installing a handler. A generic method that calls different targets under one static failure list transports their failures through **FxCallFailure**, whose wrapper retains the original failure name and data. A constructed method that retains one target's exact contract also retains its original declared failures. Details are in the [methods chapter](LMX_semantics.en.md#functional-receivers).
+Handle a declared failure with `catch` or propagate it to the caller through `throws`. The form `throws: copy(@Steps\throws)` copies a list of possible failures. Catching one still takes a handler.
+
+A method that preserves the contract of a single target keeps its failure names. For several targets one common name, `FxCallFailure`, can carry the original name and data. See the [chapter on methods](LMX_semantics.en.md#functional-receivers).
 
 The [functional examples](../docs/spec/patterns/09_functional_computation/README.md) show Maybe/bind, trampoline, bracket and partial application in larger programs, including comparisons with solutions in other languages.
 
@@ -1286,9 +1302,11 @@ Building a Pattern and matching text are separate operations. The string supplie
 <a id="message-examples"></a>
 ## 8. Messages and program execution
 
-A **Message** is an isolated graph with its own data and ownership rules. It may be non-executable, such as a letter or template. An executable Message is created as a **Thread**, also called **L3Thread** in the runtime: an actor with sequential execution. A letter it receives remains data and does not by itself create another actor. Access to another owner’s mutable graph follows the message-exchange rules.
+So far methods have worked with data available to them. How can data pass to another owner? A **Message** is a separate graph with its own data. A letter or a template can simply be stored.
 
-A Thread stores its records in an **arena**, a memory region. Execution is divided into **turns**: at most one turn runs per Thread at a time. Parallel execution is allowed for different Threads. The scheduler distributes turns across operating-system threads while preserving each Thread's sequence. [Ownership and scheduling](LMX_semantics.en.md#messages)
+A Message with its own execution is an **actor** (Thread or L3Thread). An actor receives letters and handles them in sequence. Receiving a letter does not create another actor.
+
+One step of an actor’s work is a **turn**. Its next turn starts when the previous one finishes. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#messages).
 
 <a id="root-entry"></a>
 ### 8.1 Starting the program

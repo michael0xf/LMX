@@ -1,0 +1,3 @@
+text\unicode\ea_libc\lmx_ea_wint_t: point 55
+int: classification text\unicode\ea_libc\lmx_ea_iswalnum(point)
+int: allowed classification != 0

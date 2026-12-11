@@ -1,0 +1,2 @@
+int: observed net\discovery\mdns\mdns_discovery_send(sock)
+int: matches observed = expected

@@ -1,0 +1,5 @@
+ReadXXH32HashFromCanonical:
+    @hash\xxhash_modern\const_XXH32_canonical_t: src
+    return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+    run:
+        return: hash\xxhash_modern\XXH32_hashFromCanonical(src)

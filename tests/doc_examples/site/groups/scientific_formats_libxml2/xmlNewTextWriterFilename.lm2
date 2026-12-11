@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlTextWriter: address document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+int: hasAddress address != 0

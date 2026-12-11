@@ -1,0 +1,2 @@
+size_t: measured code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+int: atLeast16 measured >= 16

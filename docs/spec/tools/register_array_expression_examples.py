@@ -52,24 +52,20 @@ def expected_files():
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = f"""# Дополнительная группа doc_examples: Array expressions
+    outputs[CATALOG / "README.md"] = """# Операции над массивами
 
-{len(cases)} исходников, по два места каждого: файл и полный блок [README](../README.md).
-ID `array_expressions__...` стабильны; index/places имеют обычный формат каталога.
-Production p0/build/run — `-`, класс `не проверен`, Graph — NOT_RUN.
-Пути places относительно каталога, содержащего docs. Нормализация — LF и один
-завершающий LF; другие байты сохраняются. Повторная генерация из docs:
-`python spec/tools/register_array_expression_examples.py`; проверка — `--check`.
-[Текущие SHA-256 и ожидания](../../../validation/array_expression_examples_20261202_v5.json).
-[Прежняя сверка](../../../validation/array_expression_examples_20261130.json)
-сохранена с исходными байтами и не относится к изменённым источникам.
+В [разборе примеров](../README.md) рядом с каждым исходником приведён ожидаемый результат.
+В `src` находятся копии исходников. Для поиска примера по его коду используйте [указатель](places.tsv).
+В нём для каждого примера указаны файл и первая строка его текста в разборе.
+
+Обновить копии из каталога `docs` можно командой `python spec/tools/register_array_expression_examples.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
 """
-    outputs[EXAMPLES / "negative/README.md"] = """# Отдельная диагностика inline singleton
+    outputs[EXAMPLES / "negative/README.md"] = """# Почему сложение невозможно
 
-[Исходник](inline_singleton_mismatch.lm3) имеет внешнюю длину 2 слева и 1 у
-`[arr2]`. Array из одного элемента не является scalar broadcast. Ожидается
-диагностика транслятора либо интерпретатора, без нового catchable exception.
-Полный текст и ожидание — в [общем README](../README.md). Production NOT_RUN.
+В [примере](inline_singleton_mismatch.lm3) у массива слева два элемента.
+Справа стоит `[arr2]`, массив из одного элемента. Операция `+` требует одинаковых длин.
+[Разбор примера](../README.md) показывает, где возникает несовпадение.
 """
     outputs[SPEC / "validation/array_expression_examples_20261202_v5.json"] = json.dumps({
         "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",

@@ -1,0 +1,3493 @@
+{
+  "acoustic:jansson": {
+    "method": "capi_49f65f3906c14e7d",
+    "ru": [
+      "Приложению нужна Jansson версии 2.15.1 или новее. Сравним номер загруженной библиотеки с этим порогом.",
+      "При совпадении функция возвращает 0, у более новой версии результат положителен. В обоих случаях метод разрешает продолжить работу."
+    ],
+    "en": [
+      "The application needs Jansson 2.15.1 or later. Compare the loaded version with that minimum.",
+      "Zero means an exact match. A newer version gives a positive result. Either satisfies the requirement."
+    ],
+    "code": [
+      "HasRequiredJansson:",
+      "    return: int",
+      "    run:",
+      "        int: major 2",
+      "        int: minor 15",
+      "        int: patch 1",
+      "        int: order document\\json\\jansson\\jansson_version_cmp(major minor patch)",
+      "        return: order >= 0"
+    ]
+  },
+  "acoustic:liquid_dsp": {
+    "method": "capi_39a0f53f6dcd0327",
+    "ru": [
+      "Версия liquid-dsp состоит из трёх чисел. В записи `0x010803` каждому из них отведён байт.",
+      "Сдвиг на 16 разрядов оставляет старший номер 1. Так можно сравнивать выпуски 1.x, независимо от двух младших номеров."
+    ],
+    "en": [
+      "The three parts of a liquid-dsp version occupy one byte each. Version 1.8.3 is encoded as `0x010803`.",
+      "Shifting right by 16 bits leaves the major version, 1. This groups all 1.x releases together."
+    ],
+    "code": [
+      "LiquidMajorVersion:",
+      "    return: int",
+      "    run:",
+      "        int: version audio\\dsp\\liquid_dsp\\liquid_libversion_number()",
+      "        return: version >> 16"
+    ]
+  },
+  "acoustic:quiet": {
+    "method": "capi_c3ffab0581b752ae",
+    "ru": [
+      "Нужно передать 60 байтов за один звуковой кадр. Узнаем, сколько байтов полезных данных принимает настроенный кодировщик Quiet.",
+      "Если предел равен 64 байтам, сообщение помещается целиком. Для более длинного сообщения проверку повторяют после разделения на части."
+    ],
+    "en": [
+      "A message contains 60 bytes. Ask the configured Quiet encoder how many payload bytes fit in one audio frame.",
+      "A limit of 64 bytes leaves room for the entire message. Longer messages can be split into chunks that fit."
+    ],
+    "code": [
+      "FitsOneFrame:",
+      "    @audio\\modem\\quiet\\const_quiet_encoder: encoder",
+      "    return: int",
+      "    run:",
+      "        size_t: capacity audio\\modem\\quiet\\quiet_encoder_get_frame_len(encoder)",
+      "        return: capacity >= 60"
+    ]
+  },
+  "archives:cmp": {
+    "method": "capi_08f8746b69de6589",
+    "ru": [
+      "Собеседник использует пятую редакцию формата MessagePack. Проверим редакцию, с которой работает CMP.",
+      "Функция возвращает 5. Это номер спецификации формата, у самой библиотеки своя нумерация выпусков."
+    ],
+    "en": [
+      "A peer uses revision 5 of the MessagePack format. Check which revision CMP supports.",
+      "The function returns 5. This is the format revision. CMP releases have their own numbering."
+    ],
+    "code": [
+      "MessagePackRevision:",
+      "    return: uint32_t",
+      "    run:",
+      "        return: document\\binary\\cmp\\cmp_mp_version()"
+    ]
+  },
+  "archives:kuba_zip": {
+    "method": "capi_f65ca532064869ff",
+    "ru": [
+      "Откроем в ZIP запись с тремя байтами `abc`. До чтения проверим, хватит ли четырёх байтов для её содержимого.",
+      "Размер после распаковки равен 3. Именно он определяет нужную ёмкость, даже если в архиве запись занимает больше места."
+    ],
+    "en": [
+      "Open a ZIP entry containing the three bytes `abc`. Before reading it, check whether a four-byte buffer is large enough.",
+      "The uncompressed size is 3. This is the required capacity even if the entry takes more space in the archive."
+    ],
+    "code": [
+      "EntryFitsBuffer:",
+      "    @archive\\kuba_zip\\struct_zip_t: archiveFile",
+      "    return: int",
+      "    run:",
+      "        ulonglong: size archive\\kuba_zip\\zip_entry_size(archiveFile)",
+      "        return: size <= 4"
+    ]
+  },
+  "archives:lzma_sdk": {
+    "method": "capi_bbee104113a18a45",
+    "ru": [
+      "Перед первым расчётом CRC-32 вызовем `CrcGenerateTable` для подготовки таблицы. В буфере `digits` лежат девять байтов ASCII `123456789`.",
+      "Контрольная сумма равна `0xCBF43926`. Если захватить завершающий нулевой байт, изменится и сумма."
+    ],
+    "en": [
+      "Call `CrcGenerateTable` once before the first CRC-32 calculation. The buffer `digits` contains the nine ASCII bytes `123456789`.",
+      "The checksum is `0xCBF43926`. Including a trailing zero byte would change it."
+    ],
+    "code": [
+      "BlockChecksum:",
+      "    const_void_ptr: digits",
+      "    return: archive\\lzma_sdk\\UInt32_Z7_FASTCALL",
+      "    run:",
+      "        size_t: byteCount 9",
+      "        return: archive\\lzma_sdk\\CrcCalc(digits byteCount)"
+    ]
+  },
+  "archives:mpack": {
+    "method": "capi_16462462601c975c",
+    "ru": [
+      "Прочитаем из MessagePack заголовок массива. Когда тип уже известен, по заголовку можно узнать число элементов до чтения их значений.",
+      "Для массива из трёх значений проверка пройдёт независимо от размера каждого. Для заголовка строки нужен другой метод."
+    ],
+    "en": [
+      "Read an array header from MessagePack. Once the tag is known to describe an array, use it to count items before reading their values.",
+      "Three items satisfy the check regardless of their sizes. A string tag requires a different accessor."
+    ],
+    "code": [
+      "HasThreeItems:",
+      "    @document\\binary\\mpack\\mpack_tag_t: arrayTag",
+      "    return: int",
+      "    run:",
+      "        uint32_t: count document\\binary\\mpack\\mpack_tag_array_count(arrayTag)",
+      "        return: count = 3"
+    ]
+  },
+  "archives:nanopb": {
+    "method": "capi_c147d1fb808842eb",
+    "ru": [
+      "Сохраним счётчик 150 в формате Protocol Buffers. Создадим поток `stream` поверх двух доступных для записи байтов функцией `pb_ostream_from_buffer`.",
+      "При успехе в буфере окажутся байты `96 01` в шестнадцатеричной записи. Старший бит первого байта сообщает, что число продолжается."
+    ],
+    "en": [
+      "Encode counter 150 as a Protocol Buffers variable-length integer. Create `stream` over two writable bytes with `pb_ostream_from_buffer`.",
+      "On success the buffer contains hexadecimal `96 01`. The high bit of the first byte signals that another byte follows."
+    ],
+    "code": [
+      "WriteCounter:",
+      "    @document\\binary\\nanopb\\pb_ostream_t: stream",
+      "    return: native_bool",
+      "    run:",
+      "        uint64_t: counter 150",
+      "        return: document\\binary\\nanopb\\pb_encode_varint(stream counter)"
+    ]
+  },
+  "archives:zstd": {
+    "method": "capi_4ff949c990ba23b6",
+    "ru": [
+      "Проверим, доступна ли версия Zstandard 1.6.0 или новее. Номер складывается из старшей части, умноженной на 10 000, средней, умноженной на 100, и номера исправления.",
+      "Версии 1.6.0 соответствует 10600. Числовое сравнение учитывает все три части номера."
+    ],
+    "en": [
+      "Check for Zstandard 1.6.0 or later. The version number combines the major part times 10,000, the minor part times 100 and the patch number.",
+      "Version 1.6.0 gives 10600. A single numeric comparison covers all three parts."
+    ],
+    "code": [
+      "HasZstd16:",
+      "    return: int",
+      "    run:",
+      "        uint: version archive\\zstd\\versionNumber()",
+      "        return: version >= 10600"
+    ]
+  },
+  "base:cephes": {
+    "method": "capi_24f08cafb8396540",
+    "ru": [
+      "Оценим долю значений стандартного нормального распределения слева от центра. В центре аргумент функции ошибок равен нулю.",
+      "Функция ошибок возвращает 0. После пересчёта получается 0,5, то есть половина вероятности лежит слева от центра."
+    ],
+    "en": [
+      "Find the probability below the centre of a standard normal distribution. At the centre the argument of the error function is zero.",
+      "The error function returns 0. Rescaling gives 0.5, as half the probability lies below the centre."
+    ],
+    "code": [
+      "NormalMidpoint:",
+      "    return: double",
+      "    run:",
+      "        double: offset 0.0",
+      "        double: errorFunction math\\cephes\\erf(offset)",
+      "        return: (errorFunction + 1.0) / 2.0"
+    ]
+  },
+  "base:cmpfit": {
+    "method": "capi_093ab4309a828439",
+    "ru": [
+      "Чтобы подобрать один параметр по одному измерению, CMPFIT нужна функция расчёта отклонения от модели. Передадим в `residual` пустой указатель C. Остальные указатели в этом примере тоже пустые.",
+      "Код `MP_ERR_FUNC` (−17) означает, что вычислять отклонение нечем. Это позволяет сообщить о пропущенном аргументе до начала подгонки."
+    ],
+    "en": [
+      "Fitting one parameter to one observation requires a function that computes the difference from the model. Supply a null C callback as `residual`. The remaining pointers are also null in this case.",
+      "The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts."
+    ],
+    "code": [
+      "MissingResidualFunction:",
+      "    math\\fit\\cmpfit\\mp_func: residual",
+      "    @double: parameters",
+      "    @math\\fit\\cmpfit\\mp_par: limits",
+      "    @math\\fit\\cmpfit\\mp_config: options",
+      "    @: userData",
+      "    @math\\fit\\cmpfit\\mp_result: report",
+      "    return: int",
+      "    run:",
+      "        int: samples 1",
+      "        int: parameterCount 1",
+      "        return: math\\fit\\cmpfit\\mpfit(residual samples parameterCount parameters limits options userData report)"
+    ]
+  },
+  "base:cquadpack": {
+    "method": "capi_1ac1cfcc2ebda39f",
+    "ru": [
+      "Нужен вес Коши в точке 3 при центре 1. Он равен единице, делённой на разность между точкой и центром. Остальные поля общей формы вызова здесь не используются.",
+      "Вес равен 0,5. Поэтому вклад значения 8 в этой точке равен 4."
+    ],
+    "en": [
+      "Find the Cauchy weight at 3 with centre 1. The weight is the reciprocal of the difference between these values. The other parameters of the common interface are unused here.",
+      "The weight is 0.5, so a value of 8 contributes 4 at this point."
+    ],
+    "code": [
+      "WeightedValue:",
+      "    return: double",
+      "    run:",
+      "        double: point 3.0",
+      "        double: centre 1.0",
+      "        double: unused2 0.0",
+      "        double: unused3 0.0",
+      "        double: unused4 0.0",
+      "        int: rule 0",
+      "        double: weight math\\integrate\\cquadpack\\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)",
+      "        return: weight * 8.0"
+    ]
+  },
+  "base:curl": {
+    "method": "capi_24a6fc47304e058f",
+    "ru": [
+      "В адресе записано `HTTP`, а в списке протоколов — `http`. Передадим обе строки C с завершающим нулём.",
+      "Результат 1 означает, что названия совпали при сравнении без учёта регистра ASCII."
+    ],
+    "en": [
+      "The address uses `HTTP` while the protocol list uses `http`. Supply both as zero-terminated C strings.",
+      "A result of 1 means the names match when ASCII letter case is ignored."
+    ],
+    "code": [
+      "SameProtocol:",
+      "    const_char_ptr: supplied",
+      "    const_char_ptr: expected",
+      "    return: int",
+      "    run:",
+      "        return: net\\curl\\curl_strequal(supplied expected)"
+    ]
+  },
+  "base:decnumber": {
+    "method": "capi_29b390a260c00729",
+    "ru": [
+      "В сохранённом состоянии десятичного вычисления выставлены биты 0 и 2. Их сумма равна 5. Маска 1 оставляет только младший бит.",
+      "Результат 1 подтверждает, что этот флаг установлен. Для проверки второго из установленных битов подойдёт маска 4."
+    ],
+    "en": [
+      "Bits 0 and 2 are set in a saved decimal status word, giving the value 5. Mask 1 selects just the low bit.",
+      "The result is 1 because that flag is set. Mask 4 would check the other set bit."
+    ],
+    "code": [
+      "SavedFlag:",
+      "    return: uint32_t",
+      "    run:",
+      "        uint32_t: status 5",
+      "        uint32_t: mask 1",
+      "        return: number\\decimal\\decnumber\\decContextTestSavedStatus(status mask)"
+    ]
+  },
+  "base:kissfft": {
+    "method": "capi_4488a19c73e22051",
+    "ru": [
+      "В сигнале 17 отсчётов. Для быстрого преобразования Фурье KissFFT подберём ближайшую длину, которая раскладывается на множители 2, 3 и 5.",
+      "Подходит 18, то есть 2 × 3 × 3. Метод возвращает число добавочных нулей. Здесь достаточно одного."
+    ],
+    "en": [
+      "The signal contains 17 samples. Ask KissFFT for the next length whose prime factors are drawn from 2, 3 and 5.",
+      "The length is 18, or 2 × 3 × 3. Subtracting the sample count gives the number of zeros to append, in this case one."
+    ],
+    "code": [
+      "PaddingForTransform:",
+      "    return: int",
+      "    run:",
+      "        int: samples 17",
+      "        int: length math\\transform\\kissfft\\kiss_fft_next_fast_size(samples)",
+      "        return: length - samples"
+    ]
+  },
+  "base:klib": {
+    "method": "capi_1d8797c65cb29796",
+    "ru": [
+      "Для стандартного нормального распределения найдём вероятность оказаться выше среднего. В этой точке аргумент дополнительной функции ошибок `erfc` равен 0.",
+      "Значение `erfc(0)` равно 1. После деления на два получаем вероятность 0,5."
+    ],
+    "en": [
+      "Find the probability of exceeding the mean of a standard normal distribution. Here the complementary error function `erfc` takes argument 0.",
+      "The value of `erfc(0)` is 1. Dividing by two gives a probability of 0.5."
+    ],
+    "code": [
+      "UpperHalf:",
+      "    return: double",
+      "    run:",
+      "        double: offset 0.0",
+      "        double: tail seq\\klib\\kf_erfc(offset)",
+      "        return: tail / 2.0"
+    ]
+  },
+  "base:libsodium": {
+    "method": "capi_4ef88f9e4de8749e",
+    "ru": [
+      "В одной записи хранятся 100 байтов данных и метка подлинности AEGIS-128L. Запросим у библиотеки длину метки в байтах.",
+      "Метка занимает 32 байта, вместе с данными получается 132. Отдельные поля заголовка в этот размер не входят."
+    ],
+    "en": [
+      "A record holds 100 data bytes and an AEGIS-128L authentication tag. Ask the library how many bytes the tag occupies.",
+      "The 32-byte tag brings the total to 132 bytes, excluding any separate header fields."
+    ],
+    "code": [
+      "TaggedSize:",
+      "    return: size_t",
+      "    run:",
+      "        size_t: tagLength crypto\\libsodium\\crypto_aead_aegis128l_abytes()",
+      "        return: tagLength + 100"
+    ]
+  },
+  "base:libtommath": {
+    "method": "capi_b86a2b9115a978ef",
+    "ru": [
+      "Планируем проверку простоты числа длиной 2048 бит. Узнаем, сколько раундов теста Миллера — Рабина рекомендует LibTomMath для такого размера.",
+      "Результат 6 задаёт число раундов. Само число на простоту проверяет отдельная операция."
+    ],
+    "en": [
+      "Plan a primality test for a 2048-bit number. Ask LibTomMath how many Miller–Rabin rounds it recommends at that size.",
+      "The result, 6, is a round count. A separate operation performs the primality test."
+    ],
+    "code": [
+      "PrimalityRounds:",
+      "    return: int",
+      "    run:",
+      "        int: bitCount 2048",
+      "        return: number\\bigint\\libtommath\\prime_rabin_miller_trials(bitCount)"
+    ]
+  },
+  "base:linmath": {
+    "method": "capi_5c0df10b87cda4a9",
+    "ru": [
+      "Из начальной точки нужно пройти на 3 единицы вправо и на 4 вверх. Вектор `displacement` содержит эти две координаты.",
+      "Прямое расстояние равно 5 по теореме Пифагора. Путь туда и обратно имеет длину 10."
+    ],
+    "en": [
+      "A destination is 3 units to the right and 4 units up. Store those coordinates in the vector `displacement`.",
+      "By the Pythagorean theorem the straight-line distance is 5. The round trip covers 10 units."
+    ],
+    "code": [
+      "RoundTrip:",
+      "    math\\linear\\linmath\\vec2_const: displacement",
+      "    return: float",
+      "    run:",
+      "        float: distance math\\linear\\linmath\\vec2_len(displacement)",
+      "        return: distance * 2.0"
+    ]
+  },
+  "base:mbedtls": {
+    "method": "capi_b30b8cb798a1ae9c",
+    "ru": [
+      "Номер версии Mbed TLS занимает четыре байта. Для выпуска 3.6.7 он равен `0x03060700`.",
+      "Сдвиг на 24 разряда оставляет число 3. Оно указывает основную версию библиотеки."
+    ],
+    "en": [
+      "An Mbed TLS version occupies four bytes. Release 3.6.7 has the value `0x03060700`.",
+      "Shifting right by 24 bits leaves 3, the major version of the library."
+    ],
+    "code": [
+      "MbedMajorVersion:",
+      "    return: uint",
+      "    run:",
+      "        uint: version crypto\\mbedtls\\mbedtls_version_get_number()",
+      "        return: version >> 24"
+    ]
+  },
+  "base:mpdecimal": {
+    "method": "capi_f065b1982630f0cd",
+    "ru": [
+      "Сколько единиц даёт цифра 1 на две позиции левее разряда единиц? Узнаем основание системы счисления библиотеки mpdecimal.",
+      "Основание равно 10. Каждый шаг влево умножает вес разряда на 10, поэтому два шага дают 100."
+    ],
+    "en": [
+      "How much does a digit 1 contribute two places to the left of the units place? Ask mpdecimal for its radix.",
+      "The radix is 10. Moving left twice multiplies the place value by 10 twice, giving 100."
+    ],
+    "code": [
+      "HundredsPlace:",
+      "    return: long",
+      "    run:",
+      "        long: base number\\decimal\\mpdecimal\\radix()",
+      "        return: base * base"
+    ]
+  },
+  "base:sljit": {
+    "method": "capi_b9a63a4225f0c477",
+    "ru": [
+      "Создадим компилятор SLJIT и убедимся, что получили действительный указатель. Перед выводом первой инструкции прочитаем код ошибки.",
+      "У только что созданного компилятора код равен нулю. Если код иной, продолжать генерацию нельзя."
+    ],
+    "en": [
+      "Create an SLJIT compiler and check that its pointer is valid. Read its error code before emitting the first instruction.",
+      "A fresh compiler reports zero. A nonzero code means generation should stop."
+    ],
+    "code": [
+      "ReadyToCompile:",
+      "    @code\\jit\\sljit\\struct_sljit_compiler: compiler",
+      "    return: int",
+      "    run:",
+      "        code\\jit\\sljit\\sljit_s32: status code\\jit\\sljit\\sljit_get_compiler_error(compiler)",
+      "        return: status = 0"
+    ]
+  },
+  "base:sobol": {
+    "method": "capi_e2f2b23ce8df5e52",
+    "ru": [
+      "Сколько двоичных разрядов нужно для числа 1024? Позиции считаются с единицы от младшего разряда.",
+      "1024 равно двум в десятой степени, поэтому старшая единица находится на позиции 11. Для нуля функция возвращает 0."
+    ],
+    "en": [
+      "How many binary digits are needed for 1024? Positions start at 1 for the least significant bit.",
+      "Since 1024 is two to the tenth power, the highest set bit is in position 11. Zero gives 0."
+    ],
+    "code": [
+      "BitWidth:",
+      "    return: int",
+      "    run:",
+      "        int: number 1024",
+      "        return: random\\sobol\\lmx_sobol_i4_bit_hi1(number)"
+    ]
+  },
+  "base:sparse_grid_hw": {
+    "method": "capi_3f328afa80aba66f",
+    "ru": [
+      "Для численного интегрирования по двум осям выберем правило Кленшоу — Кёртиса третьего уровня. Узнаем число узлов вдоль одной оси.",
+      "Получаем 5 узлов. Если взять все пары точек на двух осях, полная сетка содержит 25 узлов."
+    ],
+    "en": [
+      "Use a level-three Clenshaw–Curtis rule for two-dimensional integration. First find the node count along one axis.",
+      "There are 5 nodes per axis. Taking every pair produces a full grid of 25 points."
+    ],
+    "code": [
+      "GridPoints:",
+      "    return: int",
+      "    run:",
+      "        int: level 3",
+      "        int: nodes math\\integrate\\sparse_grid_hw\\lmx_sparse_cce_order(level)",
+      "        return: nodes * nodes"
+    ]
+  },
+  "base:sqlite3": {
+    "method": "capi_606884d65faa1050",
+    "ru": [
+      "Для приложения требуется SQLite 3.54.0 или новее. В числовой записи версии каждому младшему полю отведено три цифры.",
+      "Версия 3.54.1 даёт 3054001. Она проходит проверку по нижней границе 3054000."
+    ],
+    "en": [
+      "The application requires SQLite 3.54.0 or later. Each lower version field occupies three decimal digits.",
+      "Release 3.54.1 gives 3054001 and meets the minimum of 3054000."
+    ],
+    "code": [
+      "HasSqlite354:",
+      "    return: int",
+      "    run:",
+      "        int: version db\\sql\\sqlite3\\libversion_number()",
+      "        return: version >= 3054000"
+    ]
+  },
+  "base:stb": {
+    "method": "capi_6da1feb467611d74",
+    "ru": [
+      "Распределим индекс −7 по трём ячейкам кольцевого буфера. При евклидовом делении остаток лежит между нулём и делителем, не включая делитель.",
+      "Частное равно −3. Вычитая произведение −3 × 3 из −7, получаем индекс 2."
+    ],
+    "en": [
+      "Map index −7 into a ring of three slots. Euclidean division gives a remainder from zero up to but excluding the divisor.",
+      "The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2."
+    ],
+    "code": [
+      "PositiveRemainder:",
+      "    return: int",
+      "    run:",
+      "        int: dividend -7",
+      "        int: divisor 3",
+      "        int: quotient image\\stb\\stb_div_eucl(dividend divisor)",
+      "        return: dividend - quotient * divisor"
+    ]
+  },
+  "base:stc": {
+    "method": "capi_db858b3d4647e394",
+    "ru": [
+      "Скомпилируем регулярное выражение `(a)(b)`. Каждая пара скобок сохраняет часть совпадения. Добавим место и для совпадения целиком.",
+      "Две группы и одно полное совпадение занимают три позиции."
+    ],
+    "en": [
+      "Compile the regular expression `(a)(b)`. Each group captures a part of the match. Reserve a slot for the entire match as well.",
+      "Two groups plus the entire match require three slots."
+    ],
+    "code": [
+      "MatchSlots:",
+      "    @seq\\stc\\const_cregex: expression",
+      "    return: int",
+      "    run:",
+      "        int: captures seq\\stc\\cregex_captures(expression)",
+      "        return: captures + 1"
+    ]
+  },
+  "base:stroud_rule": {
+    "method": "capi_2b4c9c5c84be171a",
+    "ru": [
+      "Библиотека Страуда даёт объём шара единичного радиуса. Найдём объём шара радиуса 2.",
+      "Объём растёт как куб радиуса. Умножив примерно 4,189 на 8, получим около 33,51 кубической единицы."
+    ],
+    "en": [
+      "Stroud supplies the volume of a unit ball. Find the volume of a ball of radius 2.",
+      "Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives roughly 33.51 cubic units."
+    ],
+    "code": [
+      "BallOfRadiusTwo:",
+      "    return: double",
+      "    run:",
+      "        double: unitVolume math\\integrate\\stroud_rule\\lmx_stroud_ball_unit_volume_3d()",
+      "        return: unitVolume * 8.0"
+    ]
+  },
+  "base:tinyspline": {
+    "method": "capi_b9568333041150bd",
+    "ru": [
+      "Некоторые формулы для кривых требуют порядок сплайна. В TinySpline можно узнать степень многочленов, из которых построена кривая.",
+      "У кубического сплайна степень 3. Порядок на единицу больше и равен 4."
+    ],
+    "en": [
+      "Some curve formulas require the spline order. TinySpline can report the degree of the polynomials forming the curve.",
+      "A cubic spline has degree 3. The order is one greater, giving 4."
+    ],
+    "code": [
+      "SplineOrder:",
+      "    @math\\spline\\tinyspline\\const_tsBSpline: spline",
+      "    return: size_t",
+      "    run:",
+      "        size_t: degree math\\spline\\tinyspline\\ts_bspline_degree(spline)",
+      "        return: degree + 1"
+    ]
+  },
+  "base:wavelib": {
+    "method": "capi_083f8084ae837c48",
+    "ru": [
+      "Для восьми отсчётов сигнала оценим размер сетки непрерывного вейвлет-преобразования. Каждый масштаб описывает сигнал с одной степенью детализации.",
+      "Библиотека предлагает 4 масштаба. По 8 позиций на масштаб дают 32 позиции в сетке."
+    ],
+    "en": [
+      "Estimate the grid size for a continuous wavelet transform of eight samples. Each scale describes the signal at one level of detail.",
+      "The library suggests 4 scales. Eight positions at each scale make 32 grid positions."
+    ],
+    "code": [
+      "ScalePositions:",
+      "    return: int",
+      "    run:",
+      "        int: samples 8",
+      "        int: scales math\\transform\\wavelib\\getCWTScaleLength(samples)",
+      "        return: scales * samples"
+    ]
+  },
+  "base:xoshiro": {
+    "method": "capi_7976a554554eb93e",
+    "ru": [
+      "Подготовим генератор xoshiro с четырьмя словами состояния `[1, 2, 3, 4]`. Запросим первое число.",
+      "Получим 11520. Вызов меняет состояние, поэтому для повторения последовательности нужно заново установить все четыре слова."
+    ],
+    "en": [
+      "Start the xoshiro generator with the four state words `[1, 2, 3, 4]`. Request the first value.",
+      "The result is 11520. The call advances the state, so repeating the sequence requires restoring all four words."
+    ],
+    "code": [
+      "FirstDraw:",
+      "    @random\\xoshiro\\lmx_rng: generator",
+      "    return: uint64_t",
+      "    run:",
+      "        return: random\\xoshiro\\lmx_rng_next(generator)"
+    ]
+  },
+  "base:zlib": {
+    "method": "capi_c96172ff21b7735e",
+    "ru": [
+      "Перед сжатием 100 байтов выясним, сколько места выделить сверх исходной длины. `compressBound` даёт верхнюю границу размера результата.",
+      "Достаточно 113 байтов, то есть запас равен 13. После сжатия сохраняют фактическую длину полученных данных."
+    ],
+    "en": [
+      "Before compressing 100 bytes, find the extra space needed beyond the input length. `compressBound` gives an upper bound on the output size.",
+      "A capacity of 113 bytes suffices, so the margin is 13. After compression, keep the actual number of bytes produced."
+    ],
+    "code": [
+      "CompressionMargin:",
+      "    return: archive\\zlib\\uLong",
+      "    run:",
+      "        archive\\zlib\\uLong: sourceBytes 100",
+      "        archive\\zlib\\uLong: capacity archive\\zlib\\compressBound(sourceBytes)",
+      "        return: capacity - sourceBytes"
+    ]
+  },
+  "bundles_extra:cute_aseprite": {
+    "method": "capi_b2567857a78fadec",
+    "ru": [
+      "Откроем отсутствующий файл `absent.aseprite`. Передадим имя строкой C и пустой указатель на контекст, чтобы использовать обычное выделение памяти.",
+      "Загрузчик возвращает пустой указатель. Прежде чем обращаться к кадрам, нужно проверить, удалось ли открыть документ."
+    ],
+    "en": [
+      "Open a missing file named `absent.aseprite`. Pass a C string for the path and a null context for the default allocator.",
+      "The loader returns a null pointer. Check the document before accessing its frames."
+    ],
+    "code": [
+      "OpenMissingSprite:",
+      "    const_char_ptr: filename",
+      "    @: allocator",
+      "    return: @image\\sprite\\cute_aseprite\\ase_t",
+      "    run:",
+      "        return: image\\sprite\\cute_aseprite\\cute_aseprite_load_from_file(filename allocator)"
+    ]
+  },
+  "bundles_extra:cute_c2": {
+    "method": "capi_c7c06695b6a0cf60",
+    "ru": [
+      "Два круга радиуса 1 имеют центры (0, 0) и (1, 0). Проверим, пересекаются ли они.",
+      "Расстояние между центрами равно 1, сумма радиусов равна 2. Результат 1 подтверждает пересечение."
+    ],
+    "en": [
+      "Two discs of radius 1 have centres at (0, 0) and (1, 0). Test for overlap.",
+      "The centres are one unit apart and the radii sum to two. The result 1 confirms overlap."
+    ],
+    "code": [
+      "OverlappingDiscs:",
+      "    geo\\collision\\cute_c2\\c2Circle: first",
+      "    geo\\collision\\cute_c2\\c2Circle: second",
+      "    return: int",
+      "    run:",
+      "        return: geo\\collision\\cute_c2\\c2CircletoCircle(first second)"
+    ]
+  },
+  "bundles_extra:cute_net": {
+    "method": "capi_250538f5fde876c0",
+    "ru": [
+      "Две записи содержат один адрес IPv4 `127.0.0.1` и порт 4000. Проверим, обозначают ли они одну точку подключения.",
+      "Результат 1 показывает, что адрес и порт совпали. Открывать соединение для сравнения не требуется."
+    ],
+    "en": [
+      "Two records hold IPv4 address `127.0.0.1` and port 4000. Do they identify the same endpoint?",
+      "The result 1 confirms that both address and port match. The comparison requires no connection."
+    ],
+    "code": [
+      "SameEndpoint:",
+      "    net\\cute_net\\cn_endpoint_t: original",
+      "    net\\cute_net\\cn_endpoint_t: copyOfEndpoint",
+      "    return: int",
+      "    run:",
+      "        return: net\\cute_net\\cn_endpoint_equals(original copyOfEndpoint)"
+    ]
+  },
+  "bundles_extra:cute_png": {
+    "method": "capi_aaeba1d4aaa853bc",
+    "ru": [
+      "Блок DEFLATE содержит байты `01 03 00 FC FF 61 62 63` в шестнадцатеричной записи. Выделим три байта под распакованные данные.",
+      "При результате 1 буфер `letters` содержит `abc`. Первые пять байтов исходного блока описывали способ хранения и длину."
+    ],
+    "en": [
+      "The DEFLATE block contains the hexadecimal bytes `01 03 00 FC FF 61 62 63`. Reserve three bytes for the output.",
+      "On a return value of 1, `letters` contains `abc`. The first five input bytes described the block and its length."
+    ],
+    "code": [
+      "UnpackLetters:",
+      "    @: block",
+      "    @: letters",
+      "    return: int",
+      "    run:",
+      "        int: packedBytes 8",
+      "        int: capacity 3",
+      "        return: image\\cute_png\\cp_inflate(block packedBytes letters capacity)"
+    ]
+  },
+  "bundles_extra:cute_sound": {
+    "method": "capi_148441c4effa8003",
+    "ru": [
+      "Перед обработкой записи узнаем число звуковых каналов в загруженном источнике.",
+      "Монофоническая запись даёт один канал. Метод поможет выбрать обработку для одного канала."
+    ],
+    "en": [
+      "Inspect a loaded audio source before choosing a processing path.",
+      "A mono recording reports one channel. The method identifies sources suitable for single-channel processing."
+    ],
+    "code": [
+      "MonoSource:",
+      "    @audio\\cute_sound\\const_cs_audio_source_t: recording",
+      "    return: int",
+      "    run:",
+      "        int: channels audio\\cute_sound\\cs_get_channel_count(recording)",
+      "        return: channels = 1"
+    ]
+  },
+  "bundles_extra:cute_spritebatch": {
+    "method": "capi_edf027e54d5ea7ce",
+    "ru": [
+      "Очередь спрайтов создана, но за кадр в неё не попало ни одного изображения. Завершим накопление команд рисования.",
+      "Число отправленных групп равно 0. Для пустой очереди обработчик рисования не вызывается."
+    ],
+    "en": [
+      "A sprite batch has been initialized but no sprites were submitted this frame. Flush the queue.",
+      "Zero batches are emitted and the drawing callback is never invoked."
+    ],
+    "code": [
+      "FlushEmptyBatch:",
+      "    @image\\sprite\\cute_spritebatch\\spritebatch_t: batch",
+      "    return: int",
+      "    run:",
+      "        return: image\\sprite\\cute_spritebatch\\spritebatch_flush(batch)"
+    ]
+  },
+  "bundles_extra:cute_sync": {
+    "method": "capi_1485a27592554898",
+    "ru": [
+      "В атомарном счётчике хранится число завершённых задач из 50. Пусть `cute_atomic_set` записал туда 42.",
+      "В момент чтения осталось 8 задач. Следующее чтение может дать другой результат, если работу продолжает соседний поток."
+    ],
+    "en": [
+      "An atomic counter tracks how many of 50 jobs have finished. Suppose `cute_atomic_set` stored 42.",
+      "Eight jobs remain at the time of the read. Another thread may change the count before the next read."
+    ],
+    "code": [
+      "JobsLeft:",
+      "    @os\\thread\\cute_sync\\cute_atomic_int_t: completed",
+      "    return: int",
+      "    run:",
+      "        int: finished os\\thread\\cute_sync\\cute_atomic_get(completed)",
+      "        return: 50 - finished"
+    ]
+  },
+  "bundles_extra:cute_tiled": {
+    "method": "capi_1ff8f679298e1845",
+    "ru": [
+      "Код плитки карты `0x40000007` объединяет номер 7 с признаком вертикального отражения. Для поиска изображения нужны только биты номера.",
+      "После удаления флагов получаем 7. Признак отражения можно прочитать из исходного кода перед отрисовкой."
+    ],
+    "en": [
+      "Tile code `0x40000007` combines index 7 with a vertical flip flag. Looking up the image requires only the index bits.",
+      "Clearing the flags gives 7. Keep the original code to recover the flip when drawing."
+    ],
+    "code": [
+      "TileNumber:",
+      "    return: int",
+      "    run:",
+      "        int: encodedTile 0x40000007",
+      "        return: document\\map\\cute_tiled\\cute_tiled_unset_flags(encodedTile)"
+    ]
+  },
+  "bundles_extra:ea_libc": {
+    "method": "capi_611d815c6d5a9e84",
+    "ru": [
+      "На числовой прямой точка находится в позиции −17. Найдём расстояние до начала координат.",
+      "Модуль числа равен 17. Точка в позиции 17 находится на том же расстоянии."
+    ],
+    "en": [
+      "A point on a number line is at −17. Find its distance from the origin.",
+      "The absolute value is 17. A point at 17 has the same distance."
+    ],
+    "code": [
+      "DistanceFromOrigin:",
+      "    return: int",
+      "    run:",
+      "        int: coordinate -17",
+      "        return: math\\ea_libc\\lmx_ea_abs(coordinate)"
+    ]
+  },
+  "bundles_extra:gb": {
+    "method": "capi_c74dca6e262e96e0",
+    "ru": [
+      "В кодировке ASCII прописная буква A имеет код 65. Переведём её в нижний регистр.",
+      "Получим код 97, то есть букву a. Этот приём подходит для одиночных букв ASCII."
+    ],
+    "en": [
+      "In ASCII the capital letter A has code 65. Convert it to lower case.",
+      "The result is 97, the code for a. This operation works on a single ASCII character."
+    ],
+    "code": [
+      "LowercaseLetter:",
+      "    return: char",
+      "    run:",
+      "        char: code 65",
+      "        return: os\\gb\\char_to_lower(code)"
+    ]
+  },
+  "channel_codes:libcorrect": {
+    "method": "capi_3a3fdd65c233230c",
+    "ru": [
+      "У числа 7 двоичная запись `111`. Узнаем, нечётно ли количество единиц.",
+      "Три единицы дают результат 1. Для числа 3 с двумя единицами результат равен 0."
+    ],
+    "en": [
+      "The binary representation of 7 is `111`. Check whether the number of set bits is odd.",
+      "Three set bits give 1. The value 3 has two set bits and gives 0."
+    ],
+    "code": [
+      "OddBitCount:",
+      "    return: int",
+      "    run:",
+      "        uint: word 7",
+      "        return: code\\channel\\libcorrect\\parity(word)"
+    ]
+  },
+  "control_extra:coremqtt": {
+    "method": "capi_587391547ed397fb",
+    "ru": [
+      "В новой сессии MQTT следующий номер пакета равен 1. Запросим номер для отправки сообщения.",
+      "Метод возвращает 1 и продвигает счётчик сессии. Второй вызов на том же объекте даст 2."
+    ],
+    "en": [
+      "A new MQTT session starts with packet identifier 1. Request an identifier for an outgoing message.",
+      "The method returns 1 and advances the session counter. The next call on the same session gives 2."
+    ],
+    "code": [
+      "PacketNumber:",
+      "    @net\\mqtt\\coremqtt\\MQTTContext_t: session",
+      "    return: uint16_t",
+      "    run:",
+      "        return: net\\mqtt\\coremqtt\\MQTT_GetPacketId(session)"
+    ]
+  },
+  "control_extra:fixkalman": {
+    "method": "capi_a9346de9013bf90a",
+    "ru": [
+      "Фильтр Калмана хранит оценку двух величин, например положения и скорости. После инициализации обе оценки равны нулю.",
+      "Получаем указатель на столбец из двух чисел внутри фильтра. Он действителен, пока существует фильтр. Для сохранения старой оценки скопируйте значения."
+    ],
+    "en": [
+      "A Kalman filter tracks two quantities such as position and velocity. Both estimates start at zero.",
+      "The result points to a two-element column inside the filter. Keep the filter alive while reading it. Copy the values to preserve an earlier estimate."
+    ],
+    "code": [
+      "CurrentEstimate:",
+      "    @math\\filter\\fixkalman\\kalman16_t: filter",
+      "    return: @math\\filter\\fixkalman\\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16",
+      "    run:",
+      "        return: math\\filter\\fixkalman\\kalman_get_state_vector(filter)"
+    ]
+  },
+  "control_extra:fusion": {
+    "method": "capi_dfee8ba25a523c7d",
+    "ru": [
+      "Полный оборот равен 360 градусам. Переведём половину оборота в радианы и разделим пополам ещё раз.",
+      "Из 180 градусов получается π радиан. Четверть оборота равна примерно 1,571 радиана."
+    ],
+    "en": [
+      "A full turn is 360 degrees. Convert half a turn to radians and halve it again.",
+      "The conversion gives π radians for 180 degrees. A quarter turn is about 1.571 radians."
+    ],
+    "code": [
+      "QuarterTurn:",
+      "    return: float",
+      "    run:",
+      "        const_float: degrees 180.0",
+      "        float: halfTurn sensor\\fusion\\FusionDegreesToRadians(degrees)",
+      "        return: halfTurn / 2.0"
+    ]
+  },
+  "control_extra:libcanard": {
+    "method": "capi_15f79afcd27ddaef",
+    "ru": [
+      "В протоколе v0 начальное значение контрольной суммы зависит от числовой подписи типа данных. Возьмём подпись из 64 нулевых битов.",
+      "Получим 12606. С этого значения начинают расчёт по байтам сообщения."
+    ],
+    "en": [
+      "In protocol v0 the checksum starts from a value derived from the data type signature. Use a 64-bit all-zero signature.",
+      "The result is 12606. It is the starting value for processing the message bytes."
+    ],
+    "code": [
+      "InitialChecksum:",
+      "    return: uint16_t",
+      "    run:",
+      "        const_uint64_t: signature 0",
+      "        return: net\\can\\libcanard\\canard_v0_crc_seed_from_data_type_signature(signature)"
+    ]
+  },
+  "control_extra:lwip": {
+    "method": "capi_d07e10ad3700a329",
+    "ru": [
+      "Проверим маску IPv4 `255.255.255.255`. Все её 32 бита равны единице.",
+      "Результат 1 означает, что маска допустима. Свободных битов адреса не осталось, поэтому маска выделяет один адрес."
+    ],
+    "en": [
+      "Validate IPv4 mask `255.255.255.255`. All 32 bits are set.",
+      "The result 1 indicates a valid mask. No address bits are left free, so it selects a single address."
+    ],
+    "code": [
+      "SingleAddressMask:",
+      "    return: net\\lwip\\u8_t",
+      "    run:",
+      "        net\\lwip\\u32_t: mask 0xFFFFFFFF",
+      "        return: net\\lwip\\ip4_addr_netmask_valid(mask)"
+    ]
+  },
+  "control_extra:nanomodbus": {
+    "method": "capi_bce7824b23c58671",
+    "ru": [
+      "Вычислим контрольную сумму Modbus для девяти байтов ASCII `123456789`. Дополнительный контекст не используется, передадим пустой указатель C.",
+      "В принятом библиотекой порядке байтов результат равен 14155. При сравнении с другой реализацией сначала согласуйте порядок байтов."
+    ],
+    "en": [
+      "Compute the Modbus checksum of the nine ASCII bytes `123456789`. Supply a null C pointer for the unused context.",
+      "The result is 14155 in this library’s byte order. Use the same byte order when comparing implementations."
+    ],
+    "code": [
+      "ModbusChecksum:",
+      "    const_uint8_t_ptr: digits",
+      "    @: context",
+      "    return: uint16_t",
+      "    run:",
+      "        uint32_t: length 9",
+      "        return: net\\modbus\\nanomodbus\\nmbs_crc_calc(digits length context)"
+    ]
+  },
+  "control_extra:pid": {
+    "method": "capi_939f3e869425716a",
+    "ru": [
+      "В регуляторе оставим только пропорциональный коэффициент 2. Зададим шаг и постоянную фильтра равными 1, границы выхода от −10 до 10 и вызовем `PIDController_Init`.",
+      "При цели 3 и измерении 1 отклонение равно 2. Умножаем его на коэффициент и получаем выход 4."
+    ],
+    "en": [
+      "Set the proportional gain to 2 and both other gains to zero. Set the time step and filter constant to 1, the output limits to −10 and 10, then call `PIDController_Init`.",
+      "The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4."
+    ],
+    "code": [
+      "ProportionalResponse:",
+      "    @control\\pid\\PIDController: controller",
+      "    return: float",
+      "    run:",
+      "        float: desired 3.0",
+      "        float: actual 1.0",
+      "        return: control\\pid\\PIDController_Update(controller desired actual)"
+    ]
+  },
+  "core_helpers:ryu": {
+    "method": "capi_03546f11cfae0158",
+    "ru": [
+      "Запишем число 1 в научной форме. Подготовим доступный для записи буфер `buffer` не меньше 25 байтов.",
+      "Первые три байта содержат `1E0`. Функция возвращает длину 3 и не дописывает нуль в конце."
+    ],
+    "en": [
+      "Write the number 1 in scientific notation. Supply a writable `buffer` of at least 25 bytes.",
+      "The first three bytes contain `1E0`. The function returns length 3 and omits the terminating zero."
+    ],
+    "code": [
+      "ScientificText:",
+      "    @char: buffer",
+      "    return: int",
+      "    run:",
+      "        double: value 1.0",
+      "        return: text\\ryu\\d2s_buffered_n(value buffer)"
+    ]
+  },
+  "core_helpers:tlsf": {
+    "method": "capi_3fc7eeb5bb58776d",
+    "ru": [
+      "Перед размещением пула памяти TLSF узнаем требуемое выравнивание его адреса.",
+      "В зависимости от разрядности оно равно 4 или 8 байтам. Начальный адрес должен делиться на полученное число без остатка."
+    ],
+    "en": [
+      "Ask TLSF how to align the address of a memory pool.",
+      "The required alignment is 4 or 8 bytes depending on word size. The starting address must be divisible by that value."
+    ],
+    "code": [
+      "PoolAlignment:",
+      "    return: size_t",
+      "    run:",
+      "        return: os\\memory\\tlsf\\tlsf_align_size()"
+    ]
+  },
+  "databases:hiredis": {
+    "method": "capi_4a84191e1a0e863d",
+    "ru": [
+      "Подготовим команду Redis из одного слова `PING`. В `words` лежит указатель на строку, в `lengths` — число 4. Для результата выделим место под пустой указатель.",
+      "Команда с полями длины и переносами строк занимает 14 байтов. После использования освободите строку через `redisFreeSdsCommand`."
+    ],
+    "en": [
+      "Prepare a Redis command consisting of the single word `PING`. Supply one string pointer in `words`, the value 4 in `lengths` and a null pointer slot for the output.",
+      "The length fields and line breaks bring the command to 14 bytes. Release the string with `redisFreeSdsCommand` when finished."
+    ],
+    "code": [
+      "PingLength:",
+      "    @db\\redis\\hiredis\\sds: command",
+      "    const_char_ptr_ptr: words",
+      "    const_size_t_ptr: lengths",
+      "    return: longlong",
+      "    run:",
+      "        int: count 1",
+      "        return: db\\redis\\hiredis\\redisFormatSdsCommandArgv(command count words lengths)"
+    ]
+  },
+  "databases:mongo_c_driver": {
+    "method": "capi_198a741c0cd2d423",
+    "ru": [
+      "Проверим, относится ли библиотека для двоичных документов BSON к ветке 2.x.",
+      "Версия 2.5.9 имеет старший номер 2. Последующие исправления в этой ветке не меняют результат проверки."
+    ],
+    "en": [
+      "Check whether the library for binary BSON documents belongs to the 2.x series.",
+      "Version 2.5.9 has major number 2. Patch releases in this series pass the same check."
+    ],
+    "code": [
+      "BsonSeriesTwo:",
+      "    return: int",
+      "    run:",
+      "        int: major document\\bson\\mongo_c_driver\\bson_get_major_version()",
+      "        return: major = 2"
+    ]
+  },
+  "documents:cgltf": {
+    "method": "capi_0e4d6da9bdb099c2",
+    "ru": [
+      "Треугольник задан тремя вершинами. Для каждой вершины в модели glTF выбран тип `cgltf_type_vec3`.",
+      "Функция даёт 3 координаты на вершину. Для треугольника потребуется 9 чисел."
+    ],
+    "en": [
+      "A triangle has three vertices. Each vertex in a glTF model uses type `cgltf_type_vec3`.",
+      "The function gives three coordinates per vertex, so the triangle requires nine numbers."
+    ],
+    "code": [
+      "TriangleCoordinates:",
+      "    image\\scene\\cgltf\\cgltf_type: vectorType",
+      "    return: image\\scene\\cgltf\\cgltf_size",
+      "    run:",
+      "        image\\scene\\cgltf\\cgltf_size: components image\\scene\\cgltf\\cgltf_num_components(vectorType)",
+      "        return: components * 3"
+    ]
+  },
+  "documents:ezxml": {
+    "method": "capi_d40db43917262b03",
+    "ru": [
+      "Найдём атрибут `id` у элемента `<root/>`. Передадим имя как строку C. В документе нет значений атрибутов по умолчанию.",
+      "Получим пустой указатель. По этому признаку можно отличить отсутствие атрибута от записанной пустой строки."
+    ],
+    "en": [
+      "Look up attribute `id` on `<root/>` using a C string for the name. The document has no default attributes.",
+      "The null result distinguishes a missing attribute from an explicit empty string."
+    ],
+    "code": [
+      "OptionalIdentifier:",
+      "    document\\markup\\ezxml\\ezxml_t: root",
+      "    const_char_ptr: attribute",
+      "    return: const_char_ptr",
+      "    run:",
+      "        return: document\\markup\\ezxml\\ezxml_attr(root attribute)"
+    ]
+  },
+  "documents:fast_obj": {
+    "method": "capi_5849ffce6b154bdf",
+    "ru": [
+      "Передадим путь `unused.obj` и пустые указатели на таблицу функций чтения и их контекст. Такой вызов позволяет проверить поведение загрузчика без доступа к файлу.",
+      "Загрузчик возвращает пустой указатель ещё до открытия файла. Для чтения модели нужна таблица функций."
+    ],
+    "en": [
+      "Supply the path `unused.obj` and null pointers for the file callbacks and their context. This exercises the loader without file access.",
+      "The loader returns a null pointer before opening the file. Reading the mesh requires the callback table."
+    ],
+    "code": [
+      "MissingFileHandlers:",
+      "    const_char_ptr: filename",
+      "    @image\\scene\\fast_obj\\const_fastObjCallbacks: handlers",
+      "    @: context",
+      "    return: @image\\scene\\fast_obj\\fastObjMesh",
+      "    run:",
+      "        return: image\\scene\\fast_obj\\fast_obj_read_with_callbacks(filename handlers context)"
+    ]
+  },
+  "documents:gumbo": {
+    "method": "capi_cafcbfab56552dae",
+    "ru": [
+      "Два фрагмента текста хранятся по разным адресам. Оба содержат три байта `abc`. В каждом описании `GumboStringPiece` укажем длину 3.",
+      "Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов."
+    ],
+    "en": [
+      "Two text slices occupy different addresses. Each holds the three bytes `abc`. Set both `GumboStringPiece` lengths to 3.",
+      "The comparison returns true because the lengths and contents match."
+    ],
+    "code": [
+      "SameText:",
+      "    @document\\markup\\gumbo\\const_GumboStringPiece: first",
+      "    @document\\markup\\gumbo\\const_GumboStringPiece: second",
+      "    return: native_bool",
+      "    run:",
+      "        return: document\\markup\\gumbo\\gumbo_string_equals(first second)"
+    ]
+  },
+  "documents:libyaml": {
+    "method": "capi_1a91736824a0826b",
+    "ru": [
+      "Оценим, укладывается ли вложенность YAML из 20 уровней в предел, установленный разборщиком.",
+      "При стандартном пределе 1000 уровней запас достаточен. Синтаксис документа проверяется отдельно при чтении."
+    ],
+    "en": [
+      "Check whether 20 nested YAML levels fit within the parser’s depth limit.",
+      "The default limit of 1000 levels leaves ample room. The parser checks the document syntax separately."
+    ],
+    "code": [
+      "DepthWithinLimit:",
+      "    return: int",
+      "    run:",
+      "        int: limit document\\config\\libyaml\\yaml_get_max_nest_level()",
+      "        return: limit >= 20"
+    ]
+  },
+  "documents:md4c": {
+    "method": "capi_30bf1b1fd3228f1f",
+    "ru": [
+      "Передадим MD4C три байта `# H`. Обработчики разборщика `parser` собирают события в `events` и возвращают 0, разрешая продолжить чтение.",
+      "Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры."
+    ],
+    "en": [
+      "Pass the three bytes `# H` to MD4C. Configure the parser callbacks to collect events in `events` and return 0 to continue.",
+      "Result 0 means success. Five events open the document and heading, deliver H and close the two structures."
+    ],
+    "code": [
+      "ReadHeading:",
+      "    @document\\markup\\md4c\\const_MD_CHAR: markdown",
+      "    @document\\markup\\md4c\\const_MD_PARSER: parser",
+      "    @: events",
+      "    return: int",
+      "    run:",
+      "        document\\markup\\md4c\\MD_SIZE: length 3",
+      "        return: document\\markup\\md4c\\md_parse(markdown length parser events)"
+    ]
+  },
+  "documents:pdfgen": {
+    "method": "capi_69504dbf1022ce9e",
+    "ru": [
+      "Создадим документ PDF шириной 300 и высотой 200 пунктов. По краям страницы оставим поля по 20 пунктов.",
+      "После вычета обоих полей ширина текста равна 260 пунктам. Размер можно узнать ещё до сохранения файла."
+    ],
+    "en": [
+      "Create a PDF document 300 points wide and 200 points high. Leave a 20-point margin on each side.",
+      "Subtracting both margins gives a text width of 260 points. The document need not be saved first."
+    ],
+    "code": [
+      "TextWidth:",
+      "    @document\\pdf\\pdfgen\\const_struct_pdf_doc: page",
+      "    return: float",
+      "    run:",
+      "        float: width document\\pdf\\pdfgen\\pdf_width(page)",
+      "        return: width - 40.0"
+    ]
+  },
+  "documents:tomlc99": {
+    "method": "capi_f17a05b71ce615c8",
+    "ru": [
+      "Прочитаем TOML с записью `values = [1, 2, 3]`. Получим массив через `toml_array_in` и сохраним корневую таблицу на время чтения.",
+      "Длина массива равна 3, поэтому доступны индексы 0, 1 и 2. После работы с массивом освободите таблицу через `toml_free`."
+    ],
+    "en": [
+      "Read the TOML entry `values = [1, 2, 3]`. Obtain the array with `toml_array_in` and keep the root table alive.",
+      "The length is 3, so indices 0, 1 and 2 are available. Release the table with `toml_free` after using the array."
+    ],
+    "code": [
+      "ValuesCount:",
+      "    @document\\config\\tomlc99\\const_toml_array_t: values",
+      "    return: int",
+      "    run:",
+      "        return: document\\config\\tomlc99\\toml_array_nelem(values)"
+    ]
+  },
+  "documents:yxml": {
+    "method": "capi_0a12629201f8dfec",
+    "ru": [
+      "Остановим разбор XML на событии открытия `<root>`. В `elementName` передадим указатель `elem` из этого события.",
+      "Имя `root` занимает 4 байта. Измерить его нужно до того, как разборщик перейдёт к следующему событию."
+    ],
+    "en": [
+      "Pause XML parsing at the opening event for `<root>`. Pass the parser’s current `elem` pointer as `elementName`.",
+      "The name `root` occupies 4 bytes. Measure it before advancing the parser to the next event."
+    ],
+    "code": [
+      "RootNameLength:",
+      "    @document\\markup\\yxml\\yxml_t: parser",
+      "    const_char_ptr: elementName",
+      "    return: size_t",
+      "    run:",
+      "        return: document\\markup\\yxml\\yxml_symlen(parser elementName)"
+    ]
+  },
+  "embeddings:static_embeddings": {
+    "method": "capi_1366d11eaa6d7b12",
+    "ru": [
+      "Пусть две строки таблицы задают векторы (1, 0) и (0, 1). Передадим номера строк 0 и 1, выделим два числа для результата и отключим нормировку длины.",
+      "Код 0 означает успех. В `output` окажется среднее по каждой координате, то есть (0,5, 0,5)."
+    ],
+    "en": [
+      "Store vectors (1, 0) and (0, 1) in two table rows. Supply row indices 0 and 1, reserve two output numbers and disable length normalization.",
+      "Status 0 means success. The output contains the component-wise mean, (0.5, 0.5)."
+    ],
+    "code": [
+      "MeanVector:",
+      "    @ml\\embedding\\static_embeddings\\const_lmx_embedding_table: table",
+      "    const_uint32_t_ptr: ids",
+      "    @float: output",
+      "    return: ml\\embedding\\static_embeddings\\lmx_embedding_status",
+      "    run:",
+      "        size_t: count 2",
+      "        int: normalize 0",
+      "        size_t: capacity 2",
+      "        return: ml\\embedding\\static_embeddings\\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)"
+    ]
+  },
+  "extras:cglm": {
+    "method": "capi_849d06d403a165fa",
+    "ru": [
+      "Точка должна пройти 100 пикселей с квадратичным ускорением. Найдём её координату в середине интервала времени.",
+      "Половине времени соответствует четверть пути. Координата равна 25 пикселям."
+    ],
+    "en": [
+      "A point travels 100 pixels with quadratic easing. Find its position halfway through the time interval.",
+      "At half the time it has covered a quarter of the distance, so its position is 25 pixels."
+    ],
+    "code": [
+      "AnimatedPosition:",
+      "    return: float",
+      "    run:",
+      "        float: time 0.5",
+      "        float: progress math\\linear\\cglm\\glmc_ease_quad_in(time)",
+      "        return: progress * 100.0"
+    ]
+  },
+  "extras:qrcodegen": {
+    "method": "capi_4768e115539dce6b",
+    "ru": [
+      "Для строки C `123456` проверим, можно ли записать данные в QR-код в компактном числовом режиме.",
+      "Все шесть символов — цифры, поэтому метод возвращает истину. Если появится буква, нужно будет выбрать другой режим."
+    ],
+    "en": [
+      "Check whether the C string `123456` fits the compact numeric mode of a QR code.",
+      "All six characters are digits, so the result is true. Adding a letter would require another mode."
+    ],
+    "code": [
+      "NumericQr:",
+      "    const_char_ptr: text",
+      "    return: native_bool",
+      "    run:",
+      "        return: image\\code\\qrcodegen\\qrcodegen_isNumeric(text)"
+    ]
+  },
+  "extras:quirc": {
+    "method": "capi_ec93b02db9ed6c17",
+    "ru": [
+      "Заполним все пиксели изображения 32 × 32 значением белого 255 и завершим поиск вызовом `quirc_end`. Проверим, есть ли что расшифровывать.",
+      "На белом фоне библиотека находит 0 кодов. Извлекать элемент с индексом 0 в этом случае нельзя."
+    ],
+    "en": [
+      "Set all pixels of a 32 × 32 image to white (255) and finish detection with `quirc_end`. Check whether there is anything to decode.",
+      "The image contains zero codes. There is no item at index 0 to extract."
+    ],
+    "code": [
+      "FoundQr:",
+      "    @image\\code\\quirc\\const_struct_quirc: decoder",
+      "    return: int",
+      "    run:",
+      "        int: count image\\code\\quirc\\quirc_count(decoder)",
+      "        return: count > 0"
+    ]
+  },
+  "extras:tiny_regex_c": {
+    "method": "capi_25f09bf8f4ed9160",
+    "ru": [
+      "Найдём одно или несколько подряд идущих `a` в строке `caaab`. Передадим две строки C, `a+` и `caaab`, и место под длину совпадения.",
+      "Функция возвращает смещение 1 и записывает в `matchLength` длину 3. Искомый участок — `aaa`."
+    ],
+    "en": [
+      "Find a run of one or more letters a in `caaab`. Supply C strings `a+` and `caaab`, plus space for the match length.",
+      "The function returns offset 1 and stores length 3 in `matchLength`. The matched text is `aaa`."
+    ],
+    "code": [
+      "FindRun:",
+      "    const_char_ptr: pattern",
+      "    const_char_ptr: subject",
+      "    @int: matchLength",
+      "    return: int",
+      "    run:",
+      "        return: text\\tiny_regex_c\\re_match(pattern subject matchLength)"
+    ]
+  },
+  "extras:tinyfiledialogs": {
+    "method": "capi_5ac89950768b6cae",
+    "ru": [
+      "Запросим настройку диалогов по имени `lmx_unknown_option`. Имя передаётся строкой C.",
+      "Для неизвестного имени библиотека возвращает −1. Этот случай стоит отличать от настройки со значением 0."
+    ],
+    "en": [
+      "Query a dialog setting named `lmx_unknown_option`. Supply its name as a C string.",
+      "The library returns −1 for the unknown name, which distinguishes it from a setting with value 0."
+    ],
+    "code": [
+      "UnknownOption:",
+      "    const_char_ptr: name",
+      "    return: int",
+      "    run:",
+      "        int: option ui\\tinyfiledialogs\\tinyfd_getGlobalInt(name)",
+      "        return: option = -1"
+    ]
+  },
+  "extras:whereami": {
+    "method": "capi_5f8b741ff264264e",
+    "ru": [
+      "Узнаем, сколько байтов нужно для пути к запущенной программе. Укажем нулевую ёмкость и пустые указатели для пути и длины каталога.",
+      "К положительной длине добавляем один байт, чтобы самим записать в конце нуль. При ошибке сохраняем отрицательный код."
+    ],
+    "en": [
+      "Measure the running program’s path by supplying zero capacity and null pointers for the path and directory length.",
+      "Add one byte to the positive length for a terminator the caller can write. Preserve the negative error code on failure."
+    ],
+    "code": [
+      "PathBufferSize:",
+      "    @char: destination",
+      "    @int: directoryLength",
+      "    return: int",
+      "    run:",
+      "        int: capacity 0",
+      "        int: length os\\path\\whereami\\wai_getExecutablePath(destination capacity directoryLength)",
+      "        if: length < 0",
+      "            return: length",
+      "        return: length + 1"
+    ]
+  },
+  "genann:genann": {
+    "method": "capi_44616543c9845426",
+    "ru": [
+      "Передадим значение 3,25 линейной функции активации нейрона. В `network` передадим действующую сеть Genann.",
+      "Линейная функция сохраняет вход. На выходе останется 3,25 даже при значении выше единицы."
+    ],
+    "en": [
+      "Pass 3.25 to a neuron’s linear activation function with a live Genann network.",
+      "A linear activation passes through the input unchanged. Values above one, such as 3.25, remain intact."
+    ],
+    "code": [
+      "LinearOutput:",
+      "    @ml\\genann\\const_genann: network",
+      "    return: double",
+      "    run:",
+      "        double: signal 3.25",
+      "        return: ml\\genann\\genann_act_linear(network signal)"
+    ]
+  },
+  "geospatial:geodesic": {
+    "method": "capi_526003efb9fc7595",
+    "ru": [
+      "На модели Земли WGS84 обе точки имеют широту и долготу 0°. Передадим место под расстояние, для остальных выходных величин — пустые указатели C.",
+      "Возвращённая угловая длина дуги равна 0°. В `distance` библиотека записывает линейное расстояние в метрах, здесь тоже 0."
+    ],
+    "en": [
+      "On a WGS84 model both points have latitude and longitude 0°. Supply storage for the distance and null C pointers for the other output fields.",
+      "The returned arc length is 0°. The separate distance output is measured in metres and is also zero."
+    ],
+    "code": [
+      "SamePlace:",
+      "    @geo\\geodesic\\const_struct_geod_geodesic: earth",
+      "    @double: distance",
+      "    @double: azimuthA",
+      "    @double: azimuthB",
+      "    @double: reducedLength",
+      "    @double: scaleA",
+      "    @double: scaleB",
+      "    @double: area",
+      "    return: geo\\geodesic\\double_GEOD_DLL",
+      "    run:",
+      "        double: latA 0.0",
+      "        double: lonA 0.0",
+      "        double: latB 0.0",
+      "        double: lonB 0.0",
+      "        return: geo\\geodesic\\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)"
+    ]
+  },
+  "geospatial:h3": {
+    "method": "capi_3932e2695b69a859",
+    "ru": [
+      "Координаты записаны в градусах, а H3 принимает их в радианах. Переведём широту точки на экваторе.",
+      "Нулевая широта останется равной 0. При подготовке пары координат так же переводят долготу."
+    ],
+    "en": [
+      "The input coordinates use degrees and H3 expects radians. Convert the latitude of a point on the equator.",
+      "A latitude of zero stays zero. Apply the same conversion to longitude when preparing the coordinate pair."
+    ],
+    "code": [
+      "EquatorLatitude:",
+      "    return: double",
+      "    run:",
+      "        double: degrees 0.0",
+      "        return: geo\\h3\\degsToRads(degrees)"
+    ]
+  },
+  "geospatial:minmea": {
+    "method": "capi_5c12e8e371fabc52",
+    "ru": [
+      "После разбора сообщения приёмника в поле `reading` записано целое 25 и масштаб 10. Восстановим дробное значение.",
+      "Деление на масштаб даёт 2,5. Единица измерения зависит от поля исходного сообщения."
+    ],
+    "en": [
+      "After parsing a receiver message, the field `reading` holds integer 25 and scale 10. Recover its fractional value.",
+      "Dividing by the scale gives 2.5. The source field determines the unit."
+    ],
+    "code": [
+      "ReadDecimal:",
+      "    @geo\\minmea\\const_struct_minmea_float: reading",
+      "    return: float",
+      "    run:",
+      "        return: geo\\minmea\\minmea_tofloat(reading)"
+    ]
+  },
+  "geospatial:rtree": {
+    "method": "capi_d9aef1298360f406",
+    "ru": [
+      "В пространственный индекс внесены два непересекающихся прямоугольника, от (0, 0) до (1, 1) и от (2, 2) до (3, 3). Узнаем размер индекса.",
+      "Счётчик равен 2. Он учитывает оба объекта независимо от площади каждого."
+    ],
+    "en": [
+      "Insert two disjoint rectangles into a spatial index, from (0, 0) to (1, 1) and from (2, 2) to (3, 3). Query its size.",
+      "The count is 2. Each object contributes one entry regardless of its area."
+    ],
+    "code": [
+      "IndexedObjects:",
+      "    @geo\\rtree\\const_struct_rtree: tree",
+      "    return: size_t",
+      "    run:",
+      "        return: geo\\rtree\\rtree_count(tree)"
+    ]
+  },
+  "geospatial:shapelib": {
+    "method": "capi_cf7b23ed3f7790a9",
+    "ru": [
+      "В открытой таблице атрибутов DBF есть текстовое поле `NAME` и числовое поле `VALUE`. Узнаем число столбцов до чтения строк.",
+      "Функция возвращает 2. Добавление записей в таблицу не меняет число полей."
+    ],
+    "en": [
+      "An open DBF attribute table has a text field `NAME` and a numeric field `VALUE`. Count columns before reading rows.",
+      "The result is 2. Adding rows does not change the number of fields."
+    ],
+    "code": [
+      "ColumnCount:",
+      "    geo\\shapelib\\const_DBFHandle: dbf",
+      "    return: int",
+      "    run:",
+      "        return: geo\\shapelib\\DBFGetFieldCount(dbf)"
+    ]
+  },
+  "graphics:gifdec": {
+    "method": "capi_f3edcc8f2606fd75",
+    "ru": [
+      "В активной палитре GIF фону соответствует цвет с компонентами 10, 20 и 30. Передадим их тремя байтами в порядке красный, зелёный, синий.",
+      "Результат 1 означает совпадение с фоном текущей палитры."
+    ],
+    "en": [
+      "In the active GIF palette the background has components 10, 20 and 30. Supply three bytes in red, green, blue order.",
+      "The result 1 confirms a match with the current palette’s background."
+    ],
+    "code": [
+      "IsBackground:",
+      "    @image\\gifdec\\gd_GIF: gif",
+      "    uint8_t_array_3_parameter: rgb",
+      "    return: int",
+      "    run:",
+      "        return: image\\gifdec\\gd_is_bgcolor(gif rgb)"
+    ]
+  },
+  "graphics:libspng": {
+    "method": "capi_990f3d70ee3bd816",
+    "ru": [
+      "Загрузим в декодер PNG размером 1 × 1. Для вывода выберем формат RGBA8 (код 1), в котором на цвет и прозрачность отведено четыре байта. Подготовим поле для размера.",
+      "При успехе функция вернёт 0, а в `byteCount` запишет 4. Размер выходного буфера читают только после проверки кода."
+    ],
+    "en": [
+      "Load a 1 × 1 PNG into the decoder. Select RGBA8 (code 1), which uses four bytes for colour and opacity. Reserve a size field.",
+      "On success the function returns 0 and writes 4 to `byteCount`. Read the output size only after checking the status."
+    ],
+    "code": [
+      "PixelStorage:",
+      "    @image\\libspng\\spng_ctx: decoder",
+      "    @size_t: byteCount",
+      "    return: int",
+      "    run:",
+      "        int: format 1",
+      "        return: image\\libspng\\spng_decoded_image_size(decoder format byteCount)"
+    ]
+  },
+  "graphics:lodepng": {
+    "method": "capi_40c443e47b01356f",
+    "ru": [
+      "Подготовим режим RGBA с глубиной 8 бит на каждый из четырёх каналов цвета и прозрачности.",
+      "Один пиксель требует 32 бита. Это четыре байта данных до сжатия."
+    ],
+    "en": [
+      "Set up RGBA colour mode with 8 bits for each of the four colour and opacity channels.",
+      "A pixel requires 32 bits, or four bytes before compression."
+    ],
+    "code": [
+      "PixelBits:",
+      "    @image\\lodepng\\const_LodePNGColorMode: colorMode",
+      "    return: uint",
+      "    run:",
+      "        return: image\\lodepng\\lodepng_get_bpp(colorMode)"
+    ]
+  },
+  "graphics:microui": {
+    "method": "capi_05763b940ffc14fe",
+    "ru": [
+      "Область вывода начинается в (0, 0) и имеет размер 10 × 10. Прямоугольник 2 × 2 начинается в (20, 20). Стоит ли его рисовать?",
+      "Код 2 означает, что прямоугольник полностью за пределами области. Рисование можно пропустить."
+    ],
+    "en": [
+      "The clip region starts at (0, 0) and measures 10 × 10. A 2 × 2 rectangle starts at (20, 20). Should it be drawn?",
+      "Code 2 means the rectangle is fully clipped, so drawing can be skipped."
+    ],
+    "code": [
+      "SkipRectangle:",
+      "    @ui\\microui\\mu_Context: context",
+      "    ui\\microui\\mu_Rect: rectangle",
+      "    return: int",
+      "    run:",
+      "        int: clipping ui\\microui\\mu_check_clip(context rectangle)",
+      "        return: clipping = 2"
+    ]
+  },
+  "graphics:msf_gif": {
+    "method": "capi_a98b7ab22c3a203c",
+    "ru": [
+      "Начнём запись анимации GIF размером 16 × 16. Подготовим новую структуру кодировщика, заполнив её нулями.",
+      "Результат 1 разрешает добавлять кадры. Завершите запись через `msf_gif_end`, а после использования освободите полученный буфер через `msf_gif_free`."
+    ],
+    "en": [
+      "Begin a 16 × 16 GIF animation with a fresh zero-initialized encoder state.",
+      "A result of 1 means frames can be added. Finish with `msf_gif_end` and release the resulting buffer with `msf_gif_free` after use."
+    ],
+    "code": [
+      "StartAnimation:",
+      "    @image\\msf_gif\\MsfGifState: encoder",
+      "    return: int",
+      "    run:",
+      "        int: width 16",
+      "        int: height 16",
+      "        return: image\\msf_gif\\msf_gif_begin(encoder width height)"
+    ]
+  },
+  "graphics:nanojpeg": {
+    "method": "capi_ce856e10ad48ded1",
+    "ru": [
+      "После `njInit` успешно прочитаем JPEG размером 16 × 8. Найдём горизонтальную координату границы между половинами изображения.",
+      "Декодер сообщает ширину 16. Правая половина начинается со столбца 8 при отсчёте от нуля."
+    ],
+    "en": [
+      "After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary between the two halves.",
+      "The decoder reports a width of 16. The right half starts at zero-based column 8."
+    ],
+    "code": [
+      "ImageCentre:",
+      "    return: int",
+      "    run:",
+      "        int: width image\\nanojpeg\\njGetWidth()",
+      "        return: width / 2"
+    ]
+  },
+  "graphics:nuklear": {
+    "method": "capi_de420af4d5515780",
+    "ru": [
+      "Для подписи `LMX` в виде строки C найдём размер буфера копии с завершающим нулём.",
+      "Длина текста равна 3 байтам. Для копии нужен ещё один байт, всего 4."
+    ],
+    "en": [
+      "Find the buffer size needed to copy the C string `LMX` with its terminator.",
+      "The text occupies 3 bytes. Including the terminator brings the total to 4."
+    ],
+    "code": [
+      "CaptionStorage:",
+      "    const_char_ptr: text",
+      "    return: int",
+      "    run:",
+      "        int: length ui\\nuklear\\nk_strlen(text)",
+      "        return: length + 1"
+    ]
+  },
+  "graphics:olive": {
+    "method": "capi_72a92ba9e6bc5650",
+    "ru": [
+      "Проверим, входит ли пиксель (1, 2) в холст шириной 2 и высотой 3.",
+      "Нумерация начинается с нуля. Метод подтверждает, что это последняя допустимая позиция в обеих координатах."
+    ],
+    "en": [
+      "Test whether pixel (1, 2) lies inside a canvas two pixels wide and three high.",
+      "Coordinates start at zero. The method confirms this is the last valid position along both axes."
+    ],
+    "code": [
+      "LastPixel:",
+      "    image\\olive\\Olivec_Canvas: canvas",
+      "    return: native_bool",
+      "    run:",
+      "        int: column 1",
+      "        int: row 2",
+      "        return: image\\olive\\olivec_in_bounds(canvas column row)"
+    ]
+  },
+  "graphics:qoi": {
+    "method": "capi_3d56ff4bdb00c6eb",
+    "ru": [
+      "Передадим декодеру QOI 22 нулевых байта, место под описание изображения и запросим вывод с четырьмя каналами.",
+      "Без сигнатуры QOI декодер возвращает пустой указатель. После такого отказа размеры из `descriptor` использовать нельзя."
+    ],
+    "en": [
+      "Supply the QOI decoder with 22 zero bytes, space for an image descriptor and a request for four output channels.",
+      "With no QOI signature, decoding returns a null pointer. Discard the descriptor fields on this error path."
+    ],
+    "code": [
+      "DecodeInvalidHeader:",
+      "    const_void_ptr: data",
+      "    @image\\qoi\\qoi_desc: descriptor",
+      "    return: @",
+      "    run:",
+      "        int: size 22",
+      "        int: channels 4",
+      "        return: image\\qoi\\qoi_decode(data size descriptor channels)"
+    ]
+  },
+  "graphics:sokol": {
+    "method": "capi_e48bd3f1f2923583",
+    "ru": [
+      "Настроим разбор командной строки Sokol для программы с двумя параметрами `alpha=1` и `beta=2`.",
+      "Получим 2. Имя самой программы в число параметров не входит."
+    ],
+    "en": [
+      "Initialize the Sokol argument parser with two options, `alpha=1` and `beta=2`, after the program name.",
+      "The count is 2. The program name is excluded."
+    ],
+    "code": [
+      "OptionCount:",
+      "    return: int",
+      "    run:",
+      "        return: image\\gpu\\sokol\\sargs_num_args()"
+    ]
+  },
+  "graphics:tjpgdec": {
+    "method": "capi_2d369764c2d816c7",
+    "ru": [
+      "Источник содержит 16 нулевых байтов. Подготовим декодер, рабочую область на 4096 байтов и функцию `readBytes`, которая возвращает 0 на конце потока.",
+      "До конца потока не найдено начало JPEG. Код `JDR_INP` (2) показывает, что продолжать декодирование нельзя."
+    ],
+    "en": [
+      "The source contains 16 zero bytes. Supply a fresh decoder, a 4096-byte workspace and a `readBytes` callback returning 0 at end of input.",
+      "The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents further decoding."
+    ],
+    "code": [
+      "ReadJpegHeader:",
+      "    @image\\tjpgdec\\JDEC: decoder",
+      "    image\\tjpgdec\\jd_prepare_infunc_callback: readBytes",
+      "    @: pool",
+      "    @: source",
+      "    return: image\\tjpgdec\\JRESULT",
+      "    run:",
+      "        size_t: capacity 4096",
+      "        return: image\\tjpgdec\\jd_prepare(decoder readBytes pool capacity source)"
+    ]
+  },
+  "graphics:tpng": {
+    "method": "capi_fccffc9fb2add23b",
+    "ru": [
+      "Вместо сигнатуры PNG передадим восемь нулевых байтов. В полях ширины и высоты заранее запишем 99.",
+      "Декодер вернёт пустой указатель и обнулит оба поля. Так размеры предыдущего изображения не попадут в результат."
+    ],
+    "en": [
+      "Supply eight zero bytes in place of a PNG signature. Initialize the width and height outputs to 99.",
+      "The decoder returns a null pointer and clears both dimensions. Sizes from an earlier image cannot leak into the result."
+    ],
+    "code": [
+      "TryPng:",
+      "    const_uint8_t_ptr: signature",
+      "    @uint32_t: width",
+      "    @uint32_t: height",
+      "    return: @uint8_t",
+      "    run:",
+      "        uint32_t: size 8",
+      "        return: image\\tpng\\tpng_get_rgba(signature size width height)"
+    ]
+  },
+  "http_parser:llhttp": {
+    "method": "capi_1a66d89f3f5099e5",
+    "ru": [
+      "Разберём полностью запрос `GET` по HTTP/1.1. Прочитаем старший номер протокола, пока состояние разборщика относится к этому запросу.",
+      "Получим 1. Чтобы отличить 1.1 от 1.0, понадобится ещё и младший номер."
+    ],
+    "en": [
+      "Parse a complete HTTP/1.1 GET request. Read the major version while the parser still refers to this request.",
+      "The result is 1. Distinguishing 1.1 from 1.0 also requires the minor version."
+    ],
+    "code": [
+      "HttpSeries:",
+      "    @net\\http\\llhttp\\llhttp_t: parser",
+      "    return: uint8_t",
+      "    run:",
+      "        return: net\\http\\llhttp\\llhttp_get_http_major(parser)"
+    ]
+  },
+  "kann:kann": {
+    "method": "capi_7ad113e4ebee4519",
+    "ru": [
+      "В графе вычислений узел хранит матрицу из двух строк по три значения. Узнаем длину её плоского представления.",
+      "Произведение размеров равно 6. Именно столько чисел нужно разместить в буфере."
+    ],
+    "en": [
+      "A computation node holds a matrix of two rows and three values per row. Find its flattened length.",
+      "Multiplying the dimensions gives 6, the number of values needed in a flat buffer."
+    ],
+    "code": [
+      "NodeElements:",
+      "    @ml\\kann\\const_kad_node_t: node",
+      "    return: int",
+      "    run:",
+      "        return: ml\\kann\\kad_len(node)"
+    ]
+  },
+  "knowledge_extra:libdmtx": {
+    "method": "capi_8ce0865f63ab68ef",
+    "ru": [
+      "На изображении конец ребра смещён от начала на 3 пикселя вправо и на 4 вниз. Зададим этот вектор двумя компонентами.",
+      "Длина ребра равна 5 пикселям. При таком измерении учитываются оба направления смещения."
+    ],
+    "en": [
+      "The end of an image edge lies 3 pixels to the right and 4 below its start. Store both offsets in a vector.",
+      "The edge is 5 pixels long. The magnitude combines both directions of motion."
+    ],
+    "code": [
+      "EdgeLength:",
+      "    @image\\barcode\\libdmtx\\const_DmtxVector2: edge",
+      "    return: double",
+      "    run:",
+      "        return: image\\barcode\\libdmtx\\dmtxVector2Mag(edge)"
+    ]
+  },
+  "knowledge_extra:liblbfgs": {
+    "method": "capi_3269b6dba5e31cab",
+    "ru": [
+      "Минимизируем сумму квадратов 16 чисел. Начальная точка из `lbfgs_malloc` заполнена нулями. Функция `evaluate` возвращает сумму и записывает удвоенные координаты как градиент. Подготовим место под значение и стандартные параметры, необязательные обработчик и контекст оставим пустыми.",
+      "Код 2 означает, что минимум достигнут уже в начальной точке. Сумма равна нулю. Освободите точку через `lbfgs_free`."
+    ],
+    "en": [
+      "Minimize the sum of 16 squares. Start at a zero vector from `lbfgs_malloc`. The `evaluate` callback returns the sum and writes twice each coordinate as the gradient. Supply a result slot and default options, leaving progress and context null.",
+      "Code 2 means the initial point is already a minimum. The sum is zero. Release the vector with `lbfgs_free`."
+    ],
+    "code": [
+      "AtMinimum:",
+      "    @math\\optimize\\liblbfgs\\lbfgsfloatval_t: point",
+      "    @math\\optimize\\liblbfgs\\lbfgsfloatval_t: value",
+      "    math\\optimize\\liblbfgs\\lbfgs_evaluate_t: evaluate",
+      "    math\\optimize\\liblbfgs\\lbfgs_progress_t: progress",
+      "    @: context",
+      "    @math\\optimize\\liblbfgs\\lbfgs_parameter_t: options",
+      "    return: int",
+      "    run:",
+      "        int: count 16",
+      "        return: math\\optimize\\liblbfgs\\lbfgs(count point value evaluate progress context options)"
+    ]
+  },
+  "knowledge_extra:libtiff": {
+    "method": "capi_a5bc24f63861b7ce",
+    "ru": [
+      "В формате TIFF LogL10 нулевой код выделен для чёрного. Преобразуем его в линейную яркость.",
+      "Получим 0,0. Этот код учитывается отдельно от положительных уровней логарифмической шкалы."
+    ],
+    "en": [
+      "TIFF LogL10 reserves code zero for black. Convert that code to linear luminance.",
+      "The result is 0.0. The reserved code is distinct from the positive levels of the logarithmic scale."
+    ],
+    "code": [
+      "BlackLuminance:",
+      "    return: double",
+      "    run:",
+      "        int: sample 0",
+      "        return: image\\tiff\\libtiff\\LogL10toY(sample)"
+    ]
+  },
+  "knowledge_extra:libxls": {
+    "method": "capi_ae34785fdcd44863",
+    "ru": [
+      "Прочитаем цвет ячейки XLS по индексу 8. Если индекс неизвестен, допустим запасное значение 0.",
+      "В стандартной палитре индекс 8 даёт чёрный, то есть нулевые значения красной, зелёной и синей составляющих."
+    ],
+    "en": [
+      "Read an XLS cell colour at palette index 8, using 0 as the fallback.",
+      "In the standard palette index 8 denotes black, with red, green and blue all zero."
+    ],
+    "code": [
+      "PaletteColour:",
+      "    return: document\\sheet\\libxls\\DWORD",
+      "    run:",
+      "        document\\sheet\\libxls\\const_WORD: index 8",
+      "        document\\sheet\\libxls\\WORD: fallback 0",
+      "        return: document\\sheet\\libxls\\xls_getColor(index fallback)"
+    ]
+  },
+  "knowledge_extra:matio": {
+    "method": "capi_4b7870784a51d670",
+    "ru": [
+      "У матрицы два ряда и три столбца. Передадим размеры `[2, 3]` и номер последней ячейки `[2, 3]`, считая ряды и столбцы с единицы.",
+      "Линейный отсчёт начинается с нуля. Для шестой ячейки смещение равно 5."
+    ],
+    "en": [
+      "A matrix has two rows and three columns. Pass dimensions `[2, 3]` and one-based indices `[2, 3]` for the final element.",
+      "The linear offset starts at zero, so the sixth element has offset 5."
+    ],
+    "code": [
+      "LastMatrixOffset:",
+      "    const_int_ptr: dimensions",
+      "    const_int_ptr: indices",
+      "    return: document\\matrix\\matio\\EXTERN_int",
+      "    run:",
+      "        int: rank 2",
+      "        return: document\\matrix\\matio\\Mat_CalcSingleSubscript(rank dimensions indices)"
+    ]
+  },
+  "knowledge_extra:pcre2": {
+    "method": "capi_0000e6895c02782f",
+    "ru": [
+      "В PCRE2 выделим место для трёх пар границ совпадений через `pcre2_match_data_create_8`. Одна пара нужна всему совпадению.",
+      "Остаётся место для двух групп. После работы освободите данные через `pcre2_match_data_free_8`."
+    ],
+    "en": [
+      "Allocate three pairs of match offsets with `pcre2_match_data_create_8`. One pair records the entire match.",
+      "Two pairs remain for capture groups. Release the data with `pcre2_match_data_free_8` when finished."
+    ],
+    "code": [
+      "CaptureCapacity:",
+      "    @text\\regex\\pcre2\\pcre2_match_data_8: matchData",
+      "    return: uint32_t",
+      "    run:",
+      "        uint32_t: pairs text\\regex\\pcre2\\pcre2_get_ovector_count_8(matchData)",
+      "        return: pairs - 1"
+    ]
+  },
+  "media:TinySoundFont": {
+    "method": "capi_8f224458342e90f4",
+    "ru": [
+      "Для проигрывания музыки нужен список событий MIDI. Попробуем прочитать его через TinyMidiLoader из буфера с 14 нулевыми байтами.",
+      "Без начальной метки `MThd` загрузчик возвращает пустой указатель. Событий для воспроизведения нет."
+    ],
+    "en": [
+      "Playback needs a list of MIDI events. Ask TinyMidiLoader to read one from a buffer of 14 zero bytes.",
+      "The initial `MThd` marker is missing, so the loader returns a null pointer. There are no events to play."
+    ],
+    "code": [
+      "ReadMidiHeader:",
+      "    const_void_ptr: data",
+      "    return: @audio\\TinySoundFont\\TMLDEF_tml_message",
+      "    run:",
+      "        int: length 14",
+      "        return: audio\\TinySoundFont\\tml_load_memory(data length)"
+    ]
+  },
+  "media:dr_flac": {
+    "method": "capi_f08afdc52770e901",
+    "ru": [
+      "Откроем FLAC из доступного для перемотки буфера и прочитаем один звуковой кадр. Вернёмся к началу записи.",
+      "Успешный переход даёт 1. Следующее чтение начнётся с кадра 0. Храните буфер до закрытия декодера."
+    ],
+    "en": [
+      "Open a seekable FLAC buffer and read one audio frame. Seek back to the start.",
+      "A successful seek gives 1. The next read starts at frame 0. Keep the input buffer alive until the decoder closes."
+    ],
+    "code": [
+      "RestartFlac:",
+      "    @audio\\dr_flac\\drflac: decoder",
+      "    return: audio\\dr_flac\\drflac_bool32",
+      "    run:",
+      "        audio\\dr_flac\\drflac_uint64: firstFrame 0",
+      "        return: audio\\dr_flac\\drflac_seek_to_pcm_frame(decoder firstFrame)"
+    ]
+  },
+  "media:dr_mp3": {
+    "method": "capi_decf731eafcbadf0",
+    "ru": [
+      "После `drmp3dec_init` передадим декодеру 16 нулевых байтов. Подготовим описание кадра и буфер на `DRMP3_MAX_SAMPLES_PER_FRAME` отсчётов.",
+      "Полного звукового кадра в этих данных нет. Функция вернёт 0, поэтому читать отсчёты из буфера нельзя."
+    ],
+    "en": [
+      "After `drmp3dec_init`, supply 16 zero bytes. Reserve frame information and space for `DRMP3_MAX_SAMPLES_PER_FRAME` samples.",
+      "The input contains no audio frame. The result is 0, so there are no samples to read from the output."
+    ],
+    "code": [
+      "ReadMp3Frame:",
+      "    @audio\\dr_mp3\\drmp3dec: decoder",
+      "    @audio\\dr_mp3\\const_drmp3_uint8: data",
+      "    @: samples",
+      "    @audio\\dr_mp3\\drmp3dec_frame_info: information",
+      "    return: int",
+      "    run:",
+      "        int: size 16",
+      "        return: audio\\dr_mp3\\drmp3dec_decode_frame(decoder data size samples information)"
+    ]
+  },
+  "media:dr_wav": {
+    "method": "capi_019ad58396e9b129",
+    "ru": [
+      "В записи WAV два байта отсчёта идут от младшего к старшему. Прочитаем байты `34 12` в шестнадцатеричной записи.",
+      "Получаем `0x1234`, то есть 4660. Тип результата сохраняет знак 16-разрядного отсчёта."
+    ],
+    "en": [
+      "The two bytes of a WAV sample are stored low byte first. Read hexadecimal bytes `34 12`.",
+      "The result is `0x1234`, or 4660, in a signed 16-bit sample."
+    ],
+    "code": [
+      "WaveSample:",
+      "    @audio\\dr_wav\\const_drwav_uint8: bytes",
+      "    return: audio\\dr_wav\\drwav_int16",
+      "    run:",
+      "        return: audio\\dr_wav\\drwav_bytes_to_s16(bytes)"
+    ]
+  },
+  "media:h264bsd": {
+    "method": "capi_d95083c99fbd0633",
+    "ru": [
+      "Прочитаем восьмибитное кодовое слово `00000001`. В функцию передадим его значение 1 и длину 8, чтобы сохранить информацию о старших нулях.",
+      "До первой единицы расположены семь нулей. Та же единица в четырёхбитном слове дала бы три нуля."
+    ],
+    "en": [
+      "The eight-bit code word `00000001` has value 1. Supply length 8 as well to preserve its leading zeros.",
+      "Seven zeros precede the first set bit. The same value in a four-bit word would have three leading zeros."
+    ],
+    "code": [
+      "LeadingZeros:",
+      "    return: video\\h264bsd\\u32",
+      "    run:",
+      "        video\\h264bsd\\u32: word 1",
+      "        video\\h264bsd\\u32: bitCount 8",
+      "        return: video\\h264bsd\\h264bsdCountLeadingZeros(word bitCount)"
+    ]
+  },
+  "media:jo_gif": {
+    "method": "capi_004a3b6330597532",
+    "ru": [
+      "Передадим имя нового файла GIF строкой C. Создадим изображение 16 × 16 с палитрой из 32 цветов. Нуль в поле повторения задаёт бесконечный цикл.",
+      "Результат хранит состояние записи. Проверьте поле `fp`, затем добавьте кадр через `jo_gif_frame` и завершите файл вызовом `jo_gif_end`."
+    ],
+    "en": [
+      "Supply a new GIF filename as a C string. Start a 16 × 16 image with 32 colours. Repeat count zero requests continuous looping.",
+      "The result holds the writer state. Check `fp`, add a frame with `jo_gif_frame` and finish the file with `jo_gif_end`."
+    ],
+    "code": [
+      "CreateSmallGif:",
+      "    const_char_ptr: filename",
+      "    return: image\\jo_gif\\jo_gif_t",
+      "    run:",
+      "        short: width 16",
+      "        short: height 16",
+      "        short: repeat 0",
+      "        int: colors 32",
+      "        return: image\\jo_gif\\jo_gif_start(filename width height repeat colors)"
+    ]
+  },
+  "media:jo_mp1": {
+    "method": "capi_dd7db9a5c2d6654c",
+    "ru": [
+      "Первые байты `FF F0` похожи на начало звукового кадра. Добавим шесть нулевых байтов. Подготовим пустой указатель для отсчётов и поля для количества, частоты и числа каналов.",
+      "Декодер отвергает заголовок Layer I и обнуляет число отсчётов. Двух начальных байтов недостаточно для распознавания кадра."
+    ],
+    "en": [
+      "The first bytes `FF F0` look like a possible audio frame. Follow them with six zero bytes. Supply a null sample pointer slot and space for count, rate and channels.",
+      "The decoder rejects the Layer I header and clears the sample count. The first two bytes alone cannot identify a frame."
+    ],
+    "code": [
+      "CheckAudioHeader:",
+      "    const_void_ptr: data",
+      "    @@short: samples",
+      "    @int: sampleCount",
+      "    @int: rate",
+      "    @int: channels",
+      "    return: native_bool",
+      "    run:",
+      "        int: length 8",
+      "        return: audio\\jo_mp1\\jo_read_mp1(data length samples sampleCount rate channels)"
+    ]
+  },
+  "media:jo_mpeg": {
+    "method": "capi_4b1df25f0240a045",
+    "ru": [
+      "Откроем новый двоичный файл для записи. Для чёрного кадра 16 × 16 подготовим 1024 нулевых байта, по четыре байта на пиксель RGBX. Зададим 30 кадров в секунду.",
+      "В файл попадает кадр MPEG. У функции нет возвращаемого значения, поэтому ошибки записи нужно проверять у самого потока."
+    ],
+    "en": [
+      "Open a fresh binary output file. For a 16 × 16 black frame supply 1024 zero bytes, four bytes per RGBX pixel. Set 30 frames per second.",
+      "The file receives one MPEG frame. The function has no return value, so inspect the output stream for write errors."
+    ],
+    "code": [
+      "BlackVideoFrame:",
+      "    @FILE: file",
+      "    const_uchar_ptr: pixels",
+      "    run:",
+      "        int: width 16",
+      "        int: height 16",
+      "        int: fps 30",
+      "        video\\jo_mpeg\\jo_write_mpeg(file pixels width height fps)"
+    ]
+  },
+  "media:libwebp": {
+    "method": "capi_b4fa37c89c11a23d",
+    "ru": [
+      "Версия декодера WebP представлена тремя байтами. Например, 1.6.0 записана как `0x010600`.",
+      "Сдвиг на два байта оставляет 1. Этого достаточно, чтобы определить основную ветку декодера."
+    ],
+    "en": [
+      "WebP encodes its decoder version in three bytes. For example, 1.6.0 is `0x010600`.",
+      "Shifting right by two bytes leaves 1, identifying the major decoder series."
+    ],
+    "code": [
+      "WebpMajorVersion:",
+      "    return: int",
+      "    run:",
+      "        int: version image\\libwebp\\WebPGetDecoderVersion()",
+      "        return: version >> 16"
+    ]
+  },
+  "media:miniaudio": {
+    "method": "capi_9a2f8cee60c4d8f0",
+    "ru": [
+      "В регуляторе громкости 0 децибел означает исходный уровень. Переведём его в множитель амплитуды и применим к отсчёту 0,25.",
+      "Множитель равен 1. На выходе останется 0,25, то есть звук сохранит громкость."
+    ],
+    "en": [
+      "A volume control at 0 decibels preserves the source level. Convert it to an amplitude multiplier and apply it to a sample of 0.25.",
+      "The multiplier is 1, so the sample remains 0.25 and the level stays unchanged."
+    ],
+    "code": [
+      "UnchangedSample:",
+      "    return: float",
+      "    run:",
+      "        float: decibels 0.0",
+      "        float: gain audio\\miniaudio\\ma_volume_db_to_linear(decibels)",
+      "        return: gain * 0.25"
+    ]
+  },
+  "media:minih264": {
+    "method": "capi_456860c95259f83f",
+    "ru": [
+      "В параметрах кодировщика H.264 зададим ширину 15 и высоту 16, включим `const_input_flag` и выберем один слой. Подготовим два поля для размеров памяти.",
+      "Код 5 указывает на нечётную ширину. Размеры ещё не рассчитаны. Повторим запрос с чётной шириной до выделения памяти."
+    ],
+    "en": [
+      "Set the H.264 encoder to width 15 and height 16, enable `const_input_flag` and use a single layer. Provide two size outputs.",
+      "Code 5 identifies the odd width. Neither size is available yet. Retry with an even width before allocating storage."
+    ],
+    "code": [
+      "OddFrameWidth:",
+      "    @video\\minih264\\const_H264E_create_param_t: options",
+      "    @int: stateSize",
+      "    @int: scratchSize",
+      "    return: int",
+      "    run:",
+      "        return: video\\minih264\\H264E_sizeof(options stateSize scratchSize)"
+    ]
+  },
+  "media:minimp3": {
+    "method": "capi_7e39e65659d399ff",
+    "ru": [
+      "Попробуем определить формат по буферу из 16 нулевых байтов.",
+      "Результат −4 сообщает, что не найдено ни метки ID3, ни звукового кадра MP3. Такой буфер нельзя принять за начало записи."
+    ],
+    "en": [
+      "Probe a buffer of 16 zero bytes to identify its audio format.",
+      "Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer cannot be accepted as an MP3 start."
+    ],
+    "code": [
+      "DetectMp3:",
+      "    const_uint8_t_ptr: bytes",
+      "    return: int",
+      "    run:",
+      "        size_t: length 16",
+      "        return: audio\\minimp3\\mp3dec_detect_buf(bytes length)"
+    ]
+  },
+  "media:nestegg": {
+    "method": "capi_10edd758cdb5fa82",
+    "ru": [
+      "Проверим, могут ли четыре нулевых байта начинать запись WebM.",
+      "Результат 0 означает отсутствие обязательного заголовка EBML, с которого начинается файл WebM."
+    ],
+    "en": [
+      "Test whether four zero bytes can begin a WebM stream.",
+      "The result is 0 because the required EBML header at the start of a WebM file is missing."
+    ],
+    "code": [
+      "DetectWebm:",
+      "    const_uchar_ptr: header",
+      "    return: int",
+      "    run:",
+      "        size_t: length 4",
+      "        return: video\\nestegg\\nestegg_sniff_webm(header length)"
+    ]
+  },
+  "media:pl_mpeg": {
+    "method": "capi_c159a44fbad96ea6",
+    "ru": [
+      "Создадим буфер MPEG поверх четырёх байтов `00 00 01 B3`. До чтения проверим, достаточно ли данных для четырёхбайтового кода начала последовательности.",
+      "Все четыре байта ещё доступны. Проверка длины разрешает чтение, а сами байты определяют значение кода."
+    ],
+    "en": [
+      "Wrap hexadecimal bytes `00 00 01 B3` in an MPEG buffer. Check that a four-byte sequence start code fits before reading.",
+      "All four bytes remain. The length check permits a read, while the bytes themselves identify the code."
+    ],
+    "code": [
+      "CanReadStartCode:",
+      "    @video\\pl_mpeg\\plm_buffer_t: buffer",
+      "    return: int",
+      "    run:",
+      "        size_t: remaining video\\pl_mpeg\\plm_buffer_get_remaining(buffer)",
+      "        return: remaining >= 4"
+    ]
+  },
+  "micro_mlp:afan_neural_network": {
+    "method": "capi_c55981e6d1e00d43",
+    "ru": [
+      "Сеть выдала 3 вместо ожидаемой единицы. Оценим ошибку как половину квадрата разности.",
+      "Разность равна 2, а половина её квадрата тоже равна 2. При совпадении прогноза с целью результат был бы нулевым."
+    ],
+    "en": [
+      "A network predicted 3 when the expected output was 1. Measure the loss as half the squared difference.",
+      "The difference is 2 and half its square is also 2. An exact prediction would give zero loss."
+    ],
+    "code": [
+      "PredictionLoss:",
+      "    return: double",
+      "    run:",
+      "        double: prediction 3.0",
+      "        double: target 1.0",
+      "        return: ml\\afan_neural_network\\compute_error(prediction target)"
+    ]
+  },
+  "micro_mlp:tinn": {
+    "method": "capi_4fb2d4d5251fa733",
+    "ru": [
+      "В сети Tinn с одним входом, одним скрытым и одним выходным нейроном обнулим веса и смещения. Вход содержит 0, цель равна 0,5. Нулевая скорость обучения сохраняет веса.",
+      "Предсказание равно 0,5, поэтому ошибка равна нулю."
+    ],
+    "en": [
+      "Use a Tinn network with one input, one hidden neuron and one output. Set weights and biases to zero, input to 0 and target to 0.5. A zero learning rate keeps the weights fixed.",
+      "The prediction is 0.5 and the resulting loss is zero."
+    ],
+    "code": [
+      "FixedPrediction:",
+      "    ml\\tinn\\Tinn: network",
+      "    const_float_ptr: inputValues",
+      "    const_float_ptr: target",
+      "    return: float",
+      "    run:",
+      "        float: rate 0.0",
+      "        return: ml\\tinn\\xttrain(network inputValues target rate)"
+    ]
+  },
+  "netsurf_extra:libcss": {
+    "method": "capi_d727ee68b3b0352c",
+    "ru": [
+      "Для расчёта размеров в CSS запишем число 2 в формате с десятью двоичными разрядами после запятой.",
+      "Единица в таком представлении занимает 1024 шага. Двойка кодируется целым 2048."
+    ],
+    "en": [
+      "Represent 2 for CSS layout using a fixed-point number with ten fractional bits.",
+      "One unit contains 1024 steps, so 2 is encoded as integer 2048."
+    ],
+    "code": [
+      "FixedCssValue:",
+      "    return: document\\css\\libcss\\css_fixed",
+      "    run:",
+      "        const_int: whole 2",
+      "        return: document\\css\\libcss\\css_int_to_fixed(whole)"
+    ]
+  },
+  "netsurf_extra:libdom": {
+    "method": "capi_faf6f2a2f9a6c60e",
+    "ru": [
+      "Создадим строку DOM для текста `LMX` и узнаем объём текста в байтах перед копированием.",
+      "Получим 3 байта. Для других алфавитов число байтов может отличаться от числа букв. Освободите ссылку через `dom_string_unref`."
+    ],
+    "en": [
+      "Create the DOM string `LMX` and measure its byte length before copying.",
+      "The result is 3 bytes. Other alphabets can need more bytes than letters. Release the reference with `dom_string_unref`."
+    ],
+    "code": [
+      "DomTextBytes:",
+      "    @document\\dom\\libdom\\const_dom_string: text",
+      "    return: size_t",
+      "    run:",
+      "        return: document\\dom\\libdom\\dom_string_byte_length(text)"
+    ]
+  },
+  "netsurf_extra:libhubbub": {
+    "method": "capi_4cd886a8d69706ad",
+    "ru": [
+      "Передадим разборщику HTML фрагмент `<p>LMX</p>` в UTF-8. После последней порции сообщим о конце документа. Обработчик сохраняет события и возвращает `HUBBUB_OK`.",
+      "Функция возвращает 0, обработчик получает одно событие конца файла. Теперь можно завершить обработку документа."
+    ],
+    "en": [
+      "Feed the HTML parser the UTF-8 fragment `<p>LMX</p>`. After the final chunk, signal completion. The token handler records events and returns `HUBBUB_OK`.",
+      "The function returns 0 and the handler receives one end-of-file token. The document can now be finalized."
+    ],
+    "code": [
+      "FinishParagraph:",
+      "    @document\\html\\libhubbub\\hubbub_parser: parser",
+      "    return: document\\html\\libhubbub\\hubbub_error",
+      "    run:",
+      "        return: document\\html\\libhubbub\\hubbub_parser_completed(parser)"
+    ]
+  },
+  "netsurf_extra:libnsbmp": {
+    "method": "capi_f7586062245cbde5",
+    "ru": [
+      "Файл значков ICO содержит изображения 16 × 16 и 32 × 32. Выберем значок для области 32 × 32.",
+      "Функция возвращает указатель на подходящее изображение внутри коллекции. Оставьте коллекцию и исходные байты доступными до конца работы со значком."
+    ],
+    "en": [
+      "An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for a 32 × 32 area.",
+      "The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon."
+    ],
+    "code": [
+      "SelectIcon:",
+      "    @image\\libnsbmp\\ico_collection: icons",
+      "    return: @image\\libnsbmp\\bmp_image",
+      "    run:",
+      "        uint16_t: width 32",
+      "        uint16_t: height 32",
+      "        return: image\\libnsbmp\\ico_find(icons width height)"
+    ]
+  },
+  "netsurf_extra:libnsgif": {
+    "method": "capi_7824027916fd19fc",
+    "ru": [
+      "В разобранном GIF первый кадр использует общую палитру. Запросим палитру кадра 0, предоставив массив на `NSGIF_MAX_COLOURS` цветов и поле количества.",
+      "Метод вернёт ложь. Отдельной палитры у кадра нет, поэтому нужно взять общую палитру файла."
+    ],
+    "en": [
+      "The first frame of a parsed GIF uses the global palette. Ask for frame 0’s own palette with room for `NSGIF_MAX_COLOURS` colours and a count field.",
+      "The method returns false. The frame has no local palette, so use the global palette."
+    ],
+    "code": [
+      "HasLocalPalette:",
+      "    @image\\libnsgif\\const_nsgif_t: gif",
+      "    image\\libnsgif\\uint32_t_array_NSGIF_MAX_COLOURS: palette",
+      "    @size_t: entries",
+      "    return: native_bool",
+      "    run:",
+      "        uint32_t: frame 0",
+      "        return: image\\libnsgif\\nsgif_local_palette(gif frame palette entries)"
+    ]
+  },
+  "netsurf_extra:libparserutils": {
+    "method": "capi_3cad491b1a01facf",
+    "ru": [
+      "Нужно сопоставить написание `UTF-8` с числовым идентификатором кодировки. Передадим пять байтов имени.",
+      "Результат 106 обозначает UTF-8 в реестре кодировок. Программа может сравнивать номера вместо вариантов написания имён."
+    ],
+    "en": [
+      "Resolve the name `UTF-8` to a numeric character set identifier. Pass the five bytes of the name.",
+      "The character set registry assigns 106 to UTF-8. Programs can compare identifiers across spelling variants."
+    ],
+    "code": [
+      "CharsetNumber:",
+      "    const_char_ptr: alias",
+      "    return: uint16_t",
+      "    run:",
+      "        size_t: length 5",
+      "        return: text\\unicode\\libparserutils\\parserutils_charset_mibenum_from_name(alias length)"
+    ]
+  },
+  "netsurf_extra:libsvgtiny": {
+    "method": "capi_58bd4a7e8160fa7a",
+    "ru": [
+      "Подготовим пустой рисунок через `svgtiny_create`. Передадим имя `lmx-test.svg` и 108 байтов текста `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"8\"><rect x=\"0\" y=\"0\" width=\"4\" height=\"2\"/></svg>`.",
+      "При коде 0 рисунок размером 16 × 8 содержит один прямоугольник 4 × 2. После работы освободите рисунок через `svgtiny_free`."
+    ],
+    "en": [
+      "Create an empty diagram with `svgtiny_create`. Supply the name `lmx-test.svg` and the 108 bytes of `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"8\"><rect x=\"0\" y=\"0\" width=\"4\" height=\"2\"/></svg>`.",
+      "Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram with `svgtiny_free` after use."
+    ],
+    "code": [
+      "ReadRectangle:",
+      "    @image\\svg\\libsvgtiny\\struct_svgtiny_diagram: diagram",
+      "    const_char_ptr: svg",
+      "    const_char_ptr: url",
+      "    return: image\\svg\\libsvgtiny\\svgtiny_code",
+      "    run:",
+      "        size_t: length 108",
+      "        int: width 16",
+      "        int: height 8",
+      "        return: image\\svg\\libsvgtiny\\svgtiny_parse(diagram svg length url width height)"
+    ]
+  },
+  "netsurf_extra:libwapcaplet": {
+    "method": "capi_6ed903f5d6d05d4f",
+    "ru": [
+      "Передадим три байта `LMX` и место под пустой указатель. Библиотека сохранит общее представление строки, чтобы одинаковые имена могли использовать его повторно.",
+      "Код 0 означает, что в `result` записана ссылка на строку. Верните её вызовом `lwc_string_unref`, когда имя больше не нужно."
+    ],
+    "en": [
+      "Supply the three bytes `LMX` and a null pointer slot. Interning lets equal names reuse a shared string.",
+      "Status 0 indicates that `result` holds a string reference. Release it with `lwc_string_unref` when finished."
+    ],
+    "code": [
+      "SharedName:",
+      "    const_char_ptr: letters",
+      "    @@text\\libwapcaplet\\lwc_string: result",
+      "    return: text\\libwapcaplet\\lwc_error",
+      "    run:",
+      "        size_t: length 3",
+      "        return: text\\libwapcaplet\\lwc_intern_string(letters length result)"
+    ]
+  },
+  "network_extra:cares": {
+    "method": "capi_fff5ee4c01044ed1",
+    "ru": [
+      "Получим из системы константу `AF_INET` для IPv4. Передадим строку C `127.0.0.1` и буфер на четыре байта.",
+      "При результате 1 буфер содержит байты `[127, 0, 0, 1]` в сетевом порядке."
+    ],
+    "en": [
+      "Take the platform’s `AF_INET` value for IPv4. Supply C string `127.0.0.1` and four writable bytes.",
+      "A return value of 1 leaves bytes `[127, 0, 0, 1]` in network order."
+    ],
+    "code": [
+      "ParseLoopback:",
+      "    int: family",
+      "    const_char_ptr: address",
+      "    @: bytes",
+      "    return: int",
+      "    run:",
+      "        return: net\\dns\\cares\\ares_inet_pton(family address bytes)"
+    ]
+  },
+  "network_extra:libevent": {
+    "method": "capi_72cf4e02aeee7df6",
+    "ru": [
+      "В пустую очередь Libevent поместим три байта `abc` через `evbuffer_add`. Прочитаем размер очереди до извлечения данных.",
+      "В очереди 3 байта. Запрос длины оставляет их доступными для последующего чтения."
+    ],
+    "en": [
+      "Use `evbuffer_add` to append `abc` to an empty Libevent buffer. Measure the queue before consuming any data.",
+      "There are 3 bytes in the queue. Reading the length leaves them available for later use."
+    ],
+    "code": [
+      "BytesQueued:",
+      "    @net\\event\\libevent\\const_struct_evbuffer: queue",
+      "    return: size_t",
+      "    run:",
+      "        return: net\\event\\libevent\\evbuffer_get_length(queue)"
+    ]
+  },
+  "network_extra:mdns": {
+    "method": "capi_37a84d2fbf02d1ca",
+    "ru": [
+      "В сообщении DNS старший байт числа идёт первым. Прочитаем два байта `12 34` в шестнадцатеричной записи.",
+      "Получаем число `0x1234`, или 4660. Это значение уже можно использовать в вычислениях."
+    ],
+    "en": [
+      "A DNS message stores the high byte first. Read hexadecimal bytes `12 34`.",
+      "The result is `0x1234`, or 4660, ready for arithmetic."
+    ],
+    "code": [
+      "DnsNumber:",
+      "    const_void_ptr: bytes",
+      "    return: uint16_t",
+      "    run:",
+      "        return: net\\discovery\\mdns\\mdns_ntohs(bytes)"
+    ]
+  },
+  "nnabla_c_runtime:nnabla_c_runtime": {
+    "method": "capi_ba13fbc7a4db6d45",
+    "ru": [
+      "В заголовке сохранённой модели NNabla записана версия формата 3. Сравним её с версией, которую ожидает библиотека.",
+      "Здесь обе версии равны 3. Дальнейшее чтение проверит размеры и содержимое модели."
+    ],
+    "en": [
+      "A saved NNabla model declares binary format 3. Compare it with the format expected by the runtime.",
+      "Both versions are 3 here. The reader must still check the model dimensions and contents."
+    ],
+    "code": [
+      "MatchesModelVersion:",
+      "    return: int",
+      "    run:",
+      "        const_int: version ml\\nnabla\\nnabla_c_runtime\\rt_nnb_version()",
+      "        return: version = 3"
+    ]
+  },
+  "nnom:nnom": {
+    "method": "capi_dc6db9b05e593795",
+    "ru": [
+      "Форма тензора задаёт высоту 2, ширину 3 и четыре канала. Сколько чисел нужно для всех пикселей?",
+      "Произведение 2 × 3 × 4 даёт 24 элемента. Для размера в байтах нужно учесть ещё и размер одного числа."
+    ],
+    "en": [
+      "A tensor has height 2, width 3 and four channels. How many values do all its pixels require?",
+      "The product 2 × 3 × 4 gives 24 elements. Byte capacity also depends on the size of each value."
+    ],
+    "code": [
+      "ImageElements:",
+      "    @ml\\nnom\\nnom_3d_shape_t: shape",
+      "    return: size_t",
+      "    run:",
+      "        return: ml\\nnom\\shape_size(shape)"
+    ]
+  },
+  "numeric_extra:cminpack": {
+    "method": "capi_a3b86c2a6774e584",
+    "ru": [
+      "Два отклонения модели от измерений равны 3 и 4. Запишем их подряд в массив чисел двойной точности и найдём общую длину вектора.",
+      "Квадраты дают в сумме 25. Евклидова норма равна 5."
+    ],
+    "en": [
+      "Two model residuals are 3 and 4. Store them in a contiguous array of doubles and find the vector length.",
+      "The squared residuals sum to 25, giving Euclidean norm 5."
+    ],
+    "code": [
+      "ResidualLength:",
+      "    const_double_ptr: residuals",
+      "    return: double",
+      "    run:",
+      "        int: count 2",
+      "        return: math\\fit\\cminpack\\enorm(count residuals)"
+    ]
+  },
+  "numeric_extra:fp16": {
+    "method": "capi_e39a35e284e54833",
+    "ru": [
+      "В файле число записано в 16-битном формате IEEE binary16. Прочитаем битовую комбинацию `0x3E00` и преобразуем в `float`.",
+      "Получим 1,5. Вход хранит двоичную запись числа, поэтому обычное преобразование целого в вещественное дало бы другой результат."
+    ],
+    "en": [
+      "The file holds an IEEE binary16 value. Decode bit pattern `0x3E00` as a float.",
+      "The value is 1.5. Converting the pattern as an ordinary integer would produce a different number."
+    ],
+    "code": [
+      "DecodeHalf:",
+      "    return: float",
+      "    run:",
+      "        uint16_t: bits 0x3E00",
+      "        return: number\\float\\fp16\\lmx_fp16_ieee_to_float(bits)"
+    ]
+  },
+  "numeric_extra:imath": {
+    "method": "capi_c005a5e48cc4df6e",
+    "ru": [
+      "Запишем 42 в целое число произвольной точности `mp_int` и сравним его с нулём.",
+      "Результат 1 означает положительное число. Проверка не требует переводить число в машинный `int`."
+    ],
+    "en": [
+      "Initialize an arbitrary-precision `mp_int` to 42 and compare it with zero.",
+      "Result 1 indicates a positive number. No conversion to a machine integer is needed."
+    ],
+    "code": [
+      "PositiveInteger:",
+      "    number\\bigint\\imath\\mp_int: integerValue",
+      "    return: int",
+      "    run:",
+      "        int: sign number\\bigint\\imath\\mp_int_compare_zero(integerValue)",
+      "        return: sign > 0"
+    ]
+  },
+  "numeric_extra:libbf": {
+    "method": "capi_da0b7b16007e4fd2",
+    "ru": [
+      "В одном контексте LibBF создадим два числа и присвоим им 2 и 3. Проверим, расположены ли они по возрастанию.",
+      "Сравнение даёт −1, поэтому первое число меньше второго."
+    ],
+    "en": [
+      "Create two values in the same LibBF context and set them to 2 and 3. Are they in increasing order?",
+      "The comparison returns −1, so the first value is smaller."
+    ],
+    "code": [
+      "AscendingPair:",
+      "    @number\\real\\libbf\\const_bf_t: first",
+      "    @number\\real\\libbf\\const_bf_t: second",
+      "    return: int",
+      "    run:",
+      "        int: order number\\real\\libbf\\cmp(first second)",
+      "        return: order < 0"
+    ]
+  },
+  "numeric_extra:libfixmath": {
+    "method": "capi_1dd2bf772f44f74d",
+    "ru": [
+      "Формат Q16.16 отводит 16 двоичных разрядов под дробную часть. Переведём целую запись 98304 в вещественное значение.",
+      "Деление на 65536 даёт 1,5. Именно это значение вернёт преобразование."
+    ],
+    "en": [
+      "Q16.16 reserves 16 binary digits for the fractional part. Convert the raw integer 98304 to a floating-point value.",
+      "Dividing by 65536 gives 1.5, the value returned by the conversion."
+    ],
+    "code": [
+      "DecodeFixed:",
+      "    return: float",
+      "    run:",
+      "        number\\fixed\\libfixmath\\fix16_t: encoded 98304",
+      "        return: number\\fixed\\libfixmath\\fix16_to_float(encoded)"
+    ]
+  },
+  "numeric_extra:libfixmatrix": {
+    "method": "capi_0200870c1a405c7c",
+    "ru": [
+      "Запишем векторы (1, 2) и (3, 4) в формате Q16.16. Для каждой координаты её целое представление в 65536 раз больше значения.",
+      "Скалярное произведение равно 1 × 3 + 2 × 4, то есть 11. В том же формате результат записывается как 720896."
+    ],
+    "en": [
+      "Store vectors (1, 2) and (3, 4) in Q16.16, scaling each coordinate by 65536.",
+      "The dot product is 1 × 3 + 2 × 4, or 11. In the same fixed-point format this is encoded as 720896."
+    ],
+    "code": [
+      "DotProduct:",
+      "    @math\\linear\\libfixmatrix\\const_v2d: first",
+      "    @math\\linear\\libfixmatrix\\const_v2d: second",
+      "    return: math\\linear\\libfixmatrix\\fix16_t",
+      "    run:",
+      "        return: math\\linear\\libfixmatrix\\v2d_dot(first second)"
+    ]
+  },
+  "numeric_extra:libtomfloat": {
+    "method": "capi_48095c3c0ba9665c",
+    "ru": [
+      "Создадим два числа `mp_float` одинаковой точности со значениями 1 и 2. Сравним их средствами самой библиотеки.",
+      "Отрицательный результат −1 ставит первое число перед вторым при сортировке по возрастанию."
+    ],
+    "en": [
+      "Create two `mp_float` values with equal precision, set to 1 and 2. Compare them at that precision.",
+      "The negative result −1 places the first number before the second in ascending order."
+    ],
+    "code": [
+      "ComparePrecise:",
+      "    @number\\real\\libtomfloat\\mp_float: first",
+      "    @number\\real\\libtomfloat\\mp_float: second",
+      "    return: int",
+      "    run:",
+      "        return: number\\real\\libtomfloat\\mpf_cmp(first second)"
+    ]
+  },
+  "numeric_extra:pcg-c": {
+    "method": "capi_29228789d5154372",
+    "ru": [
+      "Преобразуем 32-битное состояние генератора PCG со значением 42 в выходное число.",
+      "Получим 2522215345. Чтобы получить следующее число последовательности, нужно отдельно продвинуть состояние."
+    ],
+    "en": [
+      "Map 32-bit PCG state 42 to an output word.",
+      "This yields 2522215345. Advancing the state to generate the next word is a separate operation."
+    ],
+    "code": [
+      "OutputWord:",
+      "    return: uint32_t",
+      "    run:",
+      "        uint32_t: state 42",
+      "        return: random\\pcg_c\\pcg_output_rxs_m_xs_32_32(state)"
+    ]
+  },
+  "numeric_extra:pffft": {
+    "method": "capi_59749e9a3e6b7a49",
+    "ru": [
+      "Нужно дополнить 17 отсчётов нулями до ближайшей сверху степени двойки.",
+      "Ближайшая длина равна 32. Значит, нужно добавить 15 нулей."
+    ],
+    "en": [
+      "Pad 17 samples with zeros up to the next power of two.",
+      "The next length is 32, so append 15 zeros."
+    ],
+    "code": [
+      "PaddingToPowerOfTwo:",
+      "    return: int",
+      "    run:",
+      "        int: samples 17",
+      "        int: length math\\transform\\pffft\\pffft_next_power_of_two(samples)",
+      "        return: length - samples"
+    ]
+  },
+  "numeric_extra:softfloat": {
+    "method": "capi_fd52152f1afd7d6e",
+    "ru": [
+      "Два числа `float32_t` хранят разные записи нуля, `0x00000000` и `0x80000000`. Сравним их как числа по правилам IEEE 754.",
+      "Результат истинен. Знаковый бит различается, но оба значения равны нулю."
+    ],
+    "en": [
+      "Two `float32_t` values hold zero as `0x00000000` and `0x80000000`. Compare their numeric values under IEEE 754.",
+      "The result is true. Their sign bits differ but both values are zero."
+    ],
+    "code": [
+      "SignedZeros:",
+      "    number\\float\\softfloat\\float32_t: positive",
+      "    number\\float\\softfloat\\float32_t: negative",
+      "    return: native_bool",
+      "    run:",
+      "        return: number\\float\\softfloat\\f32_eq(positive negative)"
+    ]
+  },
+  "orbits:sgp4": {
+    "method": "capi_321d925afa0ec545",
+    "ru": [
+      "Найдём гринвичский звёздный угол для юлианской даты 2451545,0 по шкале UT1. Этот угол связывает вращение Земли с направлением на звёзды.",
+      "Получим около 4,895 радиана. Формулы, работающие в градусах, требуют отдельного перевода."
+    ],
+    "en": [
+      "Find the Greenwich sidereal angle at Julian date 2451545.0 on the UT1 time scale. This angle relates Earth’s rotation to the stars.",
+      "The result is about 4.895 radians. Convert it before using a formula in degrees."
+    ],
+    "code": [
+      "SiderealAngle:",
+      "    return: double",
+      "    run:",
+      "        double: julianDate 2451545.0",
+      "        return: orbit\\sgp4\\gstime(julianDate)"
+    ]
+  },
+  "pdf_extra:pdfio": {
+    "method": "capi_98004f45defe6c26",
+    "ru": [
+      "В открытом PDF создадим массив и добавим в него числа 1 и 2 через `pdfioArrayAppendNumber`. Узнаем, сколько элементов можно прочитать.",
+      "Размер равен 2. При нумерации с нуля последний элемент имеет индекс 1."
+    ],
+    "en": [
+      "Create an array in an open PDF and append 1 and 2 with `pdfioArrayAppendNumber`. Find the number of readable elements.",
+      "The size is 2. The last element has zero-based index 1."
+    ],
+    "code": [
+      "PdfArraySize:",
+      "    @document\\pdf\\pdfio\\pdfio_array_t: numbers",
+      "    return: size_t",
+      "    run:",
+      "        return: document\\pdf\\pdfio\\pdfioArrayGetSize(numbers)"
+    ]
+  },
+  "platform_extra:apr": {
+    "method": "capi_3abbbeae1e474cb4",
+    "ru": [
+      "В хеш-таблице APR запишем значения по ключам `alpha` и `beta`. Передадим непустые указатели на значения, сохранив ключи и пул памяти.",
+      "Два разных ключа дают две записи. Замена значения по уже известному ключу не увеличит счётчик."
+    ],
+    "en": [
+      "Store values under `alpha` and `beta` in an APR hash table. Use non-null values and keep the keys and memory pool alive.",
+      "Two distinct keys give two entries. Replacing a value at an existing key will leave the count unchanged."
+    ],
+    "code": [
+      "DictionarySize:",
+      "    @seq\\apr\\apr_hash_t: dictionary",
+      "    return: uint",
+      "    run:",
+      "        return: seq\\apr\\hash_count(dictionary)"
+    ]
+  },
+  "platform_extra:apr_util": {
+    "method": "capi_4995926417c4fdcd",
+    "ru": [
+      "Для трёх байтов входа рассчитаем размер строки Base64 вместе с завершающим нулём.",
+      "Три исходных байта превращаются в четыре символа. С учётом нуля для результата нужно выделить 5 байтов."
+    ],
+    "en": [
+      "Size a Base64 destination for three input bytes, including the terminating zero.",
+      "Three bytes encode to four characters. With the terminator the result needs 5 bytes."
+    ],
+    "code": [
+      "Base64Capacity:",
+      "    return: int",
+      "    run:",
+      "        int: sourceBytes 3",
+      "        return: document\\binary\\apr_util\\base64_encode_len(sourceBytes)"
+    ]
+  },
+  "platform_extra:sdl3": {
+    "method": "capi_7cd9ed001749fd0e",
+    "ru": [
+      "Площадь квадрата равна 81. Найдём сторону через квадратный корень, затем вычислим периметр.",
+      "Длина стороны равна 9. Умножение на четыре даёт периметр 36."
+    ],
+    "en": [
+      "A square has area 81. Take the square root to get the side length and then calculate the perimeter.",
+      "Each side measures 9. Multiplying by four gives a perimeter of 36."
+    ],
+    "code": [
+      "SquarePerimeter:",
+      "    return: double",
+      "    run:",
+      "        double: area 81.0",
+      "        double: side math\\sdl\\sqrt(area)",
+      "        return: side * 4.0"
+    ]
+  },
+  "postgresql:postgresql-libpq": {
+    "method": "capi_167abcbd36f69441",
+    "ru": [
+      "Строка C начинается со знака евро. Укажем кодировку PostgreSQL `PG_UTF8` (номер 6) и узнаем длину первого символа.",
+      "Знак евро занимает 3 байта. На столько можно продвинуться в корректной строке до следующего символа."
+    ],
+    "en": [
+      "A C string begins with the euro sign. Specify PostgreSQL encoding `PG_UTF8` (number 6) to measure its first character.",
+      "The euro sign occupies 3 bytes. Advance that far in a valid string to reach the next character."
+    ],
+    "code": [
+      "FirstCharacter:",
+      "    const_char_ptr: text",
+      "    return: int",
+      "    run:",
+      "        int: encoding 6",
+      "        return: db\\sql\\postgresql_libpq\\PQmblen(text encoding)"
+    ]
+  },
+  "science_extra:erfa": {
+    "method": "capi_d75e5c4f7bf302fb",
+    "ru": [
+      "Угол −0,1 радиана нужно записать в пределах одного оборота, начиная с нуля.",
+      "Добавив полный оборот, получаем примерно 6,183 радиана. Направление при этом сохраняется."
+    ],
+    "en": [
+      "Express an angle of −0.1 radians within one turn starting at zero.",
+      "Adding a full turn gives about 6.183 radians without changing the direction."
+    ],
+    "code": [
+      "PositiveAngle:",
+      "    return: double",
+      "    run:",
+      "        double: radians -0.1",
+      "        return: astro\\erfa\\eraAnp(radians)"
+    ]
+  },
+  "science_extra:liblsoda": {
+    "method": "capi_beaed5e4b0c57a46",
+    "ru": [
+      "Зададим уравнение, в котором скорость убывания равна текущему значению со знаком минус. Вызовем `lsoda_prepare` для одного уравнения с производной `−y`. Начальные значения времени и функции равны 0 и 1.",
+      "Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию."
+    ],
+    "en": [
+      "For exponential decay, the derivative is the negative of the current value. Call `lsoda_prepare` for one equation with derivative `−y`. Start with time 0 and value 1.",
+      "Status 2 means the solver reached time 1. The updated value is about 0.367879, as expected for exponential decay."
+    ],
+    "code": [
+      "ExponentialDecay:",
+      "    @math\\ode\\liblsoda\\struct_lsoda_context_t: solver",
+      "    @double: value",
+      "    @double: time",
+      "    return: int",
+      "    run:",
+      "        double: finish 1.0",
+      "        return: math\\ode\\liblsoda\\lsoda(solver value time finish)"
+    ]
+  },
+  "scientific_formats:hdf5": {
+    "method": "capi_ca1d117fae20616d",
+    "ru": [
+      "Создадим в HDF5 двумерное пространство данных с размерами 2 × 3 и передадим его идентификатор.",
+      "Библиотека насчитывает 6 позиций. Размеры задают число элементов независимо от типа хранимых значений."
+    ],
+    "en": [
+      "Create a two-dimensional HDF5 dataspace with extents 2 × 3 and pass its identifier.",
+      "There are 6 positions. Their number depends on the shape regardless of the type of data stored."
+    ],
+    "code": [
+      "DataPoints:",
+      "    document\\hdf5\\hdf5\\hid_t: space",
+      "    return: document\\hdf5\\hdf5\\hssize_t",
+      "    run:",
+      "        return: document\\hdf5\\hdf5\\H5Sget_simple_extent_npoints(space)"
+    ]
+  },
+  "scientific_formats:libxml2": {
+    "method": "capi_de52a96810e94fae",
+    "ru": [
+      "Запишем слово `café` в UTF-8 и добавим завершающий нуль. Измерим длину массива `xmlChar` средствами LibXML2.",
+      "Получим 5 байтов на четыре буквы. Буква é занимает два байта, а завершающий нуль в длину не входит."
+    ],
+    "en": [
+      "Store `café` in UTF-8 followed by a zero byte. Use LibXML2 to measure the `xmlChar` string.",
+      "Four letters take 5 bytes because é occupies two. The terminating zero is excluded."
+    ],
+    "code": [
+      "Utf8ByteCount:",
+      "    @document\\xml\\libxml2\\const_xmlChar: text",
+      "    return: int",
+      "    run:",
+      "        return: document\\xml\\libxml2\\xmlStrlen(text)"
+    ]
+  },
+  "scientific_formats:netcdf": {
+    "method": "capi_f5aee3a7923cf9c6",
+    "ru": [
+      "В открытом пустом наборе NetCDF найдём переменную `missing_variable`. Передадим строку C и место под идентификатор.",
+      "Код `NC_ENOTVAR` (−49) означает, что такого имени нет. Использовать идентификатор можно только при успешном поиске."
+    ],
+    "en": [
+      "Look up `missing_variable` in an open, empty NetCDF dataset. Supply a C string and a slot for the identifier.",
+      "Code `NC_ENOTVAR` (−49) indicates an absent name. Read the identifier only on success."
+    ],
+    "code": [
+      "MissingVariable:",
+      "    int: dataset",
+      "    const_char_ptr: name",
+      "    @int: variableId",
+      "    return: int",
+      "    run:",
+      "        return: document\\netcdf\\netcdf\\nc_inq_varid(dataset name variableId)"
+    ]
+  },
+  "scientific_formats:pnetcdf": {
+    "method": "capi_8896a1fa5c62cfff",
+    "ru": [
+      "Откроем пустой набор PnetCDF из одного процесса MPI с `MPI_COMM_SELF`. Запросим переменную `missing_variable` и передадим поле для её номера.",
+      "Код −49 соответствует `NC_ENOTVAR`. Прежде чем читать данные, нужно выбрать имя из существующих переменных."
+    ],
+    "en": [
+      "Open an empty PnetCDF dataset in one MPI process with `MPI_COMM_SELF`. Request `missing_variable` and provide an output field for its identifier.",
+      "Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading data."
+    ],
+    "code": [
+      "ParallelLookup:",
+      "    int: dataset",
+      "    const_char_ptr: name",
+      "    @int: variableId",
+      "    return: int",
+      "    run:",
+      "        return: document\\netcdf\\pnetcdf\\ncmpi_inq_varid(dataset name variableId)"
+    ]
+  },
+  "sqlite_vec:sqlite_vec": {
+    "method": "capi_ed587c8c4b279f1f",
+    "ru": [
+      "Откроем SQLite в памяти. Для загрузки sqlite-vec передадим это соединение, пустое поле для сообщения об ошибке и таблицу функций SQLite для расширений.",
+      "Код 0 означает успех. На том же соединении выражение `vec_distance_L2('[0,0]', '[3,4]')` теперь даёт расстояние 5."
+    ],
+    "en": [
+      "Open an in-memory SQLite connection. Register sqlite-vec using that connection, an empty error message slot and SQLite’s extension API table.",
+      "Status 0 means success. On the same connection `vec_distance_L2('[0,0]', '[3,4]')` now gives distance 5."
+    ],
+    "code": [
+      "EnableVectors:",
+      "    @db\\sql\\vector\\sqlite_vec\\sqlite3: database",
+      "    @@char: errorMessage",
+      "    @db\\sql\\vector\\sqlite_vec\\const_sqlite3_api_routines: api",
+      "    return: int",
+      "    run:",
+      "        return: db\\sql\\vector\\sqlite_vec\\sqlite3_vec_init(database errorMessage api)"
+    ]
+  },
+  "storage_extra:fatfs": {
+    "method": "capi_59fbb6e1ff4223b9",
+    "ru": [
+      "Файл FatFs содержит три байта `LMX`. С начала файла запросим четыре байта, предоставив буфер этого размера и место для счётчика.",
+      "Код `FR_OK` (0) подтверждает успех. В `bytesRead` записано 3, потому что достигнут конец файла. Обрабатывать следует только эти три байта."
+    ],
+    "en": [
+      "A FatFs file contains the three bytes `LMX`. Request four bytes from the start and provide a four-byte buffer and a count field.",
+      "Status `FR_OK` (0) means success. The count is 3 because the read reached end of file. Process only those three bytes."
+    ],
+    "code": [
+      "ReadShortFile:",
+      "    @fs\\fatfs\\FIL: file",
+      "    @: buffer",
+      "    @fs\\fatfs\\UINT: bytesRead",
+      "    return: fs\\fatfs\\FRESULT",
+      "    run:",
+      "        fs\\fatfs\\UINT: capacity 4",
+      "        return: fs\\fatfs\\f_read(file buffer capacity bytesRead)"
+    ]
+  },
+  "storage_extra:flashdb": {
+    "method": "capi_53cb14645e095a52",
+    "ru": [
+      "Проверим контрольную сумму записи FlashDB из девяти байтов ASCII `123456789`. Для новой записи начнём с нуля.",
+      "Получим `0xCBF43926`. Для сравнения после чтения важно взять те же девять байтов."
+    ],
+    "en": [
+      "Compute the FlashDB checksum of the nine ASCII bytes `123456789`. Start a new calculation at zero.",
+      "The result is `0xCBF43926`. Use the same nine bytes when comparing the record after a read."
+    ],
+    "code": [
+      "RecordChecksum:",
+      "    const_void_ptr: bytes",
+      "    return: uint32_t",
+      "    run:",
+      "        uint32_t: initial 0",
+      "        size_t: count 9",
+      "        return: db\\flash\\flashdb\\fdb_calc_crc32(initial bytes count)"
+    ]
+  },
+  "storage_extra:heatshrink": {
+    "method": "capi_0789c79a656d9661",
+    "ru": [
+      "Декодер Heatshrink с параметрами окна 8 и просмотра 4 получил байты `A0 80`, кодирующие букву A. Проверим окончание потока до извлечения результата.",
+      "Код `MORE` (1) означает, что ещё есть выходные данные. Заберите их через `heatshrink_decoder_poll` до повторной проверки."
+    ],
+    "en": [
+      "A Heatshrink decoder with window and lookahead settings 8 and 4 has received hexadecimal bytes `A0 80` encoding A. Check for completion before collecting output.",
+      "Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` before checking again."
+    ],
+    "code": [
+      "PendingOutput:",
+      "    @archive\\heatshrink\\heatshrink_decoder: decoder",
+      "    return: archive\\heatshrink\\HSD_finish_res",
+      "    run:",
+      "        return: archive\\heatshrink\\heatshrink_decoder_finish(decoder)"
+    ]
+  },
+  "storage_extra:littlefs": {
+    "method": "capi_f288d7d026fe4d39",
+    "ru": [
+      "Для littlefs начнём CRC с 32 единиц в двоичной записи. Обработаем девять байтов ASCII `123456789`.",
+      "Состояние расчёта равно 873187033. Функция оставляет его без завершающей инверсии, поэтому можно продолжить вычисление на следующей порции."
+    ],
+    "en": [
+      "Start the littlefs CRC with all 32 bits set. Process the nine ASCII bytes `123456789`.",
+      "The accumulator is 873187033. No final inversion is applied, so it can be passed directly to the next update."
+    ],
+    "code": [
+      "CrcState:",
+      "    const_void_ptr: bytes",
+      "    return: uint32_t",
+      "    run:",
+      "        uint32_t: initial 0xFFFFFFFF",
+      "        size_t: count 9",
+      "        return: fs\\littlefs\\lfs_crc(initial bytes count)"
+    ]
+  },
+  "storage_extra:qcbor": {
+    "method": "capi_d5ae757195ca7bc1",
+    "ru": [
+      "Прочитаем байты CBOR `D9 03 E8 01` через `QCBORDecode_GetNext`. Последний байт задаёт число 1. Отдельно прочитаем первую метку этого значения.",
+      "У метки номер 1000. Программа может использовать его для выбора способа толкования числа."
+    ],
+    "en": [
+      "Read hexadecimal CBOR bytes `D9 03 E8 01` with `QCBORDecode_GetNext`. The last byte encodes the integer 1. Retrieve its first tag separately.",
+      "The tag number is 1000. An application can use the tag to decide how to interpret the number."
+    ],
+    "code": [
+      "FirstTag:",
+      "    @document\\binary\\qcbor\\QCBORDecodeContext: context",
+      "    @document\\binary\\qcbor\\const_QCBORItem: item",
+      "    return: uint64_t",
+      "    run:",
+      "        uint32_t: index 0",
+      "        return: document\\binary\\qcbor\\QCBORDecode_GetNthTag(context item index)"
+    ]
+  },
+  "storage_extra:spiffs": {
+    "method": "capi_5066c634cb8c45e1",
+    "ru": [
+      "В смонтированной SPIFFS откроем для чтения файл `LMX` из трёх байтов. Предоставим трёхбайтовый буфер и начнём с позиции 0.",
+      "Функция возвращает 3, то есть фактически прочитанную длину. Буфер содержит буквы L, M и X."
+    ],
+    "en": [
+      "Open a file containing `LMX` on a mounted SPIFFS filesystem. Supply a three-byte buffer and start at offset 0.",
+      "The result is 3, the actual length read. The buffer holds the letters L, M and X."
+    ],
+    "code": [
+      "ReadThreeBytes:",
+      "    @fs\\spiffs\\spiffs: filesystem",
+      "    fs\\spiffs\\spiffs_file: file",
+      "    @: buffer",
+      "    return: fs\\spiffs\\s32_t",
+      "    run:",
+      "        fs\\spiffs\\s32_t: count 3",
+      "        return: fs\\spiffs\\SPIFFS_read(filesystem file buffer count)"
+    ]
+  },
+  "storage_extra:tinycbor": {
+    "method": "capi_b4614a8ac8da2f6c",
+    "ru": [
+      "В восьмибайтовый буфер запишем через `cbor_encode_uint` целое число 24. Для измерения передадим тот же указатель на начало буфера.",
+      "Длина равна 2. Первый байт CBOR указывает способ записи, второй содержит число 24."
+    ],
+    "en": [
+      "Use `cbor_encode_uint` to write 24 into an eight-byte buffer. Measure the result using the original buffer pointer.",
+      "The length is 2. The first CBOR byte signals the encoding and the second holds 24."
+    ],
+    "code": [
+      "EncodedBytes:",
+      "    @document\\binary\\tinycbor\\const_CborEncoder: encoder",
+      "    const_uint8_t_ptr: buffer",
+      "    return: size_t",
+      "    run:",
+      "        return: document\\binary\\tinycbor\\cbor_encoder_get_buffer_size(encoder buffer)"
+    ]
+  },
+  "systems:cjson": {
+    "method": "capi_7996a557560719f4",
+    "ru": [
+      "Разберём JSON `[1,2,3]` и убедимся, что получен массив. Найдём индекс последнего элемента, считая с нуля.",
+      "В массиве три элемента, поэтому последний индекс равен 2. Для пустого массива метод возвращает −1."
+    ],
+    "en": [
+      "Parse JSON `[1,2,3]` and verify that the result is an array. Find the zero-based index of its last item.",
+      "The array has three items, giving last index 2. An empty array gives −1."
+    ],
+    "code": [
+      "LastItemIndex:",
+      "    @document\\json\\cjson\\const_cJSON: items",
+      "    return: int",
+      "    run:",
+      "        int: length document\\json\\cjson\\GetArraySize(items)",
+      "        return: length - 1"
+    ]
+  },
+  "systems:dyad": {
+    "method": "capi_5d416440fd4f8901",
+    "ru": [
+      "Сразу после `dyad_newStream` прочитаем счётчик переданных байтов, ещё до соединения и записи.",
+      "Результат равен 0. Это начальное значение удобно сохранить для расчёта объёма последующей передачи."
+    ],
+    "en": [
+      "Read the sent-byte count immediately after `dyad_newStream`, before connecting or writing.",
+      "The count is 0. It can serve as the starting point for measuring a later transfer."
+    ],
+    "code": [
+      "NewStreamBytes:",
+      "    @net\\dyad\\dyad_Stream: stream",
+      "    return: int",
+      "    run:",
+      "        return: net\\dyad\\dyad_getBytesSent(stream)"
+    ]
+  },
+  "systems:enet": {
+    "method": "capi_7c035c48814806b1",
+    "ru": [
+      "Инициализируем список ENet через `enet_list_clear` и добавим в него три разных узла. Проверим длину очереди.",
+      "Функция насчитает 3 узла. Служебный узел границы списка в длину не входит."
+    ],
+    "en": [
+      "Initialize an ENet list with `enet_list_clear` and insert three distinct nodes. Check the queue length.",
+      "The function counts 3 nodes, excluding the list’s sentinel."
+    ],
+    "code": [
+      "QueuedItems:",
+      "    @net\\enet\\ENetList: queue",
+      "    return: size_t",
+      "    run:",
+      "        return: net\\enet\\enet_list_size(queue)"
+    ]
+  },
+  "systems:jsmn": {
+    "method": "capi_b68087f984a35ebb",
+    "ru": [
+      "Подготовим разборщик через `jsmn_init`. Объект `{\"a\":1}` занимает семь байтов. Выделим три записи для описания частей этого объекта.",
+      "Результат 3 показывает, что места хватило для самого объекта, ключа `a` и числа 1. Границы частей указывают на исходный текст, поэтому сохраним его до конца чтения."
+    ],
+    "en": [
+      "Initialize the parser with `jsmn_init`. The object `{\"a\":1}` occupies seven bytes. Reserve three token records to describe its parts.",
+      "Result 3 means the object, key `a` and number 1 all fit. Token offsets refer to the input text, so keep it while reading the values."
+    ],
+    "code": [
+      "ReadJsonObject:",
+      "    @document\\json\\jsmn\\jsmn_parser: parser",
+      "    const_char_ptr: json",
+      "    @document\\json\\jsmn\\jsmntok_t: tokens",
+      "    return: int",
+      "    run:",
+      "        const_size_t: length 7",
+      "        const_uint: capacity 3",
+      "        return: document\\json\\jsmn\\jsmn_parse(parser json length tokens capacity)"
+    ]
+  },
+  "systems:libssh2": {
+    "method": "capi_a6a231b558cfc21e",
+    "ru": [
+      "Для новой сессии libssh2 отключим ожидание ввода-вывода через `libssh2_session_set_blocking` со значением 0. Проверим выбранный режим.",
+      "Нулевой флаг блокировки означает, что операция может сразу вернуть управление, если данных пока нет."
+    ],
+    "en": [
+      "Disable blocking on a fresh libssh2 session by calling `libssh2_session_set_blocking` with 0. Check the chosen mode.",
+      "A zero blocking flag means an operation can return control immediately when data is unavailable."
+    ],
+    "code": [
+      "IsNonblocking:",
+      "    @net\\ssh\\libssh2\\LIBSSH2_SESSION: session",
+      "    return: int",
+      "    run:",
+      "        int: blocking net\\ssh\\libssh2\\session_get_blocking(session)",
+      "        return: blocking = 0"
+    ]
+  },
+  "systems:libvterm": {
+    "method": "capi_1c04d5e5b12cc7e6",
+    "ru": [
+      "На пустом экране терминала размером две строки по четыре позиции выведем три байта `ABC`. Курсор стоит в начале первой строки.",
+      "Терминал принимает все 3 байта. В первой строке остаётся ещё одна свободная позиция."
+    ],
+    "en": [
+      "Write the three bytes `ABC` to a blank two-row, four-column terminal with the cursor at the start of the first row.",
+      "All 3 bytes are consumed. One position remains free on the first row."
+    ],
+    "code": [
+      "WriteCaption:",
+      "    @ui\\terminal\\libvterm\\VTerm: terminal",
+      "    const_char_ptr: bytes",
+      "    return: size_t",
+      "    run:",
+      "        size_t: length 3",
+      "        return: ui\\terminal\\libvterm\\vterm_input_write(terminal bytes length)"
+    ]
+  },
+  "systems:lz4": {
+    "method": "capi_0ee85d15bc2c0093",
+    "ru": [
+      "Перед сжатием десяти байтов LZ4 запланируем ещё четыре байта для заголовка блока.",
+      "Для результата сжатия достаточно 26 байтов. С заголовком потребуется 30 байтов. После записи сохраняют фактическую длину блока."
+    ],
+    "en": [
+      "Reserve four bytes for a block header before compressing ten bytes with LZ4.",
+      "The compressed output bound is 26 bytes. With the header, reserve 30 bytes. Record the actual length after compression."
+    ],
+    "code": [
+      "BlockWithHeader:",
+      "    return: int",
+      "    run:",
+      "        int: sourceBytes 10",
+      "        int: capacity archive\\lz4\\compressBound(sourceBytes)",
+      "        if: capacity = 0",
+      "            return: 0",
+      "        return: capacity + 4"
+    ]
+  },
+  "systems:microtar": {
+    "method": "capi_77ed8f2eca2347c3",
+    "ru": [
+      "Считаем очередной заголовок TAR из блока в 512 нулевых байтов. Для заголовка подготовим отдельное поле.",
+      "Код −7 обозначает нормальный конец архива. Обрабатывать содержимое `header` как описание файла в этом случае не нужно."
+    ],
+    "en": [
+      "Read a TAR header from a block of 512 zero bytes. Supply storage for the header.",
+      "Code −7 marks the normal end of the archive. Do not interpret the output header as a file entry in this case."
+    ],
+    "code": [
+      "EndOfArchive:",
+      "    @archive\\microtar\\mtar_t: archiveFile",
+      "    @archive\\microtar\\mtar_header_t: header",
+      "    return: int",
+      "    run:",
+      "        return: archive\\microtar\\mtar_read_header(archiveFile header)"
+    ]
+  },
+  "systems:miniz": {
+    "method": "capi_21c948acc80dbbdd",
+    "ru": [
+      "Проверим CRC-32 перед упаковкой девяти байтов ASCII `123456789`. Начальное значение для новой последовательности равно нулю.",
+      "Контрольная сумма равна 3421780262. Включение завершающего нуля изменило бы объём входных данных."
+    ],
+    "en": [
+      "Compute CRC-32 before archiving the nine ASCII bytes `123456789`. Start a new sequence with zero.",
+      "The checksum is 3421780262. Including a trailing terminator would change the input length."
+    ],
+    "code": [
+      "ZipChecksum:",
+      "    const_uchar_ptr: bytes",
+      "    return: archive\\miniz\\mz_ulong",
+      "    run:",
+      "        archive\\miniz\\mz_ulong: initial 0",
+      "        size_t: count 9",
+      "        return: archive\\miniz\\mz_crc32(initial bytes count)"
+    ]
+  },
+  "systems:monocypher": {
+    "method": "capi_4413cc7f1b85b981",
+    "ru": [
+      "Сравним два блока по 16 байтов. Первый заполнен нулями, во втором первый байт равен 1, а остальные нулевые.",
+      "Библиотека возвращает −1 при различии. Метод проверяет равенство кода нулю и здесь даёт ложь."
+    ],
+    "en": [
+      "Compare two 16-byte blocks. The first is all zero and the second starts with 1 followed by zeros.",
+      "The library returns −1 for a mismatch. The method tests for a zero status and therefore returns false here."
+    ],
+    "code": [
+      "SameBlock:",
+      "    const_uint8_t_array_16_parameter: first",
+      "    const_uint8_t_array_16_parameter: second",
+      "    return: int",
+      "    run:",
+      "        int: status crypto\\monocypher\\crypto_verify16(first second)",
+      "        return: status = 0"
+    ]
+  },
+  "systems:tinycthread": {
+    "method": "capi_dd46ba538bf8ad27",
+    "ru": [
+      "Сравним обозначения двух действующих потоков, основного и созданного им рабочего. Для этого у TinyCThread есть специальная операция.",
+      "Результат 0 подтверждает, что это разные потоки. Сравнение не зависит от способа хранения их идентификаторов."
+    ],
+    "en": [
+      "Compare the identities of a running owner thread and its worker using TinyCThread’s dedicated operation.",
+      "Result 0 indicates distinct threads, regardless of the representation of their identifiers."
+    ],
+    "code": [
+      "SameThread:",
+      "    os\\thread\\tinycthread\\thrd_t: owner",
+      "    os\\thread\\tinycthread\\thrd_t: worker",
+      "    return: int",
+      "    run:",
+      "        return: os\\thread\\tinycthread\\thrd_equal(owner worker)"
+    ]
+  },
+  "systems:tinydir": {
+    "method": "capi_a1cfc64ca51a6dae",
+    "ru": [
+      "Передадим в TinyDir пустую строку C вместо пути и отдельное место под описание каталога.",
+      "Результат −1 означает отказ. Описание каталога ещё нельзя использовать для чтения файлов."
+    ],
+    "en": [
+      "Pass an empty C string as the path to TinyDir and supply storage for a directory object.",
+      "Result −1 signals failure. The directory object is not ready for reading files."
+    ],
+    "code": [
+      "EmptyDirectoryName:",
+      "    @os\\path\\tinydir\\tinydir_dir: directory",
+      "    const_char_ptr: path",
+      "    return: int",
+      "    run:",
+      "        return: os\\path\\tinydir\\tinydir_open(directory path)"
+    ]
+  },
+  "tensors:mint": {
+    "method": "capi_8ec8ab463f0558b0",
+    "ru": [
+      "На CPU хранится тензор с размерами 2 × 3 × 4. Узнаем число элементов, чтобы обойти их по одному.",
+      "Получим 24. При последовательном чтении нумерация идёт от 0 до 23."
+    ],
+    "en": [
+      "A CPU tensor has dimensions 2 × 3 × 4. Count its elements for a linear traversal.",
+      "There are 24 elements, with linear indices 0 through 23."
+    ],
+    "code": [
+      "TensorElements:",
+      "    @tensor\\mint\\mt_tensor: samples",
+      "    return: int",
+      "    run:",
+      "        return: tensor\\mint\\mt_tensor_count_element(samples)"
+    ]
+  },
+  "tensors:utensil": {
+    "method": "capi_39f1c95ba963d9cb",
+    "ru": [
+      "В тензоре прогноза лежат 1 и 3, в целевом тензоре — 1 и 1. Оценим средний квадрат ошибки. Градиент не нужен, передадим для него пустой указатель.",
+      "Квадраты разностей равны 0 и 4. Их среднее равно 2."
+    ],
+    "en": [
+      "The prediction tensor holds 1 and 3 and the target holds 1 and 1. Request the mean squared error, passing a null gradient pointer.",
+      "The squared differences are 0 and 4. Their mean is 2."
+    ],
+    "code": [
+      "MeanSquareLoss:",
+      "    @tensor\\utensil\\ut_tensor: prediction",
+      "    @tensor\\utensil\\ut_tensor: target",
+      "    @tensor\\utensil\\ut_tensor: gradient",
+      "    return: float",
+      "    run:",
+      "        return: tensor\\utensil\\ut_mse(prediction target gradient)"
+    ]
+  },
+  "text_hash_extra:inih": {
+    "method": "capi_1117ef09b39579e4",
+    "ru": [
+      "В строке C запишем `[app]` и `[broken` на отдельных строках. Обработчик принимает все корректные записи. Передадим ему контекст приложения.",
+      "У второго заголовка отсутствует закрывающая скобка. Разборщик вернёт 2, номер первой ошибочной строки."
+    ],
+    "en": [
+      "Supply a C string with `[app]` and `[broken` on separate lines. Pass an application context and a handler that accepts all valid entries.",
+      "The second header lacks a closing bracket. The parser returns 2, the first erroneous line number."
+    ],
+    "code": [
+      "ErrorLine:",
+      "    const_char_ptr: text",
+      "    document\\config\\inih\\ini_handler: handler",
+      "    @: context",
+      "    return: int",
+      "    run:",
+      "        return: document\\config\\inih\\ini_parse_string(text handler context)"
+    ]
+  },
+  "text_hash_extra:isocline": {
+    "method": "capi_431c8368cb0a34c1",
+    "ru": [
+      "Передадим Isocline один байт ASCII с символом `7`. Проверим, можно ли использовать этот символ как цифру.",
+      "Результат истинен. Для получения значения 7 останется вычесть код символа `0`."
+    ],
+    "en": [
+      "Pass a single ASCII byte containing `7` to Isocline. Test whether it is a digit.",
+      "The result is true. Subtracting the code of character `0` would give numeric value 7."
+    ],
+    "code": [
+      "IsDigit:",
+      "    const_char_ptr: text",
+      "    return: native_bool",
+      "    run:",
+      "        long: length 1",
+      "        return: ui\\terminal\\isocline\\ic_char_is_digit(text length)"
+    ]
+  },
+  "text_hash_extra:libccd": {
+    "method": "capi_6bc0a889cada71cd",
+    "ru": [
+      "Два куба со стороной 2 имеют центры (0, 0, 0) и (3, 0, 0). Их грани параллельны координатным плоскостям. В `geometry` зададим функции, находящие крайнюю точку каждого куба в нужном направлении.",
+      "Между кубами зазор 1 вдоль первой оси. Проверка пересечения вернёт 0."
+    ],
+    "en": [
+      "Two axis-aligned cubes of side 2 are centred at (0, 0, 0) and (3, 0, 0). Set up `geometry` with functions that return the extreme point of each cube in a given direction.",
+      "A gap of 1 separates the cubes along the first axis. The intersection test returns 0."
+    ],
+    "code": [
+      "IntersectingCubes:",
+      "    const_void_ptr: first",
+      "    const_void_ptr: second",
+      "    @geo\\collision\\libccd\\const_ccd_t: geometry",
+      "    return: int",
+      "    run:",
+      "        return: geo\\collision\\libccd\\ccdGJKIntersect(first second geometry)"
+    ]
+  },
+  "text_hash_extra:libdivsufsort": {
+    "method": "capi_c8c7c525f1a33517",
+    "ru": [
+      "Найдём `ana` в слове `banana`. Массив суффиксов `[5, 3, 1, 0, 4, 2]` перечисляет начала хвостов слова в алфавитном порядке. Подготовим место под начало найденного диапазона в массиве.",
+      "Функция вернёт 2. Вхождения начинаются на позициях 1 и 3 в исходном слове и имеют общую букву."
+    ],
+    "en": [
+      "Find `ana` in `banana`. The suffix array `[5, 3, 1, 0, 4, 2]` orders the starting positions of suffixes alphabetically. Provide a slot for the first matching array index.",
+      "The count is 2. The matches start at offsets 1 and 3 in the original word and overlap by one letter."
+    ],
+    "code": [
+      "CountOccurrences:",
+      "    @text\\search\\libdivsufsort\\const_sauchar_t: original",
+      "    @text\\search\\libdivsufsort\\const_sauchar_t: pattern",
+      "    @text\\search\\libdivsufsort\\const_saidx_t: suffixes",
+      "    @text\\search\\libdivsufsort\\saidx_t: firstMatch",
+      "    return: text\\search\\libdivsufsort\\saidx_t",
+      "    run:",
+      "        text\\search\\libdivsufsort\\saidx_t: textSize 6",
+      "        text\\search\\libdivsufsort\\saidx_t: patternSize 3",
+      "        text\\search\\libdivsufsort\\saidx_t: count 6",
+      "        return: text\\search\\libdivsufsort\\sa_search(original textSize pattern patternSize suffixes count firstMatch)"
+    ]
+  },
+  "text_hash_extra:libtess2": {
+    "method": "capi_91d3e09bf582cb8b",
+    "ru": [
+      "Зададим контур из вершин (0, 0), (1, 0), (0, 1). После успешного разбиения `tessTesselate` на многоугольники по три вершины узнаем число элементов.",
+      "Контур сам является треугольником. В результате один элемент, хотя вершин три."
+    ],
+    "en": [
+      "Supply the contour (0, 0), (1, 0), (0, 1). Use `tessTesselate` to make three-vertex polygons and query the output count after success.",
+      "The contour is already triangular. Three vertices produce one element."
+    ],
+    "code": [
+      "TriangleCount:",
+      "    @geo\\tessellation\\libtess2\\TESStesselator: mesh",
+      "    return: int",
+      "    run:",
+      "        return: geo\\tessellation\\libtess2\\tessGetElementCount(mesh)"
+    ]
+  },
+  "text_hash_extra:libunibreak": {
+    "method": "capi_2478e5bc67112c89",
+    "ru": [
+      "Разрешён ли перенос строки между буквами a и b? Передадим их коды Unicode 97 и 98. Пустой указатель языка задаёт общие правила.",
+      "Код 2 запрещает перенос. При обычной вёрстке эти буквы останутся на одной строке."
+    ],
+    "en": [
+      "May a line break occur between a and b? Pass Unicode values 97 and 98 with a null language pointer for default rules.",
+      "Code 2 prohibits the break. Ordinary line layout keeps these letters together."
+    ],
+    "code": [
+      "BetweenLetters:",
+      "    const_char_ptr: language",
+      "    return: int",
+      "    run:",
+      "        text\\unicode\\libunibreak\\utf32_t: left 97",
+      "        text\\unicode\\libunibreak\\utf32_t: right 98",
+      "        return: text\\unicode\\libunibreak\\is_line_breakable(left right language)"
+    ]
+  },
+  "text_hash_extra:xxhash_modern": {
+    "method": "capi_327485432ae5d732",
+    "ru": [
+      "Вычислим 32-битный хеш трёх байтов ASCII `abc` с начальным значением 0.",
+      "Получим 852579327. Для воспроизводимого сравнения нужны те же байты, длина и начальное значение."
+    ],
+    "en": [
+      "Compute a 32-bit hash of the three ASCII bytes `abc` with seed 0.",
+      "The result is 852579327. Reproducing the value requires the same bytes, length and seed."
+    ],
+    "code": [
+      "TextHash:",
+      "    const_void_ptr: bytes",
+      "    return: hash\\xxhash_modern\\XXH_PUREF_XXH32_hash_t",
+      "    run:",
+      "        size_t: length 3",
+      "        hash\\xxhash_modern\\XXH32_hash_t: seed 0",
+      "        return: hash\\xxhash_modern\\XXH32(bytes length seed)"
+    ]
+  },
+  "text_paths:cwalk": {
+    "method": "capi_1470bbef0221734d",
+    "ru": [
+      "Выберем правила Unix. Для строки C `/a/./b/../c` подготовим отдельный выходной буфер на восемь байтов.",
+      "Компонент `.` оставляет текущий каталог, а `..` отменяет переход в `b`. Получаем `/a/c` длиной 4 байта без завершающего нуля."
+    ],
+    "en": [
+      "Use Unix path rules. Provide C string `/a/./b/../c` and a separate eight-byte output buffer.",
+      "The dot keeps the current directory and `..` cancels the step into `b`. The result `/a/c` has length 4 excluding its terminator."
+    ],
+    "code": [
+      "SimplifyPath:",
+      "    const_char_ptr: path",
+      "    @char: buffer",
+      "    return: size_t",
+      "    run:",
+      "        size_t: capacity 8",
+      "        return: os\\path\\cwalk\\cwk_path_normalize(path buffer capacity)"
+    ]
+  },
+  "text_paths:utf8": {
+    "method": "capi_53f1a42c1a9d876a",
+    "ru": [
+      "Найдём размер строки UTF-8 из одного знака евро. Его номер в Unicode равен `U+20AC`.",
+      "Знак занимает 3 байта. Если строка должна заканчиваться нулём, для неё нужно 4 байта."
+    ],
+    "en": [
+      "Size a UTF-8 string containing one euro sign, Unicode code point `U+20AC`.",
+      "The character occupies 3 bytes. A zero-terminated copy needs 4 bytes."
+    ],
+    "code": [
+      "EuroSignStorage:",
+      "    return: size_t",
+      "    run:",
+      "        text\\utf8\\utf8_int32_t: codePoint 0x20AC",
+      "        size_t: bytes text\\utf8\\utf8codepointsize(codePoint)",
+      "        return: bytes + 1"
+    ]
+  },
+  "xlsxio:expat": {
+    "method": "capi_34b7ef32abb4b031",
+    "ru": [
+      "В XML запишем `<root>`, `<item/>` и `</root>` на трёх строках без переноса после последней. Запросим позицию Expat по окончании разбора.",
+      "Нумерация начинается с единицы. После закрывающего тега текущей остаётся строка 3."
+    ],
+    "en": [
+      "Parse XML with `<root>`, `<item/>` and `</root>` on three lines and no trailing newline. Query Expat’s position at the end.",
+      "Line numbering starts at one. The current line after the closing tag is 3."
+    ],
+    "code": [
+      "XmlLine:",
+      "    document\\markup\\expat\\XML_Parser: parser",
+      "    return: uint64_t",
+      "    run:",
+      "        return: document\\markup\\expat\\XML_GetCurrentLineNumber64(parser)"
+    ]
+  },
+  "xlsxio:minizip": {
+    "method": "capi_7663e78276659375",
+    "ru": [
+      "Передадим две строки C с именами `Report.xml` и `report.XML`. Выберем режим 2, чтобы не учитывать регистр букв.",
+      "Функция сравнения вернёт 0. Метод распознаёт имена как совпадающие независимо от настроек платформы."
+    ],
+    "en": [
+      "Supply C strings `Report.xml` and `report.XML`. Choose mode 2 for case-insensitive comparison.",
+      "The comparison returns 0. The method treats the names as equal independently of platform defaults."
+    ],
+    "code": [
+      "SameEntryName:",
+      "    const_char_ptr: first",
+      "    const_char_ptr: second",
+      "    return: int",
+      "    run:",
+      "        int: mode 2",
+      "        int: order archive\\minizip\\unzStringFileNameCompare(first second mode)",
+      "        return: order = 0"
+    ]
+  },
+  "xlsxio:xlsxio": {
+    "method": "capi_85ce5360743d7f46",
+    "ru": [
+      "Откроем лист XLSX и прочитаем первые две заполненные ячейки строки, A1 и B1. Проверим позицию до перехода к следующей строке.",
+      "Нумерация столбцов начинается с единицы. Для B1 функция возвращает 2."
+    ],
+    "en": [
+      "Open an XLSX worksheet and read the first two populated cells, A1 and B1. Query the position before moving to the next row.",
+      "Columns start at one. For B1 the function returns 2."
+    ],
+    "code": [
+      "CurrentColumn:",
+      "    document\\sheet\\xlsxio\\xlsxioreadersheet: sheet",
+      "    return: document\\sheet\\xlsxio\\DLL_EXPORT_XLSXIO_size_t",
+      "    run:",
+      "        return: document\\sheet\\xlsxio\\xlsxioread_sheet_last_column_index(sheet)"
+    ]
+  }
+}

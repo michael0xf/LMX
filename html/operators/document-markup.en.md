@@ -10,11 +10,11 @@ Group: `document\markup`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68138) | Parse XML into trees with borrowed attribute/text strings. |
-| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68408) | HTML5 document parsing and bounded string/vector helpers. |
-| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68660) | Markdown parsing through synchronous block, span and text callbacks. |
-| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68745) | Parse XML one byte at a time with caller-owned parser and stack storage. |
-| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66771) | Streaming XML parsing with handlers for elements with attributes and character data. |
+| ezXML | [Help](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_ezxml.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68138) | Parse XML into trees with borrowed attribute/text strings. |
+| Gumbo | [Help](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_gumbo.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68408) | HTML5 document parsing and bounded string/vector helpers. |
+| MD4C | [Help](../../docs/core_catalog/bindings/documents_md4c.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_md4c.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68660) | Markdown parsing through synchronous block, span and text callbacks. |
+| yxml | [Help](../../docs/core_catalog/bindings/documents_yxml.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_yxml.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68745) | Parse XML one byte at a time with caller-owned parser and stack storage. |
+| Expat | [Help](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) · [Example](../../docs/core_catalog/bindings/help/xlsxio_expat.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66771) | Streaming XML parsing with handlers for elements with attributes and character data. |
 
 ## Contents
 
@@ -42,8 +42,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1719)
 
   Source: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L887)
@@ -59,8 +57,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2346)
 
@@ -78,8 +74,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2357)
 
   Source: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L790)
@@ -95,8 +89,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2606)
 
@@ -126,15 +118,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   } while (! done);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908):**
 
   ```lm2
   document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2619)
 
@@ -164,15 +154,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
     }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987):**
 
   ```lm2
   document\markup\expat\XML_ParserCreate(input_encoding)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1083)
 
@@ -190,8 +178,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1088)
 
   Source: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
@@ -207,8 +193,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1313)
 
@@ -238,15 +222,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
       fprintf(stderr, "Read error\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032):**
 
   ```lm2
   document\markup\expat\XML_ParserFree(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1904)
 
@@ -264,8 +246,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\expat\XML_ParserReset(input_parser input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1626)
 
   Source: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
@@ -281,8 +261,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_ResumeParser(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2881)
 
@@ -300,8 +278,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3440)
 
   Source: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1151)
@@ -317,8 +293,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2164)
 
@@ -348,15 +322,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
     XML_Bool done;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271):**
 
   ```lm2
   document\markup\expat\XML_StopParser(input_parser input_resumable)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2845)
 
@@ -373,8 +345,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1984)
 
@@ -394,8 +364,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\ezxml\ezxml_parse_fd(input_fd)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-626)
 
   Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L623) · [ezxml.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L62)
@@ -414,7 +382,20 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\ezxml\ezxml_parse_file(input_file)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_465a455d60beba97"></a>
+  **LMX example · `ezxml_parse_file`**
+
+  Collect the inputs of `ezxml_parse_file` in one method description.
+
+  ```lm2
+  ReadEzxmlParseFile:
+      const_char_ptr: file
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_parse_file(file)
+  ```
+
+  Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
 
   **C implementation:** [ezxml.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-656)
 
@@ -434,8 +415,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\ezxml\ezxml_parse_fp(input_fp)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-605)
 
   Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L602) · [ezxml.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L70)
@@ -454,8 +433,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-470)
 
   Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L469) · [ezxml.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L56)
@@ -473,8 +450,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
@@ -505,15 +480,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+  Supply an HTML file. Example license — Apache-2.0.
 
   **Call shape [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562):**
 
   ```lm2
   document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:4071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4071)
 
@@ -533,8 +506,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [md4c.c:7339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339)
 
   Source: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479)
@@ -551,8 +522,6 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\yxml\yxml_parse(input_arg1 input_arg2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
 
   Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
@@ -562,51 +531,24 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
-### Call template: `document\markup\md_parse`
+### LMX example · `md_parse`
 
-Parse the three-byte Markdown heading # H with callbacks that accept every event.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Pass the three bytes `# H` to MD4C. Configure the parser callbacks to collect events in `events` and return 0 to continue.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\md4c\const_MD_CHAR: text
-        document\markup\md4c\MD_SIZE: size
-        @document\markup\md4c\const_MD_PARSER: parser
-        @: userdata
-        return: int
-        run:
-            return: document\markup\md_parse(text size parser userdata)
+ReadHeading:
+    @document\markup\md4c\const_MD_CHAR: markdown
+    @document\markup\md4c\const_MD_PARSER: parser
+    @: events
+    return: int
+    run:
+        document\markup\md4c\MD_SIZE: length 3
+        return: document\markup\md4c\md_parse(markdown length parser events)
 ```
 
-Native inputs of this example:
+Result 0 means success. Five events open the document and heading, deliver H and close the two structures.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `text` | `"# H"` — A readable three-byte Markdown source. |
-| `size` | `3` — Source byte length. |
-| `parser` | An MD_PARSER with abi_version = 0, flags = 0 and valid synchronous callbacks that return 0 for every event. |
-| `userdata` | A live callback collector recording block/span/text events. |
-
-Conditions of this example:
-
-- Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return.
-
-The check expects the native result: `0`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read the number of recorded parser callbacks for this parse. | `5` |
-| Read the level of the single entered MD_BLOCK_H event. | `1` |
-| Read the concatenated MD_TEXT_NORMAL bytes inside the heading. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[72]` |
-| Return 1 only for this recorded order: enter DOC, enter H, text NORMAL, leave H, leave DOC. Observe the callback log, not a prefilled success flag. | `1` |
-
-[LMX example](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [LMX test](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
-
-Test execution status: `NOT_RUN`.
+[`md_parse`](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f) · [Reference inputs](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Call check](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
 
 <a id="purpose-nodes"></a>
 ## Nodes and traversal
@@ -626,8 +568,6 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
   document\markup\expat\XML_GetFeatureList()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [xmlparse.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3272)
 
   Source: [expat.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1088)
@@ -643,8 +583,6 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
   ```lm2
   document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2247)
 
@@ -664,8 +602,6 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
   document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-892)
 
   Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L890) · [ezxml.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L124)
@@ -684,7 +620,21 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
   document\markup\ezxml\ezxml_child(input_xml input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_992928b90745f64e"></a>
+  **LMX example · `ezxml_child`**
+
+  Collect the inputs of `ezxml_child` in one method description.
+
+  ```lm2
+  ReadEzxmlChild:
+      document\markup\ezxml\ezxml_t: xml
+      const_char_ptr: name
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_child(xml name)
+  ```
+
+  Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
 
   **C implementation:** [ezxml.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-60)
 
@@ -715,8 +665,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_DefaultCurrent(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3119)
 
   Source: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L685)
@@ -732,8 +680,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3417)
 
@@ -751,8 +697,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3393)
 
   Source: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1140)
@@ -768,8 +712,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetBase(input_parser input_base)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2026)
 
@@ -787,8 +729,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3365)
 
   Source: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1135)
@@ -804,8 +744,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3341)
 
@@ -823,8 +761,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2102)
 
   Source: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L599)
@@ -840,8 +776,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2082)
 
@@ -859,8 +793,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2096)
 
   Source: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L596)
@@ -876,8 +808,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2126)
 
@@ -895,8 +825,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2134)
 
   Source: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L623)
@@ -912,8 +840,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2142)
 
@@ -943,15 +869,13 @@ Expat handlers receive parsing events, while position and error queries describe
       return 1;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
   document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2241)
 
@@ -981,15 +905,13 @@ Expat handlers receive parsing events, while position and error queries describe
       return 1;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514):**
 
   ```lm2
   document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2061)
 
@@ -1007,8 +929,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetEncoding(input_parser input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1693)
 
   Source: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
@@ -1024,8 +944,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2119)
 
@@ -1043,8 +961,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2158)
 
   Source: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
@@ -1060,8 +976,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2076)
 
@@ -1079,8 +993,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2194)
 
   Source: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
@@ -1096,8 +1008,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2253)
 
@@ -1115,8 +1025,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2208)
 
   Source: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
@@ -1132,8 +1040,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2215)
 
@@ -1165,7 +1071,21 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b6cc821d0286eb16"></a>
+  **LMX example · `XML_SetHashSalt16Bytes`**
+
+  Collect the inputs of `XML_SetHashSalt16Bytes` in one method description.
+
+  ```lm2
+  ReadXMLSetHashSalt16Bytes:
+      document\markup\expat\XML_Parser: parser
+      const_uint8_t_array_16_parameter: entropy
+      return: document\markup\expat\XML_Bool
+      run:
+          return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
+  ```
+
+  Calling `run` yields a `XML_Bool` value that another method of the same input type can receive.
 
   **C implementation:** [xmlparse.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2316)
 
@@ -1183,8 +1103,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2177)
 
   Source: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
@@ -1200,8 +1118,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2201)
 
@@ -1219,8 +1135,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2171)
 
   Source: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
@@ -1236,8 +1150,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2265)
 
@@ -1255,8 +1167,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2089)
 
   Source: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
@@ -1272,8 +1182,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3447)
 
@@ -1291,8 +1199,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3470)
 
   Source: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
@@ -1308,8 +1214,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3499)
 
@@ -1327,8 +1231,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2006)
 
   Source: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
@@ -1344,8 +1246,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2225)
 
@@ -1363,8 +1263,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2112)
 
   Source: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
@@ -1380,8 +1278,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2151)
 
@@ -1399,8 +1295,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2070)
 
   Source: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
@@ -1417,8 +1311,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2187)
 
   Source: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L649)
@@ -1434,8 +1326,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2232)
 
@@ -1465,15 +1355,13 @@ Expat handlers receive parsing events, while position and error queries describe
       XML_ParserFree(parser);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798):**
 
   ```lm2
   document\markup\expat\XML_SetUserData(input_parser input_userData)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2016)
 
@@ -1491,8 +1379,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2259)
 
   Source: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L250)
@@ -1508,8 +1394,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1990)
 
@@ -1546,15 +1430,13 @@ Expat handlers receive parsing events, while position and error queries describe
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L67197):**
 
   ```lm2
   document\markup\expat\XML_ErrorString(input_code)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3134)
 
@@ -1572,8 +1454,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_ExpatVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [xmlparse.c:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3242)
 
   Source: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
@@ -1589,8 +1469,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_ExpatVersionInfo()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [xmlparse.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3261)
 
@@ -1622,7 +1500,17 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_GetCurrentByteCount64(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_fa19884b4c447a37"></a>
+  **LMX example · `XML_GetCurrentByteCount64`**
+
+  Compare the result of `XML_GetCurrentByteCount64` with a threshold of 16, including the boundary.
+
+  ```lm2
+  uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [xmlparse.c:2960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2960)
 
@@ -1654,8 +1542,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2938)
 
   Source: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L980)
@@ -1685,8 +1571,6 @@ Expat handlers receive parsing events, while position and error queries describe
   ```lm2
   document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3055)
 
@@ -1730,15 +1614,13 @@ Expat handlers receive parsing events, while position and error queries describe
   XML_ParserFree(parser);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019):**
 
   ```lm2
   document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3032)
 
@@ -1768,15 +1650,13 @@ Expat handlers receive parsing events, while position and error queries describe
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959):**
 
   ```lm2
   document\markup\expat\XML_GetErrorCode(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2931)
 
@@ -1794,8 +1674,6 @@ Expat handlers receive parsing events, while position and error queries describe
   document\markup\expat\XML_GetParsingStatus(input_parser input_status)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2923)
 
   Source: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
@@ -1805,37 +1683,21 @@ Expat handlers receive parsing events, while position and error queries describe
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
 <a id="example-capi_34b7ef32abb4b031"></a>
-#### Call template: `document\markup\XML_GetCurrentLineNumber64`
+#### LMX example · `XML_GetCurrentLineNumber64`
 
-Parse a three-line XML document and read the final one-based line number.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Parse XML with `<root>`, `<item/>` and `</root>` on three lines and no trailing newline. Query Expat’s position at the end.
 
 ```lm2
-Examples:
-    usage:
-        document\markup\expat\XML_Parser: parser
-        return: uint64_t
-        run:
-            return: document\markup\XML_GetCurrentLineNumber64(parser)
+XmlLine:
+    document\markup\expat\XML_Parser: parser
+    return: uint64_t
+    run:
+        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)
 ```
 
-Native inputs of this example:
+Line numbering starts at one. The current line after the closing tag is 3.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `parser` | A live XML_Parser after a successful complete XML_Parse of <root>, newline, <item/>, newline, </root>, with no trailing newline. |
-
-Conditions of this example:
-
-- Check parsing succeeded and keep the parser live. Use the retained XML_GetCurrentLineNumber64 API; the older accessor can truncate on some platforms.
-- The fixture owns the parser and frees it with XML_ParserFree after the query. Any callbacks complete during the parse.
-
-The check expects the native result: `3`.
-
-[LMX example](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
-
-Test execution status: `NOT_RUN`.
+[`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031) · [Reference inputs](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
 ### Parser buffers and data
 
@@ -1865,15 +1727,13 @@ Test execution status: `NOT_RUN`.
   main(void) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67809):**
 
   ```lm2
   document\markup\expat\XML_FreeContentModel(input_parser input_model)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3078)
 
@@ -1890,8 +1750,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\expat\XML_GetBase(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2040)
 
@@ -1921,15 +1779,13 @@ Test execution status: `NOT_RUN`.
     const size_t len = fread(buf, 1, BUFFER_SIZE, stdin);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
+  Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
   **Call shape [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753):**
 
   ```lm2
   document\markup\expat\XML_GetBuffer(input_parser input_len)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2725)
 
@@ -1947,8 +1803,6 @@ Test execution status: `NOT_RUN`.
   document\markup\expat\XML_GetBuffer64(input_parser input_len)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2738)
 
   Source: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
@@ -1964,8 +1818,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\expat\XML_GetIdAttributeIndex(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2054)
 
@@ -1997,8 +1849,6 @@ Test execution status: `NOT_RUN`.
   document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2979)
 
   Source: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1005)
@@ -2014,8 +1864,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3529)
 
@@ -2033,8 +1881,6 @@ Test execution status: `NOT_RUN`.
   document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [xmlparse.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3556)
 
   Source: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1110)
@@ -2050,8 +1896,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3585)
 
@@ -2069,7 +1913,17 @@ Test execution status: `NOT_RUN`.
   document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7ecae66ef4559ba7"></a>
+  **LMX example · `XML_GetSpecifiedAttributeCount`**
+
+  Compare the result of `XML_GetSpecifiedAttributeCount` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [xmlparse.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2047)
 
@@ -2086,8 +1940,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\expat\XML_MemFree(input_parser input_ptr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [xmlparse.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3108)
 
@@ -2139,8 +1991,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-76)
 
   Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L75) · [ezxml.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L93)
@@ -2159,7 +2009,20 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_cut(input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_23e3cb58bf89e52b"></a>
+  **LMX example · `ezxml_cut`**
+
+  Collect the inputs of `ezxml_cut` in one method description.
+
+  ```lm2
+  ReadEzxmlCut:
+      document\markup\ezxml\ezxml_t: xml
+      return: document\markup\ezxml\ezxml_t
+      run:
+          return: document\markup\ezxml\ezxml_cut(xml)
+  ```
+
+  Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
 
   **C implementation:** [ezxml.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-966)
 
@@ -2179,8 +2042,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_error(input_xml)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-827)
 
   Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L826) · [ezxml.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L115)
@@ -2198,8 +2059,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ezxml.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-784)
 
@@ -2233,8 +2092,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-69)
 
   Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L67) · [ezxml.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L83)
@@ -2252,8 +2109,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ezxml.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-849)
 
@@ -2273,8 +2128,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_new(input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-834)
 
   Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L833) · [ezxml.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L118)
@@ -2292,8 +2145,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ezxml.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-124)
 
@@ -2313,8 +2164,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-918)
 
   Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L916) · [ezxml.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L139)
@@ -2332,8 +2181,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ezxml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-959)
 
@@ -2353,8 +2200,6 @@ Test execution status: `NOT_RUN`.
   document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ezxml.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-907)
 
   Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L906) · [ezxml.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L132)
@@ -2372,8 +2217,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\ezxml\ezxml_toxml(input_xml)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ezxml.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-745)
 
@@ -2405,15 +2248,13 @@ Test execution status: `NOT_RUN`.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
+  Read Markdown from the named file or standard input. Example license — MIT.
 
   **Call shape [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68719):**
 
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [md4c-html.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=en#line-618)
 
@@ -2433,8 +2274,6 @@ Test execution status: `NOT_RUN`.
   document\markup\yxml\yxml_eof(input_arg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [yxml.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
 
   Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143)
@@ -2450,8 +2289,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
 
@@ -2471,8 +2308,6 @@ Test execution status: `NOT_RUN`.
   document\markup\yxml\yxml_symlen(input_x input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156)
 
   Source: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)
@@ -2482,68 +2317,40 @@ Test execution status: `NOT_RUN`.
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_d40db43917262b03"></a>
-#### Call template: `document\markup\ezxml_attr`
+#### LMX example · `ezxml_attr`
 
-Look up a missing id attribute on a root element with no attributes or DTD defaults.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Look up attribute `id` on `<root/>` using a C string for the name. The document has no default attributes.
 
 ```lm2
-Examples:
-    usage:
-        document\markup\ezxml\ezxml_t: xml
-        const_char_ptr: attr
-        return: const_char_ptr
-        run:
-            return: document\markup\ezxml_attr(xml attr)
+OptionalIdentifier:
+    document\markup\ezxml\ezxml_t: root
+    const_char_ptr: attribute
+    return: const_char_ptr
+    run:
+        return: document\markup\ezxml\ezxml_attr(root attribute)
 ```
 
-Native inputs of this example:
+The null result distinguishes a missing attribute from an explicit empty string.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `xml` | A live ezxml root parsed from the exact writable XML buffer <root/>; keep the backing buffer and root alive. |
-| `attr` | `"id"` — The absent attribute name. |
-
-The check expects the native result: `NULL`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
-
-Test execution status: `NOT_RUN`.
+[`ezxml_attr`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03) · [Reference inputs](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
 
 <a id="example-capi_0a12629201f8dfec"></a>
-#### Call template: `document\markup\yxml_symlen`
+#### LMX example · `yxml_symlen`
 
-Measure the root element name immediately after parsing <root>.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Pause XML parsing at the opening event for `<root>`. Pass the parser’s current `elem` pointer as `elementName`.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\yxml\yxml_t: x
-        const_char_ptr: s
-        return: size_t
-        run:
-            return: document\markup\yxml_symlen(x s)
+RootNameLength:
+    @document\markup\yxml\yxml_t: parser
+    const_char_ptr: elementName
+    return: size_t
+    run:
+        return: document\markup\yxml\yxml_symlen(parser elementName)
 ```
 
-Native inputs of this example:
+The name `root` occupies 4 bytes. Measure it before advancing the parser to the next event.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `x` | Live yxml_t initialized with a stack large enough for the document and stopped immediately after YXML_ELEMSTART for <root>. |
-| `s` | Exactly x->elem from that parser event, not a separately allocated copy of the name. |
-
-Conditions of this example:
-
-- Do not advance or destroy the parser before measuring this borrowed symbol.
-
-The check expects the native result: `4`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
-
-Test execution status: `NOT_RUN`.
+[`yxml_symlen`](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_0a12629201f8dfec) · [Reference inputs](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
 
 <a id="purpose-configuration"></a>
 ## Extensions, options and resources
@@ -2572,15 +2379,13 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
+  Supply an HTML file. Example license — Apache-2.0.
 
   **Call shape [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L68574):**
 
   ```lm2
   document\markup\gumbo\gumbo_destroy_output(input_options input_output)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:4177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4177)
 
@@ -2600,8 +2405,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [attribute.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=en#line-28)
 
   Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
@@ -2619,8 +2422,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 
@@ -2640,8 +2441,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_normalized_tagname(input_tag)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tag.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-35)
 
   Source: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L167) · [gumbo.h:172](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L172)
@@ -2659,8 +2458,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   ```lm2
   document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [string_piece.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30)
 
@@ -2680,8 +2477,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [string_piece.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-36)
 
   Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
@@ -2700,7 +2495,20 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_tag_enum(input_tagname)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_1e16ec3fea535930"></a>
+  **LMX example · `gumbo_tag_enum`**
+
+  Collect the inputs of `gumbo_tag_enum` in one method description.
+
+  ```lm2
+  ReadGumboTagEnum:
+      const_char_ptr: tagname
+      return: document\markup\gumbo\GumboTag
+      run:
+          return: document\markup\gumbo\gumbo_tag_enum(tagname)
+  ```
+
+  Calling `run` yields a `GumboTag` value that another method of the same input type can receive.
 
   **C implementation:** [tag.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-93)
 
@@ -2720,8 +2528,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_tag_from_original_text(input_text)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tag.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-40)
 
   Source: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L174) · [gumbo.h:184](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
@@ -2737,8 +2543,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   ```lm2
   document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tag.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-80)
 
@@ -2758,8 +2562,6 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [vector.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=en#line-85)
 
   Source: [gumbo.h:138](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L138) · [gumbo.h:142](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
@@ -2769,31 +2571,19 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: gumbo: gumbo_vector_index_of](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
 
 <a id="example-capi_cafcbfab56552dae"></a>
-### Call template: `document\markup\gumbo_string_equals`
+### LMX example · `gumbo_string_equals`
 
-Compare two separately owned three-byte slices containing abc.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Two text slices occupy different addresses. Each holds the three bytes `abc`. Set both `GumboStringPiece` lengths to 3.
 
 ```lm2
-Examples:
-    usage:
-        @document\markup\gumbo\const_GumboStringPiece: str1
-        @document\markup\gumbo\const_GumboStringPiece: str2
-        return: native_bool
-        run:
-            return: document\markup\gumbo_string_equals(str1 str2)
+SameText:
+    @document\markup\gumbo\const_GumboStringPiece: first
+    @document\markup\gumbo\const_GumboStringPiece: second
+    return: native_bool
+    run:
+        return: document\markup\gumbo\gumbo_string_equals(first second)
 ```
 
-Native inputs of this example:
+The comparison returns true because the lengths and contents match.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `str1` | A GumboStringPiece with length 3 and readable bytes abc. |
-| `str2` | A second GumboStringPiece with length 3 and readable bytes abc at a different allocation. |
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
-
-Test execution status: `NOT_RUN`.
+[`gumbo_string_equals`](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae) · [Reference inputs](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)

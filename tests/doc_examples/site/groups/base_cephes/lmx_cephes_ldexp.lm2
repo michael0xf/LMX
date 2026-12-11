@@ -1,0 +1,6 @@
+EnlargeFraction:
+    return: double
+    run:
+        double: fraction 0.75
+        int: shift 4
+        return: math\cephes\ldexp(fraction shift)

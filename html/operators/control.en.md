@@ -12,7 +12,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L4) | Discrete PID control with derivative filtering, integration limits and output clamps. |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_pid.md#example) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L4) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
@@ -32,7 +32,18 @@ A PID controller retains state between measurements. Set its gains, sample perio
   control\pid\PIDController_Init(input_pid)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3b81ddd5a532c191"></a>
+  **LMX example · `PIDController_Init`**
+
+  Call `PIDController_Init` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      control\pid\PIDController_Init(pid)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [PID.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
@@ -50,8 +61,6 @@ A PID controller retains state between measurements. Set its gains, sample perio
   control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
   Source: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
@@ -61,37 +70,20 @@ A PID controller retains state between measurements. Set its gains, sample perio
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
 <a id="example-capi_939f3e869425716a"></a>
-### Call template: `control\PIDController_Update`
+### LMX example · `PIDController_Update`
 
-Update a proportional-only controller with gain 2, setpoint 3 and measurement 1.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Set the proportional gain to 2 and both other gains to zero. Set the time step and filter constant to 1, the output limits to −10 and 10, then call `PIDController_Init`.
 
 ```lm2
-Examples:
-    usage:
-        @control\pid\PIDController: pid
-        float: setpoint
-        float: measurement
-        return: float
-        run:
-            return: control\PIDController_Update(pid setpoint measurement)
+ProportionalResponse:
+    @control\pid\PIDController: controller
+    return: float
+    run:
+        float: desired 3.0
+        float: actual 1.0
+        return: control\pid\PIDController_Update(controller desired actual)
 ```
 
-Native inputs of this example:
+The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `pid` | A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test. |
-| `setpoint` | `3.0` — Desired setpoint. |
-| `measurement` | `1.0` — Measured value. |
-
-Conditions of this example:
-
-- Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero.
-
-The check expects the native result: `4.0 ± 0.000001`.
-
-[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)
-
-Test execution status: `NOT_RUN`.
+[`PIDController_Update`](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)

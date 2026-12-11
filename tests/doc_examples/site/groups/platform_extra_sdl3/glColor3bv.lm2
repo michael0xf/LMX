@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glColor3bv(v)
+    calls += 1

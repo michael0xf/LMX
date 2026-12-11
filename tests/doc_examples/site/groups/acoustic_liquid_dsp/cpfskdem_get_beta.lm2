@@ -1,0 +1,2 @@
+float: observed audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+float: difference observed - reference

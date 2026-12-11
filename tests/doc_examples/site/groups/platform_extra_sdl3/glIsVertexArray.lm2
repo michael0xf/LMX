@@ -1,0 +1,5 @@
+ReadGlIsVertexArray:
+    image\gpu\sdl\GLuint: array
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glIsVertexArray(array)

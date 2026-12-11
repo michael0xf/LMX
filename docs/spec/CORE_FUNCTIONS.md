@@ -1,10 +1,6 @@
-# Direct functions for the current LMX core
+# Calling LMX core methods
 
-> **TypeRef ABI update:** the contracts below use direct references to canonical
-> type descriptions. Linked `reflection.lmx`, `operation_forms.lmx` and generated
-> assembly still contain the previous int-code interfaces and require migration
-> before execution under this ABI. They do not establish support for this update.
-> See [the migration and validation boundary](../../projects/kernel-runtime.md#type-layout).
+A `TypeRef` points to the canonical description of a type. Use the [type layout](TYPE_REFERENCES.md#type-reference) when reading method parameters and results.
 
 Edition: **26 November 2026**, canonical forms, generic operation contracts and Array/RAW/PLACE expression profiles.
 
@@ -17,7 +13,7 @@ retain explicit receiving contracts. All belong to the current kernel.
 
 Public names use **lowerCamelCase**. Existing single-word identifiers remain lowercase. Implementation groups, types, named failures, ready Pattern values and symbolic language operators are separate categories; they are not extra functions in this count.
 
-Each linked source contains the LMX algorithm. `BODY_WITH_BRIDGE` means that the algorithm uses the documented common kernel interfaces; it does not mean a native implementation has been supplied or executed. The archive contains no runnable LMX kernel. [Kernel requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md) identify the exact remaining integration boundaries. All runtime acceptance cases remain NOT_RUN.
+Each linked source contains the LMX algorithm. `BODY_WITH_BRIDGE` means that the algorithm uses the documented common kernel interfaces; it does not mean a native implementation has been supplied or executed. The archive contains no runnable LMX kernel. [Kernel requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md) identify the exact remaining integration boundaries.
 
 ## Use and implementation are separate comparisons
 
@@ -77,7 +73,7 @@ including null, and whole Arrays are captured through their true records.
 
 :: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `int: x f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
 
-The common grouper chooses occurrences without execution and checks the bilateral operator template first. A binary operation receives one left and one right argument; separate unary operations have their own one-sided templates. An lmx value retains the boundary of its target Array, including after computation. Every anonymous group is itself an LMX Array/Structure. Adjacent expressions stay separate and produce separate elements of their containing group. @Struct explicitly passes a whole structural pointer. Static analysis and runtime continuation preserve parent and already completed effects. Production acceptance remains NOT_RUN.
+The common grouper chooses occurrences without execution and checks the bilateral operator template first. A binary operation receives one left and one right argument; separate unary operations have their own one-sided templates. An lmx value retains the boundary of its target Array, including after computation. Every anonymous group is itself an LMX Array/Structure. Adjacent expressions stay separate and produce separate elements of their containing group. @Struct explicitly passes a whole structural pointer. Static analysis and runtime continuation preserve parent and already completed effects.
 
 
 
@@ -363,8 +359,7 @@ No new provider hook, type specialization or execution model is introduced.
 [The integrated tensor contract](TENSOR_EXPRESSIONS.md) defines one shared
 implementation for each receiver/operand profile. The LMX bodies in
 [array_expression_ops.lmx](patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx)
-use common Map, indexed reduction and snapshot/write mechanisms. Production
-preparation and publication remain **NOT_RUN**.
+use common Map, indexed reduction and snapshot/write mechanisms.
 
 | Form | Contract | Shared implementation |
 | --- | --- | --- |

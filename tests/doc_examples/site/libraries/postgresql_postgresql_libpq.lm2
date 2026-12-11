@@ -1,0 +1,6 @@
+FirstCharacter:
+    const_char_ptr: text
+    return: int
+    run:
+        int: encoding 6
+        return: db\sql\postgresql_libpq\PQmblen(text encoding)

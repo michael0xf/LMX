@@ -1,0 +1,4 @@
+uint: rows 0
+uint: columns 0
+int: status audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+int: square status = 0 && rows = columns

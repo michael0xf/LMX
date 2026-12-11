@@ -1,6 +1,6 @@
 {
   "schema": "lmx-array-pointer-revision-pending-v1",
-  "revision": "2026-12-02",
+  "revision": "2026-12-11",
   "authority": [
     "docs/spec/REVISION_2026-12-02_ARRAYS.md",
     "docs/spec/ARRAY_STORAGE.en.md#array-assignment",
@@ -195,9 +195,9 @@
       ]
     },
     {
-      "id": "array-pointer-20261202-009-c58f4dcf1a55",
+      "id": "array-pointer-20261211-009-282f5e8b5360",
       "source": "tests/array_pointer_revision/src/009_copy_and_merge_targets.lmx",
-      "source_sha256": "c58f4dcf1a559c8eda2b06c9e4b86a727bed95d099e8e8dcba3b96487e97ba48",
+      "source_sha256": "282f5e8b5360b50f63828f0e74b06e5f750bb4fa263a0b95619c5e07be11398e",
       "bytes": 430,
       "source_role": "DATA_FRAGMENT",
       "ordinary_call": "CopyAndMergeTargets\\run()",

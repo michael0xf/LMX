@@ -1,0 +1,3 @@
+if: settingsChanged
+    os\apr\skiplist_set_preheight(sl to)
+    settingsChanged := 0

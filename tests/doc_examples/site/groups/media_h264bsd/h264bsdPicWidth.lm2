@@ -1,0 +1,5 @@
+ReadH264bsdPicWidth:
+    @video\h264bsd\storage_t: pStorage
+    return: video\h264bsd\u32
+    run:
+        return: video\h264bsd\h264bsdPicWidth(pStorage)

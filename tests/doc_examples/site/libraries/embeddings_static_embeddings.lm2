@@ -1,0 +1,10 @@
+MeanVector:
+    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+    const_uint32_t_ptr: ids
+    @float: output
+    return: ml\embedding\static_embeddings\lmx_embedding_status
+    run:
+        size_t: count 2
+        int: normalize 0
+        size_t: capacity 2
+        return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)

@@ -1,0 +1,2 @@
+int: status document\netcdf\netcdf\nc_rename_var(ncid varid name)
+int: succeeded status = 0

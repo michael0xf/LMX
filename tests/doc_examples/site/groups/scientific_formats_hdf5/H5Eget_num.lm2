@@ -1,0 +1,5 @@
+ReadH5EgetNum:
+    document\hdf5\hdf5\hid_t: error_stack_id
+    return: native_ssize_t
+    run:
+        return: document\hdf5\hdf5\H5Eget_num(error_stack_id)

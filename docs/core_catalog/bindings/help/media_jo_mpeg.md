@@ -2,11 +2,33 @@
 
 Pinned source version: `1.03 (2024-08-15)`. License: LicenseRef-Public-Domain-Jon-Olick.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `jo_write_mpeg`
+
+Open a fresh binary output file. For a 16 × 16 black frame supply 1024 zero bytes, four bytes per RGBX pixel. Set 30 frames per second.
+
+```lm2
+BlackVideoFrame:
+    @FILE: file
+    const_uchar_ptr: pixels
+    run:
+        int: width 16
+        int: height 16
+        int: fps 30
+        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
+```
+
+The file receives one MPEG frame. The function has no return value, so inspect the output stream for write errors.
+
+[`jo_write_mpeg`](#method-capi_4b1df25f0240a045)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_4b1df25f0240a045"></a>
 ## `jo_write_mpeg`
@@ -36,8 +58,6 @@ Returns false on failure
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
 

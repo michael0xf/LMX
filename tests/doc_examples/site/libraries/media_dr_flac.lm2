@@ -1,0 +1,6 @@
+RestartFlac:
+    @audio\dr_flac\drflac: decoder
+    return: audio\dr_flac\drflac_bool32
+    run:
+        audio\dr_flac\drflac_uint64: firstFrame 0
+        return: audio\dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)

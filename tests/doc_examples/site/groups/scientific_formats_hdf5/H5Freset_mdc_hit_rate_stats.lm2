@@ -1,0 +1,2 @@
+document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+int: failed status < 0

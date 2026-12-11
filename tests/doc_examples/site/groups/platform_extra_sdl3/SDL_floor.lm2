@@ -1,0 +1,5 @@
+FullHours:
+    return: double
+    run:
+        double: hours 3.75
+        return: math\sdl\floor(hours)

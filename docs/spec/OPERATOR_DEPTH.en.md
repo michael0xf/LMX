@@ -1,6 +1,8 @@
-# Operation depth: one external traversal
+# How operation depth controls array traversal
 
-The common modifier `.(expression)op` supplies **depth**, not cell rank. A positive d traverses d outer logical axes. **Explicit zero means maximum depth.** The Array's rank remains its number of axes, and `math\linear\rank` remains a mathematical operation. [Complete normative contract](TENSOR_EXPRESSIONS.md#operator-depth).
+Imagine a table of numbers. A method can receive a whole row or a single number. The modifier `.(d)` before an operation sets the **traversal depth**, the number of outer array axes to traverse before handing data to the method.
+
+For a matrix `d = 1` gives rows and `d = 2` gives numbers. **Zero means full traversal.** An array’s rank counts all its axes. See [depth and matrix rank](TENSOR_EXPRESSIONS.md#operator-depth) for the distinction.
 
 <a id="syntax"></a>
 ## 1. Syntax and default
@@ -16,7 +18,7 @@ The common modifier `.(expression)op` supplies **depth**, not cell rank. A posit
 
 There are no general `.op`, `..op` or `...op` abbreviations. `.:` is a dedicated slice-broadcast assignment, not depth-one `:=`; `.(d):` is not an assignment alias. Suffix `method.(d)(...)` is not introduced.
 
-A dot immediately followed by `(` starts this modifier rather than a decimal fraction. Inner expressions use the common parser and retain source context. Strings, comments and quoted exact names retain shielding. Written boundaries are specified in the [bracket contract](BRACKET_SUBPARSER.en.md). This documentation does not claim production parser/translator/runtime acceptance.
+A dot immediately followed by `(` starts this modifier rather than a decimal fraction. Inner expressions use the common parser and retain source context. Strings, comments and quoted exact names retain shielding. Written boundaries are specified in the [bracket contract](BRACKET_SUBPARSER.en.md).
 
 <a id="abi"></a>
 ## 2. Presence and common transport
@@ -52,7 +54,7 @@ DepthProbe:
 int: observed 10 .(1 + 1)myOperator 20
 ```
 
-The service actual is 2. Original scalars have no missing Array axes to diagnose. This custom method reads the actual under its declared role; not every custom operand is forced into eager VALUE mapping. The LMX example is normative, production execution **NOT_RUN**.
+The service actual is 2. Original scalars have no missing Array axes to diagnose. This custom method reads the actual under its declared role; not every custom operand is forced into eager VALUE mapping.
 
 <a id="receiver"></a>
 ## 3. Receiver form and exact names

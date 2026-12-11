@@ -2,11 +2,39 @@
 
 Pinned source version: `1.0.0-lmx`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lmx_static_embeddings_encode_ids`
+
+Store vectors (1, 0) and (0, 1) in two table rows. Supply row indices 0 and 1, reserve two output numbers and disable length normalization.
+
+```lm2
+MeanVector:
+    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+    const_uint32_t_ptr: ids
+    @float: output
+    return: ml\embedding\static_embeddings\lmx_embedding_status
+    run:
+        size_t: count 2
+        int: normalize 0
+        size_t: capacity 2
+        return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
+```
+
+Status 0 means success. The output contains the component-wise mean, (0.5, 0.5).
+
+[`lmx_static_embeddings_encode_ids`](#method-capi_1366d11eaa6d7b12)
+
+## Function examples
+
+[`lmx_embedding_status_string`](#worked-capi_2d81a5a9e0f0d3cc)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_2d81a5a9e0f0d3cc"></a>
 ## `lmx_embedding_status_string`
@@ -31,7 +59,17 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_2d81a5a9e0f0d3cc"></a>
+**LMX example · `lmx_embedding_status_string`**
+
+Save the address returned by `lmx_embedding_status_string` and check it before accessing the data.
+
+```lm2
+const_char_ptr: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-64)
 
@@ -82,8 +120,6 @@ not a promise of bit-identical NumPy/Model2Vec inference.
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 

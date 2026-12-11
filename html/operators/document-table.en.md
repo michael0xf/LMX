@@ -10,7 +10,7 @@ Group: `document\table`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L106445) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L106445) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Contents
 
@@ -50,8 +50,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2842)
 
   Source: [H5TB.c:2830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2830) · [H5TBpublic.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L723)
@@ -78,7 +76,17 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_922e0df6f22b67f8"></a>
+  **LMX example · `H5TBAget_title`**
+
+  Check the HDF5 status after `H5TBAget_title`.
+
+  ```lm2
+  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBAget_title(loc_id table_title)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5TB.c:2820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2820)
 
@@ -106,8 +114,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2362)
 
   Source: [H5TB.c:2350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2350) · [H5TBpublic.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L676)
@@ -133,8 +139,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2989)
 
@@ -162,8 +166,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2908)
 
   Source: [H5TB.c:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2896) · [H5TBpublic.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L472)
@@ -189,8 +191,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1940)
 
@@ -218,8 +218,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1005)
 
   Source: [H5TB.c:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L993) · [H5TBpublic.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L392)
@@ -245,8 +243,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-852)
 
@@ -274,8 +270,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-790)
 
   Source: [H5TB.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L778) · [H5TBpublic.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L431)
@@ -301,8 +295,6 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-721)
 
@@ -342,7 +334,17 @@ Overwriting records preserves table structure and replaces data from a specified
   document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9075c7fb5f39c955"></a>
+  **LMX example · `H5TBwrite_records`**
+
+  Check the HDF5 status after `H5TBwrite_records`.
+
+  ```lm2
+  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5TB.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-313)
 
@@ -370,8 +372,6 @@ Overwriting records preserves table structure and replaces data from a specified
   document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-560)
 
   Source: [H5TB.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L548) · [H5TBpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L281)
@@ -397,8 +397,6 @@ Overwriting records preserves table structure and replaces data from a specified
   ```lm2
   document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-401)
 
@@ -438,8 +436,6 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1463)
 
   Source: [H5TB.c:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1451) · [H5TBpublic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L590)
@@ -465,8 +461,6 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   ```lm2
   document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-252)
 
@@ -494,8 +488,6 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1588)
 
   Source: [H5TB.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1576) · [H5TBpublic.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L617)
@@ -520,7 +512,17 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_14386abbf30561c6"></a>
+  **LMX example · `H5TBdelete_record`**
+
+  Check the HDF5 status after `H5TBdelete_record`.
+
+  ```lm2
+  document\table\hdf5\H5HL_DLL_herr_t: status document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+  int: failed status < 0
+  ```
+
+  Negative values indicate an error. Zero and positive values pass this check.
 
   **C implementation:** [H5TB.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1157)
 
@@ -548,8 +550,6 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [H5TB.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1315)
 
   Source: [H5TB.c:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1303) · [H5TBpublic.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L557)
@@ -572,8 +572,6 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   ```lm2
   document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [H5TB.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-47)
 

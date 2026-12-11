@@ -1,0 +1,6 @@
+int: dnsClass 1
+int: recordType 1
+ushort: queryId 42
+@uchar: packet
+int: length 0
+int: status net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)

@@ -1,14 +1,14 @@
 # 077. Multiton
 
-Один владелец предоставляет по одному устойчивому экземпляру на каждый ключ.
+Для каждого ключа предусмотрен один экземпляр. Повторные запросы с тем же ключом возвращают ту же ссылку.
 
-## Общий сценарий
+## Пример
 
 Закрытый набор ключей 0 и 1. Две выдачи ключа 0 разделяют запись value=7; ключ 1 сохраняет 0.
 
-**Ожидаемое наблюдение:** 70.
+**Результат** — 70.
 
-**Граница сравнения:** Ядро сценария. Закрытый двухключевой eager registry. Не реализованы ленивый открытый dictionary, eviction и процессная/кластерная уникальность.
+Закрытый двухключевой eager registry. Не реализованы ленивый открытый dictionary, eviction и процессная/кластерная уникальность.
 
 ## LMX
 
@@ -39,7 +39,7 @@ Demo:
         return: b\value * 10 + c\value
 ```
 
-Вызов Demo\run(). Область уникальности — конкретный Registry в одном Message; копия графа или другой Message может иметь свой набор.
+Вызов `Demo\run()`. Область уникальности — конкретный Registry в одном Message; копия графа или другой Message может иметь свой набор.
 
 [Отдельный листинг](examples/lmx/077_multiton.lm3)
 
@@ -61,7 +61,7 @@ class Example {
 }
 ```
 
-Внешний вызов Example.demo(); main и печать не считаются.
+Вызов `Example.demo()`.
 
 [Отдельный листинг](examples/java/077_multiton.java)
 
@@ -85,19 +85,15 @@ def demo():
     return b.value * 10 + c.value
 ```
 
-Внешний вызов demo(); все показанные классы и функции входят в измерение.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/python/077_multiton.py)
-
-## Разбор LMX
-
-Вызов Demo\run(). Область уникальности — конкретный Registry в одном Message; копия графа или другой Message может иметь свой набор.
 
 ## Сопоставление
 
 В отличие от Flyweight объекты здесь изменяемы и идентифицируются ключом, а не автоматически интернированным содержимым.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -105,36 +101,10 @@ def demo():
 | Java | 283 | 13 |
 | Python | 291 | 13 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-One owner provides one stable instance per key.
-
-**Scenario.** For fixed keys 0 and 1, two reads of key 0 share a write of value=7; key 1 remains 0.
-
-**Expected observation.** 70.
-
-**LMX.** Call Demo\run(). Uniqueness is scoped to one Registry in one Message; copied graphs or other Messages can have another set.
-
-**Comparison.** Unlike Flyweight, these objects are mutable and keyed, not automatically interned by content.
-
-**Scope and limitations.** A fixed two-key eager registry. Lazy open dictionaries, eviction, and process/cluster-wide uniqueness are not implemented.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). Uniqueness is scoped to one Registry in one Message; copied graphs or other Messages can have another set.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
-
-## Источники / Sources
+## Источники
 
 - [Java Design Patterns — Multiton](https://java-design-patterns.com/patterns/multiton/) — По одному экземпляру на ключ, включая eager конечный набор.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

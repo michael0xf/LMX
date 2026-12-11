@@ -1,0 +1,5 @@
+ReadCharIsAlphanumeric:
+    char: c
+    return: os\gb\b32
+    run:
+        return: os\gb\char_is_alphanumeric(c)

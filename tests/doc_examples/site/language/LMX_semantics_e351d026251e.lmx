@@ -1,0 +1,8 @@
+@: S (
+    int: field 10
+    7
+    int: field 20
+    7
+)
+size_t: i 1
+int: selected S\[i]field

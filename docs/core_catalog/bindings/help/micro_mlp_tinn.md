@@ -2,11 +2,33 @@
 
 Pinned source version: `pinned snapshot 2020-11-27`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `xttrain`
+
+Use a Tinn network with one input, one hidden neuron and one output. Set weights and biases to zero, input to 0 and target to 0.5. A zero learning rate keeps the weights fixed.
+
+```lm2
+FixedPrediction:
+    ml\tinn\Tinn: network
+    const_float_ptr: inputValues
+    const_float_ptr: target
+    return: float
+    run:
+        float: rate 0.0
+        return: ml\tinn\xttrain(network inputValues target rate)
+```
+
+The prediction is 0.5 and the resulting loss is zero.
+
+[`xttrain`](#method-capi_4fb2d4d5251fa733)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_dc5efa89fe030619"></a>
 ## `xtbuild`
@@ -32,8 +54,6 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 ```lm2
 ml\tinn\xtbuild(input_nips input_nhid input_nops)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-112)
 
@@ -62,8 +82,6 @@ void xtfree ( Tinn )
 ```lm2
 ml\tinn\xtfree(input_arg1)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-161)
 
@@ -94,8 +112,6 @@ Tinn xtload ( const char * path )
 ```lm2
 ml\tinn\xtload(input_path)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-143)
 
@@ -128,8 +144,6 @@ float * xtpredict ( Tinn , const float * in )
 ml\tinn\xtpredict(input_arg1 input_in)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-97)
 
 Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
@@ -161,8 +175,6 @@ Prints an array of floats. Useful for printing predictions.
 ml\tinn\xtprint(input_arr input_size)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-170)
 
 Source: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.c#L169) · [Tinn.h:40](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
@@ -191,8 +203,6 @@ void xtsave ( Tinn , const char * path )
 ```lm2
 ml\tinn\xtsave(input_arg1 input_path)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-131)
 
@@ -226,8 +236,6 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 ```lm2
 ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-104)
 

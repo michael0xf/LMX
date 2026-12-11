@@ -1,0 +1,5 @@
+ReadSfbMakeFramebuffer:
+    @image\gpu\sokol\const_sfb_framebuffer_desc: desc
+    return: image\gpu\sokol\sfb_framebuffer
+    run:
+        return: image\gpu\sokol\sfb_make_framebuffer(desc)

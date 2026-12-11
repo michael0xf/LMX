@@ -1,0 +1,6 @@
+ReadCsInit:
+    uint: play_frequency_in_Hz
+    @: user_allocator_context
+    return: audio\cute_sound\cs_error_t
+    run:
+        return: audio\cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)

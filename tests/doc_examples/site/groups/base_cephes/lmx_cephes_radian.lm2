@@ -1,0 +1,7 @@
+QuarterTurn:
+    return: double
+    run:
+        double: degrees 90.0
+        double: minutes 0.0
+        double: seconds 0.0
+        return: math\cephes\radian(degrees minutes seconds)

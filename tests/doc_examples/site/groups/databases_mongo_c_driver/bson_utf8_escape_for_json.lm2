@@ -1,0 +1,2 @@
+@char: address document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+int: hasAddress address != 0

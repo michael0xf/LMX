@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_characterdata_get_length(cdata length)
+int: matched observed = expectedStatus

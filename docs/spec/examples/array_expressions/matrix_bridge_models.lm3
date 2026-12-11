@@ -3,7 +3,6 @@
 # Array declarations are always initialized; only unspecified primitive formals
 # remain uninit:T. Tensor borrows the original Array and its shared TYPE.
 # Resize sets the destination length before exact-shape Array assignment.
-# No native admission, conversion or backend execution is claimed.
 # The supplied provider builds an admitted access context mapping axis j to
 # extent-1-j. It reuses the source TYPE, retains the source, validates bounds,
 # and returns an ordinary pointer. It is not a new sys export or a shape header.

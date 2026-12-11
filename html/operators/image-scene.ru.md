@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73920) | Разбор и проверка glTF 2, операции доступа к данным. |
-| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74781) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
+| cgltf | [Справка](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73920) | Разбор и проверка glTF 2, операции доступа к данным. |
+| fast_obj | [Справка](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_fast_obj.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74781) | Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. |
 
 ## Содержание
 
@@ -43,8 +43,6 @@
   image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2355)
 
   Источник: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
@@ -60,8 +58,6 @@
   ```lm2
   image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2519)
 
@@ -79,8 +75,6 @@
   image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2499)
 
   Источник: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
@@ -96,8 +90,6 @@
   ```lm2
   image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1320)
 
@@ -115,8 +107,6 @@
   image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1478)
 
   Источник: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
@@ -132,8 +122,6 @@
   ```lm2
   image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1111)
 
@@ -151,8 +139,6 @@
   image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1243)
 
   Источник: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L849)
@@ -169,7 +155,17 @@
   image\scene\fast_obj\fast_obj_read(input_path)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_41fe1c6e5be4d9fe"></a>
+  **Пример на LMX · `fast_obj_read`**
+
+  Сохраним адрес, возвращённый `fast_obj_read`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @image\scene\fast_obj\fastObjMesh: address image\scene\fast_obj\fast_obj_read(path)
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация в заголовке:** [fast_obj.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411)
 
@@ -187,8 +183,6 @@
   image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [fast_obj.h:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423)
 
   Источник: [fast_obj.h:176](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
@@ -198,36 +192,23 @@
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read_with_callbacks](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
 
 <a id="example-capi_5849ffce6b154bdf"></a>
-### Шаблон вызова: `image\scene\fast_obj_read_with_callbacks`
+### Пример на LMX · `fast_obj_read_with_callbacks`
 
-Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Передадим путь `unused.obj` и пустые указатели на таблицу функций чтения и их контекст. Такой вызов позволяет проверить поведение загрузчика без доступа к файлу.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: path
-        @image\scene\fast_obj\const_fastObjCallbacks: callbacks
-        @: user_data
-        return: @image\scene\fast_obj\fastObjMesh
-        run:
-            return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
+MissingFileHandlers:
+    const_char_ptr: filename
+    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    @: context
+    return: @image\scene\fast_obj\fastObjMesh
+    run:
+        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
 ```
 
-Нативные входы этого примера:
+Загрузчик возвращает пустой указатель ещё до открытия файла. Для чтения модели нужна таблица функций.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `path` | `"unused.obj"` — A valid zero-terminated placeholder path; never opened on this error path. |
-| `callbacks` | `0` — Native null callback table. |
-| `user_data` | `0` — Native null callback user data. |
-
-Проверка ожидает нативный результат: `NULL`.
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/help/documents_fast_obj.ru.md#method-capi_5849ffce6b154bdf) · [Исходные данные](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
 
 <a id="purpose-nodes"></a>
 ## Узлы, геометрия и материалы
@@ -250,8 +231,6 @@ Examples:
   image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2628)
 
   Источник: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
@@ -267,8 +246,6 @@ Examples:
   ```lm2
   image\scene\cgltf\cgltf_animation_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2616)
 
@@ -286,8 +263,6 @@ Examples:
   image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2622)
 
   Источник: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
@@ -303,8 +278,6 @@ Examples:
   ```lm2
   image\scene\cgltf\cgltf_material_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2544)
 
@@ -322,7 +295,21 @@ Examples:
   image\scene\cgltf\cgltf_mesh_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_6fd247c65a86bf2c"></a>
+  **Пример на LMX · `cgltf_mesh_index`**
+
+  Соберём входные данные для `cgltf_mesh_index` в одном описании метода.
+
+  ```lm2
+  ReadCgltfMeshIndex:
+      @image\scene\cgltf\const_cgltf_data: data
+      @image\scene\cgltf\const_cgltf_mesh: object
+      return: image\scene\cgltf\cgltf_size
+      run:
+          return: image\scene\cgltf\cgltf_mesh_index(data object)
+  ```
+
+  При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация в заголовке:** [cgltf.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2538)
 
@@ -340,8 +327,6 @@ Examples:
   image\scene\cgltf\cgltf_node_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2604)
 
   Источник: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
@@ -357,8 +342,6 @@ Examples:
   ```lm2
   image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2132)
 
@@ -376,8 +359,6 @@ Examples:
   image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2177)
 
   Источник: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
@@ -394,8 +375,6 @@ Examples:
   image\scene\cgltf\cgltf_skin_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2586)
 
   Источник: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
@@ -411,8 +390,6 @@ Examples:
   ```lm2
   image\scene\cgltf\cgltf_texture_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2574)
 
@@ -446,8 +423,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_accessor_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2550)
 
   Источник: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
@@ -463,8 +438,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2375)
 
@@ -482,8 +455,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2634)
 
   Источник: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L884)
@@ -499,8 +470,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_buffer_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2562)
 
@@ -518,8 +487,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_buffer_view_data(input_view)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2330)
 
   Источник: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
@@ -535,8 +502,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2556)
 
@@ -554,8 +519,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:6336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6336)
 
   Источник: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
@@ -571,8 +534,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_camera_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2592)
 
@@ -590,7 +551,20 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_component_size(input_component_type)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_02de531a783504ac"></a>
+  **Пример на LMX · `cgltf_component_size`**
+
+  Соберём входные данные для `cgltf_component_size` в одном описании метода.
+
+  ```lm2
+  ReadCgltfComponentSize:
+      image\scene\cgltf\cgltf_component_type: component_type
+      return: image\scene\cgltf\cgltf_size
+      run:
+          return: image\scene\cgltf\cgltf_component_size(component_type)
+  ```
+
+  При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
 
   **Реализация в заголовке:** [cgltf.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6318)
 
@@ -610,8 +584,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1803)
 
   Источник: [cgltf.h:886](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L886) · [cgltf.h:887](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L887)
@@ -627,8 +599,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_decode_string(input_string)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1376)
 
@@ -646,8 +616,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_decode_uri(input_uri)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1447)
 
   Источник: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L862)
@@ -663,8 +631,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2343)
 
@@ -682,8 +648,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_free(input_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1846)
 
   Источник: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
@@ -699,8 +663,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_image_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2568)
 
@@ -718,8 +680,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_light_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2598)
 
   Источник: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
@@ -735,8 +695,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_num_components(input_type)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:6296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6296)
 
@@ -754,8 +712,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_sampler_index(input_data input_object)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:2580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2580)
 
   Источник: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
@@ -771,8 +727,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_scene_index(input_data input_object)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf.h:2610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2610)
 
@@ -790,8 +744,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_validate(input_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1592)
 
   Источник: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
@@ -807,8 +759,6 @@ Accessor определяет тип элемента, число компоне
   ```lm2
   image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cgltf_write.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1334)
 
@@ -826,8 +776,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cgltf_write.h:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1245)
 
   Источник: [cgltf_write.h:42](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L42)
@@ -844,8 +792,6 @@ Accessor определяет тип элемента, число компоне
   image\scene\fast_obj\fast_obj_destroy(input_mesh)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [fast_obj.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378)
 
   Источник: [fast_obj.h:177](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
@@ -855,29 +801,19 @@ Accessor определяет тип элемента, число компоне
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_destroy](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
 
 <a id="example-capi_0e4d6da9bdb099c2"></a>
-### Шаблон вызова: `image\scene\cgltf_num_components`
+### Пример на LMX · `cgltf_num_components`
 
-Чтение числа скалярных компонентов типа accessor vec3.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Треугольник задан тремя вершинами. Для каждой вершины в модели glTF выбран тип `cgltf_type_vec3`.
 
 ```lm2
-Examples:
-    usage:
-        image\scene\cgltf\cgltf_type: type
-        return: image\scene\cgltf\cgltf_size
-        run:
-            return: image\scene\cgltf_num_components(type)
+TriangleCoordinates:
+    image\scene\cgltf\cgltf_type: vectorType
+    return: image\scene\cgltf\cgltf_size
+    run:
+        image\scene\cgltf\cgltf_size: components image\scene\cgltf\cgltf_num_components(vectorType)
+        return: components * 3
 ```
 
-Нативные входы этого примера:
+Функция даёт 3 координаты на вершину. Для треугольника потребуется 9 чисел.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `type` | The admitted cgltf_type enum value cgltf_type_vec3, preserving its exact C enum ABI. |
-
-Проверка ожидает нативный результат: `3`.
-
-[Пример LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`cgltf_num_components`](../../docs/core_catalog/bindings/help/documents_cgltf.ru.md#method-capi_0e4d6da9bdb099c2) · [Исходные данные](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)

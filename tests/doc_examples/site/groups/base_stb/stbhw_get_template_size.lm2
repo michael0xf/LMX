@@ -1,0 +1,3 @@
+if: hasItem
+    image\stb\stbhw_get_template_size(c w h)
+    calls += 1

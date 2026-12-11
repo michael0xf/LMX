@@ -1,0 +1,5 @@
+NearestGrid:
+    return: double
+    run:
+        double: coordinate 12.7
+        return: math\sdl\round(coordinate)

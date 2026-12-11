@@ -10,7 +10,7 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_sokol.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
 
 <a id="purpose-context"></a>
 ## Devices, contexts and surfaces
@@ -38,8 +38,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_set_window_title(input_str)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [sokol_app.h:14932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14932)
 
   Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2269) · [sokol_app.h:2270](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2270)
@@ -57,8 +55,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sapp_toggle_fullscreen()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_app.h:14757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14757)
 
@@ -78,7 +74,17 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_x11_get_window()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_e2b0c3a3732168e4"></a>
+  **LMX example · `sapp_x11_get_window`**
+
+  Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
+
+  ```lm2
+  const_void_ptr: address image\gpu\sokol\sapp_x11_get_window()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [sokol_app.h:15205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15205)
 
@@ -95,8 +101,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sglue_swapchain()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_glue.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-178)
 
@@ -125,8 +129,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [sokol_app.h:14856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14856)
 
   Source: [sokol_app.h:2245](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2245) · [sokol_app.h:2246](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2246)
@@ -145,7 +147,17 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_win32_get_hwnd()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_25d842952495a37f"></a>
+  **LMX example · `sapp_win32_get_hwnd`**
+
+  Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
+
+  ```lm2
+  const_void_ptr: address image\gpu\sokol\sapp_win32_get_hwnd()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [sokol_app.h:15170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15170)
 
@@ -165,8 +177,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_x11_get_display()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header:** [sokol_app.h:15213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15213)
 
   Source: [sokol_app.h:2313](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2313) · [sokol_app.h:2314](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2314)
@@ -184,8 +194,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sg_d3d11_device()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_gfx.h:30548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30548)
 
@@ -205,8 +213,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sg_d3d11_device_context()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header:** [sokol_gfx.h:30556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30556)
 
   Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6548) · [sokol_gfx.h:6549](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6549)
@@ -224,8 +230,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sg_wgpu_device()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_gfx.h:30810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30810)
 
@@ -254,8 +258,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [sokol_app.h:14812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14812)
 
   Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2239) · [sokol_app.h:2240](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2240)
@@ -273,8 +275,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sapp_show_keyboard(input_show)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [sokol_app.h:14739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14739)
 
@@ -294,7 +294,18 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_show_mouse(input_show)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_84398679bc19841f"></a>
+  **LMX example · `sapp_show_mouse`**
+
+  Count calls to `sapp_show_mouse` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      image\gpu\sokol\sapp_show_mouse(show)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **Implementation in header:** [sokol_app.h:14784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14784)
 
@@ -323,8 +334,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_set_icon(input_icon_desc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [sokol_app.h:14944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14944)
 
   Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2271) · [sokol_app.h:2272](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2272)
@@ -342,8 +351,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sapp_userdata()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_app.h:14583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14583)
 
@@ -363,8 +370,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_width()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header:** [sokol_app.h:14616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14616)
 
   Source: [sokol_app.h:2205](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2205) · [sokol_app.h:2206](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_app.h#L2206)
@@ -383,7 +388,17 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sapp_widthf()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_f96bdd372983d3d9"></a>
+  **LMX example · `sapp_widthf`**
+
+  Measure how far the result of `sapp_widthf` lies from `reference`.
+
+  ```lm2
+  float: observed image\gpu\sokol\sapp_widthf()
+  float: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **Implementation in header:** [sokol_app.h:14620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14620)
 
@@ -412,8 +427,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sg_mtl_device()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header:** [sokol_gfx.h:30660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30660)
 
   Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6563) · [sokol_gfx.h:6564](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6564)
@@ -429,8 +442,6 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ```lm2
   image\gpu\sokol\sglue_environment()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [sokol_glue.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-159)
 
@@ -450,7 +461,21 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   image\gpu\sokol\sokol_main(input_argc input_argv)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_88f4db49a709e7eb"></a>
+  **LMX example · `sokol_main`**
+
+  Collect the inputs of `sokol_main` in one method description.
+
+  ```lm2
+  ReadSokolMain:
+      int: argc
+      char_ptr_array_parameter: argv
+      return: image\gpu\sokol\sapp_desc
+      run:
+          return: image\gpu\sokol\sokol_main(argc argv)
+  ```
+
+  Calling `run` yields a `sapp_desc` value that another method of the same input type can receive.
 
   **Implementation in header:** [sokol_app.h:14566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14566)
 

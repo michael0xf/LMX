@@ -1,0 +1,6 @@
+ReadF64Add:
+    number\float\softfloat\float64_t: inputFloat64T1
+    number\float\softfloat\float64_t: inputFloat64T2
+    return: number\float\softfloat\float64_t
+    run:
+        return: number\float\softfloat\f64_add(inputFloat64T1 inputFloat64T2)

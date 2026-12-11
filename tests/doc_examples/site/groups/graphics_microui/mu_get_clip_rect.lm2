@@ -1,0 +1,5 @@
+ReadMuGetClipRect:
+    @ui\microui\mu_Context: ctx
+    return: ui\microui\mu_Rect
+    run:
+        return: ui\microui\mu_get_clip_rect(ctx)

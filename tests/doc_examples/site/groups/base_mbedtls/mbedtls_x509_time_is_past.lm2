@@ -1,0 +1,4 @@
+int: matches 0
+int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+if: flag
+    matches += 1

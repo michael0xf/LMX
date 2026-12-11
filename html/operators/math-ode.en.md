@@ -14,7 +14,7 @@ Adaptive integration of ordinary differential equations with automatic selection
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37567) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Example](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37567) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
 
 ## Contents
 
@@ -66,7 +66,17 @@ Create the context, configure its options and prepare the integration problem.
   math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a540549d3eed5b8a"></a>
+  **LMX example · `lsoda_prepare`**
+
+  Compare the result of `lsoda_prepare` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed math\ode\liblsoda\lsoda_prepare(ctx opt)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [lsoda.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
@@ -97,7 +107,18 @@ Advance the solution of an ordinary differential equation system to a specified 
   math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_beaed5e4b0c57a46"></a>
+  **LMX example · `lsoda`**
+
+  Continue the same solver from time 1 to time 2.
+
+  ```lm2
+  double: nextTime 2.0
+  int: status math\ode\liblsoda\lsoda(solver value time nextTime)
+  int: reached status = 2
+  ```
+
+  Check the status before reading the updated value. Status 2 makes the next sample available.
 
   **C implementation:** [lsoda.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493)
 
@@ -108,51 +129,24 @@ Advance the solution of an ordinary differential equation system to a specified 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
-### Call template: `math\ode\lsoda`
+### LMX example · `lsoda`
 
-Integrate y'=-y from y(0)=1 to t=1 with one equation; check the native completion state 2.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+For exponential decay, the derivative is the negative of the current value. Call `lsoda_prepare` for one equation with derivative `−y`. Start with time 0 and value 1.
 
 ```lm2
-Examples:
-    usage:
-        @math\ode\liblsoda\struct_lsoda_context_t: ctx
-        @double: y
-        @double: t
-        double: tout
-        return: int
-        run:
-            return: math\ode\lsoda(ctx y t tout)
+ExponentialDecay:
+    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @double: value
+    @double: time
+    return: int
+    run:
+        double: finish 1.0
+        return: math\ode\liblsoda\lsoda(solver value time finish)
 ```
 
-Native inputs of this example:
+Status 2 means the solver reached time 1. The updated value is about 0.367879, as expected for exponential decay.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `ctx` | A prepared lsoda_context_t with neq=1, state=1, synchronous derivative callback ydot[0]=-y[0], and a successfully prepared option block. |
-| `y` | A writable one-double array initially containing 1.0. |
-| `t` | A writable native double initially containing 0.0. |
-| `tout` | `1.0` — Requested endpoint. |
-
-Conditions of this example:
-
-- Set itask=1, rtol[0]=1e-9 and atol[0]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda_prepare.
-- The derivative callback writes its output and returns during the C call; it cannot depend on an asynchronous Message result.
-- The fixture keeps the context, callback, option block and arrays live, then calls lsoda_free. The callback receives borrowed y and ydot arrays.
-
-The check expects the native result: `2`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Integrated solution e^(-1). | `0.36787944117144233 ± 0.00000001` |
-| Requested output time. | `1.0` |
-
-[LMX example](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [LMX test](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
-
-Test execution status: `NOT_RUN`.
+[`lsoda`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46) · [Reference inputs](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Call check](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
 
 <a id="purpose-cleanup"></a>
 ## Resetting and resource release
@@ -174,7 +168,18 @@ Reset the integrator and release its context and options.
   math\ode\liblsoda\lsoda_free(input_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_fce998da4c5b1e9d"></a>
+  **LMX example · `lsoda_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      math\ode\liblsoda\lsoda_free(ctx)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `lsoda_free`.
 
   **C implementation:** [lsoda.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-467)
 
@@ -191,8 +196,6 @@ Reset the integrator and release its context and options.
   ```lm2
   math\ode\liblsoda\lsoda_free_opt(input_opt)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [lsoda.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-895)
 
@@ -211,8 +214,6 @@ Reset the integrator and release its context and options.
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [lsoda.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 

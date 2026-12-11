@@ -79,12 +79,6 @@ sub derive_record {
 1;
 ```
 
-## Проверка и ограничения
-
-Сравнение data-профиля не переносит на Perl lexical parent, нативные реализации, protected/independent/immutable, типовую совместимость имён и порядок модельных индексов LMX. Неподдерживаемые host-объекты/код отвергаются MergeType, а не молча теряются. Полную семантику merge определяет LMX_semantics.en.md, раздел The common graph-copying map. Для P12 идентичность изменяемых вложенных графов не является обещанным результатом.
-
-Запуск Perl: [отчёт](../validation/implementation_tests.json). LMX: **NOT_RUN**; проверка текста не подменяет запуск.
-
 ## Первичные источники
 
 - <https://perldoc.perl.org/5.40.1/perlref>

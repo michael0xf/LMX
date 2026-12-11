@@ -1,0 +1,2 @@
+@char: address code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+int: hasAddress address != 0

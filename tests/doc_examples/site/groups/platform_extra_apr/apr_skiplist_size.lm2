@@ -1,0 +1,2 @@
+size_t: measured os\apr\skiplist_size(sl)
+int: atLeast16 measured >= 16

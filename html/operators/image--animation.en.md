@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73035) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67016) | Writing images and animations to GIF. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73035) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_olive.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_jo_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67016) | Writing images and animations to GIF. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
 
 <a id="purpose-animation"></a>
 ## Frames and animation
@@ -47,8 +47,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemux(input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-97)
 
   Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L94) · [demux.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L97)
@@ -66,8 +64,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxDelete(input_dmux)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-767)
 
@@ -87,8 +83,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [demux.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-947)
 
   Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L199) · [demux.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L208)
@@ -106,8 +100,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-875)
 
@@ -127,8 +119,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxGetI(input_dmux input_feature)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [demux.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-787)
 
   Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L133) · [demux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L140)
@@ -146,8 +136,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-708)
 
@@ -167,8 +155,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxNextChunk(input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [demux.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-957)
 
   Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L213) · [demux.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L216)
@@ -186,8 +172,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxNextFrame(input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-883)
 
@@ -207,8 +191,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxPartial(input_data input_state)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-109)
 
   Source: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L101) · [demux.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L109)
@@ -225,8 +207,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxPrevChunk(input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [demux.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-966)
 
   Source: [demux.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L217)
@@ -242,8 +222,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxPrevFrame(input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-888)
 
@@ -263,8 +241,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [demux.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-975)
 
   Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L219) · [demux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L222)
@@ -282,8 +258,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libwebp\WebPDemuxReleaseIterator(input_iter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [demux.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-894)
 
@@ -303,7 +277,17 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libwebp\WebPGetDemuxVersion()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_63dd141c89e87558"></a>
+  **LMX example · `WebPGetDemuxVersion`**
+
+  Compare the version number with a previously recorded `expectedVersion`.
+
+  ```lm2
+  int: versionCode image\libwebp\WebPGetDemuxVersion()
+  int: sameVersion versionCode = expectedVersion
+  ```
+
+  If they differ, both numbers remain available for display.
 
   **C implementation:** [demux.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-105)
 
@@ -320,8 +304,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\gifdec\gd_close_gif(input_gif)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gifdec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-525)
 
@@ -341,8 +323,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\gifdec\gd_get_frame(input_gif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gifdec.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-486)
 
   Source: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.c#L484) · [gifdec.h:46](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46)
@@ -358,8 +338,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\gifdec\gd_is_bgcolor(input_gif input_color)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gifdec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513)
 
@@ -377,8 +355,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\gifdec\gd_render_frame(input_gif input_buffer)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gifdec.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-506)
 
   Source: [gifdec.h:47](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47) · [gifdec.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L47)
@@ -394,8 +370,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\gifdec\gd_rewind(input_gif)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gifdec.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-519)
 
@@ -417,8 +391,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1492)
 
   Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251)
@@ -436,8 +408,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gif.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1767)
 
@@ -459,8 +429,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1612)
 
   Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272)
@@ -478,8 +446,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gif.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1387)
 
@@ -501,8 +467,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1877)
 
   Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324)
@@ -522,8 +486,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gif.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1994)
 
@@ -545,8 +507,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_get_info(input_gif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1988)
 
   Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443)
@@ -564,8 +524,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gif.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2006)
 
@@ -587,8 +545,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018)
 
   Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481)
@@ -609,8 +565,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_reset(input_gif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1867)
 
   Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
@@ -628,8 +582,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gif.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1518)
 
@@ -651,8 +603,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_str_disposal(input_disposal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2065)
 
   Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414)
@@ -673,8 +623,6 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_strerror(input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gif.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2043)
 
   Source: [gif.c:2042](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2042) · [nsgif.h:243](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L243)
@@ -684,82 +632,42 @@ An animation combines frames, timing and rules for updating the composed image. 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_strerror](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L249)
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
-#### Call template: `image\gd_is_bgcolor`
+#### LMX example · `gd_is_bgcolor`
 
-Recognize the palette background color [10, 20, 30].
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+In the active GIF palette the background has components 10, 20 and 30. Supply three bytes in red, green, blue order.
 
 ```lm2
-Examples:
-    usage:
-        @image\gifdec\gd_GIF: gif
-        uint8_t_array_3_parameter: color
-        return: int
-        run:
-            return: image\gd_is_bgcolor(gif color)
+IsBackground:
+    @image\gifdec\gd_GIF: gif
+    uint8_t_array_3_parameter: rgb
+    return: int
+    run:
+        return: image\gifdec\gd_is_bgcolor(gif rgb)
 ```
 
-Native inputs of this example:
+The result 1 confirms a match with the current palette’s background.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `gif` | Live gd_GIF whose active palette entry at bgindex contains RGB bytes [10,20,30]. |
-| `color` | Three readable uint8_t bytes [10,20,30]. |
-
-Conditions of this example:
-
-- Keep the decoder and active palette alive; do not substitute a color from a different palette.
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
-
-Test execution status: `NOT_RUN`.
+[`gd_is_bgcolor`](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75) · [Reference inputs](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
 
 <a id="example-capi_7824027916fd19fc"></a>
-#### Call template: `image\nsgif_local_palette`
+#### LMX example · `nsgif_local_palette`
 
-A valid frame that uses only the global palette reports no local palette.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+The first frame of a parsed GIF uses the global palette. Ask for frame 0’s own palette with room for `NSGIF_MAX_COLOURS` colours and a count field.
 
 ```lm2
-Examples:
-    usage:
-        @image\libnsgif\const_nsgif_t: gif
-        uint32_t: frame
-        image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
-        @size_t: entries
-        return: native_bool
-        run:
-            return: image\nsgif_local_palette(gif frame table entries)
+HasLocalPalette:
+    @image\libnsgif\const_nsgif_t: gif
+    image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: palette
+    @size_t: entries
+    return: native_bool
+    run:
+        uint32_t: frame 0
+        return: image\libnsgif\nsgif_local_palette(gif frame palette entries)
 ```
 
-Native inputs of this example:
+The method returns false. The frame has no local palette, so use the global palette.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `gif` | Live nsgif_t after successful scanning of a complete one-frame GIF with a global color table and no local color table. |
-| `frame` | `0` — Existing first frame. |
-| `table` | Writable array of NSGIF_MAX_COLOURS native uint32_t entries, despite the expected no-palette result. |
-| `entries` | Writable native size_t initialized to sentinel 123. |
-
-Conditions of this example:
-
-- Keep the scanned GIF input bytes live through palette access; select an actual frame rather than using the out-of-range guard as the example.
-
-The check expects the native result: `0`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Observe that the entries sentinel is unchanged when no local palette exists. | `123` |
-
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
-
-Test execution status: `NOT_RUN`.
+[`nsgif_local_palette`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
 
 <a id="family-animation-write"></a>
 ### Creating an animation
@@ -785,8 +693,6 @@ Test execution status: `NOT_RUN`.
   image\jo_gif\jo_gif_end(input_gif)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_b51b879aeb0dccae).
@@ -802,8 +708,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
 
@@ -821,8 +725,6 @@ Test execution status: `NOT_RUN`.
   image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   Source: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532).
@@ -838,8 +740,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\msf_gif\msf_gif_begin(input_handle input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-560)
 
@@ -858,8 +758,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-667)
 
@@ -880,7 +778,20 @@ Test execution status: `NOT_RUN`.
   image\msf_gif\msf_gif_end(input_handle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e362bf5394bf3291"></a>
+  **LMX example · `msf_gif_end`**
+
+  Collect the inputs of `msf_gif_end` in one method description.
+
+  ```lm2
+  ReadMsfGifEnd:
+      @image\msf_gif\MsfGifState: handle
+      return: image\msf_gif\MsfGifResult
+      run:
+          return: image\msf_gif\msf_gif_end(handle)
+  ```
+
+  Calling `run` yields a `MsfGifResult` value that another method of the same input type can receive.
 
   **Implementation in header:** [msf_gif.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-634)
 
@@ -897,8 +808,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\msf_gif\msf_gif_end_to_file(input_handle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-684)
 
@@ -918,8 +827,6 @@ Test execution status: `NOT_RUN`.
   image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-607)
 
   Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
@@ -935,8 +842,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-673)
 
@@ -954,8 +859,6 @@ Test execution status: `NOT_RUN`.
   image\msf_gif\msf_gif_free(input_result)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-659)
 
   Source: [msf_gif.h:146](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L146) · [msf_gif.h:149](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L149)
@@ -965,99 +868,44 @@ Test execution status: `NOT_RUN`.
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_free](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L149)
 
 <a id="example-capi_004a3b6330597532"></a>
-#### Call template: `image\jo_gif_start`
+#### LMX example · `jo_gif_start`
 
-Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Supply a new GIF filename as a C string. Start a 16 × 16 image with 32 colours. Repeat count zero requests continuous looping.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: filename
-        short: width
-        short: height
-        short: repeat
-        int: palSize
-        return: image\jo_gif\jo_gif_t
-        run:
-            return: image\jo_gif_start(filename width height repeat palSize)
+CreateSmallGif:
+    const_char_ptr: filename
+    return: image\jo_gif\jo_gif_t
+    run:
+        short: width 16
+        short: height 16
+        short: repeat 0
+        int: colors 32
+        return: image\jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
-Native inputs of this example:
+The result holds the writer state. Check `fp`, add a frame with `jo_gif_frame` and finish the file with `jo_gif_end`.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `filename` | NUL-terminated path to a fresh isolated test output file, never an existing user document. |
-| `width` | `16` — Frame width. |
-| `height` | `16` — Frame height. |
-| `repeat` | `0` — Loop forever according to the retained GIF API. |
-| `palSize` | `32` — The declaration names this palSize, but the implementation consumes number of colors; use 32 colors. |
-
-Conditions of this example:
-
-- Use the by-value jo_gif_t result under the selected C header/build profile.
-- The fixture observer must check fp is non-null, append one live 16x16 RGBA frame, finalize exactly once with jo_gif_end and then inspect the closed output file.
-- The retained encoder writes native short dimension bytes directly, so this fixture uses the supported little-endian profile.
-- The fixture owns and removes only its own temporary output file after checks.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Project returned jo_gif_t.width as int while retaining the same mutable struct instance for frame/end calls. | `16` |
-| Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[71, 73, 70, 56, 57, 97]` |
-| Decode file header bytes 8..9 as little-endian height. | `16` |
-| The last output byte after jo_gif_end is GIF trailer 0x3b. | `59` |
-
-[LMX example](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [LMX test](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
-
-Test execution status: `NOT_RUN`.
+[`jo_gif_start`](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532) · [Reference inputs](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [Call check](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
 
 <a id="example-capi_a98b7ab22c3a203c"></a>
-#### Call template: `image\msf_gif_begin`
+#### LMX example · `msf_gif_begin`
 
-Start a 16 by 16 GIF and verify its generated GIF89a logical-screen header.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Begin a 16 × 16 GIF animation with a fresh zero-initialized encoder state.
 
 ```lm2
-Examples:
-    usage:
-        @image\msf_gif\MsfGifState: handle
-        int: width
-        int: height
-        return: int
-        run:
-            return: image\msf_gif_begin(handle width height)
+StartAnimation:
+    @image\msf_gif\MsfGifState: encoder
+    return: int
+    run:
+        int: width 16
+        int: height 16
+        return: image\msf_gif\msf_gif_begin(encoder width height)
 ```
 
-Native inputs of this example:
+A result of 1 means frames can be added. Finish with `msf_gif_end` and release the resulting buffer with `msf_gif_free` after use.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `handle` | Writable zero-initialized MsfGifState not already owning an active encoding. |
-| `width` | `16` — Logical-screen width. |
-| `height` | `16` — Logical-screen height. |
-
-Conditions of this example:
-
-- The fixture owns and finalizes the encoder with msf_gif_end, then releases any returned buffer with msf_gif_free.
-- The retained header writes width/height bytes from native integers, so this concrete byte oracle requires the supported little-endian native profile.
-
-The check expects the native result: `1`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read exactly the first six bytes of the completed GIF file. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[71, 73, 70, 56, 57, 97]` |
-| Decode header bytes 6..7 as little-endian unsigned width. | `16` |
-| Decode header bytes 8..9 as little-endian unsigned height. | `16` |
-
-[LMX example](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
-
-Test execution status: `NOT_RUN`.
+[`msf_gif_begin`](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c) · [Reference inputs](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
 
 <a id="family-animation-data"></a>
 ### Animation data storage
@@ -1090,15 +938,13 @@ Test execution status: `NOT_RUN`.
   int ExUtilInitCommandLineArguments(int argc, const char* argv[],
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220):**
 
   ```lm2
   image\libwebp\WebPDataClear(input_webp_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-74)
 
@@ -1117,8 +963,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPDataCopy(input_src input_dst)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-83)
 
@@ -1150,7 +994,7 @@ Test execution status: `NOT_RUN`.
         WebPDataClear(&args->argv_data);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN.
+  Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226):**
 
@@ -1158,7 +1002,18 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPDataInit(input_webp_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ed404817c844e0d8"></a>
+  **LMX example · `WebPDataInit`**
+
+  Call `WebPDataInit` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      image\libwebp\WebPDataInit(webp_data)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **Implementation in header:** [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-66)
 
@@ -1204,15 +1059,13 @@ Test execution status: `NOT_RUN`.
     if (i < argc - 1) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082):**
 
   ```lm2
   image\libwebp\WebPGetMuxVersion()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [muxinternal.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=en#line-45)
 
@@ -1249,15 +1102,13 @@ Test execution status: `NOT_RUN`.
     return ok;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198):**
 
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-610)
 
@@ -1292,15 +1143,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562):**
 
   ```lm2
   image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-140)
 
@@ -1319,8 +1168,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-187)
 
@@ -1352,15 +1199,13 @@ Test execution status: `NOT_RUN`.
     int dispose_method, unused;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347):**
 
   ```lm2
   image\libwebp\WebPMuxDelete(input_mux)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-65)
 
@@ -1397,15 +1242,13 @@ Test execution status: `NOT_RUN`.
       break;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-386)
 
@@ -1429,8 +1272,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-391)
 
@@ -1466,15 +1307,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866):**
 
   ```lm2
   image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-515)
 
@@ -1510,15 +1349,13 @@ Test execution status: `NOT_RUN`.
     if (flag == 0) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885):**
 
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-374)
 
@@ -1555,15 +1392,13 @@ Test execution status: `NOT_RUN`.
     err = WebPMuxGetChunk(mux, "EXIF", &exif);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850):**
 
   ```lm2
   image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-437)
 
@@ -1599,15 +1434,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904):**
 
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-381)
 
@@ -1645,15 +1478,13 @@ Test execution status: `NOT_RUN`.
       printf("%3d: %5d %5d %5s %8d %8d ", i, features.width,
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925):**
 
   ```lm2
   image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-494)
 
@@ -1688,15 +1519,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092):**
 
   ```lm2
   image\libwebp\WebPMuxNew()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **Implementation in header:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-114)
 
@@ -1731,15 +1560,13 @@ Test execution status: `NOT_RUN`.
     printf("duration   dispose blend ");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829):**
 
   ```lm2
   image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxread.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-553)
 
@@ -1776,15 +1603,13 @@ Test execution status: `NOT_RUN`.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256):**
 
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-275)
 
@@ -1820,15 +1645,13 @@ Test execution status: `NOT_RUN`.
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235):**
 
   ```lm2
   image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-336)
 
@@ -1852,7 +1675,22 @@ Test execution status: `NOT_RUN`.
   image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_71108fe4dc023c97"></a>
+  **LMX example · `WebPMuxSetCanvasSize`**
+
+  Collect the inputs of `WebPMuxSetCanvasSize` in one method description.
+
+  ```lm2
+  ReadWebPMuxSetCanvasSize:
+      @image\libwebp\WebPMux: mux
+      int: width
+      int: height
+      return: image\libwebp\WebPMuxError
+      run:
+          return: image\libwebp\WebPMuxSetCanvasSize(mux width height)
+  ```
+
+  Calling `run` yields a `WebPMuxError` value that another method of the same input type can receive.
 
   **C implementation:** [muxedit.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-357)
 
@@ -1889,15 +1727,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163):**
 
   ```lm2
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-189)
 
@@ -1933,15 +1769,13 @@ Test execution status: `NOT_RUN`.
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Execution: NOT_RUN. Source prerequisites: WebP-файл(ы) пользователя, параметры CLI; выходные файлы по явным аргументам.
+  Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
   **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219):**
 
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-244)
 
@@ -1958,8 +1792,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   image\libwebp\WebPNewInternal(input_arg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-37)
 
@@ -1989,7 +1821,18 @@ Test execution status: `NOT_RUN`.
   image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e48062f17698344a"></a>
+  **LMX example · `olivec_frame`**
+
+  Count calls to `olivec_frame` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      image\olive\olivec_frame(oc x y w h thiccness color)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **C implementation:** [olive.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-574)
 

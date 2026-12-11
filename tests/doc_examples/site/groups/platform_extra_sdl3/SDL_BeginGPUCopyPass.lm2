@@ -1,0 +1,2 @@
+@image\gpu\sdl\SDL_GPUCopyPass: address image\gpu\sdl\BeginGPUCopyPass(command_buffer)
+int: hasAddress address != 0

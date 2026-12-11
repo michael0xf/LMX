@@ -1,0 +1,5 @@
+FloorDistance:
+    return: int
+    run:
+        int: difference -7
+        return: math\sdl\abs(difference)

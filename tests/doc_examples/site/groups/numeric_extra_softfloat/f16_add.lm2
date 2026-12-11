@@ -1,0 +1,6 @@
+ReadF16Add:
+    number\float\softfloat\float16_t: inputFloat16T1
+    number\float\softfloat\float16_t: inputFloat16T2
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\f16_add(inputFloat16T1 inputFloat16T2)

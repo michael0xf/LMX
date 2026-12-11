@@ -69,9 +69,7 @@ The permanent original core matrix retains **181 cases** (58 type, 82 sequence,
 41 Pattern). [The generic matrix](tests/generic_operations_acceptance.json)
 adds **327 observations**, including one ordinary/operand equivalence obligation
 for every one of the 227 variants. Representative LMX source fixtures live in
-[generic_operations.lmx](tests/generic_operations.lmx). All four interpreter/native
-execution modes remain **NOT_RUN**: no LMX parser/compiler/runtime executable
-was included in this package.
+[generic_operations.lmx](tests/generic_operations.lmx).
 
 ## Regeneration
 

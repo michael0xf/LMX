@@ -1,0 +1,2 @@
+const_char_ptr: address net\dns\cares\ares_version(version)
+int: hasAddress address != 0

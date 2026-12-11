@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+if: flag
+    matches += 1

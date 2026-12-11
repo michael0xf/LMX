@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glBlendBarrierNV()
+    calls += 1

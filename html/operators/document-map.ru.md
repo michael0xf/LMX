@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_tiled | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66612) | Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. |
+| cute_tiled | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66612) | Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. |
 
 <a id="purpose-parsing"></a>
 ## Чтение картографических данных
@@ -32,8 +32,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3173)
 
   Источник: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L186) · [cute_tiled.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L189)
@@ -52,7 +50,18 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_b46b2bb3d9a209b6"></a>
+  **Пример на LMX · `cute_tiled_free_map`**
+
+  Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+  ```lm2
+  if: releasePending
+      document\map\cute_tiled\cute_tiled_free_map(map)
+      releasePending := 0
+  ```
+
+  Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `cute_tiled_free_map`.
 
   **Реализация в заголовке:** [cute_tiled.h:3140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3140)
 
@@ -72,8 +81,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328)
 
   Источник: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L324) · [cute_tiled.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L328)
@@ -91,8 +98,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   ```lm2
   document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cute_tiled.h:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3146)
 
@@ -112,8 +117,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cute_tiled.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3163)
 
   Источник: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L177) · [cute_tiled.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L184)
@@ -131,8 +134,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   ```lm2
   document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-1445)
 
@@ -152,8 +153,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация в заголовке:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3091)
 
   Источник: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L152) · [cute_tiled.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155)
@@ -171,8 +170,6 @@ Tiled-карта содержит слои, объекты и наборы та�
   ```lm2
   document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3067)
 
@@ -192,15 +189,13 @@ Tiled-карта содержит слои, объекты и наборы та�
   document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
   ```
 
-  Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 7. Пример не запускался (NOT_RUN).
+  Ожидаемый результат — `7`.
 
   **Форма вызова [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66642):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация в заголовке:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318)
 
@@ -211,34 +206,18 @@ Tiled-карта содержит слои, объекты и наборы та�
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Tile-based video game (англ.)](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Википедия: Компьютерная игра](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%B3%D1%80%D0%B0) · [Репозиторий: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
 <a id="example-capi_1ff8f679298e1845"></a>
-### Пример: `document\map\cute_tiled_unset_flags`
+### Пример на LMX · `cute_tiled_unset_flags`
 
-Удаление бита вертикального отражения из GID тайла 0x40000007.
-
-```lm2
-Examples:
-    usage:
-        int: tile_data_gid 1073741831
-        return: int
-        run:
-            return: document\map\cute_tiled_unset_flags(tile_data_gid)
-```
-
-С этими начальными значениями вызов в CODE:
+Код плитки карты `0x40000007` объединяет номер 7 с признаком вертикального отражения. Для поиска изображения нужны только биты номера.
 
 ```lm2
-C99Help_bundles_extra_cute_tiled\Examples\usage\run()
+TileNumber:
+    return: int
+    run:
+        int: encodedTile 0x40000007
+        return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 
-Проверка ожидает нативный результат: `7`.
+После удаления флагов получаем 7. Признак отражения можно прочитать из исходного кода перед отрисовкой.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)
-
-Статус исполнения проверок: `NOT_RUN`.
-
-В исходниках проверок заданы следующие варианты:
-
-| Аргументы | Результат |
-| --- | --- |
-| `1073741831` | `7` |
-| `7` | `7` |
+[`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_1ff8f679298e1845) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)

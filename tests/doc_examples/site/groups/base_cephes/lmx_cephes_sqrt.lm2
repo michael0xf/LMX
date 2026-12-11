@@ -1,0 +1,5 @@
+SquareSide:
+    return: double
+    run:
+        double: area 144.0
+        return: math\cephes\sqrt(area)

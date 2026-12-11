@@ -1,0 +1,4 @@
+[]int: values [1 2 3]
+@: selected compress(source := values, mask := values > 1)
+@: joined concat(parts := (values, values))
+@: found index(items := values, accepts := @Positive\run)

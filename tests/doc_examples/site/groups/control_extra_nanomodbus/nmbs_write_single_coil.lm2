@@ -1,0 +1,7 @@
+ReadNmbsWriteSingleCoil:
+    @net\modbus\nanomodbus\nmbs_t: nmbs
+    uint16_t: address
+    native_bool: givenValue
+    return: net\modbus\nanomodbus\nmbs_error
+    run:
+        return: net\modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)

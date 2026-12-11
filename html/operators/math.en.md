@@ -14,10 +14,10 @@ Scalar functions take numbers; sequence operations combine several values into a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Cephes | [Help](../../docs/core_catalog/bindings/base_cephes.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L22) | Elementary and special mathematical functions, including probability distributions. |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40092) | Image loading and processing, fonts, geometry and utility containers. |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1278) | Strings, memory and portable standard-library operations. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37793) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Cephes | [Help](../../docs/core_catalog/bindings/base_cephes.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_cephes.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L22) | Elementary and special mathematical functions, including probability distributions. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stb.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40092) | Image loading and processing, fonts, geometry and utility containers. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1278) | Strings, memory and portable standard-library operations. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37793) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -115,7 +115,17 @@ SqrtExampleClient:
   math\cephes\struve(input_v input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e6aa6da07e327a33"></a>
+  **LMX example · `lmx_cephes_struve`**
+
+  Measure how far the result of `struve` lies from `reference`.
+
+  ```lm2
+  double: observed math\cephes\struve(v x)
+  double: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **C implementation:** [struve.c:217 (struve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-217)
 
@@ -148,7 +158,21 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\copysign(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ed9461aaa7f3b238"></a>
+  **LMX example · `SDL_copysign`**
+
+  The speed is 4.5 m/s and a negative number indicates the direction.
+
+  ```lm2
+  DirectedSpeed:
+      return: double
+      run:
+          double: speed 4.5
+          double: direction -1.0
+          return: math\sdl\copysign(speed direction)
+  ```
+
+  The velocity along this axis is −4.5 m/s.
 
   **C implementation:** [SDL_stdlib.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-137)
 
@@ -171,8 +195,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\copysignf(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-148)
 
   Source: [SDL_stdinc.h:4833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4833) · [SDL_stdinc.h:4857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4857)
@@ -192,8 +214,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\isinf(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-269)
 
@@ -215,8 +235,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\isinff(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-278)
 
   Source: [SDL_stdinc.h:5209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5209) · [SDL_stdinc.h:5221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5221)
@@ -237,7 +255,20 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\isnan(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_44585ec9065a82ba"></a>
+  **LMX example · `SDL_isnan`**
+
+  A sample of zero can be a valid reading. Check whether it is NaN.
+
+  ```lm2
+  MissingSample:
+      return: int
+      run:
+          double: sample 0.0
+          return: math\sdl\isnan(sample)
+  ```
+
+  The function returns 0. The sample can be included in the calculation.
 
   **C implementation:** [SDL_stdlib.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-289)
 
@@ -259,8 +290,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\isnanf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-298)
 
   Source: [SDL_stdinc.h:5237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5237) · [SDL_stdinc.h:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5249)
@@ -277,7 +306,20 @@ Comparison establishes the order of values; classification checks properties suc
   math\cephes\isfinite(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_df723c3806466f09"></a>
+  **LMX example · `lmx_cephes_isfinite`**
+
+  Check a sensor reading of 23.5 before taking an average.
+
+  ```lm2
+  ValidReading:
+      return: int
+      run:
+          double: reading 23.5
+          return: math\cephes\isfinite(reading)
+  ```
+
+  A nonzero result says the reading is finite.
 
   **C implementation:** [isnan.c:188 (isfinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-188)
 
@@ -295,8 +337,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\cephes\isnan(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-119)
 
   Source: [lmx_cephes.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L92) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -312,8 +352,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\cephes\signbit(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-78)
 
@@ -345,7 +383,20 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\abs(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5fb4d4a0b7cbe300"></a>
+  **LMX example · `SDL_abs`**
+
+  A lift descended seven floors. Find the distance in floors regardless of direction.
+
+  ```lm2
+  FloorDistance:
+      return: int
+      run:
+          int: difference -7
+          return: math\sdl\abs(difference)
+  ```
+
+  The distance is seven floors.
 
   **C implementation:** [SDL_stdlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-502)
 
@@ -367,7 +418,20 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\fabs(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e6199f465e4bc162"></a>
+  **LMX example · `SDL_fabs`**
+
+  A point lies 2.75 m to the left of the origin.
+
+  ```lm2
+  DistanceFromZero:
+      return: double
+      run:
+          double: coordinate -2.75
+          return: math\sdl\fabs(coordinate)
+  ```
+
+  Its distance from the origin is 2.75 m.
 
   **C implementation:** [SDL_stdlib.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-193)
 
@@ -389,8 +453,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\fabsf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-202)
 
   Source: [SDL_stdinc.h:5000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5000) · [SDL_stdinc.h:5019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5019)
@@ -411,7 +473,21 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\fmod(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_611bc1b2246ea11b"></a>
+  **LMX example · `SDL_fmod`**
+
+  A total of 53.5 hours has elapsed since midnight. Find the time of day.
+
+  ```lm2
+  ClockHours:
+      return: double
+      run:
+          double: elapsed 53.5
+          double: period 24.0
+          return: math\sdl\fmod(elapsed period)
+  ```
+
+  Two full days leave 5.5 hours, or half past five in the morning.
 
   **C implementation:** [SDL_stdlib.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-251)
 
@@ -433,8 +509,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\fmodf(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-260)
 
   Source: [SDL_stdinc.h:5165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5165) · [SDL_stdinc.h:5193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5193)
@@ -454,8 +528,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\modf(input_x input_y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-345)
 
@@ -477,8 +549,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\modff(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-354)
 
   Source: [SDL_stdinc.h:5390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5390) · [SDL_stdinc.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5408)
@@ -494,8 +564,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\cephes\fabs(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=en#line-32)
 
@@ -513,8 +581,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\cephes\incbet(input_aa input_bb input_xx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=en#line-90)
 
   Source: [lmx_cephes.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L89) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -530,8 +596,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\cephes\incbi(input_aa input_bb input_yy0)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=en#line-62)
 
@@ -549,15 +613,13 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_abs(-17)
   ```
 
-  Source-grounded example from the component help. Expected result: 17. Execution: NOT_RUN.
+  Expected result — `17`.
 
   **Call shape [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327):**
 
   ```lm2
   math\ea_libc\lmx_ea_abs(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [abs.c:32 (abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32)
 
@@ -575,8 +637,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_div(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [div.c:35 (div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=en#line-35)
 
   Source: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
@@ -592,8 +652,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\ea_libc\lmx_ea_fabs(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fabs.c:4 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=en#line-4)
 
@@ -611,8 +669,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_fabsf(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fabsf.c:4 (fabsf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=en#line-4)
 
   Source: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
@@ -628,8 +684,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\ea_libc\lmx_ea_imaxabs(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [imaxabs.c:29 (imaxabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=en#line-29)
 
@@ -647,8 +701,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [imaxdiv.c:30 (imaxdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=en#line-30)
 
   Source: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
@@ -664,8 +716,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\ea_libc\lmx_ea_labs(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [labs.c:32 (labs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=en#line-32)
 
@@ -683,8 +733,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_ldiv(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ldiv.c:35 (ldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=en#line-35)
 
   Source: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
@@ -700,8 +748,6 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\ea_libc\lmx_ea_llabs(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [llabs.c:29 (llabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=en#line-29)
 
@@ -719,8 +765,6 @@ Comparison establishes the order of values; classification checks properties suc
   math\ea_libc\lmx_ea_lldiv(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [lldiv.c:30 (lldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=en#line-30)
 
   Source: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
@@ -730,30 +774,21 @@ Comparison establishes the order of values; classification checks properties suc
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
-### Example: `math\lmx_ea_abs`
+### LMX example · `lmx_ea_abs`
 
-Compute the absolute value of -17.
-
-```lm2
-Examples:
-    usage:
-        int: value -17
-        return: int
-        run:
-            return: math\lmx_ea_abs(value)
-```
-
-With these initialized values, the call in CODE is:
+A point on a number line is at −17. Find its distance from the origin.
 
 ```lm2
-C99Help_bundles_extra_ea_libc\Examples\usage\run()
+DistanceFromOrigin:
+    return: int
+    run:
+        int: coordinate -17
+        return: math\ea_libc\lmx_ea_abs(coordinate)
 ```
 
-The check expects the native result: `17`.
+The absolute value is 17. A point at 17 has the same distance.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L54)
-
-Test execution status: `NOT_RUN`.
+[`lmx_ea_abs`](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L54)
 
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
@@ -772,7 +807,19 @@ Test execution status: `NOT_RUN`.
   math\sdl\HasExactlyOneBitSet32(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_26e10e247ede6e87"></a>
+  **LMX example · `SDL_HasExactlyOneBitSet32`**
+
+  Record the answer from `HasExactlyOneBitSet32` and count true results.
+
+  ```lm2
+  int: matches 0
+  native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+  if: flag
+      matches += 1
+  ```
+
+  After this call the count is 1 for true and 0 for false.
 
   **Implementation in header:** [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=en#line-132)
 
@@ -794,8 +841,6 @@ Test execution status: `NOT_RUN`.
   math\sdl\MostSignificantBitIndex32(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=en#line-65)
 
   Source: [SDL_bits.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L48) · [SDL_bits.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L65)
@@ -811,8 +856,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   math\ea_libc\lmx_ea_fls(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [fls.c:36 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-36) · [fls.c:66 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-66)
 
@@ -830,8 +873,6 @@ Test execution status: `NOT_RUN`.
   math\ea_libc\lmx_ea_flsl(input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [flsl.c:36 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-36) · [flsl.c:66 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-66)
 
   Source: [lmx_ea_libc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78)
@@ -847,8 +888,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   math\ea_libc\lmx_ea_flsll(input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation — source variants:** [flsll.c:36 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-36) · [flsll.c:66 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-66)
 
@@ -880,7 +919,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\ceil(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_917272fa6c63ad0c"></a>
+  **LMX example · `SDL_ceil`**
+
+  An order fills 4.2 boxes. How many whole boxes are needed?
+
+  ```lm2
+  ParcelBoxes:
+      return: double
+      run:
+          double: boxes 4.2
+          return: math\sdl\ceil(boxes)
+  ```
+
+  Five boxes hold the entire order.
 
   **C implementation:** [SDL_stdlib.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-114)
 
@@ -902,8 +954,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\ceilf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-128)
 
   Source: [SDL_stdinc.h:4779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4779) · [SDL_stdinc.h:4805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4805)
@@ -924,7 +974,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\floor(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b9f89a07fda81d6d"></a>
+  **LMX example · `SDL_floor`**
+
+  A trip took 3.75 hours. Count only complete hours.
+
+  ```lm2
+  FullHours:
+      return: double
+      run:
+          double: hours 3.75
+          return: math\sdl\floor(hours)
+  ```
+
+  Three full hours elapsed.
 
   **C implementation:** [SDL_stdlib.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-211)
 
@@ -946,8 +1009,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\floorf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-220)
 
   Source: [SDL_stdinc.h:5049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5049) · [SDL_stdinc.h:5075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5075)
@@ -967,8 +1028,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\lround(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-406)
 
@@ -990,8 +1049,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\lroundf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-415)
 
   Source: [SDL_stdinc.h:5561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5561) · [SDL_stdinc.h:5588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5588)
@@ -1012,7 +1069,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\round(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b0647afa0df71da8"></a>
+  **LMX example · `SDL_round`**
+
+  Snap position 12.7 to the nearest integer grid point.
+
+  ```lm2
+  NearestGrid:
+      return: double
+      run:
+          double: coordinate 12.7
+          return: math\sdl\round(coordinate)
+  ```
+
+  The nearest grid point is 13.
 
   **C implementation:** [SDL_stdlib.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-384)
 
@@ -1034,8 +1104,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\roundf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-397)
 
   Source: [SDL_stdinc.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5503) · [SDL_stdinc.h:5530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5530)
@@ -1056,7 +1124,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\scalbn(input_x input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_93f288959ec9b25e"></a>
+  **LMX example · `SDL_scalbn`**
+
+  Reduce a 640-pixel width by a factor of four using a binary exponent of −2.
+
+  ```lm2
+  SmallerImage:
+      return: double
+      run:
+          double: width 640.0
+          int: exponent -2
+          return: math\sdl\scalbn(width exponent)
+  ```
+
+  The new width is 160 pixels.
 
   **C implementation:** [SDL_stdlib.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-424)
 
@@ -1078,8 +1160,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\scalbnf(input_x input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-439)
 
   Source: [SDL_stdinc.h:5615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5615) · [SDL_stdinc.h:5638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5638)
@@ -1100,7 +1180,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\trunc(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_eddaa15f2df2010e"></a>
+  **LMX example · `SDL_trunc`**
+
+  An object moved 3.8 units to the left. Keep the whole part of the signed displacement.
+
+  ```lm2
+  WholeDisplacement:
+      return: double
+      run:
+          double: displacement -3.8
+          return: math\sdl\trunc(displacement)
+  ```
+
+  Discarding the fractional part gives −3.
 
   **C implementation:** [SDL_stdlib.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-229)
 
@@ -1122,8 +1215,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\truncf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-242)
 
   Source: [SDL_stdinc.h:5106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5106) · [SDL_stdinc.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5133)
@@ -1139,8 +1230,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\ceil(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-109)
 
@@ -1158,8 +1247,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\floor(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-166)
 
   Source: [lmx_cephes.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L73) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1175,8 +1262,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\frexp(input_x input_pw2)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-252)
 
@@ -1194,7 +1279,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\ldexp(input_x input_pw2)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5a478906bb005183"></a>
+  **LMX example · `lmx_cephes_ldexp`**
+
+  Scale 0.75 by a factor of 16 using a binary exponent of 4.
+
+  ```lm2
+  EnlargeFraction:
+      return: double
+      run:
+          double: fraction 0.75
+          int: shift 4
+          return: math\cephes\ldexp(fraction shift)
+  ```
+
+  The result is 12.
 
   **C implementation:** [floor.c:359 (ldexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-359)
 
@@ -1211,8 +1310,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\round(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=en#line-42)
 
@@ -1243,7 +1340,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\acos(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ee6b6391b1d342b7"></a>
+  **LMX example · `SDL_acos`**
+
+  The cosine of the angle between two directions is zero. Recover the angle.
+
+  ```lm2
+  RightAngle:
+      return: double
+      run:
+          double: cosine 0.0
+          return: math\sdl\acos(cosine)
+  ```
+
+  The result is π/2 radians. The directions are perpendicular.
 
   **C implementation:** [SDL_stdlib.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-63)
 
@@ -1265,8 +1375,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\acosf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-81)
 
   Source: [SDL_stdinc.h:4525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4525) · [SDL_stdinc.h:4553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4553)
@@ -1287,7 +1395,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\asin(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ff02207003697789"></a>
+  **LMX example · `SDL_asin`**
+
+  The height of a point is half its straight-line distance from the observer. Find the elevation angle.
+
+  ```lm2
+  ElevationAngle:
+      return: double
+      run:
+          double: ratio 0.5
+          return: math\sdl\asin(ratio)
+  ```
+
+  The angle is π/6 radians, or 30°.
 
   **C implementation:** [SDL_stdlib.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-90)
 
@@ -1309,8 +1430,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\asinf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-105)
 
   Source: [SDL_stdinc.h:4585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4585) · [SDL_stdinc.h:4613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4613)
@@ -1331,7 +1450,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\atan(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8373998da5266bba"></a>
+  **LMX example · `SDL_atan`**
+
+  A road rises one metre per horizontal metre. Find its incline.
+
+  ```lm2
+  Incline:
+      return: double
+      run:
+          double: gradient 1.0
+          return: math\sdl\atan(gradient)
+  ```
+
+  The incline is π/4 radians, or 45°.
 
   **C implementation:** [SDL_stdlib.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-27)
 
@@ -1354,7 +1486,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\atan2(input_y input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7c1b6e066586510d"></a>
+  **LMX example · `SDL_atan2`**
+
+  A vector points one unit up and one unit right. Pass the vertical component first.
+
+  ```lm2
+  DirectionAngle:
+      return: double
+      run:
+          double: vertical 1.0
+          double: horizontal 1.0
+          return: math\sdl\atan2(vertical horizontal)
+  ```
+
+  Its angle above the horizontal is π/4, about 0.7854 radians.
 
   **C implementation:** [SDL_stdlib.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-45)
 
@@ -1377,8 +1523,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\atan2f(input_y input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-54)
 
   Source: [SDL_stdinc.h:4715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4715) · [SDL_stdinc.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4749)
@@ -1398,8 +1542,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\atanf(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-36)
 
@@ -1421,7 +1563,17 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\cos(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_05ceb9666eb3abe4"></a>
+  **LMX example · `SDL_cos`**
+
+  Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
+
+  ```lm2
+  double: angle 1.0471975512
+  double: metres 8.0 * math\sdl\cos(angle)
+  ```
+
+  The cosine is 0.5, so the projection is four metres.
 
   **C implementation:** [SDL_stdlib.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-157)
 
@@ -1443,8 +1595,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\cosf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-166)
 
   Source: [SDL_stdinc.h:4887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4887) · [SDL_stdinc.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4913)
@@ -1464,8 +1614,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\sin(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-448)
 
@@ -1487,8 +1635,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\sinf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-457)
 
   Source: [SDL_stdinc.h:5668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5668) · [SDL_stdinc.h:5694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5694)
@@ -1508,8 +1654,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\tan(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-484)
 
@@ -1531,8 +1675,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\tanf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-493)
 
   Source: [SDL_stdinc.h:5778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5778) · [SDL_stdinc.h:5806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5806)
@@ -1548,8 +1690,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\acos(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-306)
 
@@ -1567,8 +1707,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\acosh(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=en#line-137)
 
   Source: [lmx_cephes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L13) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1584,8 +1722,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\asin(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-255)
 
@@ -1603,8 +1739,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\asinh(input_xx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=en#line-123)
 
   Source: [lmx_cephes.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L16) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1620,8 +1754,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\atan(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-191)
 
@@ -1639,8 +1771,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\atan2(input_y input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-250)
 
   Source: [lmx_cephes.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L18) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1656,8 +1786,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\atanh(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=en#line-125)
 
@@ -1675,8 +1803,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\cos(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-297)
 
   Source: [lmx_cephes.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L48) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1693,7 +1819,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\cosdg(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3b1a44b875dcf302"></a>
+  **LMX example · `lmx_cephes_cosdg`**
+
+  An 8 m cable makes an angle of 60° with the ground. Find its horizontal projection.
+
+  ```lm2
+  GroundDistance:
+      return: double
+      run:
+          double: degrees 60.0
+          return: math\cephes\cosdg(degrees) * 8.0
+  ```
+
+  The projection is 4 m.
 
   **C implementation:** [sindg.c:251 (cosdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=en#line-251)
 
@@ -1711,8 +1850,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\cosh(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=en#line-58)
 
   Source: [lmx_cephes.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1728,8 +1865,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\cosm1(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-128)
 
@@ -1747,8 +1882,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\cot(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-219)
 
   Source: [lmx_cephes.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L52) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1764,8 +1897,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\cotdg(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-171)
 
@@ -1783,7 +1914,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\hypot(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_20a89ab2d387434d"></a>
+  **LMX example · `lmx_cephes_hypot`**
+
+  Find the diagonal of a 12 cm by 5 cm screen.
+
+  ```lm2
+  ScreenDiagonal:
+      return: double
+      run:
+          double: width 12.0
+          double: height 5.0
+          return: math\cephes\hypot(width height)
+  ```
+
+  The diagonal measures 13 cm.
 
   **C implementation:** [cmplx.c:453 (hypot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-453)
 
@@ -1801,7 +1946,22 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\radian(input_d input_m input_s)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b34f901217b6203d"></a>
+  **LMX example · `lmx_cephes_radian`**
+
+  Convert a right angle from degrees, minutes and seconds to radians.
+
+  ```lm2
+  QuarterTurn:
+      return: double
+      run:
+          double: degrees 90.0
+          double: minutes 0.0
+          double: seconds 0.0
+          return: math\cephes\radian(degrees minutes seconds)
+  ```
+
+  A quarter turn is π/2, about 1.5708 radians.
 
   **C implementation:** [sin.c:382 (radian)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-382)
 
@@ -1819,8 +1979,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\sin(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-217)
 
   Source: [lmx_cephes.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L130) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1837,7 +1995,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\sindg(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e5fb67267e74e3fb"></a>
+  **LMX example · `lmx_cephes_sindg`**
+
+  A 6 m ladder makes a 30° angle with the ground. Find the height of its top.
+
+  ```lm2
+  LadderHeight:
+      return: double
+      run:
+          double: degrees 30.0
+          return: math\cephes\sindg(degrees) * 6.0
+  ```
+
+  The sine is 0.5, so the height is 3 m.
 
   **C implementation:** [sindg.c:186 (sindg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=en#line-186)
 
@@ -1855,8 +2026,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\sinh(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=en#line-111)
 
   Source: [lmx_cephes.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L132) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -1872,8 +2041,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\tan(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-199)
 
@@ -1891,7 +2058,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\tandg(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_7997c922227d0171"></a>
+  **LMX example · `lmx_cephes_tandg`**
+
+  A 45° slope spans 3 m horizontally. Find its rise.
+
+  ```lm2
+  RampRise:
+      return: double
+      run:
+          double: degrees 45.0
+          return: math\cephes\tandg(degrees) * 3.0
+  ```
+
+  The tangent of 45° is 1, so the rise is 3 m.
 
   **C implementation:** [tandg.c:163 (tandg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-163)
 
@@ -1908,8 +2088,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\tanh(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=en#line-107)
 
@@ -1942,7 +2120,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\exp(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_1a35528d0998d0fe"></a>
+  **LMX example · `SDL_exp`**
+
+  A quantity decays exponentially. What fraction remains after one time constant?
+
+  ```lm2
+  RemainingShare:
+      return: double
+      run:
+          double: exponent -1.0
+          return: math\sdl\exp(exponent)
+  ```
+
+  About 0.3679 of the initial value remains.
 
   **C implementation:** [SDL_stdlib.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-175)
 
@@ -1964,8 +2155,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\expf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-184)
 
   Source: [SDL_stdinc.h:4947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4947) · [SDL_stdinc.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4977)
@@ -1986,7 +2175,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\log(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_825ccdf3542c4810"></a>
+  **LMX example · `SDL_log`**
+
+  For continuous growth at unit rate, the natural logarithm of two gives the doubling time.
+
+  ```lm2
+  DoublingInterval:
+      return: double
+      run:
+          double: ratio 2.0
+          return: math\sdl\log(ratio)
+  ```
+
+  Doubling takes about 0.6931 time units.
 
   **C implementation:** [SDL_stdlib.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-309)
 
@@ -2008,8 +2210,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\log10(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-327)
 
   Source: [SDL_stdinc.h:5310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5310) · [SDL_stdinc.h:5338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5338)
@@ -2029,8 +2229,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\log10f(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-336)
 
@@ -2052,8 +2250,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\logf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-318)
 
   Source: [SDL_stdinc.h:5281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5281) · [SDL_stdinc.h:5308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5308)
@@ -2074,7 +2270,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\pow(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5c9cb8ccd0e102ae"></a>
+  **LMX example · `SDL_pow`**
+
+  A value grows by a factor of 1.5 twice.
+
+  ```lm2
+  CompoundGrowth:
+      return: double
+      run:
+          double: factor 1.5
+          double: periods 2.0
+          return: math\sdl\pow(factor periods)
+  ```
+
+  It ends up at 2.25 times its original value.
 
   **C implementation:** [SDL_stdlib.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-366)
 
@@ -2096,8 +2306,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\powf(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-375)
 
   Source: [SDL_stdinc.h:5442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5442) · [SDL_stdinc.h:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472)
@@ -2118,8 +2326,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6134)
 
   Source: [SDL_stdinc.h:6117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6117) · [SDL_stdinc.h:6134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6134)
@@ -2137,8 +2343,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6147)
 
@@ -2160,8 +2364,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6095)
 
   Source: [SDL_stdinc.h:6078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6078) · [SDL_stdinc.h:6095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6095)
@@ -2179,8 +2381,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6109)
 
@@ -2202,15 +2402,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\sqrt(81.0)
   ```
 
-  Source-grounded example from the component help. Expected result: 9.0. Execution: NOT_RUN.
+  Expected result — `9.0`.
 
   **Call shape [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920):**
 
   ```lm2
   math\sdl\sqrt(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [SDL_stdlib.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-466)
 
@@ -2232,8 +2430,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\sqrtf(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [SDL_stdlib.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-475)
 
   Source: [SDL_stdinc.h:5722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5722) · [SDL_stdinc.h:5746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5746)
@@ -2249,8 +2445,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=en#line-838)
 
@@ -2268,7 +2462,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\beta(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3d4cb6851988156f"></a>
+  **LMX example · `lmx_cephes_beta`**
+
+  With both parameters set to one, the beta integral has a constant integrand.
+
+  ```lm2
+  UniformWeight:
+      return: double
+      run:
+          double: first 1.0
+          double: second 1.0
+          return: math\cephes\beta(first second)
+  ```
+
+  Integrating one from 0 to 1 gives 1.
 
   **C implementation:** [beta.c:80 (beta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-80)
 
@@ -2286,7 +2494,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\cbrt(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_86d2aa733a3ead84"></a>
+  **LMX example · `lmx_cephes_cbrt`**
+
+  A cube has a volume of 125 cm³.
+
+  ```lm2
+  CubeEdge:
+      return: double
+      run:
+          double: volume 125.0
+          return: math\cephes\cbrt(volume)
+  ```
+
+  Each edge measures 5 cm.
 
   **C implementation:** [cbrt.c:61 (cbrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcbrt.c&lang=en#line-61)
 
@@ -2304,15 +2525,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\erf(0.0)
   ```
 
-  Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
+  Expected result — `0.0`.
 
   **Call shape [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L313):**
 
   ```lm2
   math\cephes\erf(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-513)
 
@@ -2330,8 +2549,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\erfc(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-435)
 
   Source: [lmx_cephes.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L63) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2347,8 +2564,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\exp(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=en#line-154)
 
@@ -2366,7 +2581,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\exp10(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_97202826a3bde671"></a>
+  **LMX example · `lmx_cephes_exp10`**
+
+  The prefix kilo means ten to the third power.
+
+  ```lm2
+  KilometreInMetres:
+      return: double
+      run:
+          double: exponent 3.0
+          return: math\cephes\exp10(exponent)
+  ```
+
+  A kilometre contains 1,000 metres.
 
   **C implementation:** [exp10.c:173 (exp10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp10.c&lang=en#line-173)
 
@@ -2384,7 +2612,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\exp2(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c88e9af4ff5e26f6"></a>
+  **LMX example · `lmx_cephes_exp2`**
+
+  A colour code occupies eight bits. How many colours can it represent?
+
+  ```lm2
+  ColorCount:
+      return: double
+      run:
+          double: bits 8.0
+          return: math\cephes\exp2(bits)
+  ```
+
+  Eight binary digits give 256 distinct codes.
 
   **C implementation:** [exp2.c:137 (exp2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp2.c&lang=en#line-137)
 
@@ -2402,8 +2643,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\expm1(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-89)
 
   Source: [lmx_cephes.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L67) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2419,8 +2658,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\expx2(input_x input_sign)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=en#line-61)
 
@@ -2438,7 +2675,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\gamma(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_6bf54a6c5d8fab87"></a>
+  **LMX example · `lmx_cephes_gamma`**
+
+  How many ways can five distinct books be arranged? Use Γ(6) = 5!.
+
+  ```lm2
+  Permutations:
+      return: double
+      run:
+          double: argument 6.0
+          return: math\cephes\gamma(argument)
+  ```
+
+  There are 120 arrangements.
 
   **C implementation:** [gamma.c:324 (gamma)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-324)
 
@@ -2456,8 +2706,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-288)
 
   Source: [lmx_cephes.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L78) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2473,8 +2721,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\hyp2f1(input_a input_b input_c input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=en#line-111)
 
@@ -2492,8 +2738,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\hyperg(input_a input_b input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-87)
 
   Source: [lmx_cephes.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L80) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2509,8 +2753,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\i0(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-362)
 
@@ -2528,8 +2770,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\i0e(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-382)
 
   Source: [lmx_cephes.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L83) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2545,8 +2785,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\i1(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-362)
 
@@ -2564,8 +2802,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\i1e(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-384)
 
   Source: [lmx_cephes.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L85) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2581,8 +2817,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\igam(input_a input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-176)
 
@@ -2600,8 +2834,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\igamc(input_a input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-101)
 
   Source: [lmx_cephes.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L87) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2617,8 +2849,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\igami(input_a input_y0)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=en#line-66)
 
@@ -2636,8 +2866,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\iv(input_v input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=en#line-68)
 
   Source: [lmx_cephes.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L93) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2653,8 +2881,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\j0(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-475)
 
@@ -2672,8 +2898,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\j1(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-461)
 
   Source: [lmx_cephes.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L95) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2689,8 +2913,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\jn(input_n input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=en#line-58)
 
@@ -2708,8 +2930,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\jv(input_n input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=en#line-92)
 
   Source: [lmx_cephes.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L97) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2725,8 +2945,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\k0(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-288)
 
@@ -2744,8 +2962,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\k0e(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-313)
 
   Source: [lmx_cephes.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L99) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2761,8 +2977,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\k1(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-291)
 
@@ -2780,8 +2994,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\k1e(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-316)
 
   Source: [lmx_cephes.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L101) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2797,8 +3009,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\kn(input_nn input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=en#line-94)
 
@@ -2816,8 +3026,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\lbeta(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-140)
 
   Source: [lmx_cephes.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L105) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2833,8 +3041,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\lgam(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-577)
 
@@ -2852,8 +3058,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\log(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=en#line-209)
 
   Source: [lmx_cephes.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L108) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2870,7 +3074,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\log10(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_edf5bff2e4c2e8d0"></a>
+  **LMX example · `lmx_cephes_log10`**
+
+  Two scales differ by a factor of 10,000.
+
+  ```lm2
+  ScaleOrders:
+      return: double
+      run:
+          double: ratio 10000.0
+          return: math\cephes\log10(ratio)
+  ```
+
+  The scales are four orders of magnitude apart.
 
   **C implementation:** [log10.c:157 (log10)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog10.c&lang=en#line-157)
 
@@ -2888,8 +3105,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\log1p(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-56)
 
   Source: [lmx_cephes.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L110) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2906,7 +3121,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\log2(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8e816e1b7f7cfe00"></a>
+  **LMX example · `lmx_cephes_log2`**
+
+  Encode a choice among 32 options.
+
+  ```lm2
+  ChoiceBits:
+      return: double
+      run:
+          double: choices 32.0
+          return: math\cephes\log2(choices)
+  ```
+
+  Five bits suffice because 2⁵ = 32.
 
   **C implementation:** [log2.c:218 (log2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog2.c&lang=en#line-218)
 
@@ -2924,8 +3152,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\onef2(input_a input_b input_c input_x input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-60)
 
   Source: [lmx_cephes.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L118) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2941,8 +3167,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\pow(input_x input_y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=en#line-366)
 
@@ -2960,7 +3184,21 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\powi(input_x input_nn)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3e15da4c096424a9"></a>
+  **LMX example · `lmx_cephes_powi`**
+
+  A grid has eight cells along each of its three axes.
+
+  ```lm2
+  GridCells:
+      return: double
+      run:
+          double: side 8.0
+          int: dimensions 3
+          return: math\cephes\powi(side dimensions)
+  ```
+
+  It contains 512 cells.
 
   **C implementation:** [powi.c:57 (powi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpowi.c&lang=en#line-57)
 
@@ -2978,8 +3216,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\psi(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=en#line-122)
 
   Source: [lmx_cephes.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L126) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -2996,7 +3232,20 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\sqrt(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_ea061486af6a4996"></a>
+  **LMX example · `lmx_cephes_sqrt`**
+
+  A square plot covers 144 m².
+
+  ```lm2
+  SquareSide:
+      return: double
+      run:
+          double: area 144.0
+          return: math\cephes\sqrt(area)
+  ```
+
+  Each side measures 12 m.
 
   **C implementation:** [sqrt.c:57 (sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsqrt.c&lang=en#line-57)
 
@@ -3014,8 +3263,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\threef0(input_a input_b input_c input_x input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-129)
 
   Source: [lmx_cephes.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L142) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3031,8 +3278,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\y0(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-518)
 
@@ -3050,8 +3295,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\y1(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-490)
 
   Source: [lmx_cephes.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L144) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3067,8 +3310,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\cephes\yn(input_n input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=en#line-65)
 
@@ -3086,8 +3327,6 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\cephes\yv(input_v input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-280)
 
   Source: [lmx_cephes.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L146) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3097,60 +3336,40 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
-### Example: `math\sqrt`
+### LMX example · `SDL_sqrt`
 
-Compute the square root of 81 without initializing a display or an audio device.
-
-```lm2
-Examples:
-    usage:
-        double: x 81.0
-        return: double
-        run:
-            return: math\sqrt(x)
-```
-
-With these initialized values, the call in CODE is:
+A square has area 81. Take the square root to get the side length and then calculate the perimeter.
 
 ```lm2
-C99Help_platform_extra_sdl3\Examples\usage\run()
+SquarePerimeter:
+    return: double
+    run:
+        double: area 81.0
+        double: side math\sdl\sqrt(area)
+        return: side * 4.0
 ```
 
-Conditions of this example:
+Each side measures 9. Multiplying by four gives a perimeter of 36.
 
-- SDL_sqrt is a utility function and does not require SDL_Init; the native library must still be admitted for the selected platform profile.
-
-The check expects the native result: `9.0`.
-
-[LMX example](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L59)
-
-Test execution status: `NOT_RUN`.
+[`SDL_sqrt`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e) · [Reference inputs](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L59)
 
 <a id="example-capi_24f08cafb8396540"></a>
-### Example: `math\erf`
+### LMX example · `lmx_cephes_erf`
 
-Evaluate the odd error function at zero.
-
-```lm2
-Examples:
-    usage:
-        double: x 0.0
-        return: double
-        run:
-            return: math\erf(x)
-```
-
-With these initialized values, the call in CODE is:
+Find the probability below the centre of a standard normal distribution. At the centre the argument of the error function is zero.
 
 ```lm2
-C99Help_base_cephes\Examples\usage\run()
+NormalMidpoint:
+    return: double
+    run:
+        double: offset 0.0
+        double: errorFunction math\cephes\erf(offset)
+        return: (errorFunction + 1.0) / 2.0
 ```
 
-The check expects the native result: `0.0`.
+The error function returns 0. Rescaling gives 0.5, as half the probability lies below the centre.
 
-[LMX example](../../docs/core_catalog/bindings/base_cephes.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/base_cephes.help.lm2#L54)
-
-Test execution status: `NOT_RUN`.
+[`lmx_cephes_erf`](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24f08cafb8396540) · [Reference inputs](../../docs/core_catalog/bindings/base_cephes.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_cephes.help.lm2#L54)
 
 <a id="purpose-complex"></a>
 ## Complex arithmetic
@@ -3170,7 +3389,17 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cabs(input_z)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_c97bb84f7b8a882e"></a>
+  **LMX example · `lmx_cephes_cabs`**
+
+  Measure how far the result of `cabs` lies from `reference`.
+
+  ```lm2
+  double: observed math\cephes\cabs(z)
+  double: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **C implementation:** [cmplx.c:276 (cabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-276)
 
@@ -3188,8 +3417,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cacos(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-642)
 
   Source: [lmx_cephes.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3205,8 +3432,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\cacosh(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-887)
 
@@ -3224,8 +3449,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cadd(input_a input_b input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-109)
 
   Source: [lmx_cephes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L28) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3241,8 +3464,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\casin(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-524)
 
@@ -3260,8 +3481,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\casinh(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-805)
 
   Source: [lmx_cephes.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L30) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3277,8 +3496,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\catan(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-697)
 
@@ -3296,8 +3513,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\catanh(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-971)
 
   Source: [lmx_cephes.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L32) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3313,8 +3528,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\ccos(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-255)
 
@@ -3332,8 +3545,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\ccosh(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-847)
 
   Source: [lmx_cephes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L35) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3349,8 +3560,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\ccot(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-365)
 
@@ -3368,8 +3577,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cdiv(input_a input_b input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-147)
 
   Source: [lmx_cephes.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L37) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3385,8 +3592,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\cexp(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-142)
 
@@ -3404,8 +3609,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\clog(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-86)
 
   Source: [lmx_cephes.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L44) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3421,8 +3624,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\cmov(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-177)
 
@@ -3440,8 +3641,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cmul(input_a input_b input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-132)
 
   Source: [lmx_cephes.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L46) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3457,8 +3656,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\cneg(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-192)
 
@@ -3476,8 +3673,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\cpow(input_a input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-1018)
 
   Source: [lmx_cephes.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L54) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3493,8 +3688,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\csin(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-187)
 
@@ -3512,8 +3705,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\csinh(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-765)
 
   Source: [lmx_cephes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L56) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3529,8 +3720,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\csqrt(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-390)
 
@@ -3548,8 +3737,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\csub(input_a input_b input_c)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
 
   Source: [lmx_cephes.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L58) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3566,8 +3753,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   math\cephes\ctan(input_z input_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-304)
 
   Source: [lmx_cephes.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L59) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3583,8 +3768,6 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   ```lm2
   math\cephes\ctanh(input_z input_w)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-929)
 
@@ -3613,8 +3796,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\chbevl(input_x input_array input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=en#line-60)
 
   Source: [lmx_cephes.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3631,7 +3812,18 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\p1evl(input_x input_coef input_N)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_a055bd6490b30c33"></a>
+  **LMX example · `lmx_cephes_p1evl`**
+
+  Evaluate x² + 2x + 3 at x = 4. The array at coefficients holds 2 and 3. The leading coefficient 1 is implicit.
+
+  ```lm2
+  double: x 4.0
+  int: degree 2
+  double: value math\cephes\p1evl(x coefficients degree)
+  ```
+
+  The result is 16 + 8 + 3 = 27.
 
   **C implementation:** [polevl.c:79 (p1evl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-79)
 
@@ -3648,8 +3840,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\polevl(input_x input_coef input_N)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-53)
 
@@ -3676,8 +3866,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\bdtr(input_k input_n input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-198)
 
   Source: [lmx_cephes.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L20) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3693,8 +3881,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\bdtrc(input_k input_n input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-160)
 
@@ -3712,8 +3898,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\bdtri(input_k input_n input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-230)
 
   Source: [lmx_cephes.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L22) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3729,8 +3913,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\btdtr(input_a input_b input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=en#line-59)
 
@@ -3748,8 +3930,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\chdtr(input_df input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-173)
 
   Source: [lmx_cephes.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L41) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3765,8 +3945,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\chdtrc(input_df input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-159)
 
@@ -3784,8 +3962,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\chdtri(input_df input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-187)
 
   Source: [lmx_cephes.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L43) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3801,8 +3977,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\drand(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=en#line-106)
 
@@ -3820,8 +3994,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\fdtr(input_ia input_ib input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-190)
 
   Source: [lmx_cephes.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L70) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3837,8 +4009,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\fdtrc(input_ia input_ib input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-171)
 
@@ -3856,8 +4026,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\fdtri(input_ia input_ib input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-209)
 
   Source: [lmx_cephes.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3873,8 +4041,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\gdtr(input_a input_b input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-106)
 
@@ -3892,8 +4058,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\gdtrc(input_a input_b input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-120)
 
   Source: [lmx_cephes.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L77) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3909,8 +4073,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\kolmogi(input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-160)
 
@@ -3928,8 +4090,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\kolmogorov(input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-93)
 
   Source: [lmx_cephes.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L104) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3945,8 +4105,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\nbdtr(input_k input_n input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-147)
 
@@ -3964,8 +4122,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\nbdtrc(input_k input_n input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-125)
 
   Source: [lmx_cephes.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L114) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -3981,8 +4137,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\nbdtri(input_k input_n input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-168)
 
@@ -4000,7 +4154,20 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\ndtr(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b6c2d7ef91645c69"></a>
+  **LMX example · `lmx_cephes_ndtr`**
+
+  What is the probability that a normally distributed value lies below its mean?
+
+  ```lm2
+  BelowAverage:
+      return: double
+      run:
+          double: deviations 0.0
+          return: math\cephes\ndtr(deviations)
+  ```
+
+  By symmetry the probability is 0.5.
 
   **C implementation:** [ndtr.c:404 (ndtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-404)
 
@@ -4018,7 +4185,20 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\ndtri(input_y0)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f95e398fdfa64a9a"></a>
+  **LMX example · `lmx_cephes_ndtri`**
+
+  Find the median of a standard normal distribution from a cumulative probability of 0.5.
+
+  ```lm2
+  MedianPosition:
+      return: double
+      run:
+          double: probability 0.5
+          return: math\cephes\ndtri(probability)
+  ```
+
+  Half the distribution lies below zero. The median is 0.
 
   **C implementation:** [ndtri.c:372 (ndtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtri.c&lang=en#line-372)
 
@@ -4036,8 +4216,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\pdtr(input_k input_m)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-154)
 
   Source: [lmx_cephes.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L120) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -4053,8 +4231,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\pdtrc(input_k input_m)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-137)
 
@@ -4072,8 +4248,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\pdtri(input_k input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-170)
 
   Source: [lmx_cephes.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L122) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -4089,8 +4263,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\smirnov(input_n input_e)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-41)
 
@@ -4108,8 +4280,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\smirnovi(input_n input_p)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-118)
 
   Source: [lmx_cephes.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L134) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -4126,8 +4296,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\stdtr(input_k input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-100)
 
   Source: [lmx_cephes.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
@@ -4143,8 +4311,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\cephes\stdtri(input_k input_p)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-187)
 
@@ -4172,8 +4338,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-445)
 
   Source: [stb_perlin.h:121](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L121) · [stb_perlin.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L121)
@@ -4189,8 +4353,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-410)
 
@@ -4208,8 +4370,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-367)
 
   Source: [stb_perlin.h:119](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L119) · [stb_perlin.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L119)
@@ -4225,8 +4385,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-415)
 
@@ -4244,8 +4402,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-420)
 
   Source: [stb_perlin.h:118](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L118) · [stb_perlin.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L118)
@@ -4261,8 +4417,6 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-425)
 
@@ -4280,7 +4434,17 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8740dbae905613df"></a>
+  **LMX example · `stb_perlin_turbulence_noise3`**
+
+  Measure how far the result of `stb_perlin_turbulence_noise3` lies from `reference`.
+
+  ```lm2
+  float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+  float: difference observed - reference
+  ```
+
+  The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
   **Implementation in header:** [stb_perlin.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-460)
 
@@ -4303,7 +4467,17 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   math\cephes\mtherr(input_name input_code)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2a187df77e099022"></a>
+  **LMX example · `lmx_cephes_mtherr`**
+
+  Compare the result of `mtherr` with a reference value `expected` of the same type.
+
+  ```lm2
+  int: observed math\cephes\mtherr(name code)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [mtherr.c:77 (mtherr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fmtherr.c&lang=en#line-77)
 

@@ -1,0 +1,2 @@
+int: observed net\lwip\sys_mbox_valid(mbox)
+int: matches observed = expected

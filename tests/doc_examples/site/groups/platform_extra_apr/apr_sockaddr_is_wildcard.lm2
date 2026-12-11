@@ -1,0 +1,4 @@
+int: matches 0
+int: flag net\apr\sockaddr_is_wildcard(addr)
+if: flag
+    matches += 1

@@ -1,0 +1,2 @@
+int: observed net\ssh\libssh2\sftp_shutdown(sftp)
+int: matches observed = expected

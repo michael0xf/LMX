@@ -1,0 +1,5 @@
+MbedMajorVersion:
+    return: uint
+    run:
+        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        return: version >> 24

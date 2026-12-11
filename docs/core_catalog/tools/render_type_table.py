@@ -105,7 +105,7 @@ def group(row):
 
 GROUPS = (
     ('machine-types', 'Machine types', 'Машинные типы'),
-    ('bootstrap-profiles', 'Existing dev profiles and aliases', 'Существующие профили и синонимы dev'),
+    ('bootstrap-profiles', 'Machine representations and aliases', 'Машинные представления и синонимы'),
     ('native-standard-types', 'Shared standard and platform types', 'Общие стандартные и платформенные типы'),
     ('language-types', 'Ordinary LMX values', 'Обычные значения LMX'),
     ('compound-types', 'Qualified native types', 'Нативные типы с квалификаторами'),
@@ -119,7 +119,7 @@ def binding_cell(row, lang):
     parts = []
     binding = row['binding']
     if binding == 'bootstrap_scalar':
-        parts.append(text(lang, 'Dev C projection', 'C-проекция dev'))
+        parts.append(text(lang, 'C type', 'Тип C'))
     elif binding == 'native_alias':
         parts.append(text(lang, 'Native binding settings', 'Настройка нативной привязки'))
     elif binding == 'numeric_provider':
@@ -147,11 +147,11 @@ def render_catalog(table, lang, output):
     lines = [BEGIN, '<a id="type-registry"></a>', '',
              text(lang, '## Shared type catalogue', '## Каталог общих типов'), '',
              text(lang,
-                  f'The editable [type_table.lmx]({setting}) defines the {len(rows)} names below, their exact C declarations, descriptions and implementation links. Adapter DATA and this reference read the same settings. The selected header and ABI remain authoritative for native size, alignment and calling convention.',
-                  f'Редактируемая [type_table.lmx]({setting}) задаёт {len(rows)} приведённых ниже имён, точные C-объявления, описания и связи с реализацией. DATA адаптеров и этот справочник используют одни настройки. Размер, выравнивание и соглашение вызова нативного типа определяются выбранными заголовками и ABI.'), '',
+                  f'A method declaration tells you which LMX type to pass. Look up that name to find the corresponding C declaration, what the value represents and the code behind it. The [shared table]({setting}) supplies all {len(rows)} entries to both the adapters and this reference.',
+                  f'В объявлении метода найдите тип аргумента LMX. По его имени в таблице можно узнать, что означает значение, как оно объявлено в C и где реализованы операции над ним. Все {len(rows)} имён адаптеры и справочник берут из [общей таблицы]({setting}).'), '',
              text(lang,
-                  f'A complete type uses the ordinary [TypeRef contract]({type_refs}). The [L2 C boundary]({l2}) retains qualifiers, pointer depth, Array shape and the exact native source. Equal storage sizes do not establish type identity.',
-                  f'Полный тип использует обычный [договор TypeRef]({type_refs}). [Граница L2 с C]({l2}) сохраняет квалификаторы, глубину указателя, форму массива и точное исходное объявление. Одинаковый размер хранения не устанавливает тождество типов.'), '',
+                  f'A [TypeRef]({type_refs}) points to the full description of a type. Two values can occupy the same number of bytes and still have different types. At the [C boundary]({l2}), check the pointer depth, qualifiers and array dimensions. The target platform determines size, alignment and calling convention.',
+                  f'[TypeRef]({type_refs}) — ссылка на полное описание типа. Два значения могут занимать одинаковое число байтов и иметь разные типы. При [обращении к C]({l2}) учитываются число уровней указателя, уточнения вроде `const` и размеры массива. Размер, выравнивание и способ передачи аргументов зависят от платформы.'), '',
              text(lang, '### Where a type is declared', '### Где объявлен тип'), '',
              text(lang, '| Kind | Declaration and use |', '| Вид | Объявление и применение |'),
              '| --- | --- |',
@@ -159,8 +159,8 @@ def render_catalog(table, lang, output):
                   f'| Shared type | A row in [type_table.lmx]({setting}), such as `uint`, `native_bool`, `const_char_ptr` or `va_list`. Plain pointers compose normally: `@int`, `@@char`, `@FILE`; `@` is the untyped native address. |',
                   f'| Общий тип | Строка [type_table.lmx]({setting}), например `uint`, `native_bool`, `const_char_ptr` или `va_list`. Простые указатели образуются обычным образом: `@int`, `@@char`, `@FILE`; `@` — нетипизированный нативный адрес. |'),
              text(lang,
-                  '| Library type | A named ordinary descriptor beside the adapters of that library, for example `LIBSSH2_SESSION` or `SDL_CompareCallback`. Its fields retain the native declaration and defining header. The adapter generator resolves the name in its library scope; the corresponding TypeRef registration in the kernel is a separate integration contract. |',
-                  '| Библиотечный тип | Именованное обычное описание рядом с адаптерами этой библиотеки, например `LIBSSH2_SESSION` или `SDL_CompareCallback`. Его поля сохраняют нативное объявление и определяющий заголовок. Имя разрешает генератор адаптеров в области библиотеки; регистрация соответствующего TypeRef в ядре — отдельный договор интеграции. |'),
+                  '| Library type | Look next to the methods that use it. For example, the declarations of `LIBSSH2_SESSION` and `SDL_CompareCallback` refer to their own library headers. |',
+                  '| Библиотечный тип | Объявлен рядом с методами своей библиотеки. Например, у `LIBSSH2_SESSION` и `SDL_CompareCallback` указаны заголовочные файлы, в которых определены эти типы. |'),
              text(lang,
                   '| Numeric family | One common `bigint`, `decimal` or `real` description with a concrete provider, build target and operations. A library payload with a similar name requires its own admitted conversion. |',
                   '| Числовое семейство | Одно общее описание `bigint`, `decimal` или `real` с конкретной библиотекой, целью сборки и операциями. Похожее имя хранимого библиотечного значения требует собственного допущенного преобразования. |'), '',
@@ -171,9 +171,6 @@ def render_catalog(table, lang, output):
                   'Например, `@LIBSSH2_SESSION` адресует непрозрачную сессию, описанную в ' + source_link('third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h', 'libssh2.h') +
                   '. Тип `SDL_CompareCallback` уже содержит указатель на функцию и сохраняет SDL-соглашение `SDLCALL` из ' + source_link('third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h', 'SDL_stdinc.h') +
                   '; дополнительный `@` адресовал бы ячейку указателя на функцию. Аннотация вроде `SDL_OUT_Z_CAP(maxlen)` задаёт сведения о границах, а не ещё один тип.'), '',
-             text(lang,
-                  '**Integration status.** Dev scalar rows describe the current compiler profile. Native rows configure adapter generation and retain the declarations used for lowering. Their full TypeRef binding is the integration contract; the kernel registration and the admission status of each call are checked separately. The ordinary descriptors keep their graph representation. Numeric providers have tested C99 reference code, while integration with the current TypeRef runtime is marked `LMX_INTEGRATION_NOT_RUN`.',
-                  '**Состояние интеграции.** Машинные строки dev описывают текущий профиль компилятора. Строки нативных типов задают настройки генератора адаптеров и сохраняют объявления для трансляции. Связь с полным TypeRef — проектируемый договор интеграции; регистрация в ядре и допуск каждого вызова проверяются отдельно. Обычные описания сохраняют своё представление в графе. Для числовых библиотек проверен код примера на C99; подключение к текущей среде исполнения с TypeRef отмечено `LMX_INTEGRATION_NOT_RUN`.'), '',
              text(lang, '**Sections:** ', '**Разделы:** ') + ' · '.join(
                  '[' + text(lang, en, ru) + '](#' + anchor + ')' for anchor, en, ru in GROUPS), '']
     for anchor, en, ru in GROUPS:
@@ -183,8 +180,8 @@ def render_catalog(table, lang, output):
         lines += [f'<a id="{anchor}"></a>', '', '### ' + text(lang, en, ru) + f' ({len(selected)})', '']
         if anchor == 'bootstrap-profiles':
             lines += [text(lang,
-                'These existing dev spellings retain their documented C projection. In particular, `bool` lowers to `int`, whereas the adapter name `native_bool` retains C `bool`; `ssize_t` lowers to `ptrdiff_t`, whereas `native_ssize_t` retains the actual POSIX typedef.',
-                'Эти существующие имена dev сохраняют указанную C-проекцию. В частности, `bool` транслируется в `int`, а имя адаптера `native_bool` сохраняет C `bool`; `ssize_t` транслируется в `ptrdiff_t`, а `native_ssize_t` сохраняет фактический POSIX typedef.'), '']
+                'Check the C spelling when names look alike. LMX `bool` maps to `int`, while `native_bool` preserves C `bool`. Likewise `ssize_t` maps to `ptrdiff_t` and `native_ssize_t` keeps the POSIX definition.',
+                'Для похожих имён проверьте столбец с типом C. Например, `bool` переводится в `int`, а `native_bool` сохраняет тип `bool` языка C. Аналогично `ssize_t` соответствует `ptrdiff_t`, а `native_ssize_t` сохраняет определение POSIX.'), '']
         elif anchor == 'native-arrays':
             lines += [text(lang,
                 'An array written as a C formal parameter adjusts only its outermost dimension to a pointer. These rows describe that native declaration; the language Array types `[]T` and `[N]T` retain their own descriptor and conversion contract.',
@@ -197,8 +194,8 @@ def render_catalog(table, lang, output):
                 'Именованный C-тип функции обратного вызова сохраняет исходное имя и соглашение вызова. Переходник к вызываемому LMX требует собственной реализации. Параметр-функция с пустыми `()` сохраняет неуточнённый список параметров; он не превращается в прототип `(void)`.'), '']
         elif anchor == 'numeric-types':
             lines += [text(lang,
-                f'The following bindings identify actual reference provider code and build targets. Precision, rounding, ownership and conversion remain explicit. The [integration guide]({numeric_guide}) records the former int-code reference ABI and the remaining TypeRef work; the kernel draft\'s internal `roots\\real` double slot is a separate implementation detail.',
-                f'Следующие привязки указывают реальный код библиотечных реализаций и цели сборки. Точность, округление, владение и преобразования заданы явно. [Руководство интеграции]({numeric_guide}) описывает прежний ABI примера с целыми кодами типов и оставшуюся работу с TypeRef; внутренний double-слот `roots\\real` чернового ядра — отдельная деталь реализации.'), '']
+                f'Choose `bigint` for large integers, `decimal` for decimal fractions or `real` for binary arithmetic with selectable precision. The [numeric guide]({numeric_guide}) explains how to choose precision and rounding and who owns the result.',
+                f'Для больших целых выберите `bigint`, для десятичных дробей — `decimal`, для двоичной арифметики с заданной точностью — `real`. В [разделе о числах]({numeric_guide}) разобраны выбор точности, округление и владение результатом.'), '']
         lines += [text(lang,
             '| LMX type | Exact native representation | Meaning and contract | Implementation and availability |',
             '| Тип LMX | Точное нативное представление | Смысл и договор | Реализация и доступность |'),
@@ -214,8 +211,7 @@ def render_catalog(table, lang, output):
                 context = row.get('context')
                 lines.append('- ' + code(row['lmxType']) + ': ' + operations + '. ' +
                              (text(lang, 'Context: ', 'Контекст: ') + code(context) + '. ' if context else '') +
-                             text(lang, 'Build: ', 'Сборка: ') + source_link(row['build']) +
-                             '; ' + code(row['status']) + '.')
+                             text(lang, 'Build: ', 'Сборка: ') + source_link(row['build']) + '.')
             lines += ['', text(lang,
                 f'Native `va_list` is separate from a numeric provider and from the ordinary `[]lmx` argument Array. At a high-level boundary, the existing [BridgeAbi\\VaList model]({abi}) records its owner and valid activation.',
                 f'Нативный `va_list` отличается от числовых семейств и обычного аргумента-массива `[]lmx`. На высокой границе существующая [модель BridgeAbi\\VaList]({abi}) хранит владельца и действительную активацию.'), '']
@@ -225,25 +221,23 @@ def render_catalog(table, lang, output):
 
 def render_varargs(lang, output):
     guide = relative_link(f'docs/core_catalog/types/README.{lang}.md', output) + '#c-varargs'
-    classifier = source_link('docs/core_catalog/types/c_abi_types.py')
-    compiler = source_link('lmx-dev/bootstrap/compiler.py')
     return '\n'.join([
         '<a id="c-varargs"></a>', '',
         text(lang, '## One Array argument for C `...`', '## Один аргумент-массив для C `...`'), '',
         text(lang,
-             f'The DATA declaration is `[]lmx: varargs`: one ordinary Array of links to typed Structures. A finite native specialization reads the elements in order and forms C arguments with default argument promotions. Ordinary `Emitter.door` in {compiler} emits the prepared call. The {classifier} plan retains `REQUIRES_VARARGS_SPECIALIZATION` until that executable specialization exists.',
-             f'В DATA записывается `[]lmx: varargs`: один обычный массив ссылок на типизированные Structures. Конечная нативная специализация читает элементы по порядку и формирует C-аргументы со стандартными повышениями типов. Обычный `Emitter.door` в {compiler} выводит подготовленный вызов. План {classifier} сохраняет `REQUIRES_VARARGS_SPECIALIZATION` до появления исполняемой специализации.'), '',
+             'A C function may accept a variable number of arguments after its fixed parameters. In LMX the variable part occupies one input, `[]lmx: varargs`. Each array element refers to a typed value. The adapter reads these elements in order and applies the default C promotions for that call.',
+             'У функции C после обязательных параметров может стоять `...`. В LMX этой части вызова соответствует один вход `[]lmx: varargs`. Элементы массива ссылаются на типизированные значения. Адаптер читает их по порядку и передаёт функции с обычными для C повышениями типов.'), '',
         text(lang,
-             f'The Array remains one LMX actual; this contract does not announce a generic dynamic unpacker. `va_list` keeps the selected ABI\'s native state and its `va_start` / `va_copy` / `va_end` activation lifecycle. See the [complete argument contract]({guide}).',
-             f'Массив остаётся одним фактическим аргументом LMX; этот договор не объявляет готовой универсальную динамическую распаковку. `va_list` сохраняет нативное состояние выбранного ABI и жизненный цикл активации `va_start` / `va_copy` / `va_end`. См. [полный договор аргумента]({guide}).'), '',
+             f'A `va_list` records the state of an argument traversal in C. Its lifetime follows `va_start`, `va_copy` and `va_end`. See [passing arguments]({guide}) for details.',
+             f'Тип `va_list` хранит состояние обхода аргументов в C. Время его жизни задают операции `va_start`, `va_copy` и `va_end`. Подробнее о [передаче аргументов]({guide}).'), '',
     ])
 
 
 def public_page(table, lang, output):
     title = text(lang, '# Types and implementations', '# Типы и реализации')
     nav = text(lang,
-        f'[Basic operators](basic.{lang}.md) · [All operator groups](../operators.{lang}.md) · [Document catalog](../catalog.{lang}.md)',
-        f'[Базовые операторы](basic.{lang}.md) · [Все группы операторов](../operators.{lang}.md) · [Каталог документов](../catalog.{lang}.md)')
+        f'[Basic operators](basic.{lang}.md) · [All operator groups](../operators.{lang}.md) · [Project documents LMX](../introduction.html?lang={lang})',
+        f'[Базовые операторы](basic.{lang}.md) · [Все группы операторов](../operators.{lang}.md) · [Документы проекта LMX](../introduction.html?lang={lang})')
     return title + '\n\n' + nav + '\n\n' + render_catalog(table, lang, output) + '\n' + render_varargs(lang, output)
 
 

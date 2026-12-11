@@ -1,0 +1,16 @@
+Values: 2 + 3
+
+Producer:
+    int: calls 0
+    return: lmx
+    make:
+        Producer\calls := Producer\calls + 1
+        return: @Values
+end: Producer
+
+Example:
+    return: int
+    run:
+        Producer\calls := 0
+        int: product 10 * Producer\make()
+        return: product * 10 + Producer\calls

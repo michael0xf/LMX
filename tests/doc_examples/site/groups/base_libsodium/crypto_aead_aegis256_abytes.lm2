@@ -1,0 +1,2 @@
+size_t: bytes crypto\libsodium\crypto_aead_aegis256_abytes()
+size_t: hexDigits bytes * 2

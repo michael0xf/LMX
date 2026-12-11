@@ -1,0 +1,5 @@
+ReadLwipHtonl:
+    net\lwip\u32_t: x
+    return: net\lwip\u32_t
+    run:
+        return: net\lwip\lwip_htonl(x)

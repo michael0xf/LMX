@@ -1,0 +1,5 @@
+ReadGetPenDeviceType:
+    io\input\sdl\SDL_PenID: instance_id
+    return: io\input\sdl\SDL_PenDeviceType
+    run:
+        return: io\input\sdl\GetPenDeviceType(instance_id)

@@ -1,0 +1,5 @@
+ReadMatSizeOf:
+    document\matrix\matio\enum_matio_types: data_type
+    return: document\matrix\matio\EXTERN_size_t
+    run:
+        return: document\matrix\matio\Mat_SizeOf(data_type)

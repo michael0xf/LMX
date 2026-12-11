@@ -1,0 +1,5 @@
+PairData:
+    int: count
+    return:
+        int: x
+        int: y

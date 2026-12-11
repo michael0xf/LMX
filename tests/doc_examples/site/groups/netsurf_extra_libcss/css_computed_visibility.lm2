@@ -1,0 +1,2 @@
+uint8_t: observed document\css\libcss\css_computed_visibility(style)
+int: matches observed = expected

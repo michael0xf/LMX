@@ -24,8 +24,6 @@ Python min and JavaScript Math.min do not hide the DP: all three candidates are 
 
 The shared EditCell computes one cell. The procedural form uses two while loops and explicitly fills the initial row; the functional form uses nested foldl over range. The latter retains a private current row and writes the cell result to avoid copying a growing prefix at every step. The code neither restricts tokens to int nor substitutes built-in string comparison for the supplied same.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `EditDistance\run(left right same)` |
@@ -205,12 +203,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `edit_unicode_tokens` | `{"left":["я","🙂","好"],"right":["я","好"]}` | `1` |
 | `edit_records` | `{"left":[{"key":1,"label":"a"},{"key":2,"label":"b"}],"right":[{"key":1,"label":"different"},{"key":3,"label":"c"}],"comparator":"key"}` | `1` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -220,4 +212,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

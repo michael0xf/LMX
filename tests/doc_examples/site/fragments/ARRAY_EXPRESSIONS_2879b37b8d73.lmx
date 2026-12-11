@@ -1,0 +1,8 @@
+@: cells A .(0)* B
+# [5 12; 21 32]
+@: explicitCells A .(2)* B
+# [5 12; 21 32]
+@: rowDots A .(1)[*] B
+# [17 53]
+@: wholeProduct A [*] B
+# [19 22; 43 50]

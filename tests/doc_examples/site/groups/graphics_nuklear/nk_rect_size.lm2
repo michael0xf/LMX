@@ -1,0 +1,5 @@
+ReadNkRectSize:
+    ui\nuklear\struct_nk_rect: inputStructNkRect1
+    return: ui\nuklear\struct_nk_vec2
+    run:
+        return: ui\nuklear\nk_rect_size(inputStructNkRect1)

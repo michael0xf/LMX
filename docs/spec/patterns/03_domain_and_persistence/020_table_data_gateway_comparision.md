@@ -1,14 +1,14 @@
 # 020. Table Data Gateway
 
-Один шлюз обслуживает все строки таблицы.
+Шлюз таблицы собирает в одном месте операции чтения и записи для всех её строк.
 
-## Общий сценарий
+## Пример
 
 Прочитать balance строки 7, затем обновить balance строки 9 на 200. SQL и параметры сосредоточены в шлюзе.
 
-**Ожидаемое наблюдение:** Вызваны SELECT с id=7 и UPDATE с cents=200,id=9; данные не вставлены в текст SQL.
+**Результат** — вызваны SELECT с id=7 и UPDATE с cents=200,id=9; данные не вставлены в текст SQL.
 
-**Граница сравнения:** Ядро сценария. Синтаксис ? в учебном драйвере — позиционный placeholder; адаптер переводит его в синтаксис конкретной БД. Транзакция определяется вызывающим.
+Синтаксис ? в учебном драйвере — позиционный placeholder; адаптер переводит его в синтаксис конкретной БД. Транзакция определяется вызывающим.
 
 ## LMX
 
@@ -39,8 +39,6 @@ class Accounts:
         return self.db.execute('UPDATE account SET cents = ? WHERE id = ?', cents, id)
 ```
 
-Синтаксис ? в учебном драйвере — позиционный placeholder; адаптер переводит его в синтаксис конкретной БД. Транзакция определяется вызывающим.
-
 [Отдельный листинг](examples/python/020_table_data_gateway.py)
 
 ## C#
@@ -56,19 +54,13 @@ public sealed class Accounts(IDb db) {
 }
 ```
 
-Синтаксис ? в учебном драйвере — позиционный placeholder; адаптер переводит его в синтаксис конкретной БД. Транзакция определяется вызывающим.
-
 [Отдельный листинг](examples/csharp/020_table_data_gateway.cs)
-
-## Разбор LMX
-
-db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
 
 ## Сопоставление
 
 LMX объединяет операции структурой, Python и C# классом. Это шлюз таблицы, а не объект одной строки.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -76,36 +68,10 @@ LMX объединяет операции структурой, Python и C# к�
 | Python | 214 | 6 |
 | C# | 280 | 8 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-One gateway serves every row in a table.
-
-**Scenario.** Read account 7; update account 9 to 200 cents. Keep SQL and parameters in the gateway.
-
-**Expected observation.** Run a parameterized SELECT for 7 and UPDATE for (200,9); do not concatenate values into SQL.
-
-**LMX.** db.scalar and db.execute are explicit parameterized-driver methods, with identical SQL in all listings.
-
-**Comparison.** An LMX Structure or a Python/C# class groups table-wide operations; this is not one object per row.
-
-**Scope and limitations.** The teaching driver uses positional ? placeholders and adapts them for its database. Transactions belong to the caller.
-
-### Dependencies and execution boundaries
-
-- **LMX:** db.scalar and db.execute are explicit parameterized-driver methods, with identical SQL in all listings.
-- **Python:** The teaching driver uses positional ? placeholders and adapts them for its database. Transactions belong to the caller.
-- **C#:** The teaching driver uses positional ? placeholders and adapts them for its database. Transactions belong to the caller.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Table Data Gateway](https://martinfowler.com/eaaCatalog/tableDataGateway.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

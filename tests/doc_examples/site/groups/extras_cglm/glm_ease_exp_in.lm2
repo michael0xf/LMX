@@ -1,0 +1,2 @@
+float: elapsed 0.5
+float: pixels 320.0 * math\linear\cglm\ease_exp_in(elapsed)

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+if: flag
+    matches += 1

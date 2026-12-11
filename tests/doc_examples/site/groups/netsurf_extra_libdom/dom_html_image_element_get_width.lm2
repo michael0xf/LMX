@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_image_element_get_width(image width)
+int: matched observed = expectedStatus

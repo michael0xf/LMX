@@ -1,0 +1,9 @@
+VoiceBand:
+    @audio\miniaudio\const_ma_bpf_config: speech
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 256

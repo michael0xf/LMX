@@ -1,0 +1,5 @@
+HexCheck:
+    return: int
+    run:
+        int: ascii 70
+        return: text\sdl\isxdigit(ascii)

@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glShadingRateEXT(rate)
+    calls += 1

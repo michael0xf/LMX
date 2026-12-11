@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
+if: flag
+    matches += 1

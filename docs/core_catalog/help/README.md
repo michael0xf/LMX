@@ -1,59 +1,32 @@
 # LMX library help
 
-This collection has one help topic for every C
-component in the pinned `SOURCES.json`: **181 components**. Each topic contains
-an English `Brief` followed by its Russian translation in `BriefTranslations\ru`.
-The topic is
-an ordinary LMX graph. Available fixed native declarations have usage examples
-and behavioral checks written as ordinary LMX method bodies.
-
-Start with [the LMX index](../bindings/_help_index.lmx), then open
-`bindings/<component>.help.lm2`. Colons and other non-identifier characters in
-the component ID become underscores in the filename and root key. Adapters
-are grouped by top-level package in `bindings/<package>.lm2`; the topic's
-`adapterFile` identifies the package file containing its selected operation.
-Within a package, each library keeps its own namespace and reuses DATA for
-methods with identical argument declarations and return type.
+The [operator guide](../../../html/operators.en.md) groups libraries by task.
+Choose **Example** in a library row to see the inputs, a short LMX method and the
+meaning of its result. For instance, [zlib](../bindings/help/base_zlib.md#example)
+shows how much extra space to reserve for 100 input bytes. The function link
+below the example opens the argument table and the C declaration.
 
 ## Reading a topic
 
-The structure follows the short-help / example / test organization of classic
-Pascal help:
+Use [the topic index](../bindings/_help_index.lmx) to find the corresponding
+LMX source. Each library has a file in `bindings/` named after its component
+with punctuation replaced by underscores. The topic for `base:zlib` is
+[base_zlib.help.lm2](../bindings/base_zlib.help.lm2).
 
-| Section | Contents |
+| Section | What to look for |
 | --- | --- |
-| `Brief` | Purpose, selected operation, C declaration, result models, pinned version and license. |
-| `BriefTranslations` | Adjacent translations of the title, summary, selected operation and Brief notes, grouped by language tag. Technical fields are shared with `Brief`. |
-| `Requirements` | Native header/build profile, initialized inputs and operation-specific preconditions. |
-| `Fixture` | Catalog ID, public adapter alias, actual call path and every native argument needed for the scenario. |
-| `Contracts` | Ordinary `::` signatures for any explicitly supplied observation functions. |
-| `Examples\usage\run` | Actual LMX code that invokes the selected existing adapter. |
-| `Tests` | The example/test entry paths, expected behavior and execution status. |
-| `Tests\behavior\check` | Actual LMX assertions; returns `1` for a pass and `0` for a mismatch. Unexpected exceptions propagate. |
-| `Sources` | Retained source paths, line numbers, SHA-256 hashes and upstream URLs with review status. |
+| `Brief` and `BriefTranslations` | The library’s purpose and the selected operation in English and Russian. |
+| `Requirements` | Which declarations and initialized inputs the operation needs. |
+| `Fixture` | The starting values and objects for the example, including buffer sizes. |
+| `Contracts` | Signatures of functions that read back changes to those objects. |
+| `Examples\usage\run` | The direct call to the adapter. |
+| `Tests\behavior\check` | The expected return value and any changes to output fields. |
+| `Sources` | The declarations, implementations and examples that establish those expectations. |
 
-The root `language` identifies the original prose language. The index retains
-titles in that language, and the source reader shows both language blocks.
-Additional languages follow the same [translation format](FORMAT.md#brief-translations).
-
-Paths stored in string fields use normal LMX string escaping. File paths are
-relative to the help file. `Tests.file` points to an LMX file, and `Tests.entry`
-points to a real method in that file. Retained C examples/tests are cited as
-evidence for the scenario; they are not substituted for the LMX test entry.
-
-The root links identify the package adapter, its native declarations and the
-component's per-method reference through `methodGuide`. Every
-published candidate has an Arguments block followed by its available source
-contract, results and usage. Function comments come from compatible pinned
-header/implementation declarations. Original upstream example excerpts link
-to their complete program; written LMX examples and call shapes are labelled
-separately. The coverage file distinguishes source prose, real upstream
-examples, written examples and declarations for which the retained source
-contains no individual prose (`bindings/help/coverage.json`).
-
-A short component topic demonstrates one selected operation. A declaration
-without a fixed, resolved native form has source requirements in its method
-reference and no invented executable wrapper.
+The topic’s `adapterFile` identifies the package containing the chosen method.
+The `methodGuide` link opens its reference entry. [How adapters share
+declarations](../GROUPED_ADAPTERS.en.md) explains how several library methods
+can use the same parameter list.
 
 ## Source layout and completion
 
@@ -75,9 +48,9 @@ Inside a method, the final `return` in this fragment is a sibling of `if` and
 `else`, so it executes after either selected branch:
 
 ```lmx
-@size_t: place reserve_query\find(arena; item)
+@size_t: place reserve_query\find(arena item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
@@ -103,11 +76,6 @@ SquareData:
 Here `return: int` belongs to DATA, while `return: x * x` is inside `square`.
 Placing the latter beside `square` would not make it that method's return.
 
-The same parser/semantic-checker boundary governs future MIX support: nested
-documents preserve their written structure, and semantic handlers do not
-rewrite it. This rule does not claim that the temporary bootstrap implements
-MIX or that the help corpus has passed a production semantic check.
-
 ## Direct examples
 
 Scenarios with literal inputs contain concrete expected results. Load the
@@ -118,7 +86,7 @@ For example, after loading the Jansson adapter and its help topic, these are
 LMX calls to the example and to its two-case check:
 
 ```lmx
-C99Help_acoustic_jansson\Examples\usage\run(major := 2; minor := 15; micro := 1)
+C99Help_acoustic_jansson\Examples\usage\run(major := 2, minor := 15, micro := 1)
 
 C99Help_acoustic_jansson\Tests\behavior\check()
 ```
@@ -126,101 +94,65 @@ C99Help_acoustic_jansson\Tests\behavior\check()
 The first call returns `0` for the pinned version. The check tests equal and
 lower version inputs and returns `1` only if both comparisons succeed. Other
 topics cover ordinary computations, conversions, bounds and target properties.
-The portable TLSF check accepts exactly `4` or `8`, rather than every integer
-between those values.
-
-An explicit call supplies its arguments again. An example's literal DATA
-initializers describe a fresh activation; they do not change the existing rule
-that an active shared DATA frame can be reused along a call chain.
+For example, the TLSF memory allocator can require either four-byte or
+eight-byte alignment. Its check accepts those two values.
 
 ## Native inputs and observations
 
-Every executable example declares the adapter's exact native inputs and
-native result in DATA. The `run` method forwards those inputs explicitly to
-its public adapter because the example and adapter have separate DATA scopes.
-Methods within one shared adapter DATA use their common lexical environment. A fixture creates and initializes native resources,
-keeps the needed storage live and releases it with the library's matching
-cleanup operation. Pointer arguments therefore refer to real initialized
-objects or buffers; a call shape by itself supplies no fixture.
+An example can start with a number, an open document or a writable buffer.
+The caller prepares those objects, keeps their storage available through the
+call and releases them when the library is finished with them.
 
-Scalar and enum results are compared in their declared native type. Pointer
-nullness checks compare the actual native pointer with zero. Examples that
-need output-buffer contents, a field of a returned native record, aliasing or
-state held by a native resource use ordinary LMX observation callables.
+Some functions report success in their return value and put the useful data
+elsewhere. For example, [Nanopb](../bindings/help/archives_nanopb.md#example)
+encodes 150 into a stream. The return value reports success. The stream holds
+the two output bytes, 150 and 1.
 
-An observer takes snapshots of the exact native inputs and, for a non-void
-operation, its native result. It returns a specified scalar or a live `[]u8`
-span. Its expected value is independently recorded from source evidence;
-the generated check performs the comparisons. For example, the Nanopb fixture
-exposes the actual output bytes and byte count; LMX checks length, the bytes
-`150` and `1`, count `2` and the encoder's native status. A byte observer returns
-the actual written span, with its owner alive until the check completes.
-
-When an observation necessarily performs a follow-up operation, its contract
-states the order: a heatshrink observer drains the same decoder after the
-pending-output assertion; a sqlite-vec observer runs the documented SQL on
-the same connection after registration. These contracts are fixture
-dependencies and retain execution status `NOT_RUN` until implemented and run.
+A check can use an **observer**, an LMX function that reads the result of
+the operation from its actual storage. In the Nanopb example the observer
+reads the written bytes. The check compares their count and contents with the
+expected values. It returns `1` on success and `0` on a mismatch. Unexpected
+exceptions propagate to the caller.
 
 ## State, lifetime and exceptions
 
-Native input values, independent expected values and observation functions are captured
-in CODE locals before the foreign call. This prevents callback reentry from
-changing those particular formal values through reused DATA. Native fixtures
-must still have exclusive or otherwise valid access to their resources, and
-observers must inspect the same operation's output.
-
-Use fresh or explicitly reset native fixture state for independent checks.
-An independent LMX activation has fresh DATA; a native object can outlive that
-activation and retain its own state. Keep input owners, callbacks, native
-results and returned array storage alive for the documented period, then use
-the library's matching cleanup operation. The topics identify ownership and
-cleanup requirements for their selected fixtures.
-
-The check copies `throws` from the actual supplied observation functions.
-The `::` type shape does not declare them nonthrowing. Unexpected failures
-propagate; no catch-all converts them to success. Synchronous C callbacks must
-produce their required immediate return value. No example introduces blocking
-`Message` exchange, implicit copy-back or executable nested function declarations.
-
-## Verification and execution status
-
-All example and behavioral-test bodies in this collection are **LMX**. Python
-files in `tools/` generate and audit source files; they are maintenance tools,
-not substitutes for the library usage examples or behavioral tests.
-
-The current result is a documented adapter integration draft. Production P0,
-the production translator and execution through the LMX runtime are
-**`NOT_RUN`**. The selected native C declarations, their build profile and any
-required fixture providers are prerequisites. A source-layout pass or a native-library probe
-does not establish that these LMX methods executed successfully.
-
-The verification report covers exact component coverage, real adapter entry
-paths and formal names, source hashes and lines, example/test links, concrete
-assertions, bounded lexical/layout checks and deterministic regeneration.
-Run the audit below to record its report under `build/`.
-Small native probes used while reviewing certain expected values are recorded
-separately; their scope is expected-value research, not LMX execution.
+Start each independent check with a fresh or reset object. When a second
+operation depends on the first, keep the same object. For example,
+[sqlite-vec](../bindings/help/sqlite_vec_sqlite_vec.md#example) registers its
+functions on a connection, so the follow-up query uses that connection.
 
 ## Maintenance
 
-[The format contract](FORMAT.md) describes the fields and splitting rule.
-`library_topics.json` is the reviewed generation input, including source
-provenance and adjacent `brief_translations` entries. Its `brief_languages` list
-sets the complete language coverage checked for every topic. The delivered `.help.lm2` files contain the user-facing help and
-the actual LMX bodies; no JSON interpreter is needed to read their graph.
+[The format guide](FORMAT.md) explains how to maintain these files.
+`library_topics.json` supplies the direct examples and their checks.
+`library_examples.json` contains the worked examples shared by the reference
+and operator pages. Each entry links one adapter ID to a single LMX fragment
+and two paragraphs in each language. The first paragraph sets up the task
+and the second explains the result. `usage_conditions.json` describes the
+inputs for the accompanying C excerpts.
 
-From the project root, the maintenance commands are:
+`group_examples.json` supplies the shorter examples beside individual methods.
+Choose a method from each group of the operator reference. Both translations
+share the same code. The [example index](../../../tests/doc_examples/site/groups/README.md)
+links each source to its four appearances.
+
+Some calls need a particular C option or a small conversion. The
+[explicit adapters](../bindings/typed/) declare their parameters in LM2.
+`typed_adapters.json` connects each original card ID to a public path, a C
+function, an optional selector and explanations in both languages. The help
+generator reads the argument order and result type from that path, verifies
+the C call and points to the method body. The native inventory keeps the
+original declarations, including diagnostics that must never be called.
+
+After changing the examples, regenerate both editions from the project root.
 
 ```sh
-python3 -B docs/core_catalog/tools/build_library_help.py --check
-python3 -B docs/core_catalog/tools/check_library_help.py --report build/bindings/library_help_checks.json
+python3 -B docs/core_catalog/tools/build_library_help.py
+python3 -B docs/core_catalog/tools/build_method_help.py --generate
+python3 -B tools/build_site_index.py --refresh-adapter-help
+python3 -B tests/doc_examples/tools/author/merge_doc_examples.py . --site
 ```
 
-To regenerate reviewed changes, run the first command without `--check`.
-After regenerating the native adapters, use `--refresh-binding-sources` to
-refresh their exact DATA, routes, source lines and hashes while preserving the
-reviewed scenario and its expected values. A different C declaration or arity
-stops that refresh for review. Changed behavior evidence also stops generation. Keep the component set equal to the current
-`SOURCES.json`, and preserve the original distinction between a runtime result,
-a static check and source-derived expectations.
+After changing an adapter, refresh the paths and declarations in its topic
+with `build_library_help.py --refresh-binding-sources`. Review any change to
+the declaration or the expected behaviour before publishing the example.

@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+    settingsChanged := 0

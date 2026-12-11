@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_namednodemap_get_length(map length)
+int: matched observed = expectedStatus

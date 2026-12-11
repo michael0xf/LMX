@@ -2,11 +2,34 @@
 
 Pinned source version: `v1.1.0`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `jsmn_parse`
+
+Initialize the parser with `jsmn_init`. The object `{"a":1}` occupies seven bytes. Reserve three token records to describe its parts.
+
+```lm2
+ReadJsonObject:
+    @document\json\jsmn\jsmn_parser: parser
+    const_char_ptr: json
+    @document\json\jsmn\jsmntok_t: tokens
+    return: int
+    run:
+        const_size_t: length 7
+        const_uint: capacity 3
+        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
+```
+
+Result 3 means the object, key `a` and number 1 all fit. Token offsets refer to the input text, so keep it while reading the values.
+
+[`jsmn_parse`](#method-capi_b68087f984a35ebb)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
@@ -30,8 +53,6 @@ Create JSON parser over an array of tokens
 ```lm2
 document\json\jsmn\jsmn_init(input_parser)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456)
 
@@ -68,8 +89,6 @@ Run JSON parser. It parses a JSON data string into and array of tokens, each des
 ```lm2
 document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265)
 

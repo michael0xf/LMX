@@ -1,0 +1,7 @@
+ReadTsVecDot:
+    @math\spline\tinyspline\const_tsReal: x
+    @math\spline\tinyspline\const_tsReal: y
+    size_t: dim
+    return: math\spline\tinyspline\tsReal
+    run:
+        return: math\spline\tinyspline\ts_vec_dot(x y dim)

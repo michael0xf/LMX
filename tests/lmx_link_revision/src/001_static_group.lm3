@@ -1,0 +1,11 @@
+Parts: 2 + 3
+Sink:
+    int: value
+    return: int
+    read:
+        return: value
+
+Probe:
+    return: int
+    run:
+        return: Sink\read(10 * Parts)

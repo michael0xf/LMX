@@ -1,0 +1,2 @@
+double: observed math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+double: difference observed - reference

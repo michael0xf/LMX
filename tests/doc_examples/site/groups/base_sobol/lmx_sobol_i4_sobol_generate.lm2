@@ -1,0 +1,2 @@
+@float: address random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+int: hasAddress address != 0

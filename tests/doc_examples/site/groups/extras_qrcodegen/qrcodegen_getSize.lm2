@@ -1,0 +1,2 @@
+int: measured image\code\qrcodegen\qrcodegen_getSize(qrcode)
+int: atLeast16 measured >= 16

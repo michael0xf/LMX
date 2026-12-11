@@ -1,0 +1,4 @@
+int: matches 0
+ui\nuklear\nk_bool: flag ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+if: flag
+    matches += 1

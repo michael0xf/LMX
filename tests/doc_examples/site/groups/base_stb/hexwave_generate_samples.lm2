@@ -1,0 +1,3 @@
+if: hasItem
+    image\stb\hexwave_generate_samples(output num_samples hex freq)
+    calls += 1

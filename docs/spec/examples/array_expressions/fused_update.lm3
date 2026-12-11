@@ -3,7 +3,6 @@
 # these calls supply both actuals, so no same-named caller fields are used.
 # fuse creates a fresh result; ordinary := then snapshots/admit/writes values.
 # With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
-# Production parser/runtime: NOT_RUN.
 
 FusedUpdate:
     []: values

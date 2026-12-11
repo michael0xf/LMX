@@ -1,0 +1,5 @@
+ChannelName:
+    return: const_char_ptr
+    run:
+        audio\miniaudio\ma_channel: channel 2
+        return: audio\miniaudio\ma_channel_position_to_string(channel)

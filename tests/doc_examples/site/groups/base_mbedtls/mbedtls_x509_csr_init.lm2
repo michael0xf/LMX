@@ -1,0 +1,3 @@
+if: settingsChanged
+    crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr)
+    settingsChanged := 0

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag number\bigint\imath\mp_int_divisible_value(a v)
+if: flag
+    matches += 1

@@ -1,0 +1,5 @@
+MedianPosition:
+    return: double
+    run:
+        double: probability 0.5
+        return: math\cephes\ndtri(probability)

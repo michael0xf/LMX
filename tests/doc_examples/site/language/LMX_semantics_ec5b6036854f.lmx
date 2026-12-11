@@ -1,0 +1,6 @@
+MatrixPowerValues:
+    return: @
+    run:
+        throws: copy(@`[**]`\throws)
+        [2][2]int: a [2 1 0 3]
+        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)

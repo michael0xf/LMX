@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\sdl\Init(flags)
+if: flag
+    matches += 1

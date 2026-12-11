@@ -1,0 +1,5 @@
+ReadScratchAllocator:
+    @os\gb\gbScratchMemory: s
+    return: os\gb\gbAllocator
+    run:
+        return: os\gb\scratch_allocator(s)

@@ -1,0 +1,5 @@
+CubeEdge:
+    return: double
+    run:
+        double: volume 125.0
+        return: math\cephes\cbrt(volume)

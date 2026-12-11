@@ -1,0 +1,2 @@
+document\hdf5\hdf5\herr_t: status document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+int: failed status < 0

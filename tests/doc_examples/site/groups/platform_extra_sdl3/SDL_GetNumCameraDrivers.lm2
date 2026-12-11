@@ -1,0 +1,2 @@
+int: measured image\capture\sdl\GetNumCameraDrivers()
+int: atLeast16 measured >= 16

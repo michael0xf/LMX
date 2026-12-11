@@ -1,0 +1,3 @@
+if: settingsChanged
+    control\pid\PIDController_Init(pid)
+    settingsChanged := 0

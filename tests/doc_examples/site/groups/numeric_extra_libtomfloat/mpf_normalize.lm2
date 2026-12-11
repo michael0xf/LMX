@@ -1,0 +1,2 @@
+int: observed number\real\libtomfloat\mpf_normalize(a)
+int: matches observed = expected

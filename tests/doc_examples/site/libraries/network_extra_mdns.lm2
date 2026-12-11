@@ -1,0 +1,5 @@
+DnsNumber:
+    const_void_ptr: bytes
+    return: uint16_t
+    run:
+        return: net\discovery\mdns\mdns_ntohs(bytes)

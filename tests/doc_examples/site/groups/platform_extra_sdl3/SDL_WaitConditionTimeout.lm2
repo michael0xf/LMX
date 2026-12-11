@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+if: flag
+    matches += 1

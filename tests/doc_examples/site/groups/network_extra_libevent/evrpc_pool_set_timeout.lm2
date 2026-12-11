@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
+    settingsChanged := 0

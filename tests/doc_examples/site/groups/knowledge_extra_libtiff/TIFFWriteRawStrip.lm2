@@ -1,0 +1,8 @@
+ReadTIFFWriteRawStrip:
+    @image\tiff\libtiff\TIFF: tif
+    uint32_t: strip
+    @: data
+    image\tiff\libtiff\tmsize_t: cc
+    return: image\tiff\libtiff\tmsize_t
+    run:
+        return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)

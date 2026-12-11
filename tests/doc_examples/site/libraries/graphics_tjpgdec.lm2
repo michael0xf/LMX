@@ -1,0 +1,9 @@
+ReadJpegHeader:
+    @image\tjpgdec\JDEC: decoder
+    image\tjpgdec\jd_prepare_infunc_callback: readBytes
+    @: pool
+    @: source
+    return: image\tjpgdec\JRESULT
+    run:
+        size_t: capacity 4096
+        return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)

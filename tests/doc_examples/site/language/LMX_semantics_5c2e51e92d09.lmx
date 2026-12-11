@@ -1,0 +1,2 @@
+int: normal 2 + 3 * 4
+int: sequential linear(2 + 3 * 4)

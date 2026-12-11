@@ -1,0 +1,5 @@
+PixelLabel:
+    return: const_char_ptr
+    run:
+        image\sdl\SDL_PixelFormat: format 0x17101803
+        return: image\sdl\GetPixelFormatName(format)

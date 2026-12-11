@@ -1,0 +1,2 @@
+@number\decimal\mpdecimal\mpd_t: address number\decimal\mpdecimal\qnew_size(nwords)
+int: hasAddress address != 0

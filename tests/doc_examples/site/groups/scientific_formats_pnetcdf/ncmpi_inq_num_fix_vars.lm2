@@ -1,0 +1,2 @@
+int: status document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+int: succeeded status = 0

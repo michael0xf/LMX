@@ -2,11 +2,32 @@
 
 Pinned source version: `pinned upstream HEAD`. License: Unlicense.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `re_match`
+
+Find a run of one or more letters a in `caaab`. Supply C strings `a+` and `caaab`, plus space for the match length.
+
+```lm2
+FindRun:
+    const_char_ptr: pattern
+    const_char_ptr: subject
+    @int: matchLength
+    return: int
+    run:
+        return: text\tiny_regex_c\re_match(pattern subject matchLength)
+```
+
+The function returns offset 1 and stores length 3 in `matchLength`. The matched text is `aaa`.
+
+[`re_match`](#method-capi_25f09bf8f4ed9160)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
@@ -32,8 +53,6 @@ Compile regex string pattern to a regex_t-array.
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
@@ -71,8 +90,6 @@ Public functions:
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
 Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57) · [re.h:58](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
@@ -106,8 +123,6 @@ Find matches of the compiled pattern inside text.
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 

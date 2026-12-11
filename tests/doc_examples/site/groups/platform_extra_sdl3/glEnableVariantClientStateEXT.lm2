@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\gpu\sdl\glEnableVariantClientStateEXT(id)
+    settingsChanged := 0

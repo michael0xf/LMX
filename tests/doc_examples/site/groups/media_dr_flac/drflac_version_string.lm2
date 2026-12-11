@@ -1,0 +1,2 @@
+const_char_ptr: address audio\dr_flac\drflac_version_string()
+int: hasAddress address != 0

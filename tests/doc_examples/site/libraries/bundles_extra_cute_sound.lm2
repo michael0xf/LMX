@@ -1,0 +1,6 @@
+MonoSource:
+    @audio\cute_sound\const_cs_audio_source_t: recording
+    return: int
+    run:
+        int: channels audio\cute_sound\cs_get_channel_count(recording)
+        return: channels = 1

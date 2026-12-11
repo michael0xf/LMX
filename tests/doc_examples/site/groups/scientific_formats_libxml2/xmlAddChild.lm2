@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlNode: address document\xml\libxml2\xmlAddChild(parent cur)
+int: hasAddress address != 0

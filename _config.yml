@@ -18,6 +18,7 @@ include:
   # directories and file types, while docs/tasks and other branches stay excluded.
   - '[c]ore_catalog'
   - '[b]indings'
+  - '[t]yped'
   - '[n]ative'
   - '[s]ource'
   - '[p]lans'
@@ -591,6 +592,14 @@ include:
   - 089_supervision_tree_comparision.en.md
   - 090_map_reduce_comparision.md
   - 090_map_reduce_comparision.en.md
+  - 109_request_response_ask_comparision.md
+  - 109_request_response_ask_comparision.en.md
+  - 110_become_selective_stash_comparision.md
+  - 110_become_selective_stash_comparision.en.md
+  - 111_phased_message_lifecycle_comparision.md
+  - 111_phased_message_lifecycle_comparision.en.md
+  - 112_external_blocking_adapter_comparision.md
+  - 112_external_blocking_adapter_comparision.en.md
   - LMX_Comparison_07_state_coordination.md
   - LMX_Comparison_07_state_coordination.en.md
   - 065_read_write_lock_comparision.md

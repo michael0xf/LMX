@@ -1,0 +1,9 @@
+WhiteNoise:
+    @audio\miniaudio\const_ma_noise_config: white
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 0

@@ -1,0 +1,6 @@
+SignedZeros:
+    number\float\softfloat\float32_t: positive
+    number\float\softfloat\float32_t: negative
+    return: native_bool
+    run:
+        return: number\float\softfloat\f32_eq(positive negative)

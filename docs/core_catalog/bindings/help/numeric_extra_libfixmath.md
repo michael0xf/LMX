@@ -2,11 +2,36 @@
 
 Pinned source version: `snapshot aa19cbf9142c`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `fix16_to_float`
+
+Q16.16 reserves 16 binary digits for the fractional part. Convert the raw integer 98304 to a floating-point value.
+
+```lm2
+DecodeFixed:
+    return: float
+    run:
+        number\fixed\libfixmath\fix16_t: encoded 98304
+        return: number\fixed\libfixmath\fix16_to_float(encoded)
+```
+
+Dividing by 65536 gives 1.5, the value returned by the conversion.
+
+[`fix16_to_float`](#method-capi_1dd2bf772f44f74d)
+
+## Function examples
+
+[`fix16_ceil`](#worked-capi_5c0074ee8322ff16) · [`fix16_cos`](#worked-capi_f2280b5d9af141f7) · [`fix16_exp`](#worked-capi_e5be00fd202178d4) · [`fix16_from_int`](#worked-capi_cd4c00569622717f)
+
+[`fix16_max`](#worked-capi_f1fe33966d5d494f) · [`fix16_sq`](#worked-capi_0516cccff336be1e) · [`fract32_create`](#worked-capi_618bdcb3cef9e74d) · [`uint32_log2`](#worked-capi_f94f26a077d4e61b)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
@@ -36,8 +61,6 @@ use the functions above.
 ```lm2
 number\fixed\libfixmath\fix16_abs(input_x)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106)
 
@@ -71,8 +94,6 @@ Returns the arccosine of the given fix16_t.
 number\fixed\libfixmath\fix16_acos(input_inValue)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_trig.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-156)
 
 Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L188) · [fix16.h:190](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L190)
@@ -105,8 +126,6 @@ Subtraction and addition with overflow detection. The versions without overflow 
 ```lm2
 number\fixed\libfixmath\fix16_add(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-9)
 
@@ -142,8 +161,6 @@ Returns the arcsine of the given fix16_t.
 number\fixed\libfixmath\fix16_asin(input_inValue)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_trig.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-134)
 
 Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L184) · [fix16.h:186](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L186)
@@ -175,8 +192,6 @@ Returns the arctangent of the given fix16_t.
 ```lm2
 number\fixed\libfixmath\fix16_atan(input_inValue)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16_trig.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-230)
 
@@ -211,8 +226,6 @@ Returns the arctangent of inY/inX.
 number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_trig.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-161)
 
 Source: [fix16.h:196](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L196) · [fix16.h:198](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L198)
@@ -243,7 +256,20 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 number\fixed\libfixmath\fix16_ceil(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_5c0074ee8322ff16"></a>
+**LMX example · `fix16_ceil`**
+
+Collect the inputs of `fix16_ceil` in one method description.
+
+```lm2
+ReadFix16Ceil:
+    number\fixed\libfixmath\fix16_t: x
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_ceil(x)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110)
 
@@ -277,8 +303,6 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116)
 
 Source: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L116)
@@ -311,7 +335,20 @@ Returns the cosine of the given fix16_t.
 number\fixed\libfixmath\fix16_cos(input_inAngle)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f2280b5d9af141f7"></a>
+**LMX example · `fix16_cos`**
+
+Collect the inputs of `fix16_cos` in one method description.
+
+```lm2
+ReadFix16Cos:
+    number\fixed\libfixmath\fix16_t: inAngle
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_cos(inAngle)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **C implementation:** [fix16_trig.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-118)
 
@@ -342,8 +379,6 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 ```lm2
 number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205)
 
@@ -382,8 +417,6 @@ do not have hardware division.
 number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation — source variants:** [fix16.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-293) · [fix16.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-379)
 
 Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L374) · [fix16.h:140](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L140) · [fix16.h:142](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L142)
@@ -416,7 +449,20 @@ Returns the exponent (e^) of the given fix16_t.
 number\fixed\libfixmath\fix16_exp(input_inValue)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_e5be00fd202178d4"></a>
+**LMX example · `fix16_exp`**
+
+Collect the inputs of `fix16_exp` in one method description.
+
+```lm2
+ReadFix16Exp:
+    number\fixed\libfixmath\fix16_t: inValue
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_exp(inValue)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **C implementation:** [fix16_exp.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-17)
 
@@ -448,8 +494,6 @@ static inline fix16_t fix16_floor ( fix16_t x )
 number\fixed\libfixmath\fix16_floor(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108)
 
 Source: [fix16.h:108](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L108)
@@ -480,8 +524,6 @@ static inline fix16_t fix16_from_dbl ( double a )
 number\fixed\libfixmath\fix16_from_dbl(input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85)
 
 Source: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
@@ -511,8 +553,6 @@ static inline fix16_t fix16_from_float ( float a )
 ```lm2
 number\fixed\libfixmath\fix16_from_float(input_a)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76)
 
@@ -546,7 +586,20 @@ Conversion functions between fix16_t and float/integer. These are inlined to all
 number\fixed\libfixmath\fix16_from_int(input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_cd4c00569622717f"></a>
+**LMX example · `fix16_from_int`**
+
+Collect the inputs of `fix16_from_int` in one method description.
+
+```lm2
+ReadFix16FromInt:
+    int: a
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_from_int(a)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57)
 
@@ -580,8 +633,6 @@ Convert string to a fix16_t value Ignores spaces at beginning and end. Returns f
 number\fixed\libfixmath\fix16_from_str(input_buf)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_str.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-76)
 
 Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L240) · [fix16.h:244](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L244)
@@ -614,8 +665,6 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-510)
 
 Source: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
@@ -647,8 +696,6 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 ```lm2
 number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-518)
 
@@ -684,8 +731,6 @@ Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-502)
 
 Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L160) · [fix16.h:162](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L162)
@@ -717,8 +762,6 @@ Returns the natural logarithm of the given fix16_t.
 ```lm2
 number\fixed\libfixmath\fix16_log(input_inValue)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16_exp.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-73)
 
@@ -761,8 +804,6 @@ This can be used as a helper function to calculate powers with non-integer power
 number\fixed\libfixmath\fix16_log2(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_exp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-177)
 
 Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L167) · [fix16.h:227](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L227) · [fix16.h:229](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L229)
@@ -794,7 +835,21 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 number\fixed\libfixmath\fix16_max(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f1fe33966d5d494f"></a>
+**LMX example · `fix16_max`**
+
+Collect the inputs of `fix16_max` in one method description.
+
+```lm2
+ReadFix16Max:
+    number\fixed\libfixmath\fix16_t: x
+    number\fixed\libfixmath\fix16_t: y
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_max(x y)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114)
 
@@ -826,8 +881,6 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 ```lm2
 number\fixed\libfixmath\fix16_min(input_x input_y)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112)
 
@@ -862,8 +915,6 @@ Divides the first given fix16_t by the second and returns the result.
 number\fixed\libfixmath\fix16_mod(input_x input_y)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-475)
 
 Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L154) · [fix16.h:156](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L156)
@@ -897,8 +948,6 @@ Multiplies the two given fix16_t's and returns the result.
 number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation — source variants:** [fix16.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-71) · [fix16.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-116) · [fix16.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-177)
 
 Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L136) · [fix16.h:138](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L138)
@@ -928,8 +977,6 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 ```lm2
 number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201)
 
@@ -963,8 +1010,6 @@ Saturating arithmetic
 ```lm2
 number\fixed\libfixmath\fix16_sadd(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-40)
 
@@ -1001,8 +1046,6 @@ Wrapper around fix16_div to add saturating arithmetic.
 number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-459)
 
 Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149) · [fix16.h:151](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L151)
@@ -1035,8 +1078,6 @@ Returns the sine of the given fix16_t.
 number\fixed\libfixmath\fix16_sin(input_inAngle)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_trig.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-56)
 
 Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L172) · [fix16.h:174](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L174)
@@ -1068,8 +1109,6 @@ Returns the sine of the given fix16_t.
 ```lm2
 number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16_trig.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-23)
 
@@ -1104,8 +1143,6 @@ This is a wrapper for fix16_log2 which implements saturation arithmetic.
 ```lm2
 number\fixed\libfixmath\fix16_slog2(input_x)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16_exp.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-204)
 
@@ -1142,8 +1179,6 @@ Wrapper around fix16_mul to add saturating arithmetic.
 number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-258)
 
 Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L257) · [fix16.h:145](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L145) · [fix16.h:147](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L147)
@@ -1176,7 +1211,20 @@ Returns the square of the given fix16_t.
 number\fixed\libfixmath\fix16_sq(input_x)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_0516cccff336be1e"></a>
+**LMX example · `fix16_sq`**
+
+Collect the inputs of `fix16_sq` in one method description.
+
+```lm2
+ReadFix16Sq:
+    number\fixed\libfixmath\fix16_t: x
+    return: number\fixed\libfixmath\fix16_t
+    run:
+        return: number\fixed\libfixmath\fix16_sq(x)
+```
+
+Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
 **Implementation in header:** [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216)
 
@@ -1219,8 +1267,6 @@ to break it for now. It doesn't slow the code much overall.
 number\fixed\libfixmath\fix16_sqrt(input_inValue)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_sqrt.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-12)
 
 Source: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_sqrt.c#L3) · [fix16.h:210](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L210) · [fix16.h:212](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L212)
@@ -1252,8 +1298,6 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 number\fixed\libfixmath\fix16_ssub(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-51)
 
 Source: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
@@ -1284,8 +1328,6 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_sub(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fix16.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-25)
 
@@ -1321,8 +1363,6 @@ Returns the tangent of the given fix16_t.
 number\fixed\libfixmath\fix16_tan(input_inAngle)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_trig.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-125)
 
 Source: [fix16.h:180](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L180) · [fix16.h:182](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L182)
@@ -1352,8 +1392,6 @@ static inline double fix16_to_dbl ( fix16_t a )
 ```lm2
 number\fixed\libfixmath\fix16_to_dbl(input_a)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59)
 
@@ -1385,8 +1423,6 @@ static inline float fix16_to_float ( fix16_t a )
 number\fixed\libfixmath\fix16_to_float(input_a)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58)
 
 Source: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
@@ -1416,8 +1452,6 @@ static inline int fix16_to_int ( fix16_t a )
 ```lm2
 number\fixed\libfixmath\fix16_to_int(input_a)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61)
 
@@ -1451,8 +1485,6 @@ Convert fix16_t value to a string. Required buffer length for largest values is 
 number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fix16_str.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-44)
 
 Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L235) · [fix16.h:238](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L238)
@@ -1482,8 +1514,6 @@ static inline uint32_t fix_abs ( fix16_t in )
 ```lm2
 number\fixed\libfixmath\fix_abs(input_in)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246)
 
@@ -1518,7 +1548,21 @@ Creates a fraction using unsigned integers.
 number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_618bdcb3cef9e74d"></a>
+**LMX example · `fract32_create`**
+
+Collect the inputs of `fract32_create` in one method description.
+
+```lm2
+ReadFract32Create:
+    uint32_t: inNumerator
+    uint32_t: inDenominator
+    return: number\fixed\libfixmath\fract32_t
+    run:
+        return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)
+```
+
+Calling `run` yields a `fract32_t` value that another method of the same input type can receive.
 
 **C implementation:** [fract32.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-5)
 
@@ -1551,8 +1595,6 @@ Inverts the given fraction, swapping the numerator and the denominator.
 ```lm2
 number\fixed\libfixmath\fract32_invert(input_inFract)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [fract32.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-27)
 
@@ -1587,8 +1629,6 @@ Performs saturated (overflow-protected) multiplication with the two given fracti
 number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fract32.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-36)
 
 Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L33) · [fract32.h:35](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L35)
@@ -1622,8 +1662,6 @@ Performs unsigned saturated (overflow-protected) multiplication with the two giv
 number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [fract32.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-32)
 
 Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L29) · [fract32.h:31](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L31)
@@ -1656,7 +1694,17 @@ Performs an unsigned log-base2 on the specified unsigned integer and returns the
 number\fixed\libfixmath\uint32_log2(input_inVal)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_f94f26a077d4e61b"></a>
+**LMX example · `uint32_log2`**
+
+Compare the result of `uint32_log2` with a reference value `expected` of the same type.
+
+```lm2
+uint32_t: observed number\fixed\libfixmath\uint32_log2(inVal)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [uint32.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.c&lang=en#line-5)
 

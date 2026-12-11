@@ -1,10 +1,6 @@
 # Design patterns in Lingvamyxa: 10–18
 
-English edition. 21 November 2026.
-
-This continues the first nine examples with State, Chain of Responsibility, Composite, Proxy, Facade, Builder, Prototype, Memento and Bridge. The order is instructional, not a popularity ranking. A concise Python implementation is the architectural starting point: related LMX methods share DATA, with demo placed in the same natural group.
-
-Each pattern has a common scenario in LMX, Python, Java, C++, C#, TypeScript, Go and Rust. The individual comparison files contain all eight programs and their measurements. This guide reproduces exactly the same LMX programs and explains how they work.
+Each section illustrates a way to organize a program. Follow the calls and compare the result with the number in the table. The link beside each heading lets you compare solutions in eight languages.
 
 ## Reading the examples
 
@@ -44,6 +40,12 @@ The main metric counts non-whitespace characters in each complete displayed prog
 
 ## 10. State
 
+In State, the current state determines the next action of an object.
+
+`current` holds a method reference. `closed` returns 0 and selects `opened`. In turn, `opened` returns 1 and selects `closed`. Three calls produce 0, 1 and 0. The example returns their sum.
+
+[Compare eight solutions](10_state_comparison.en.md)
+
 The current state chooses the behavior of the next call.
 
 ```lmx
@@ -77,6 +79,12 @@ States are callable behaviors; a separate State class hierarchy is not required.
 [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)
 
 ## 11. Chain of Responsibility
+
+Chain of Responsibility passes a request along a sequence of handlers until one accepts it.
+
+`negative` returns 1 for a negative number and `even` returns 2 for an even one. Zero passes the request on. The inputs −2, 4 and 3 yield 1, 2 and 0. With `even` first, −2 yields 2.
+
+[Compare eight solutions](11_chain_of_responsibility_comparison.en.md)
 
 Two replaceable handlers: the second receives a request only if the first declines.
 
@@ -117,6 +125,12 @@ A minimal chain of exactly two configurable handlers. The first accepting handle
 [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)
 
 ## 12. Composite
+
+Composite lets a caller treat an individual item and a group of items alike.
+
+A `Leaf` returns its number. A `Pair` calls `total` on both children and adds their answers. The inner pair contributes 3 + 5 and the outer pair adds 2.
+
+[Compare eight solutions](12_composite_comparison.en.md)
 
 A leaf and a binary composition expose the same total operation; Pair recursively adds its children’s results.
 
@@ -179,6 +193,12 @@ Pair:
 ```
 ## 13. Proxy
 
+A proxy accepts the same requests as the underlying operation and decides which to forward.
+
+`proxy` rejects −3 and returns 0. It forwards 7 to `real`, which doubles it to 14. Now `request` points directly to `real`, so a second call with −3 gives −6.
+
+[Compare eight solutions](13_proxy_comparison.en.md)
+
 The proxy and service share one interface. The proxy rejects a negative request and delegates an admitted one.
 
 ```lmx
@@ -210,6 +230,12 @@ This is a minimal protection proxy with a fixed service and a numeric admission 
 
 ## 14. Facade
 
+A facade brings several operations together behind a single call.
+
+`quote` calculates the cost of an order. Three items at 10 cost 30. Shipping depends on weight and zone and costs 2 × 2 + 1 × 5 = 9. The named arguments `weight` and `zone` pass these inputs to `fee`.
+
+[Compare eight solutions](14_facade_comparison.en.md)
+
 An order quote combines product pricing and shipping; the client calls one quote operation.
 
 ```lmx
@@ -239,6 +265,12 @@ The facade coordinates two independently callable operations for product pricing
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
 ## 15. Builder
+
+Builder lets a caller specify the properties of an object in stages.
+
+Set the width to 3 and height to 4. `finish` produces a rectangle of area 12. Use the same builder to create a second rectangle with sides 5 and 2. Its area is 10.
+
+[Compare eight solutions](15_builder_comparison.en.md)
 
 Stepwise rectangle construction that returns an independent finished product.
 
@@ -279,6 +311,12 @@ One product type, two steps, builder reuse and independent results. A separate D
 [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder) · [Refactoring.Guru — Builder in Python](https://refactoring.guru/design-patterns/builder/python/example)
 
 ## 16. Prototype
+
+A prototype provides the starting values for a new object.
+
+`score` computes `10 * x + y`. First `bindFields` binds it to the point (7, 4). Using that point as a prototype, we change only `y` to 9. The scores are 74 and 79.
+
+[Compare eight solutions](16_prototype_comparison.en.md)
 
 Copy an already configured instance, preserving its behavior and independent fields.
 
@@ -329,6 +367,12 @@ The complete bindFields/composeData implementation and its separate cost appear 
 
 ## 17. Memento
 
+A memento stores an object’s state so the object can restore it later.
+
+The editor saves snapshots at 5 and 9, then changes the value to 13. We restore the first and then the second snapshot. To show both readings, we put the first in the tens place and the second in the units place.
+
+[Compare eight solutions](17_memento_comparison.en.md)
+
 The state owner creates two snapshots and restores them when the caretaker requests it.
 
 ```lmx
@@ -371,6 +415,12 @@ This is a minimal Memento with a cooperative API contract: the caretaker neither
 
 ## 18. Bridge
 
+Bridge lets a caller choose a control and a device independently.
+
+`basic` passes level 4 unchanged and `boost` raises it to 5. The radio doubles the level and the speaker triples it. The four combinations produce 8, 12, 15 and 10.
+
+[Compare eight solutions](18_bridge_comparison.en.md)
+
 Two controls combine with two device implementations. The control and device can change independently.
 
 ```lmx
@@ -407,10 +457,3 @@ This is a functional Bridge: independently varying abstractions and implementati
 **LMX: 315** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)
-
-## Verification
-
-The LMX listings are identical to the individual comparison files. They were reviewed against the agreed rules and the author’s clarifications; the LMX kernel was not run here. Actual execution and static-review status for the other languages is recorded in each comparison file. The Excel and PDF figures were calculated from these same listings.
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms

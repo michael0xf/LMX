@@ -1,0 +1,3 @@
+if: hasItem
+    random\pcg_c\pcg32_advance(delta)
+    calls += 1

@@ -1,0 +1,5 @@
+FirstDraw:
+    @random\xoshiro\lmx_rng: generator
+    return: uint64_t
+    run:
+        return: random\xoshiro\lmx_rng_next(generator)

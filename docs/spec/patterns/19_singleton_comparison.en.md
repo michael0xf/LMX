@@ -1,39 +1,12 @@
 # 19. Singleton: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 19–23.
+Singleton gives different parts of a program access to one instance.
 
-## Task
+## How the example works
 
-Within one sequential context, obtain Settings twice, write value = 7 through the first reference, and read 7 through the second. Repeated access does not copy the state.
+We request the settings twice, write 7 to `value` through the first reference, then read it through the second.
 
-**External LMX invocation:** `Demo\run()`. **Expected result: 7.**
-
-The uniqueness scope is one provider in one sequential context; in LMX this is one Message. This is an example of a single provided object, rather than a prohibition on deliberately creating or copying another object. Cross-process uniqueness and concurrent initialization are outside the scenario. In Rust, the context is represented by thread_local; the Rc reference is cloned, rather than Settings, and Cell provides a mutable scalar field without locks. The other programs are also considered only within one sequential context.
-
-## LMX architecture
-
-The named Structure Settings is already a single object in the LMX graph. get returns that exact Structure; neither `copy` nor `merge` is called. As in the Python provider with a single settings, first and second denote the same object. A separate instance-container class is unnecessary.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 141 | 226 | 13 | 1.00× |
-| Python | 127 | 179 | 13 | 0.90× |
-| Java | 213 | 335 | 18 | 1.51× |
-| C++ | 155 | 215 | 16 | 1.10× |
-| C# | 224 | 349 | 18 | 1.59× |
-| TypeScript | 181 | 245 | 16 | 1.28× |
-| Go | 164 | 227 | 18 | 1.16× |
-| Rust | 274 | 351 | 20 | 1.94× |
-
-The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
+The call `Demo\run()` returns **7**.
 
 ## 1. LMX
 
@@ -52,11 +25,10 @@ Demo:
         first\value := 7
         return: second\value
 ```
-External invocation: `Demo\run()`. It is excluded from the measurement.
-
-Both get calls return the same Settings. A direct write to first\value changes its field, so second\value reads 7. Each demo explicitly writes 7, so a repeated run produces the same result. The check additionally changes the field through the second reference and reads it through the first.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class Settings:
@@ -73,9 +45,10 @@ def demo():
     first.value = 7
     return second.value
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -97,9 +70,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Settings {
@@ -119,9 +93,10 @@ int demo() {
     return second.value;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -143,9 +118,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Settings {
@@ -165,9 +141,10 @@ function demo(): number {
     return second.value;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -189,9 +166,10 @@ func demo() int {
     return second.value
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 use std::{cell::Cell, rc::Rc};
@@ -215,17 +193,31 @@ pub fn demo() -> i32 {
     second.value.get()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+The second reference sees the update through the first. Both refer to the same settings within this sequential context.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 141 | 226 | 13 | 1.00× |
+| Python | 127 | 179 | 13 | 0.90× |
+| Java | 213 | 335 | 18 | 1.51× |
+| C++ | 155 | 215 | 16 | 1.10× |
+| C# | 224 | 349 | 18 | 1.59× |
+| TypeScript | 181 | 245 | 16 | 1.28× |
+| Go | 164 | 227 | 18 | 1.16× |
+| Rust | 274 | 351 | 20 | 1.94× |
+
+The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton)
 - [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)

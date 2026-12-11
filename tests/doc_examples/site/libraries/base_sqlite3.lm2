@@ -1,0 +1,5 @@
+HasSqlite354:
+    return: int
+    run:
+        int: version db\sql\sqlite3\libversion_number()
+        return: version >= 3054000

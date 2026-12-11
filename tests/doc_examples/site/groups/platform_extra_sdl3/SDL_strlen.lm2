@@ -1,0 +1,6 @@
+TitleStorage:
+    const_char_ptr: title
+    return: size_t
+    run:
+        size_t: length text\sdl\strlen(title)
+        return: length + 1

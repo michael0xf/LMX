@@ -12,9 +12,9 @@
 
 | Путь относительно spec | Что проверять |
 | --- | --- |
-| [LMX_semantics.en.md#messages](../../../LMX_semantics.en.md#messages) | Отдельные Message-арены, один turn владельца, FIFO и фактическое создание исполняемого Thread |
-| [LMX_semantics.en.md#thread-message-api](../../../LMX_semantics.en.md#thread-message-api) | Подготовка полного post до отправки, ask/answer, pending reply и обычные вызовы |
-| [LMX_semantics.en.md#lifecycle](../../../LMX_semantics.en.md#lifecycle) | Явный success, последнее исходящее письмо, завершение и безопасное освобождение |
+| [LMX_semantics.ru.md#messages](../../../LMX_semantics.ru.md#messages) | Отдельные Message-арены, один turn владельца, FIFO и фактическое создание исполняемого Thread |
+| [LMX_semantics.ru.md#thread-message-api](../../../LMX_semantics.ru.md#thread-message-api) | Подготовка полного post до отправки, ask/answer, pending reply и обычные вызовы |
+| [LMX_semantics.ru.md#lifecycle](../../../LMX_semantics.ru.md#lifecycle) | Явный success, последнее исходящее письмо, завершение и безопасное освобождение |
 | [patterns/MESSAGE_HTTP_PROFILE.md](../../MESSAGE_HTTP_PROFILE.md) | Разделы 1–3: обязанности host и запрет ожидания собственного будущего turn |
 | [L2_spec_en.md#thread](../../../L2_spec_en.md#thread) | Штатное создание/обслуживание Thread и единственный массив children |
 | [patterns/examples/SBCL_comparison/source/lmx/S24.lm3](source/lmx/S24.lm3) | Приложенный полный прикладной код трёх владельцев |

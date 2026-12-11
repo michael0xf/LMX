@@ -1,0 +1,8 @@
+[8]int: a [0 1 2 3 4 5 6 7]
+int: flag 1
+@: selected a[flag ? 1 : 2:6]
+# [1 2 3 4 5]
+@: alternating a[::2]
+# [0 2 4 6]
+@: reversed a[::-1]
+# [7 6 5 4 3 2 1 0]

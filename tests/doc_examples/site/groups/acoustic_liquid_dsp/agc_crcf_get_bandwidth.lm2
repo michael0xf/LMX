@@ -1,0 +1,2 @@
+float: observed audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
+float: difference observed - reference

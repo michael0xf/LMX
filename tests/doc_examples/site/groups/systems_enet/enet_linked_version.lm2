@@ -1,0 +1,4 @@
+ReadEnetLinkedVersion:
+    return: net\enet\ENetVersion
+    run:
+        return: net\enet\enet_linked_version()

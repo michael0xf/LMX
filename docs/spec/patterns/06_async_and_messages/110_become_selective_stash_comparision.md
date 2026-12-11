@@ -1,19 +1,19 @@
 # 110. Become / Selective Stash
 
-Изменение поведения откладывает только work; control, queries и replies сохраняют обслуживание.
+При смене режима обработчик может отложить только задания. Команды управления, запросы состояния и ответы должны по-прежнему доходить сразу.
 
-## Общий сценарий
+## Пример
 
-В paused phase принять work(1,2) и work(2,3), третий work отклонить из-за capacity=2. Между ними обслужить query и reply. become(1) запускает FIFO pump по одному элементу на turn; stop отменяет оставшийся stash.
+На паузе отправим `work(1 2)` и `work(2 3)`. В очереди всего два места, поэтому третье задание получит отказ. Запрос состояния покажет режим 0 и два отложенных задания.
 
-**Ожидаемое наблюдение:** Query видит phase=0,count=2; reply доставлен сразу по своему handler. Принятые work дают 4 и 6 по FIFO, без повторного эффекта от лишнего pump. Stop не помещается в stash и оставляет count=0.
-
-**Граница сравнения:** Протокол и порты. Нет durable mailbox, общей selective-receive политики или автоматического повторения всех сообщений. Capacity=2 выбрана для проверяемого сценария. Внешний host не закрывает вход Go до завершения stop; hard termination вне этого договора.
+После `become(1)` задания дадут **4** и **6** в порядке поступления. Если остановить обработчик раньше, он сразу примет команду `stop`, отклонит остаток заданий и очистит очередь.
 
 ## LMX
 
+Числа 0, 1 и 2 означают паузу, работу и остановку. В кольцевой очереди хранятся номера и значения заданий. Поле `head` указывает первое задание, `count` хранит длину очереди. Метод `pump` извлекает задание до обработки и посылает себе сообщение для следующего шага. Поэтому повторный вызов не выполнит задание дважды.
+
 ```lmx
-# DRAFT. Only work is deferred. Control, queries and replies keep their routes.
+# Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId
     int: value
@@ -79,11 +79,11 @@ SelectiveMessage:
         events\stopped()
 ```
 
-Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. Кольцо из двух элементов полностью реализовано внутри LMX: ids,values,head,count. phase 0 paused, 1 running, 2 stopped. become меняет обычные данные поведения; это не встроенный scheduler opcode. pump удаляет item до эффекта и публикует лишь следующий обычный self Message. Control/query/reply ни в одной ветви не идут в очередь work. Stash содержит copied scalar values, не ссылки на умерший Frame.
-
-[Отдельный листинг](examples/lmx/110_become_selective_stash.lm3)
+[Исходник](examples/lmx/110_become_selective_stash.lm3)
 
 ## Go
+
+В Go ограниченный буфер дополняет канал, по которому обработчик узнаёт о следующем шаге. В Erlang ту же задачу выполняют список и сообщение самому себе.
 
 ```go
 type StashEvent struct { Kind, ID, Value, Mode int }
@@ -131,9 +131,7 @@ func RunSelective(in <-chan StashEvent, emit func(string, int, int)) {
 }
 ```
 
-Полный channel/select loop: Kind 0 work, 1 become, 2 reply, 3 query, 4 stop. emit — nonblocking observer. Host сохраняет input до завершения stop; wake объединяет только scheduling hints, не work items.
-
-[Отдельный листинг](examples/go/110_become_selective_stash.go)
+[Исходник](examples/go/110_become_selective_stash.go)
 
 ## Erlang
 
@@ -176,23 +174,13 @@ selective_loop(Observer, Phase, Queue) ->
     end.
 ```
 
-Обычный process loop с полной bounded queue. Только work помещается в stash. После stop query/reply остаются доступными до отдельного terminate от harness; module/export и launcher вне листинга.
+[Исходник](examples/erlang/110_become_selective_stash.erl)
 
-[Отдельный листинг](examples/erlang/110_become_selective_stash.erl)
+## Вывод
 
-## Разбор LMX
+Во всех трёх решениях отложена только работа. Если поместить в ту же очередь команду снятия паузы, обработчик не сможет возобновить работу. В примере очередь живёт в памяти, а входной канал Go остаётся открыт до завершения остановки.
 
-Исполняемые экземпляры создаются штатным R0/Message host profile. Message не вводит deadlock; синхронного ожидания потока и LMX synchronized здесь нет. post сам связывает адресованный обмен и корреляцию. Поля token/epoch относятся к прикладному deadline или поколению ресурса, не реализуют второй scheduler. events — nonblocking owner-local observer для проверяемого trace; он не обращается синхронно к чужому Message. Физические timer/lifecycle/native adapters остаются REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. Кольцо из двух элементов полностью реализовано внутри LMX: ids,values,head,count. phase 0 paused, 1 running, 2 stopped. become меняет обычные данные поведения; это не встроенный scheduler opcode. pump удаляет item до эффекта и публикует лишь следующий обычный self Message. Control/query/reply ни в одной ветви не идут в очередь work. Stash содержит copied scalar values, не ссылки на умерший Frame.
-
-## Сопоставление
-
-Go использует ограниченный slice и отдельный wake channel; Erlang — bounded list и self message. gen_statem postpone служит концептуальным аналогом, но здесь список явно ограничен и отложены только work. Полный небольшой FIFO включён во все листинги.
-
-### Асинхронная граница
-
-Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -200,39 +188,11 @@ Go использует ограниченный slice и отдельный wak
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+[Как считать символы](../COMPARISON_METHODOLOGY.ru.md)
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
+## Источники
 
-## English explanation
+- [Erlang gen_statem behavior](https://www.erlang.org/doc/system/statem.html)
+- [Go specification: select](https://go.dev/ref/spec)
 
-A behavior change defers only work; control, queries and replies remain serviceable.
-
-**Scenario.** While paused, accept work(1,2) and work(2,3), reject the third work at capacity two, and serve query/reply. become(1) pumps FIFO work one item per turn; stop rejects any remainder.
-
-**Expected observation.** Query observes phase 0/count 2 and reply runs through its own handler. Accepted work yields 4 then 6, with no repeated effect from extra pumps. Stop is never stashed and leaves count zero.
-
-**LMX.** Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. The two-item ring is entirely implemented in LMX using ids/values/head/count. Phases are paused 0, running 1, stopped 2. become changes ordinary behavior data, not a scheduler opcode. pump removes the item before its effect and posts only the next ordinary self Message. Control/query/reply never enter the work queue; stored values are scalars, not references to a dead Frame.
-
-**Comparison.** Go uses a bounded slice and a separate wake channel; Erlang a bounded list and self message. gen_statem postpone is the conceptual analogue, but this queue is explicitly bounded and only work is deferred. Each listing includes its complete small FIFO.
-
-**Scope and limitations.** No durable mailbox, general selective-receive policy or automatic replay of all messages. Capacity two makes the fixture bounded. The Go host keeps input open until stop completes; hard termination is outside this contract.
-
-Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Executable instances use the ordinary R0/Message host profile. Message itself does not introduce deadlock; no blocking thread wait or LMX synchronized is added. post already binds addressed exchange and correlation. token/epoch are application deadline or resource-generation data, not a second scheduler. events is a nonblocking owner-local observation sink, never a synchronous call into another Message. Physical timer/lifecycle/native adapters remain REQUIRE_IMPLEMENTATION. LMX parser/type/runtime: NOT_RUN. The two-item ring is entirely implemented in LMX using ids/values/head/count. Phases are paused 0, running 1, stopped 2. become changes ordinary behavior data, not a scheduler opcode. pump removes the item before its effect and posts only the next ordinary self Message. Control/query/reply never enter the work queue; stored values are scalars, not references to a dead Frame.
-- **Go:** Complete channel/select owner loop. Kind 0 work, 1 become, 2 reply, 3 query, 4 stop. emit is a nonblocking observer; the host keeps the input channel live through stop. The wake channel coalesces scheduling hints, not work items.
-- **Erlang:** Ordinary process functions, with module/export and launcher outside the fragment. Only work tuples enter the bounded queue. The process keeps answering query/reply after stop until the harness sends terminate.
-
-## Источники / Sources
-
-- [Erlang gen_statem behavior](https://www.erlang.org/doc/system/statem.html) — Изменение состояния, postpone и сохранение системного обслуживания.
-- [Go specification: select](https://go.dev/ref/spec) — Независимое обслуживание control и wake channels.
-
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Передача сообщений в LMX](../MESSAGE_HTTP_PROFILE.md)

@@ -1,6 +1,5 @@
 # Общие операции, найденные при сравнении с Common Lisp
 
-Статус: **реализации на LMX подготовлены; исполнение LMX — NOT_RUN**.
 Исходник: [coreStandardLisp.lmx](src/coreStandardLisp.lmx).
 Экспортируемые имена и точные размеры: [metadata](CORE_STANDARD_LISP_ADDITIONS.json).
 Набор приёмки: [core_standard_lisp_cases.json](tests/core_standard_lisp_cases.json).
@@ -145,8 +144,6 @@ Example:
 Создание адаптера не запускает исходную функцию и не читает её defaults.
 Инициализация нового состояния использует отдельные явно объявленные поля.
 `copy` не клонирует записи изменяемого состояния и не меняет parent метода.
-Производственное связывание kernel/provider и выполнение LMX остаются
-**NOT_RUN**.
 
 ## Нормативные связи и первичные источники
 

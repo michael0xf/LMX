@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag seq\stc\cregex_is_match(re input)
+if: flag
+    matches += 1

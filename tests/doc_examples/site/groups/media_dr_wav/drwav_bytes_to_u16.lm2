@@ -1,0 +1,5 @@
+ReadDrwavBytesToU16:
+    @audio\dr_wav\const_drwav_uint8: data
+    return: audio\dr_wav\drwav_uint16
+    run:
+        return: audio\dr_wav\drwav_bytes_to_u16(data)

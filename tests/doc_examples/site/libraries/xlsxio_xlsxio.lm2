@@ -1,0 +1,5 @@
+CurrentColumn:
+    document\sheet\xlsxio\xlsxioreadersheet: sheet
+    return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+    run:
+        return: document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)

@@ -2,11 +2,36 @@
 
 Pinned source version: `v0.1.9`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `sqlite3_vec_init`
+
+Open an in-memory SQLite connection. Register sqlite-vec using that connection, an empty error message slot and SQLite’s extension API table.
+
+```lm2
+EnableVectors:
+    @db\sql\vector\sqlite_vec\sqlite3: database
+    @@char: errorMessage
+    @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: api
+    return: int
+    run:
+        return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
+```
+
+Status 0 means success. On the same connection `vec_distance_L2('[0,0]', '[3,4]')` now gives distance 5.
+
+[`sqlite3_vec_init`](#method-capi_ed587c8c4b279f1f)
+
+## Function examples
+
+[`sqlite3_vec_numpy_init`](#worked-capi_5cbd69000ecd14bb)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_ed587c8c4b279f1f"></a>
 ## `sqlite3_vec_init`
@@ -32,8 +57,6 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064)
 
@@ -67,7 +90,17 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_5cbd69000ecd14bb"></a>
+**LMX example · `sqlite3_vec_numpy_init`**
+
+Enable NumPy array support on an open SQLite connection. Pass pointers to the error message and SQLite API table.
+
+```lm2
+int: status db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+int: ready status = 0
+```
+
+A zero status means both the `vec_npy_file` function and the `vec_npy_each` module are registered on this connection.
 
 **C implementation:** [sqlite-vec.c:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
 
@@ -100,8 +133,6 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [sqlite-vec.c:10167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)
 

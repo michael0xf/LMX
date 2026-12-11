@@ -1,0 +1,2 @@
+int: observed archive\minizip\unzClose(file)
+int: matches observed = expected

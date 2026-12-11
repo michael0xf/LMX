@@ -1,0 +1,3 @@
+if: hasItem
+    math\filter\fixkalman\kalman_predict_x(kf)
+    calls += 1

@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\libwebp\WebPDataInit(webp_data)
+    settingsChanged := 0

@@ -1,0 +1,2 @@
+@ml\kann\kad_node_t: address ml\kann\kad_softmax(x)
+int: hasAddress address != 0

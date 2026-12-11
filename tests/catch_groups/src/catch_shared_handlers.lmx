@@ -1,5 +1,4 @@
 # DATA fragment. Load it normally, then call a named CODE in CatchExamples.
-# Source contract examples; production parser, admission and runtime: NOT_RUN.
 
 SharedHandlers:
     return: int

@@ -1,0 +1,2 @@
+int: status document\netcdf\netcdf\nc_get_var(ncid varid ip)
+int: succeeded status = 0

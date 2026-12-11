@@ -1,0 +1,2 @@
+int: measured os\memory\sdl\GetNumAllocations()
+int: atLeast16 measured >= 16

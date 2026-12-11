@@ -1,0 +1,2 @@
+net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+int: matched observed = expectedStatus

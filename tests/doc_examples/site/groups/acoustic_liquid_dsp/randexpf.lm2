@@ -1,0 +1,2 @@
+float: observed audio\dsp\liquid_dsp\randexpf(_lambda)
+float: difference observed - reference

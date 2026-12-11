@@ -1,0 +1,6 @@
+RingCapacity:
+    @audio\miniaudio\ma_rb: ring
+    return: size_t
+    run:
+        size_t: blockBytes audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+        return: blockBytes * 4

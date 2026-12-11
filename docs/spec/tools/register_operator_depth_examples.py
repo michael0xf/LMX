@@ -49,24 +49,14 @@ def expected_files():
     outputs[CATALOG / "index.tsv"] = table(
         ["id", "kind", "places", "p0", "build", "run", "class", "step_or_fix", "note"], index)
     outputs[CATALOG / "places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
-    outputs[CATALOG / "README.md"] = f"""# Дополнительный doc_examples: глубина обхода операций
+    outputs[CATALOG / "README.md"] = """# Глубина обхода
 
-{len(receipts)} полных исходников и {len(places)} мест текста: каждый отдельный `.lm3` также
-приведён целиком в README рядом с ним. Формат `src`, `index.tsv`, `places.tsv`
-сохраняет действующую схему каталога; стабильные ID начинаются operator_depth__.
-Пути в places.tsv относительны директории, содержащей docs. При слиянии
-дополнительной группы в общий каталог прежние ID и receipts не заменяются.
+В [разборе примеров](../README.md) рядом с каждым исходником приведён ожидаемый результат.
+В `src` находятся копии исходников. Для поиска примера по его коду используйте [указатель](places.tsv).
+В нём для каждого примера указаны файл и первая строка его текста в разборе.
 
-Это регистрация исходников и Markdown, **не запуск P0 или LMX**. В графах
-p0/build/run стоят `-`, класс — «не проверен»; строка #graph сообщает NOT_RUN.
-Негативные формы перечислены отдельно в [cases.json](../cases.json), они не
-представляются как положительные parser fixtures.
-
-Повторная синхронизация: `python spec/tools/register_operator_depth_examples.py`
-из docs; проверка без записи — та же команда с `--check`.
-SHA-256 и ожидаемые наблюдения: [текущая сверка](../../../validation/{receipt_name}).
-Отчёты от 26 и 27 ноября остаются историческими; новые исходники не получают
-из них parser/build/runtime-результатов.
+Обновить копии из каталога `docs` можно командой `python spec/tools/register_operator_depth_examples.py`.
+Параметр `--check` позволяет сравнить файлы без записи.
 """
     outputs[SPEC / "validation" / receipt_name] = json.dumps({
         "schema": "lmx-operator-depth-source-sync-v2",

@@ -1,0 +1,2 @@
+int: status document\netcdf\netcdf\ncrecput(ncid recnum datap)
+int: succeeded status = 0

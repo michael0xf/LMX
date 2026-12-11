@@ -1,0 +1,8 @@
+ReadChunk:
+    @audio\miniaudio\ma_data_source: source
+    @: output
+    @audio\miniaudio\ma_uint64: framesRead
+    return: audio\miniaudio\ma_result
+    run:
+        audio\miniaudio\ma_uint64: requested 480
+        return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)

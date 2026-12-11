@@ -1,0 +1,5 @@
+ReadBuffereventGetReadLimit:
+    @net\event\libevent\struct_bufferevent: bev
+    return: net\event\libevent\ev_ssize_t
+    run:
+        return: net\event\libevent\bufferevent_get_read_limit(bev)

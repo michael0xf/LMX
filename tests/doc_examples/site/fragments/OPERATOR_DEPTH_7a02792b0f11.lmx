@@ -1,0 +1,2 @@
+@: values `*`(A, B, depth := 0)
+@: rowProducts `[*]`(A, B, depth := 1)

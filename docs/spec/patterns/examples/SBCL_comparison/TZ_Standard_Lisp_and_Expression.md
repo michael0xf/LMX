@@ -20,10 +20,10 @@ parser modes, типов операнда или дополнительных VM
 
 ## Приёмка asOperand без нового примитива
 
-Основания: [структурное обнаружение](../../../LMX_semantics.en.md#operand-receiver),
-[prepared left/right](../../../LMX_semantics.en.md#prepared-operands),
-[границы групп](../../../LMX_semantics.en.md#operand-right-only-opening),
-[единая композиция](../../../LMX_semantics.en.md#composition).
+Основания: [структурное обнаружение](../../../LMX_semantics.ru.md#operand-receiver),
+[prepared left/right](../../../LMX_semantics.ru.md#prepared-operands),
+[границы групп](../../../LMX_semantics.ru.md#operand-right-only-opening),
+[единая композиция](../../../LMX_semantics.ru.md#composition).
 
 1. `signatureData(inputs void labels)` по существующему договору **не создаёт
    return declaration**. Поэтому обычный поток входов содержит ровно left/right;
@@ -55,7 +55,7 @@ parser modes, типов операнда или дополнительных VM
 и однократное вычисление источника. Общий цикл применяет бинарный оператор
 к накопленному значению и очередному элементу. Типизированный Array сохраняет
 тип и размерность; группы Structure следуют
-[общим правилам Expression](../../../LMX_semantics.en.md#stream-or-group).
+[общим правилам Expression](../../../LMX_semantics.ru.md#stream-or-group).
 
 ## Оставшиеся группы совместимости
 
@@ -69,7 +69,7 @@ parser modes, типов операнда или дополнительных VM
 закрывают передачу нескольких результатов. CL-правила динамического числа
 values, заполнения/отбрасывания лишних values и специальных consumers не
 возникают автоматически. Основание:
-[структурный результат](../../../LMX_semantics.en.md#structure-result).
+[структурный результат](../../../LMX_semantics.ru.md#structure-result).
 
 ### L02. Symbols и packages
 
@@ -77,7 +77,7 @@ values, заполнения/отбрасывания лишних values и с�
 Если действительно нужны интернированные символы с отдельными function/value/
 plist cells и точной identity, определить их как предметную библиотеку. Нельзя
 выдать сравнение строк за полную symbol identity или создать вторую таблицу имён
-самого языка. Основание: [sys\name](../../../LMX_semantics.en.md#string-identifier).
+самого языка. Основание: [sys\name](../../../LMX_semantics.ru.md#string-identifier).
 
 ### L03. Reader и macro environments
 
@@ -86,14 +86,14 @@ plist cells и точной identity, определить их как пред�
 контекстом. `asOperand` принимает готовые значения и не заменяет произвольный
 macroexpander. Отдельные reader tables для чтения Lisp-данных нужны только
 явному compatibility consumer. Основание:
-[raw operands](../../../LMX_semantics.en.md#raw-operands).
+[raw operands](../../../LMX_semantics.ru.md#raw-operands).
 
 ### L04. CLOS/MOP
 
 Обычные Structure, методы и структурные требования покрывают объекты примеров.
 Полная multiple dispatch, method combination, class redefinition и чужая MOP
 требуют отдельного договора. Не объявлять их реализованными одним методом area.
-Основание: [callable/requirements](../../../LMX_semantics.en.md#fn-satisfies).
+Основание: [callable/requirements](../../../LMX_semantics.ru.md#fn-satisfies).
 
 ### L05. Conditions и resumable restarts
 
@@ -101,7 +101,7 @@ macroexpander. Отдельные reader tables для чтения Lisp-дан�
 показанные ошибки. Возобновление произвольного стека и поиск restart в чужом
 динамическом окружении не имитируются возвратом 0 или общим exception wrapper.
 Для такой задачи задаётся явный continuation protocol либо настоящий provider.
-Основание: [выходы](../../../LMX_semantics.en.md#exits).
+Основание: [выходы](../../../LMX_semantics.ru.md#exits).
 
 ### L06. FORMAT и pretty printing
 

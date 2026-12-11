@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\gpu\sdl\glEnableClientState(cap)
+    settingsChanged := 0

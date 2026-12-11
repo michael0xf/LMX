@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_enable_history_duplicates(enable)
+if: flag
+    matches += 1

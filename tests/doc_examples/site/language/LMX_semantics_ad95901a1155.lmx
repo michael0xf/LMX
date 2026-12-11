@@ -1,0 +1,6 @@
+Original:
+    int: x 5
+    int: y 8
+
+Copied:
+    copy(@Original)

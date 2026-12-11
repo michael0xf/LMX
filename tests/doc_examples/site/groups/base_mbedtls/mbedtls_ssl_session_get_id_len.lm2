@@ -1,0 +1,2 @@
+size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+int: matches observed = expected

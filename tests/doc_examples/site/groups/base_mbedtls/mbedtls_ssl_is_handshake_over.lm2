@@ -1,0 +1,4 @@
+int: matches 0
+int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+if: flag
+    matches += 1

@@ -1,0 +1,2 @@
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
+int: matched observed = expectedStatus

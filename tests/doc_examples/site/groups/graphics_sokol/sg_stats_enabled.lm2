@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sokol\sg_stats_enabled()
+if: flag
+    matches += 1

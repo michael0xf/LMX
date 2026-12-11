@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_topology_description_has_writable_server(td)
+if: flag
+    matches += 1

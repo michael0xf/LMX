@@ -1,0 +1,2 @@
+int: observed db\sql\sqlite3\vfs_unregister(inputSqlite3Vfs1)
+int: matches observed = expected

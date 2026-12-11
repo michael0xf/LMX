@@ -1,0 +1,8 @@
+ReadHeading:
+    @document\markup\md4c\const_MD_CHAR: markdown
+    @document\markup\md4c\const_MD_PARSER: parser
+    @: events
+    return: int
+    run:
+        document\markup\md4c\MD_SIZE: length 3
+        return: document\markup\md4c\md_parse(markdown length parser events)

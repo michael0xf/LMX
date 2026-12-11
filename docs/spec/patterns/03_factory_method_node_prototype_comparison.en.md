@@ -1,41 +1,12 @@
 # 03. Factory: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+A factory method separates constructing an object from using it.
 
-## Task and scope
+## How the example works
 
-The author's Product/create and the add1 consumer are preserved. The demonstration method is placed beside execute in add1; a separate Demo is unnecessary.
+`small` and `large` set a value of 10 or 20 and build a separate object from the fields of `Product`. The consumer `execute` reads the value and adds one. The two answers add up to 11 + 21.
 
-**Expected result: 32.**
-
-These are factory methods that copy a prototype. The comparison covers the independence of one numeric field and the ability to call read on the product. The general graph semantics of copy are not equated with shallow copying of arbitrary nested objects in other languages.
-
-## LMX architecture
-
-Like Python's Product, the original structure contains payload, read, and factory methods that first write a value and then return a copy. execute and demo are grouped in add1. The first result is retained, while the second participates in the sum immediately.
-
-The structure provides the shared DATA of related methods. A method accesses the fields it needs; the remaining fields do not require a separate wrapper for demo. An ordinary reference `@: name method` retains method without calling it; `name(...)` calls the selected Structure. The program still uses the types of declared fields and the rules of specific calls. [Binding and references](../LMX_semantics.en.md#binding-places)
-
-A blank line closes the root syntactic block. An internal `---` is retained where the enclosing structure must continue. `node\` selects a lexical relationship, rather than a traversal to parent. [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is the **number of non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. Whitespace is excluded only from the measurement; the source retains its required formatting. The total size and number of physical lines are also provided. Normalization: LF, no leading or trailing blank lines, and one LF after the final line.
-
-The entire displayed listing is counted: declarations, imports, required language wrappers, methods, and the demonstration. The external invocation, main, printing, test harness, Markdown, and runtime/standard-library implementation are excluded. Names are not normalized. Python omits optional annotations; equivalent static guarantees are not claimed. The table measures these programs, rather than a theoretical minimum for each language.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 313 | 503 | 23 | 1.00× |
-| Python | 328 | 461 | 24 | 1.05× |
-| Java | 411 | 701 | 35 | 1.31× |
-| C++ | 297 | 443 | 27 | 0.95× |
-| C# | 395 | 640 | 29 | 1.26× |
-| TypeScript | 394 | 546 | 27 | 1.26× |
-| Go | 390 | 503 | 29 | 1.25× |
-| Rust | 364 | 526 | 30 | 1.16× |
-
-A ratio greater than 1 means a longer listing by non-whitespace character count.
+The call `add1\demo()` returns **32**.
 
 ## 1. LMX
 
@@ -64,13 +35,10 @@ add1:
         int: first execute(create\small())
         return: first + execute(create\large())
 ```
-External invocation: `add1\demo()`. It is excluded from the measurement.
-
-Product\payload selects the prepared field of the Product prototype, initially 0. Each method writes 10 or 20, then `merge(@Product, ())` copies the source. The explicit group `(merge(@Product, ()))` collects the field stream into one returned product, keeping the products independent. The original receiver form remains in the graph; the result is received through the namespace. [Copying and field streams](../LMX_semantics.en.md#composition) The consumer's product field explicitly receives the created product. demo need not access every field of its DATA. import: Product exposes create, while execute is already visible in its own DATA.
-
-small returns a product with payload = 10, and large one with payload = 20; the consumer returns 11 and 21. If both products are retained, the later large does not change the first product's value. After the sequence, the original prototype contains 20.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 from copy import copy
@@ -98,9 +66,10 @@ def demo():
     first = execute(prototype.small())
     return first + execute(prototype.large())
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -139,9 +108,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Product {
@@ -172,9 +142,10 @@ int demo() {
     return first + execute(prototype.large());
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -207,9 +178,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Product {
@@ -240,9 +212,10 @@ function demo(): number {
     return first + execute(prototype.large());
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -275,9 +248,10 @@ func demo() int {
     return first + execute(prototype.large())
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 #[derive(Clone)]
@@ -311,29 +285,31 @@ pub fn demo() -> i32 {
     first + execute(prototype.large())
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-Both products are created through return: (merge(@Product, ())): merge emits a field stream, and the explicit group collects one returned product. Lexical node and the short demonstration are preserved.
+`merge` copies fields and the parentheses collect them into a single result. This keeps the first product intact when the factory builds the next one. The same consumer can use either.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 313 | 503 | 23 | 1.00× |
+| Python | 328 | 461 | 24 | 1.05× |
+| Java | 411 | 701 | 35 | 1.31× |
+| C++ | 297 | 443 | 27 | 0.95× |
+| C# | 395 | 640 | 29 | 1.26× |
+| TypeScript | 394 | 546 | 27 | 1.26× |
+| Go | 390 | 503 | 29 | 1.25× |
+| Rust | 364 | 526 | 30 | 1.16× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
+## Sources
 
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
-## Sources for rules and examples
-
-- [Binding](../LMX_semantics.en.md#binding-places), [structural calls](../LMX_semantics.en.md#structural-call), and the optional standalone [`Name :: DATA` contract](../LMX_semantics.en.md#fn-signature).
-- [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [importing root const declarations](../LMX_semantics.en.md#import-receiver).
-- [A blank line closes a root block](../LMX_grammar.en.md#levels).
-
-Previously used online examples of the pattern's roles are retained as sources. The programs shown are adaptations of a shared scenario, rather than verbatim copies or measurements of those pages' length.
+[Collecting fields into a single object](../LMX_semantics.en.md#merge-two-forms)
 
 - [Python `copy` documentation](https://docs.python.org/3/library/copy.html)
 - [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/api/system.object.memberwiseclone)

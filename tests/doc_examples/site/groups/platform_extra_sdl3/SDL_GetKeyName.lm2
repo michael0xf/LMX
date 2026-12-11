@@ -1,0 +1,2 @@
+const_char_ptr: address io\input\sdl\GetKeyName(key)
+int: hasAddress address != 0

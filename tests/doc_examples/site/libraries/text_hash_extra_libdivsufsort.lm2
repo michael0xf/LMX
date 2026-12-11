@@ -1,0 +1,11 @@
+CountOccurrences:
+    @text\search\libdivsufsort\const_sauchar_t: original
+    @text\search\libdivsufsort\const_sauchar_t: pattern
+    @text\search\libdivsufsort\const_saidx_t: suffixes
+    @text\search\libdivsufsort\saidx_t: firstMatch
+    return: text\search\libdivsufsort\saidx_t
+    run:
+        text\search\libdivsufsort\saidx_t: textSize 6
+        text\search\libdivsufsort\saidx_t: patternSize 3
+        text\search\libdivsufsort\saidx_t: count 6
+        return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)

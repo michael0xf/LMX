@@ -1,0 +1,4 @@
+[3]double: margin [12 9 2]
+[2][3]double: usage [4 3 1; 2 3 0]
+[2]double: stock [10.5 6]
+@: plan (margin mipMax (usage stock "IIC" 2500))

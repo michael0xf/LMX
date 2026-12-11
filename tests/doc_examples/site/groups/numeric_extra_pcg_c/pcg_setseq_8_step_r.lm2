@@ -1,0 +1,3 @@
+if: settingsChanged
+    random\pcg_c\pcg_setseq_8_step_r(rng)
+    settingsChanged := 0

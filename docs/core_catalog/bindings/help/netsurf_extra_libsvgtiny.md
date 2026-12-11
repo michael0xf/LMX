@@ -2,11 +2,39 @@
 
 Pinned source version: `0.1.8`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `svgtiny_parse`
+
+Create an empty diagram with `svgtiny_create`. Supply the name `lmx-test.svg` and the 108 bytes of `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg>`.
+
+```lm2
+ReadRectangle:
+    @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+    const_char_ptr: svg
+    const_char_ptr: url
+    return: image\svg\libsvgtiny\svgtiny_code
+    run:
+        size_t: length 108
+        int: width 16
+        int: height 8
+        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
+```
+
+Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram with `svgtiny_free` after use.
+
+[`svgtiny_parse`](#method-capi_58bd4a7e8160fa7a)
+
+## Function examples
+
+[`svgtiny_create`](#worked-capi_6cf4d2e35be6982c)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_6cf4d2e35be6982c"></a>
 ## `svgtiny_create`
@@ -31,7 +59,17 @@ Create a new svgtiny_diagram structure.
 image\svg\libsvgtiny\svgtiny_create()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_6cf4d2e35be6982c"></a>
+**LMX example · `svgtiny_create`**
+
+Save the address returned by `svgtiny_create` and check it before accessing the data.
+
+```lm2
+@image\svg\libsvgtiny\struct_svgtiny_diagram: address image\svg\libsvgtiny\svgtiny_create()
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [svgtiny.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1300)
 
@@ -62,8 +100,6 @@ Free all memory used by a diagram.
 ```lm2
 image\svg\libsvgtiny\svgtiny_free(input_svg)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [svgtiny.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1356)
 
@@ -101,8 +137,6 @@ Parse a block of memory into a svgtiny_diagram.
 ```lm2
 image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [svgtiny.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313)
 

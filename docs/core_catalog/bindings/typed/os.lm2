@@ -1,0 +1,152 @@
+include: "apr_ldap.h"
+include: "cute_sync_prototypes.h"
+
+os:
+    apr_util:
+        LDAP:
+            []char: lmxType "LDAP"
+            []char: cType "LDAP"
+            []char: cRole "any"
+            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:apr_util"
+            []char: target "LMX::apr_util"
+            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        apr_ldap_err_t:
+            []char: lmxType "apr_ldap_err_t"
+            []char: cType "apr_ldap_err_t"
+            []char: cRole "any"
+            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_url.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:apr_util"
+            []char: target "LMX::apr_util"
+            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        apr_pool_t:
+            []char: lmxType "apr_pool_t"
+            []char: cType "apr_pool_t"
+            []char: cRole "any"
+            []char: header "apr_ldap_init.h|apr_ldap_option.h|apr_ldap_rebind.h|apr_ldap_url.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:apr_util"
+            []char: target "LMX::apr_util"
+            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h|third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_url.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        apr_status_t:
+            []char: lmxType "apr_status_t"
+            []char: cType "apr_status_t"
+            []char: cRole "any"
+            []char: header "apr_ldap_rebind.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:apr_util"
+            []char: target "LMX::apr_util"
+            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        ldap_connection_args:
+            @apr_pool_t: pool
+            @@LDAP: ldap
+            const_char_ptr: hostname
+            int: portno
+            int: secure
+            @@apr_ldap_err_t: result_err
+            return: int
+            # Initializes an LDAP connection handle for the given host, port and security mode.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_48c47bb17372a2ab
+            ldap_init:
+                return: c.apr_ldap_init(pool ldap hostname portno secure result_err)
+        ---
+        ldap_read_option_args:
+            @apr_pool_t: pool
+            @LDAP: ldap
+            int: option
+            @: outvalue
+            @@apr_ldap_err_t: result_err
+            return: int
+            # Reads an LDAP session option into caller-provided storage.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_4aaa1548f62a4f22
+            ldap_get_option:
+                return: c.apr_ldap_get_option(pool ldap option outvalue result_err)
+        ---
+        ldap_rebind_args:
+            @apr_pool_t: pool
+            return: apr_status_t
+            # Initializes the lock that protects the table of credentials for following LDAP referrals.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_4d00e96a31030c5e
+            ldap_rebind_init:
+                return: c.apr_ldap_rebind_init(pool)
+        ---
+        ldap_tls_close_args:
+            return: int
+            # Releases resources allocated by the secure LDAP initializer.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_91fcfa5753909a00
+            ldap_ssl_deinit:
+                return: c.apr_ldap_ssl_deinit()
+        ---
+        ldap_tls_init_args:
+            @apr_pool_t: pool
+            const_char_ptr: cert_auth_file
+            int: cert_file_type
+            @@apr_ldap_err_t: result_err
+            return: int
+            # Initializes secure LDAP connections using the specified certificate settings.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_7a3cacdf1c29c9b0
+            ldap_ssl_init:
+                return: c.apr_ldap_ssl_init(pool cert_auth_file cert_file_type result_err)
+        ---
+        ldap_toolkit_args:
+            @apr_pool_t: pool
+            @@apr_ldap_err_t: result_err
+            return: int
+            # Reports the LDAP toolkit in the reason field of the returned record.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_4b413b6d75915493
+            ldap_info:
+                return: c.apr_ldap_info(pool result_err)
+        ---
+        ldap_write_option_args:
+            @apr_pool_t: pool
+            @LDAP: ldap
+            int: option
+            const_void_ptr: invalue
+            @@apr_ldap_err_t: result_err
+            return: int
+            # Sets the selected LDAP session option.
+            # Usage and sources: ../help/platform_extra_apr_util.md#method-capi_2d6016c025484b8a
+            ldap_set_option:
+                return: c.apr_ldap_set_option(pool ldap option invalue result_err)
+        ---
+        apr_util_ldap_connection_args :: os\apr_util\ldap_connection_args
+        apr_util_ldap_read_option_args :: os\apr_util\ldap_read_option_args
+        apr_util_ldap_rebind_args :: os\apr_util\ldap_rebind_args
+        apr_util_ldap_tls_close_args :: os\apr_util\ldap_tls_close_args
+        apr_util_ldap_tls_init_args :: os\apr_util\ldap_tls_init_args
+        apr_util_ldap_toolkit_args :: os\apr_util\ldap_toolkit_args
+        apr_util_ldap_write_option_args :: os\apr_util\ldap_write_option_args
+        @apr_util_ldap_connection_args: ldap_init os\apr_util\ldap_connection_args\ldap_init
+        @apr_util_ldap_read_option_args: ldap_get_option os\apr_util\ldap_read_option_args\ldap_get_option
+        @apr_util_ldap_rebind_args: ldap_rebind_init os\apr_util\ldap_rebind_args\ldap_rebind_init
+        @apr_util_ldap_tls_close_args: ldap_ssl_deinit os\apr_util\ldap_tls_close_args\ldap_ssl_deinit
+        @apr_util_ldap_tls_init_args: ldap_ssl_init os\apr_util\ldap_tls_init_args\ldap_ssl_init
+        @apr_util_ldap_toolkit_args: ldap_info os\apr_util\ldap_toolkit_args\ldap_info
+        @apr_util_ldap_write_option_args: ldap_set_option os\apr_util\ldap_write_option_args\ldap_set_option
+    thread:
+        cute_sync:
+            cpu_info_args:
+                return: int
+                # Returns the size of a level-one cache line in bytes.
+                # Usage and sources: ../help/bundles_extra_cute_sync.md#method-capi_093da2395376c214
+                cute_cacheline_size:
+                    return: c.cute_cacheline_size()
+                # Returns the number of logical processors visible to the system.
+                # Usage and sources: ../help/bundles_extra_cute_sync.md#method-capi_1e5cf3e629de3a08
+                cute_core_count:
+                    return: c.cute_core_count()
+                # Returns the system’s total physical memory in megabytes.
+                # Usage and sources: ../help/bundles_extra_cute_sync.md#method-capi_60b26145a6d4b5f6
+                cute_ram_size:
+                    return: c.cute_ram_size()
+            ---
+            cute_sync_cpu_info_args :: os\thread\cute_sync\cpu_info_args
+            @cute_sync_cpu_info_args: cute_cacheline_size os\thread\cute_sync\cpu_info_args\cute_cacheline_size
+            @cute_sync_cpu_info_args: cute_core_count os\thread\cute_sync\cpu_info_args\cute_core_count
+            @cute_sync_cpu_info_args: cute_ram_size os\thread\cute_sync\cpu_info_args\cute_ram_size

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\sdl\SurfaceHasRLE(surface)
+if: flag
+    matches += 1

@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\http\llhttp\llhttp_reset(parser)
+    settingsChanged := 0

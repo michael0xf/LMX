@@ -1,0 +1,2 @@
+int: measured image\gpu\sokol\sgl_num_vertices()
+int: atLeast16 measured >= 16

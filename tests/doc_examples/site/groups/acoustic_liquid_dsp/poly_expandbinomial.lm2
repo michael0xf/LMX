@@ -1,0 +1,2 @@
+int: observed audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
+int: matches observed = expected

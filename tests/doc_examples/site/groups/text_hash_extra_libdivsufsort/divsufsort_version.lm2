@@ -1,0 +1,2 @@
+const_char_ptr: address text\search\libdivsufsort\divsufsort_version()
+int: hasAddress address != 0

@@ -1,0 +1,2 @@
+int: versionCode db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+int: sameVersion versionCode = expectedVersion

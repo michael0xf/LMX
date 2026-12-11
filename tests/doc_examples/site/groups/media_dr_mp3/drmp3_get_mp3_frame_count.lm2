@@ -1,0 +1,5 @@
+ReadDrmp3GetMp3FrameCount:
+    @audio\dr_mp3\drmp3: pMP3
+    return: audio\dr_mp3\drmp3_uint64
+    run:
+        return: audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3)

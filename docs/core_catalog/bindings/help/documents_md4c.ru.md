@@ -2,11 +2,33 @@
 
 Закреплённая версия исходников: `v0.6.0`. Лицензия: MIT.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `md_parse`
+
+Передадим MD4C три байта `# H`. Обработчики разборщика `parser` собирают события в `events` и возвращают 0, разрешая продолжить чтение.
+
+```lm2
+ReadHeading:
+    @document\markup\md4c\const_MD_CHAR: markdown
+    @document\markup\md4c\const_MD_PARSER: parser
+    @: events
+    return: int
+    run:
+        document\markup\md4c\MD_SIZE: length 3
+        return: document\markup\md4c\md_parse(markdown length parser events)
+```
+
+Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры.
+
+[`md_parse`](#method-capi_30bf1b1fd3228f1f)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
@@ -61,15 +83,13 @@ if(ret != 0) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
+Текст Markdown поступает из указанного файла или со стандартного ввода. Лицензия примера — MIT.
 
 **Форма вызова [`md_html`](../document.lm2#L68719):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
@@ -111,8 +131,6 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 

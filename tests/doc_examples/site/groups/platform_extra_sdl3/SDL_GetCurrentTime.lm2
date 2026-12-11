@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\time\sdl\GetCurrentTime(ticks)
+if: flag
+    matches += 1

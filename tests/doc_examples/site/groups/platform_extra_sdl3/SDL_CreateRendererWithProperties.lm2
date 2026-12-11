@@ -1,0 +1,2 @@
+@image\gpu\sdl\SDL_Renderer: address image\gpu\sdl\CreateRendererWithProperties(props)
+int: hasAddress address != 0

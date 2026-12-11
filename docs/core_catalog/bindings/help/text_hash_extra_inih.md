@@ -2,11 +2,36 @@
 
 Pinned source version: `63 in upstream Meson; pinned upstream commit`. License: BSD-3-Clause.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `ini_parse_string`
+
+Supply a C string with `[app]` and `[broken` on separate lines. Pass an application context and a handler that accepts all valid entries.
+
+```lm2
+ErrorLine:
+    const_char_ptr: text
+    document\config\inih\ini_handler: handler
+    @: context
+    return: int
+    run:
+        return: document\config\inih\ini_parse_string(text handler context)
+```
+
+The second header lacks a closing bracket. The parser returns 2, the first erroneous line number.
+
+[`ini_parse_string`](#method-capi_1117ef09b39579e4)
+
+## Function examples
+
+[`ini_parse_string_length`](#worked-capi_9e33c6ee265ffd85)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
@@ -45,8 +70,6 @@ See documentation in header file.
 document\config\inih\ini_parse(input_filename input_handler input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
 Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69) · [ini.h:82](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
@@ -82,8 +105,6 @@ See documentation in header file.
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
@@ -122,8 +143,6 @@ See documentation in header file.
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
 Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88) · [ini.h:91](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
@@ -159,8 +178,6 @@ See documentation in header file.
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
@@ -199,7 +216,19 @@ See documentation in header file.
 document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_9e33c6ee265ffd85"></a>
+**LMX example · `ini_parse_string_length`**
+
+Parse an INI buffer of known length. Send each name and value to the handler and keep the first line number that reports an error.
+
+```lm2
+int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
+int: errorLine 0
+if: status > 0
+    errorLine := status
+```
+
+Success returns 0. A positive result identifies a line with an error. A negative result indicates a failure during reading or processing.
 
 **C implementation:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 

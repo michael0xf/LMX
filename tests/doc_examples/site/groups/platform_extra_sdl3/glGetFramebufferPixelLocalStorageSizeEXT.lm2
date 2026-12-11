@@ -1,0 +1,5 @@
+ReadGlGetFramebufferPixelLocalStorageSizeEXT:
+    image\gpu\sdl\GLuint: target
+    return: image\gpu\sdl\GL_APICALL_GLsizei_GL_APIENTRY
+    run:
+        return: image\gpu\sdl\glGetFramebufferPixelLocalStorageSizeEXT(target)

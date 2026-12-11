@@ -1,39 +1,12 @@
 # 13. Proxy: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 10–18.
+A proxy accepts the same requests as the underlying operation and decides which to forward.
 
-## Task
+## How the example works
 
-The service doubles a number. The proxy permits only nonnegative values, returning 0 on rejection. One request variable first denotes the proxy, then the service itself: the caller keeps the same invocation form.
+`proxy` rejects −3 and returns 0. It forwards 7 to `real`, which doubles it to 14. Now `request` points directly to `real`, so a second call with −3 gives −6.
 
-**External LMX invocation:** `requests\demo()`. **Expected result: 8.**
-
-This is a minimal protection proxy with a fixed service and a numeric admission rule. Rejection and delegation are distinguished; full authorization, caching, and a generic proxy constructor are outside the scenario. The policy is defined by the example itself, rather than the language.
-
-## LMX architecture
-
-Python's real, proxy, and demo are collected in one requests group. Shared DATA contains value and the result type. proxy calls real() with value passed automatically. demo stores and changes an ordinary method reference. No separate wrapper object is needed because this proxy has no state.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 196 | 330 | 15 | 1.00× |
-| Python | 181 | 259 | 14 | 0.92× |
-| Java | 346 | 493 | 20 | 1.77× |
-| C++ | 209 | 290 | 16 | 1.07× |
-| C# | 274 | 424 | 20 | 1.40× |
-| TypeScript | 256 | 340 | 16 | 1.31× |
-| Go | 217 | 315 | 20 | 1.11× |
-| Rust | 220 | 323 | 18 | 1.12× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `requests\demo()` returns **8**.
 
 ## 1. LMX
 
@@ -54,11 +27,10 @@ requests:
         request := @real
         return: denied + allowed + request(-3)
 ```
-External invocation: `requests\demo()`. It is excluded from the measurement.
-
-request(-3) through proxy returns 0 without calling real. request(7) delegates and produces 14. After request := @real, the same negative request returns −6. The demo total is 0 + 14 − 6 = 8.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 def real(value):
@@ -76,9 +48,10 @@ def demo():
     request = real
     return denied + allowed + request(-3)
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 import java.util.function.IntUnaryOperator;
@@ -102,9 +75,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 int real(int value) {
@@ -124,9 +98,10 @@ int demo() {
     return denied + allowed + request(-3);
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 using System;
@@ -150,9 +125,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 function real(value: number): number {
@@ -172,9 +148,10 @@ function demo(): number {
     return denied + allowed + request(-3);
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -198,9 +175,10 @@ func demo() int {
     return denied + allowed + request(-3)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 fn real(value: i32) -> i32 {
@@ -222,16 +200,30 @@ pub fn demo() -> i32 {
     denied + allowed + request(-3)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+The sum 0 + 14 − 6 reveals where the restriction applies. Only the proxy performs the check, so a direct call bypasses it.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 196 | 330 | 15 | 1.00× |
+| Python | 181 | 259 | 14 | 0.92× |
+| Java | 346 | 493 | 20 | 1.77× |
+| C++ | 209 | 290 | 16 | 1.07× |
+| C# | 274 | 424 | 20 | 1.40× |
+| TypeScript | 256 | 340 | 16 | 1.31× |
+| Go | 217 | 315 | 20 | 1.11× |
+| Rust | 220 | 323 | 18 | 1.12× |
+
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — Proxy in Python, conceptual example](https://refactoring.guru/design-patterns/proxy/python/example)

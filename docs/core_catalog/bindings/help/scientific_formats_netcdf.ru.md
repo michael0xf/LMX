@@ -2,11 +2,52 @@
 
 Закреплённая версия исходников: `4.10.1`. Лицензия: Разрешительная лицензия UCAR/Unidata, MIT, Unicode-DFS-2015, Zlib и bzip2-1.0.6 (сохранённые встроенные компоненты C).
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `nc_inq_varid`
+
+В открытом пустом наборе NetCDF найдём переменную `missing_variable`. Передадим строку C и место под идентификатор.
+
+```lm2
+MissingVariable:
+    int: dataset
+    const_char_ptr: name
+    @int: variableId
+    return: int
+    run:
+        return: document\netcdf\netcdf\nc_inq_varid(dataset name variableId)
+```
+
+Код `NC_ENOTVAR` (−49) означает, что такого имени нет. Использовать идентификатор можно только при успешном поиске.
+
+[`nc_inq_varid`](#method-capi_f5aee3a7923cf9c6)
+
+## Примеры вызовов
+
+[`NCJreclaim`](#worked-capi_09723d711859db97) · [`NC_NOTNC3_put_varm`](#worked-capi_e4bdd0f8ad60c9ba) · [`NC_NOTNC4_get_vlen_element`](#worked-capi_e0c5f9110dca339a) · [`NC_RO_sync`](#worked-capi_887618405f44f786)
+
+[`nc_free_string`](#worked-capi_955e3e5d165f1f62) · [`nc_free_vlen`](#worked-capi_74a7071b00924fa1) · [`nc_get_att`](#worked-capi_ec90447970c63479) · [`nc_get_var`](#worked-capi_80ad593fed319566)
+
+[`nc_get_var1`](#worked-capi_a471243a43cccbbb) · [`nc_get_vara`](#worked-capi_3331d2877bd62314) · [`nc_get_varm`](#worked-capi_4458c297146ec4d4) · [`nc_get_vars`](#worked-capi_e8141bdc3075ef89)
+
+[`nc_inq_attlen`](#worked-capi_063563c6093871fa) · [`nc_inq_compound_size`](#worked-capi_0ca9c5eb5fd63b37) · [`nc_inq_dimlen`](#worked-capi_23dfbdd1c1a18237) · [`nc_inq_libvers`](#worked-capi_9a20060c44cb1494)
+
+[`nc_insert_enum`](#worked-capi_a4d3e31cc08e79af) · [`nc_put_att_text`](#worked-capi_090a6d7088166c4a) · [`nc_put_var`](#worked-capi_fbb74916c051a8c7) · [`nc_put_var1`](#worked-capi_0e65af8e3e8bb5d8)
+
+[`nc_put_vara`](#worked-capi_c839cd27849faf59) · [`nc_put_vars`](#worked-capi_cbe044c35f1a5049) · [`nc_put_vlen_element`](#worked-capi_d846a8435725ec33) · [`nc_rc_get`](#worked-capi_d543c83e660c4612)
+
+[`nc_rename_var`](#worked-capi_8ed84bddddd0cca2) · [`nc_set_meta_block_size`](#worked-capi_9d464f50b7e6f1ea) · [`ncabort`](#worked-capi_b335966267a3c2e3) · [`ncaux_parse_provenance`](#worked-capi_efdddc69cc41b8fd)
+
+[`ncaux_plugin_path_stringlen`](#worked-capi_0a93cb48c4b246cc) · [`ncrecget`](#worked-capi_8c40be87d49f1d65) · [`ncrecput`](#worked-capi_ff7c2f6b919d93f9) · [`nctypelen`](#worked-capi_4df8717902fc9622)
+
+[`vssetlength`](#worked-capi_b8767810bf7c623a)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_e35390824b54e6ef"></a>
 ## `NCJaddstring`
@@ -34,8 +75,6 @@ OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
 ```lm2
 document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-957)
 
@@ -69,8 +108,6 @@ OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
 ```lm2
 document\json\netcdf\NCJappend(input_object input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1054)
 
@@ -107,8 +144,6 @@ OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 document\json\netcdf\NCJappendint(input_object input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1090)
 
 Источник: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1088) · [ncjson.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L107) · [ncjson.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L108)
@@ -143,8 +178,6 @@ OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
 document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1071)
 
 Источник: [ncjson.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1069) · [ncjson.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L104) · [ncjson.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L105)
@@ -177,8 +210,6 @@ OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
 ```lm2
 document\json\netcdf\NCJclone(input_json input_clonep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-882)
 
@@ -216,8 +247,6 @@ OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * ou
 document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-731)
 
 Источник: [ncjson.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L729) · [ncjson.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L95) · [ncjson.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L96)
@@ -252,8 +281,6 @@ OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson
 document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-626)
 
 Источник: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L89) · [ncjson.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L90)
@@ -287,8 +314,6 @@ OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
 document\json\netcdf\NCJdictlookup(input_dict input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-649)
 
 Источник: [ncjson.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L647) · [ncjson.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L92) · [ncjson.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L93)
@@ -318,8 +343,6 @@ extern void NCJdictsort ( NCjson * jdict )
 ```lm2
 document\json\netcdf\NCJdictsort(input_jdict)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1318)
 
@@ -352,8 +375,6 @@ OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
 ```lm2
 document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1301)
 
@@ -392,8 +413,6 @@ OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-977)
 
 Источник: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L973) · [ncjson.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L110) · [ncjson.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L111)
@@ -429,8 +448,6 @@ OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 ```lm2
 document\json\netcdf\NCJinsertint(input_object input_key input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1033)
 
@@ -468,8 +485,6 @@ OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char 
 document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1016)
 
 Источник: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1014) · [ncjson.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L113) · [ncjson.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L114)
@@ -505,8 +520,6 @@ function сборки
 document\json\netcdf\NCJnew(input_sort input_objectp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-569)
 
 Источник: [ncjson.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L566) · [ncjson.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L80) · [ncjson.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L81)
@@ -540,8 +553,6 @@ OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
 ```lm2
 document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-599)
 
@@ -577,8 +588,6 @@ OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjso
 ```lm2
 document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-605)
 
@@ -617,8 +626,6 @@ OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value
 document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1108)
 
 Источник: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1104) · [ncjson.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L116) · [ncjson.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L117)
@@ -652,8 +659,6 @@ OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
 ```lm2
 document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-143)
 
@@ -690,8 +695,6 @@ OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjs
 document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-150)
 
 Источник: [ncjson.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L74) · [ncjson.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L75)
@@ -722,7 +725,18 @@ OPTEXPORT void NCJreclaim ( NCjson * json )
 document\json\netcdf\NCJreclaim(input_json)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_09723d711859db97"></a>
+**Пример на LMX · `NCJreclaim`**
+
+Посчитаем вызовы `NCJreclaim` при обработке очередного элемента.
+
+```lm2
+if: hasItem
+    document\json\netcdf\NCJreclaim(json)
+    calls += 1
+```
+
+Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
 **Реализация C:** [ncjson.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-526)
 
@@ -756,8 +770,6 @@ OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
 ```lm2
 document\json\netcdf\NCJtotext(input_json input_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncjson.c:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1287)
 
@@ -793,8 +805,6 @@ Unparser для преобразования object NCjson в текст в buff
 document\json\netcdf\NCJunparse(input_json input_flags input_textp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncjson.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1143)
 
 Источник: [ncjson.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1140) · [ncjson.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L122) · [ncjson.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L123)
@@ -827,8 +837,6 @@ EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-157)
 
@@ -865,8 +873,6 @@ EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilter
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-122)
 
 Источник: [dnotnc4.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L110) · [netcdf_dispatch.h.in:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L192)
@@ -902,8 +908,6 @@ EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-141)
 
@@ -946,8 +950,6 @@ EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , c
 document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc3.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=ru#line-28)
 
 Источник: [dnotnc3.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc3.c#L12) · [netcdf_dispatch.h.in:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L240) · [netcdf_dispatch.h.in:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L243)
@@ -987,7 +989,17 @@ EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , c
 document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e4bdd0f8ad60c9ba"></a>
+**Пример на LMX · `NC_NOTNC3_put_varm`**
+
+Сверим ответ `NC_NOTNC3_put_varm` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [dnotnc3.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=ru#line-51)
 
@@ -1024,8 +1036,6 @@ EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
 document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-207)
 
 Источник: [dnotnc4.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L195) · [netcdf_dispatch.h.in:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L198)
@@ -1061,8 +1071,6 @@ EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
 document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-343)
 
 Источник: [dnotnc4.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L331) · [netcdf_dispatch.h.in:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L209)
@@ -1096,8 +1104,6 @@ EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-175)
 
@@ -1134,8 +1140,6 @@ EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
 document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-307)
 
 Источник: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213) · [dnotnc4.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L307)
@@ -1170,8 +1174,6 @@ EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-527)
 
@@ -1209,8 +1211,6 @@ EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-493)
 
 Источник: [dnotnc4.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L480) · [netcdf_dispatch.h.in:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L214)
@@ -1244,8 +1244,6 @@ EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-544)
 
@@ -1285,8 +1283,6 @@ EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const
 document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-70)
 
 Источник: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L57) · [netcdf_dispatch.h.in:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L186) · [netcdf_dispatch.h.in:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L188)
@@ -1320,8 +1316,6 @@ EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-510)
 
@@ -1358,8 +1352,6 @@ EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-34)
 
 Источник: [dnotnc4.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L22) · [netcdf_dispatch.h.in:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L232)
@@ -1394,8 +1386,6 @@ EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_t
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-325)
 
@@ -1433,8 +1423,6 @@ EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , fl
 document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-474)
 
 Источник: [dnotnc4.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L461) · [netcdf_dispatch.h.in:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L219)
@@ -1471,7 +1459,17 @@ EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , v
 document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e0c5f9110dca339a"></a>
+**Пример на LMX · `NC_NOTNC4_get_vlen_element`**
+
+Проверим обработку попытки прочитать элемент переменной длины через таблицу операций без поддержки netCDF-4.
+
+```lm2
+int: status document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+int: unsupported status = -111
+```
+
+Эта функция всегда возвращает `NC_ENOTNC4` со значением −111. Данных для чтения в буфере после такого вызова нет.
 
 **Реализация C:** [dnotnc4.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-436)
 
@@ -1512,8 +1510,6 @@ EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-269)
 
 Источник: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203) · [dnotnc4.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L269)
@@ -1548,8 +1544,6 @@ EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , i
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-288)
 
@@ -1586,8 +1580,6 @@ EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-687)
 
 Источник: [dnotnc4.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L675) · [netcdf_dispatch.h.in:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L228)
@@ -1622,8 +1614,6 @@ EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-362)
 
@@ -1661,8 +1651,6 @@ EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-380)
 
 Источник: [dnotnc4.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L367) · [netcdf_dispatch.h.in:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L211)
@@ -1697,8 +1685,6 @@ EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-654)
 
 Источник: [dnotnc4.c:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L643) · [netcdf_dispatch.h.in:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L226)
@@ -1732,8 +1718,6 @@ EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-638)
 
 Источник: [dnotnc4.c:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L628) · [netcdf_dispatch.h.in:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L225)
@@ -1766,8 +1750,6 @@ EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-607)
 
@@ -1803,8 +1785,6 @@ EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-623)
 
 Источник: [dnotnc4.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L612) · [netcdf_dispatch.h.in:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L224)
@@ -1838,8 +1818,6 @@ EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-592)
 
@@ -1875,8 +1853,6 @@ EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
 document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-576)
 
 Источник: [dnotnc4.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L565) · [netcdf_dispatch.h.in:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L221)
@@ -1911,8 +1887,6 @@ EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
 document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-740)
 
 Источник: [dnotnc4.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L729) · [netcdf_dispatch.h.in:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L202)
@@ -1946,8 +1920,6 @@ EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-703)
 
@@ -1987,8 +1959,6 @@ EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_typ
 document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-723)
 
 Источник: [dnotnc4.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L708) · [netcdf_dispatch.h.in:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L230)
@@ -2023,8 +1993,6 @@ EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilt
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-87)
 
@@ -2062,8 +2030,6 @@ EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int 
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-105)
 
 Источник: [dnotnc4.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L92) · [netcdf_dispatch.h.in:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L191)
@@ -2099,8 +2065,6 @@ EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-51)
 
 Источник: [dnotnc4.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L39) · [netcdf_dispatch.h.in:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L233)
@@ -2134,8 +2098,6 @@ EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-670)
 
@@ -2173,8 +2135,6 @@ EXTERNL int NC_NOTNC4_insert_array_compound ( int , nc_type , const char * , siz
 document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-246)
 
 Источник: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200) · [dnotnc4.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L246)
@@ -2211,8 +2171,6 @@ EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , 
 document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-225)
 
 Источник: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199) · [dnotnc4.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L225)
@@ -2247,8 +2205,6 @@ EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-398)
 
@@ -2286,8 +2242,6 @@ EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const voi
 document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-417)
 
 Источник: [dnotnc4.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L404) · [netcdf_dispatch.h.in:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L207)
@@ -2320,8 +2274,6 @@ EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-190)
 
@@ -2359,8 +2311,6 @@ EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float 
 document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dnotnc4.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-455)
 
 Источник: [dnotnc4.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L442) · [netcdf_dispatch.h.in:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L218)
@@ -2394,8 +2344,6 @@ EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dnotnc4.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-560)
 
@@ -2432,8 +2380,6 @@ EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_
 ```lm2
 document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dreadonly.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-217)
 
@@ -2476,8 +2422,6 @@ EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , in
 document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-254)
 
 Источник: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L237) · [netcdf_dispatch.h.in:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L161) · [netcdf_dispatch.h.in:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L163)
@@ -2512,8 +2456,6 @@ EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * id
 ```lm2
 document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dreadonly.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-79)
 
@@ -2552,8 +2494,6 @@ EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int n
 document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-114)
 
 Источник: [dreadonly.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L100) · [netcdf_dispatch.h.in:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L176)
@@ -2589,8 +2529,6 @@ EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
 document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-133)
 
 Источник: [dreadonly.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L121) · [netcdf_dispatch.h.in:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L170)
@@ -2624,8 +2562,6 @@ EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
 ```lm2
 document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dreadonly.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-41)
 
@@ -2665,8 +2601,6 @@ EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type d
 document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-61)
 
 Источник: [dreadonly.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L46) · [netcdf_dispatch.h.in:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L174) · [dreadonly.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L61)
@@ -2702,8 +2636,6 @@ EXTERNL int NC_RO_put_vara ( int ncid , int varid , const size_t * start , const
 document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-168)
 
 Источник: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L179) · [dreadonly.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L168)
@@ -2735,8 +2667,6 @@ EXTERNL int NC_RO_redef ( int ncid )
 ```lm2
 document\netcdf\netcdf\NC_RO_redef(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dreadonly.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-199)
 
@@ -2773,8 +2703,6 @@ EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const 
 document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-25)
 
 Источник: [dreadonly.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L13) · [netcdf_dispatch.h.in:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L171)
@@ -2808,8 +2736,6 @@ EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dreadonly.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-95)
 
@@ -2845,8 +2771,6 @@ EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
 document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-149)
 
 Источник: [dreadonly.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L138) · [netcdf_dispatch.h.in:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L178)
@@ -2881,8 +2805,6 @@ EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dreadonly.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-185)
 
 Источник: [dreadonly.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L174) · [netcdf_dispatch.h.in:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L184)
@@ -2915,7 +2837,17 @@ EXTERNL int NC_RO_sync ( int ncid )
 document\netcdf\netcdf\NC_RO_sync(input_ncid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_887618405f44f786"></a>
+**Пример на LMX · `NC_RO_sync`**
+
+Сверим ответ `NC_RO_sync` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [dreadonly.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-232)
 
@@ -2974,15 +2906,11 @@ bufrsize = 1024;
  if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc__create`](../document.lm2#L71179):**
 
 ```lm2
 document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-500)
 
@@ -3025,8 +2953,6 @@ EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , i
 document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfile.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-573)
 
 Источник: [dfile.c:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L553) · [netcdf.h:1963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1963) · [netcdf.h:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1973)
@@ -3065,23 +2991,17 @@ EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v
     nc_enddef(ncid);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Пример из документации:**
 
 ```c
     nc__enddef(ncid, 0, 4, 0, 4);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc__enddef`](../document.lm2#L78236):**
 
 ```lm2
 document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1148)
 
@@ -3122,8 +3042,6 @@ EXTERNL int nc__open ( const char * path , int mode , size_t * chunksizehintp , 
 document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfile.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-751)
 
 Источник: [dfile.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L699) · [netcdf.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L656)
@@ -3161,8 +3079,6 @@ EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * c
 ```lm2
 document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-904)
 
@@ -3213,15 +3129,11 @@ EXTERNL int nc_abort ( int ncid )
     }
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_abort`](../document.lm2#L70423):**
 
 ```lm2
 document\netcdf\netcdf\nc_abort(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1277)
 
@@ -3301,15 +3213,11 @@ EXTERNL int nc_close ( int ncid )
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_close`](../document.lm2#L70431):**
 
 ```lm2
 document\netcdf\netcdf\nc_close(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1330)
 
@@ -3367,15 +3275,11 @@ EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_close_memio`](../document.lm2#L77666):**
 
 ```lm2
 document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1389)
 
@@ -3416,8 +3320,6 @@ EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int n
 ```lm2
 document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcopy.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-587)
 
@@ -3460,8 +3362,6 @@ EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , si
 document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dinstance.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-184)
 
 Источник: [dinstance.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L157) · [netcdf.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1883) · [netcdf.h:1896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1896)
@@ -3495,8 +3395,6 @@ EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory 
 ```lm2
 document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dinstance.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-229)
 
@@ -3537,8 +3435,6 @@ EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 ```lm2
 document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcopy.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-282)
 
@@ -3603,8 +3499,6 @@ EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Пример из документации:**
 
 ```c
@@ -3617,15 +3511,11 @@ EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_create`](../document.lm2#L70973):**
 
 ```lm2
 document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-428)
 
@@ -3678,15 +3568,11 @@ EXTERNL int nc_create_mem ( const char * path , int mode , size_t initialsize , 
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_create_mem`](../document.lm2#L71144):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-546)
 
@@ -3773,15 +3659,11 @@ nc_create_par_example Пример
     if ((res = nc_close(ncid))) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_create_par`](../document.lm2#L70803):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dparallel.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-100)
 
@@ -3827,8 +3709,6 @@ EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , i
 ```lm2
 document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dparallel.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-438)
 
@@ -3893,15 +3773,11 @@ if (nc_put_var(ncid, varid, data)) ERR;
 if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_compound`](../document.lm2#L78184):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-63)
 
@@ -3962,15 +3838,11 @@ nc_def_dim_example Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_dim`](../document.lm2#L71666):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddim.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-121)
 
@@ -4015,8 +3887,6 @@ EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , n
 ```lm2
 document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [denum.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-43)
 
@@ -4073,15 +3943,11 @@ nc_def_grp_example Пример
   if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_grp`](../document.lm2#L71601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-296)
 
@@ -4127,8 +3993,6 @@ EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type
 document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dopaque.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-33)
 
 Источник: [dopaque.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dopaque.c#L13) · [netcdf.h:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L888) · [netcdf.h:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L890)
@@ -4170,8 +4034,6 @@ API. . Как только эти function предоставлены и ука�
 ```lm2
 document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-166)
 
@@ -4252,15 +4114,11 @@ nc_def_var_example Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_var`](../document.lm2#L71431):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-216)
 
@@ -4301,8 +4159,6 @@ EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , u
 document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-390)
 
 Источник: [dfilter.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L374) · [netcdf_filter.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L110)
@@ -4340,8 +4196,6 @@ function доступа к стандартизированным фильтра
 ```lm2
 document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfilter.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-238)
 
@@ -4436,15 +4290,11 @@ nc_def_var_chunking_example Пример
    if (storage_in != NC_CHUNKED) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_var_chunking`](../document.lm2#L75752):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-732)
 
@@ -4556,15 +4406,11 @@ nc_def_var_deflate_example Пример
    ...
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_var_deflate`](../document.lm2#L70696):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-463)
 
@@ -4638,15 +4484,11 @@ nc_def_var_endian_example Пример
    if (nc_def_var_endian(ncid, varid, NC_ENDIAN_BIG)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_var_endian`](../document.lm2#L70555):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-810)
 
@@ -4723,15 +4565,11 @@ nc_def_var_fill_example Пример
    if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_def_var_fill`](../document.lm2#L75794):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-311)
 
@@ -4773,8 +4611,6 @@ EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t 
 ```lm2
 document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfilter.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-126)
 
@@ -4824,8 +4660,6 @@ EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
 ```lm2
 document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-612)
 
@@ -4900,8 +4734,6 @@ EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int
 document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvar.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-563)
 
 Источник: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L471) · [netcdf.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L949) · [netcdf.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L953)
@@ -4959,8 +4791,6 @@ EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixe
 document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvar.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-868)
 
 Источник: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L818) · [netcdf.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L970) · [netcdf.h:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L971)
@@ -4998,8 +4828,6 @@ EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 ```lm2
 document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfilter.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-310)
 
@@ -5044,8 +4872,6 @@ EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , n
 ```lm2
 document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvlen.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-92)
 
@@ -5108,15 +4934,11 @@ function nc_del_att() удаляет атрибут netCDF из открытог
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_del_att`](../document.lm2#L71746):**
 
 ```lm2
 document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [datt.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-177)
 
@@ -5149,8 +4971,6 @@ EXTERNL int nc_delete ( const char * path )
 ```lm2
 document\netcdf\netcdf\nc_delete(input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nc3internal.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1687)
 
@@ -5186,8 +5006,6 @@ EXTERNL int nc_delete_mp ( const char * path , int basepe )
 ```lm2
 document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nc3internal.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1661)
 
@@ -5236,15 +5054,11 @@ EXTERNL int nc_enddef ( int ncid )
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_enddef`](../document.lm2#L70440):**
 
 ```lm2
 document\netcdf\netcdf\nc_enddef(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1057)
 
@@ -5313,8 +5127,6 @@ EXTERNL int nc_finalize ( void )
 document\netcdf\netcdf\nc_finalize()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [nc_initialize.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-170)
 
 Источник: [nc_initialize.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/liblib/nc_initialize.c#L150) · [netcdf.h:2161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2161) · [netcdf.h:2165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2165)
@@ -5354,7 +5166,17 @@ EXTERNL int nc_free_string ( size_t nelems , char * * data )
 document\netcdf\netcdf\nc_free_string(input_nelems input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_955e3e5d165f1f62"></a>
+**Пример на LMX · `nc_free_string`**
+
+Проверим, успешно ли завершился вызов `nc_free_string`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_free_string(nelems data)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvar.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1320)
 
@@ -5388,7 +5210,17 @@ EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
 document\netcdf\netcdf\nc_free_vlen(input_vl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_74a7071b00924fa1"></a>
+**Пример на LMX · `nc_free_vlen`**
+
+Проверим, успешно ли завершился вызов `nc_free_vlen`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_free_vlen(vl)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvlen.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-60)
 
@@ -5424,8 +5256,6 @@ EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 ```lm2
 document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvlen.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-39)
 
@@ -5464,8 +5294,6 @@ function nc_get_alignment возвращает последние значени
 ```lm2
 document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddispatch.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-386)
 
@@ -5534,15 +5362,23 @@ EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
       if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_get_att`](../document.lm2#L72230):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ec90447970c63479"></a>
+**Пример на LMX · `nc_get_att`**
+
+Проверим, успешно ли завершился вызов `nc_get_att`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dattget.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-133)
 
@@ -5585,8 +5421,6 @@ EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , doubl
 document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-453)
 
 Источник: [dattget.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L429) · [netcdf.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1206)
@@ -5627,8 +5461,6 @@ EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float 
 ```lm2
 document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-420)
 
@@ -5671,8 +5503,6 @@ EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip
 document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-354)
 
 Источник: [dattget.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L330) · [netcdf.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1185)
@@ -5713,8 +5543,6 @@ EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * 
 ```lm2
 document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-387)
 
@@ -5757,8 +5585,6 @@ EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , lon
 document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-585)
 
 Источник: [dattget.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L561) · [netcdf.h:1227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1227)
@@ -5800,8 +5626,6 @@ EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed
 document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-255)
 
 Источник: [dattget.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L231) · [netcdf.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1171)
@@ -5842,8 +5666,6 @@ EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short 
 ```lm2
 document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-321)
 
@@ -5929,15 +5751,11 @@ int main(int argc, char ** argv) {
 }
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_get_att_string`](../document.lm2#L72463):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-711)
 
@@ -6010,15 +5828,11 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
         ...
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_get_att_text`](../document.lm2#L72258):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-222)
 
@@ -6061,8 +5875,6 @@ EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsign
 document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-486)
 
 Источник: [dattget.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L462) · [netcdf.h:1906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1906)
@@ -6103,8 +5915,6 @@ EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsign
 ```lm2
 document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-288)
 
@@ -6147,8 +5957,6 @@ EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigne
 document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-552)
 
 Источник: [dattget.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L528) · [netcdf.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1220)
@@ -6189,8 +5997,6 @@ EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , un
 ```lm2
 document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattget.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-618)
 
@@ -6233,8 +6039,6 @@ EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsig
 document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattget.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-519)
 
 Источник: [dattget.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L495) · [netcdf.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1213)
@@ -6270,8 +6074,6 @@ EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * pre
 ```lm2
 document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nc4cache.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-95)
 
@@ -6309,8 +6111,6 @@ EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ddispatch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-464)
 
 Источник: [ddispatch.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L450) · [netcdf.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L644) · [netcdf.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L646)
@@ -6325,9 +6125,9 @@ document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6345,7 +6145,17 @@ EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_80ad593fed319566"></a>
+**Пример на LMX · `nc_get_var`**
+
+Проверим, успешно ли завершился вызов `nc_get_var`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_var(ncid varid ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarget.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1038)
 
@@ -6361,10 +6171,10 @@ document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6382,7 +6192,17 @@ EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * 
 document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a471243a43cccbbb"></a>
+**Пример на LMX · `nc_get_var1`**
+
+Проверим, успешно ли завершился вызов `nc_get_var1`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarget.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-894)
 
@@ -6398,10 +6218,10 @@ document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@double` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6417,8 +6237,6 @@ EXTERNL int nc_get_var1_double ( int ncid , int varid , const size_t * indexp , 
 document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-944)
 
 Источник: [netcdf.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1333) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6433,10 +6251,10 @@ document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@float` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6452,8 +6270,6 @@ EXTERNL int nc_get_var1_float ( int ncid , int varid , const size_t * indexp , f
 document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-937)
 
 Источник: [netcdf.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1327) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6468,10 +6284,10 @@ document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@int` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6487,8 +6303,6 @@ EXTERNL int nc_get_var1_int ( int ncid , int varid , const size_t * indexp , int
 document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-924)
 
 Источник: [netcdf.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1315) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6503,10 +6317,10 @@ document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@long` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6522,8 +6336,6 @@ EXTERNL int nc_get_var1_long ( int ncid , int varid , const size_t * indexp , lo
 document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-930)
 
 Источник: [netcdf.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1321) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6538,10 +6350,10 @@ document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@longlong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6557,8 +6369,6 @@ EXTERNL int nc_get_var1_longlong ( int ncid , int varid , const size_t * indexp 
 document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-972)
 
 Источник: [netcdf.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1356) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6573,10 +6383,10 @@ document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@schar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6592,8 +6402,6 @@ EXTERNL int nc_get_var1_schar ( int ncid , int varid , const size_t * indexp , s
 document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-906)
 
 Источник: [netcdf.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1300) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6608,10 +6416,10 @@ document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@short` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6627,8 +6435,6 @@ EXTERNL int nc_get_var1_short ( int ncid , int varid , const size_t * indexp , s
 document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-918)
 
 Источник: [netcdf.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1308) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6643,10 +6449,10 @@ document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6662,8 +6468,6 @@ EXTERNL int nc_get_var1_string ( int ncid , int varid , const size_t * indexp , 
 document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-986)
 
 Источник: [netcdf.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1372) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6678,10 +6482,10 @@ document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6697,8 +6501,6 @@ EXTERNL int nc_get_var1_text ( int ncid , int varid , const size_t * indexp , ch
 document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-900)
 
 Источник: [netcdf.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1285) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6713,10 +6515,10 @@ document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6732,8 +6534,6 @@ EXTERNL int nc_get_var1_ubyte ( int ncid , int varid , const size_t * indexp , u
 document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-951)
 
 Источник: [netcdf.h:1912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1912) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6748,10 +6548,10 @@ document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6767,8 +6567,6 @@ EXTERNL int nc_get_var1_uchar ( int ncid , int varid , const size_t * indexp , u
 document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-912)
 
 Источник: [netcdf.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1292) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6783,10 +6581,10 @@ document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uint` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6802,8 +6600,6 @@ EXTERNL int nc_get_var1_uint ( int ncid , int varid , const size_t * indexp , un
 document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-965)
 
 Источник: [netcdf.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1348) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6818,10 +6614,10 @@ document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ulonglong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6837,8 +6633,6 @@ EXTERNL int nc_get_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-979)
 
 Источник: [netcdf.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1364) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6853,10 +6647,10 @@ document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ushort` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6871,8 +6665,6 @@ EXTERNL int nc_get_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarget.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-958)
 
@@ -6918,8 +6710,6 @@ EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , siz
 document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvar.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1439)
 
 Источник: [dvar.c:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1408) · [netcdf.h:1043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1043) · [netcdf.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1045)
@@ -6934,9 +6724,9 @@ document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@double` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6952,8 +6742,6 @@ EXTERNL int nc_get_var_double ( int ncid , int varid , double * ip )
 document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1086)
 
 Источник: [netcdf.h:1797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1797) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -6968,9 +6756,9 @@ document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@float` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -6986,8 +6774,6 @@ EXTERNL int nc_get_var_float ( int ncid , int varid , float * ip )
 document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1080)
 
 Источник: [netcdf.h:1791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1791) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7002,9 +6788,9 @@ document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@int` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7020,8 +6806,6 @@ EXTERNL int nc_get_var_int ( int ncid , int varid , int * ip )
 document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1068)
 
 Источник: [netcdf.h:1779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1779) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7036,9 +6820,9 @@ document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@long` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7054,8 +6838,6 @@ EXTERNL int nc_get_var_long ( int ncid , int varid , long * ip )
 document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1074)
 
 Источник: [netcdf.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1785) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7070,9 +6852,9 @@ document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@longlong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7088,8 +6870,6 @@ EXTERNL int nc_get_var_longlong ( int ncid , int varid , long long * ip )
 document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1110)
 
 Источник: [netcdf.h:1815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1815) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7104,9 +6884,9 @@ document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@schar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7122,8 +6902,6 @@ EXTERNL int nc_get_var_schar ( int ncid , int varid , signed char * ip )
 document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1050)
 
 Источник: [netcdf.h:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1767) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7138,9 +6916,9 @@ document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@short` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7156,8 +6934,6 @@ EXTERNL int nc_get_var_short ( int ncid , int varid , short * ip )
 document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1062)
 
 Источник: [netcdf.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1773) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7172,9 +6948,9 @@ document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7190,8 +6966,6 @@ EXTERNL int nc_get_var_string ( int ncid , int varid , char * * ip )
 document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1122)
 
 Источник: [netcdf.h:1827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1827) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7206,9 +6980,9 @@ document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7224,8 +6998,6 @@ EXTERNL int nc_get_var_text ( int ncid , int varid , char * ip )
 document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1044)
 
 Источник: [netcdf.h:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1755) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7240,9 +7012,9 @@ document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7258,8 +7030,6 @@ EXTERNL int nc_get_var_ubyte ( int ncid , int varid , unsigned char * ip )
 document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1092)
 
 Источник: [netcdf.h:1940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1940) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7274,9 +7044,9 @@ document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7292,8 +7062,6 @@ EXTERNL int nc_get_var_uchar ( int ncid , int varid , unsigned char * ip )
 document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1056)
 
 Источник: [netcdf.h:1761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1761) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7308,9 +7076,9 @@ document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@uint` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7326,8 +7094,6 @@ EXTERNL int nc_get_var_uint ( int ncid , int varid , unsigned int * ip )
 document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1104)
 
 Источник: [netcdf.h:1809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1809) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7342,9 +7108,9 @@ document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@ulonglong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7360,8 +7126,6 @@ EXTERNL int nc_get_var_ulonglong ( int ncid , int varid , unsigned long long * i
 document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1116)
 
 Источник: [netcdf.h:1821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1821) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7376,9 +7140,9 @@ document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `ip` | `@ushort` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7394,8 +7158,6 @@ EXTERNL int nc_get_var_ushort ( int ncid , int varid , unsigned short * ip )
 document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1098)
 
 Источник: [netcdf.h:1803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1803) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7410,11 +7172,11 @@ document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7432,7 +7194,17 @@ EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3331d2877bd62314"></a>
+**Пример на LMX · `nc_get_vara`**
+
+Проверим, успешно ли завершился вызов `nc_get_vara`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarget.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-746)
 
@@ -7448,11 +7220,11 @@ document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@double` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7468,8 +7240,6 @@ EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-808)
 
 Источник: [netcdf.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1439) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7484,11 +7254,11 @@ document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@float` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7504,8 +7274,6 @@ EXTERNL int nc_get_vara_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-801)
 
 Источник: [netcdf.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1431) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7520,11 +7288,11 @@ document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@int` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7540,8 +7308,6 @@ EXTERNL int nc_get_vara_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-787)
 
 Источник: [netcdf.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1415) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7556,11 +7322,11 @@ document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@long` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7576,8 +7342,6 @@ EXTERNL int nc_get_vara_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-794)
 
 Источник: [netcdf.h:1423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1423) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7592,11 +7356,11 @@ document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@longlong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7612,8 +7376,6 @@ EXTERNL int nc_get_vara_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-836)
 
 Источник: [netcdf.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1463) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7628,11 +7390,11 @@ document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@schar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7648,8 +7410,6 @@ EXTERNL int nc_get_vara_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-766)
 
 Источник: [netcdf.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1399) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7664,11 +7424,11 @@ document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@short` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7684,8 +7444,6 @@ EXTERNL int nc_get_vara_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-780)
 
 Источник: [netcdf.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1407) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7700,11 +7458,11 @@ document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7720,8 +7478,6 @@ EXTERNL int nc_get_vara_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-850)
 
 Источник: [netcdf.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1479) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7736,11 +7492,11 @@ document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7756,8 +7512,6 @@ EXTERNL int nc_get_vara_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-759)
 
 Источник: [netcdf.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1383) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7772,11 +7526,11 @@ document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7792,8 +7546,6 @@ EXTERNL int nc_get_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-815)
 
 Источник: [netcdf.h:1918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1918) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7808,11 +7560,11 @@ document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7828,8 +7580,6 @@ EXTERNL int nc_get_vara_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-773)
 
 Источник: [netcdf.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1391) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7844,11 +7594,11 @@ document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@uint` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7864,8 +7614,6 @@ EXTERNL int nc_get_vara_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-829)
 
 Источник: [netcdf.h:1455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1455) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7880,11 +7628,11 @@ document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@ulonglong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7900,8 +7648,6 @@ EXTERNL int nc_get_vara_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-843)
 
 Источник: [netcdf.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1471) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7916,11 +7662,11 @@ document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `ip` | `@ushort` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7936,8 +7682,6 @@ EXTERNL int nc_get_vara_ushort ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-822)
 
 Источник: [netcdf.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1447) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -7952,13 +7696,13 @@ document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -7976,7 +7720,17 @@ EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4458c297146ec4d4"></a>
+**Пример на LMX · `nc_get_varm`**
+
+Проверим, успешно ли завершился вызов `nc_get_varm`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarget.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1370)
 
@@ -7992,13 +7746,13 @@ document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@double` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8014,8 +7768,6 @@ EXTERNL int nc_get_varm_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1432)
 
 Источник: [netcdf.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1694) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8030,13 +7782,13 @@ document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@float` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8052,8 +7804,6 @@ EXTERNL int nc_get_varm_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1423)
 
 Источник: [netcdf.h:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1684) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8068,13 +7818,13 @@ document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@int` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8090,8 +7840,6 @@ EXTERNL int nc_get_varm_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1405)
 
 Источник: [netcdf.h:1664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1664) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8106,13 +7854,13 @@ document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@long` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8128,8 +7876,6 @@ EXTERNL int nc_get_varm_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1414)
 
 Источник: [netcdf.h:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1674) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8144,13 +7890,13 @@ document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@longlong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8166,8 +7912,6 @@ EXTERNL int nc_get_varm_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1471)
 
 Источник: [netcdf.h:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1724) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8182,13 +7926,13 @@ document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@schar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8204,8 +7948,6 @@ EXTERNL int nc_get_varm_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1378)
 
 Источник: [netcdf.h:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1644) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8220,13 +7962,13 @@ document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@short` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8242,8 +7984,6 @@ EXTERNL int nc_get_varm_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1397)
 
 Источник: [netcdf.h:1654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1654) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8258,13 +7998,13 @@ document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8280,8 +8020,6 @@ EXTERNL int nc_get_varm_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1499)
 
 Источник: [netcdf.h:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1744) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8296,13 +8034,13 @@ document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8318,8 +8056,6 @@ EXTERNL int nc_get_varm_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1490)
 
 Источник: [netcdf.h:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1624) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8334,13 +8070,13 @@ document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8356,8 +8092,6 @@ EXTERNL int nc_get_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1441)
 
 Источник: [netcdf.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1933) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8372,13 +8106,13 @@ document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8394,8 +8128,6 @@ EXTERNL int nc_get_varm_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1388)
 
 Источник: [netcdf.h:1634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1634) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8410,13 +8142,13 @@ document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uint` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8432,8 +8164,6 @@ EXTERNL int nc_get_varm_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1461)
 
 Источник: [netcdf.h:1714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1714) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8448,13 +8178,13 @@ document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ulonglong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8470,8 +8200,6 @@ EXTERNL int nc_get_varm_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1480)
 
 Источник: [netcdf.h:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1734) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8486,13 +8214,13 @@ document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ushort` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8508,8 +8236,6 @@ EXTERNL int nc_get_varm_ushort ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1451)
 
 Источник: [netcdf.h:1704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1704) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8524,12 +8250,12 @@ document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8547,7 +8273,17 @@ EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e8141bdc3075ef89"></a>
+**Пример на LMX · `nc_get_vars`**
+
+Проверим, успешно ли завершился вызов `nc_get_vars`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarget.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1173)
 
@@ -8563,12 +8299,12 @@ document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@double` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8584,8 +8320,6 @@ EXTERNL int nc_get_vars_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1245)
 
 Источник: [netcdf.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1561) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8600,12 +8334,12 @@ document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@float` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8621,8 +8355,6 @@ EXTERNL int nc_get_vars_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1236)
 
 Источник: [netcdf.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1551) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8637,12 +8369,12 @@ document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@int` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8658,8 +8390,6 @@ EXTERNL int nc_get_vars_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1218)
 
 Источник: [netcdf.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1531) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8674,12 +8404,12 @@ document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@long` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8695,8 +8425,6 @@ EXTERNL int nc_get_vars_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1227)
 
 Источник: [netcdf.h:1541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1541) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8711,12 +8439,12 @@ document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@longlong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8732,8 +8460,6 @@ EXTERNL int nc_get_vars_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1281)
 
 Источник: [netcdf.h:1591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1591) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8748,12 +8474,12 @@ document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@schar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8769,8 +8495,6 @@ EXTERNL int nc_get_vars_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1191)
 
 Источник: [netcdf.h:1511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1511) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8785,12 +8509,12 @@ document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@short` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8806,8 +8530,6 @@ EXTERNL int nc_get_vars_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1209)
 
 Источник: [netcdf.h:1521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1521) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8822,12 +8544,12 @@ document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8843,8 +8565,6 @@ EXTERNL int nc_get_vars_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1299)
 
 Источник: [netcdf.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1611) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8859,12 +8579,12 @@ document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@char` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8880,8 +8600,6 @@ EXTERNL int nc_get_vars_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1182)
 
 Источник: [netcdf.h:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1491) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8896,12 +8614,12 @@ document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8917,8 +8635,6 @@ EXTERNL int nc_get_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1254)
 
 Источник: [netcdf.h:1925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1925) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8933,12 +8649,12 @@ document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@uchar` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8954,8 +8670,6 @@ EXTERNL int nc_get_vars_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1200)
 
 Источник: [netcdf.h:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1501) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -8970,12 +8684,12 @@ document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@uint` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -8991,8 +8705,6 @@ EXTERNL int nc_get_vars_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1272)
 
 Источник: [netcdf.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1581) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -9007,12 +8719,12 @@ document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@ulonglong` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -9028,8 +8740,6 @@ EXTERNL int nc_get_vars_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarget.c:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1290)
 
 Источник: [netcdf.h:1601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1601) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L117) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -9044,12 +8754,12 @@ document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `ip` | `@ushort` | [out] Буфер для результата. В нём должно хватить места для всех выбранных элементов переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -9064,8 +8774,6 @@ EXTERNL int nc_get_vars_ushort ( int ncid , int varid , const size_t * startp , 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarget.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1263)
 
@@ -9105,8 +8813,6 @@ EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_ele
 document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvlen.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-178)
 
 Источник: [dvlen.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L158) · [netcdf.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L835)
@@ -9136,8 +8842,6 @@ EXTERNL int nc_initialize ( void )
 ```lm2
 document\netcdf\netcdf\nc_initialize()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [nc_initialize.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-102)
 
@@ -9187,15 +8891,11 @@ EXTERNL int nc_inq ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq`](../document.lm2#L78009):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1665)
 
@@ -9263,15 +8963,11 @@ nc_inq_att_example Пример
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_att`](../document.lm2#L72443):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattinq.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-86)
 
@@ -9344,15 +9040,11 @@ nc_inq_attid_example Пример
          if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_attid`](../document.lm2#L72318):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattinq.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-164)
 
@@ -9418,15 +9110,23 @@ check_attrs(int ncid, int obj)
 
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_attlen`](../document.lm2#L72523):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_063563c6093871fa"></a>
+**Пример на LMX · `nc_inq_attlen`**
+
+Проверим, успешно ли завершился вызов `nc_inq_attlen`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dattinq.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-424)
 
@@ -9514,15 +9214,11 @@ tst_att_ordering(int cmode)
 
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_attname`](../document.lm2#L75817):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattinq.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-255)
 
@@ -9580,15 +9276,11 @@ nc_inq_atttype_example Пример
 
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_atttype`](../document.lm2#L72396):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattinq.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-358)
 
@@ -9625,8 +9317,6 @@ EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 ```lm2
 document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1527)
 
@@ -9667,8 +9357,6 @@ EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-175)
 
@@ -9713,8 +9401,6 @@ EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , cha
 document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-287)
 
 Источник: [dcompound.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L254) · [netcdf.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L770) · [netcdf.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L772)
@@ -9753,8 +9439,6 @@ EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fiel
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-443)
 
@@ -9795,8 +9479,6 @@ EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char *
 document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-475)
 
 Источник: [dcompound.c:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L454) · [netcdf.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L781) · [netcdf.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L783)
@@ -9835,8 +9517,6 @@ EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid ,
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-321)
 
@@ -9877,8 +9557,6 @@ EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid 
 document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-413)
 
 Источник: [dcompound.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L392) · [netcdf.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L796) · [netcdf.h:799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L799)
@@ -9917,8 +9595,6 @@ EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-353)
 
@@ -9959,8 +9635,6 @@ EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid ,
 document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-383)
 
 Источник: [dcompound.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L362) · [netcdf.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L791) · [netcdf.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L793)
@@ -9998,8 +9672,6 @@ EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dcompound.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-203)
 
@@ -10039,8 +9711,6 @@ EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfield
 document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-249)
 
 Источник: [dcompound.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L231) · [netcdf.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L766) · [netcdf.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L768)
@@ -10079,7 +9749,17 @@ EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
 document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0ca9c5eb5fd63b37"></a>
+**Пример на LMX · `nc_inq_compound_size`**
+
+Проверим, успешно ли завершился вызов `nc_inq_compound_size`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dcompound.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-226)
 
@@ -10141,15 +9821,11 @@ nc_inq_dim_example Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_dim`](../document.lm2#L76040):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-216)
 
@@ -10189,8 +9865,6 @@ function nc_inq_dimid возвращает (в качестве argument) ID и�
 document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ddim.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-152)
 
 Источник: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L130) · [netcdf.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1101)
@@ -10226,8 +9900,6 @@ EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_
 ```lm2
 document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-226)
 
@@ -10288,15 +9960,23 @@ nc_inq_dim_example3 Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_dimlen`](../document.lm2#L76489):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_23dfbdd1c1a18237"></a>
+**Пример на LMX · `nc_inq_dimlen`**
+
+Проверим, успешно ли завершился вызов `nc_inq_dimlen`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ddim.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-467)
 
@@ -10355,15 +10035,11 @@ nc_inq_dim_example2 Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_dimname`](../document.lm2#L75933):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddim.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-409)
 
@@ -10406,8 +10082,6 @@ EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * bas
 document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [denum.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-107)
 
 Источник: [denum.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L81) · [netcdf.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L866) · [netcdf.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L869)
@@ -10446,8 +10120,6 @@ EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , cha
 ```lm2
 document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [denum.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-164)
 
@@ -10489,8 +10161,6 @@ EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * nam
 document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [denum.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-140)
 
 Источник: [denum.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L118) · [netcdf.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L872) · [netcdf.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L875)
@@ -10526,8 +10196,6 @@ EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
 document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-209)
 
 Источник: [dfilter.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L195) · [netcdf_filter.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L97) · [netcdf_filter.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L98)
@@ -10561,8 +10229,6 @@ EXTERNL int nc_inq_format ( int ncid , int * formatp )
 ```lm2
 document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1577)
 
@@ -10599,8 +10265,6 @@ EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 ```lm2
 document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1612)
 
@@ -10639,8 +10303,6 @@ EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-188)
 
@@ -10681,8 +10343,6 @@ EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid 
 document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-170)
 
 Источник: [dgroup.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L155) · [netcdf.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L693) · [netcdf.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L695)
@@ -10718,8 +10378,6 @@ EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-147)
 
 Источник: [dgroup.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L137) · [netcdf.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L689) · [netcdf.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L691)
@@ -10753,8 +10411,6 @@ EXTERNL int nc_inq_grpname ( int ncid , char * name )
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-93)
 
@@ -10792,8 +10448,6 @@ EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-113)
 
 Источник: [dgroup.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L101) · [netcdf.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L680) · [netcdf.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L683)
@@ -10828,8 +10482,6 @@ EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-131)
 
@@ -10866,8 +10518,6 @@ EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-76)
 
 Источник: [dgroup.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L66) · [netcdf.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L671) · [netcdf.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L674)
@@ -10898,7 +10548,17 @@ EXTERNL const char * nc_inq_libvers ( void )
 document\netcdf\netcdf\nc_inq_libvers()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_9a20060c44cb1494"></a>
+**Пример на LMX · `nc_inq_libvers`**
+
+Сохраним адрес, возвращённый `nc_inq_libvers`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address document\netcdf\netcdf\nc_inq_libvers()
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [derror.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-27)
 
@@ -10949,15 +10609,11 @@ check_4D_example(char *file_name, int expected_format)
    if (natts_in != 0) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_natts`](../document.lm2#L77762):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattinq.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-300)
 
@@ -10996,8 +10652,6 @@ EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
 document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-58)
 
 Источник: [dgroup.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L46) · [netcdf.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L666) · [netcdf.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L669)
@@ -11034,8 +10688,6 @@ EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ddim.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-317)
 
 Источник: [ddim.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L294) · [netcdf.h:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1072)
@@ -11069,8 +10721,6 @@ EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 ```lm2
 document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1684)
 
@@ -11111,8 +10761,6 @@ EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * si
 document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dopaque.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-61)
 
 Источник: [dopaque.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dopaque.c#L41) · [netcdf.h:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L892) · [netcdf.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L894)
@@ -11148,8 +10796,6 @@ EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 ```lm2
 document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-928)
 
@@ -11218,15 +10864,11 @@ EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size
    if (nc_close(ncid)) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_type`](../document.lm2#L77466):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1758)
 
@@ -11268,8 +10910,6 @@ EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_typ
 document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dtype.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-69)
 
 Источник: [dtype.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dtype.c#L42) · [netcdf.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L715) · [netcdf.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L717)
@@ -11308,8 +10948,6 @@ EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
 document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dtype.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-102)
 
 Источник: [dtype.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dtype.c#L83) · [netcdf.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L749) · [netcdf.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L751)
@@ -11344,8 +10982,6 @@ EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 ```lm2
 document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-245)
 
@@ -11382,8 +11018,6 @@ EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddim.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-350)
 
@@ -11453,15 +11087,11 @@ nc_inq_unlimdims_example Пример
       if (nunlimdims_in != 2 || unlimdimid_in[0] != 0 || unlimdimid_in[1] != 1) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_unlimdims`](../document.lm2#L77932):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-673)
 
@@ -11497,8 +11127,6 @@ EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table 
 ```lm2
 document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-216)
 
@@ -11541,8 +11169,6 @@ EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t *
 ```lm2
 document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dtype.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-146)
 
@@ -11603,15 +11229,11 @@ EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep ,
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_var`](../document.lm2#L76005):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-124)
 
@@ -11653,8 +11275,6 @@ EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigne
 document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-442)
 
 Источник: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L419) · [netcdf_filter.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L111)
@@ -11691,8 +11311,6 @@ EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * l
 ```lm2
 document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfilter.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-271)
 
@@ -11764,15 +11382,11 @@ nc_inq_var_chunking_example Пример
            if (storage_in != NC_CONTIGUOUS) ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_var_chunking`](../document.lm2#L76354):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-466)
 
@@ -11812,8 +11426,6 @@ EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * d
 document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-295)
 
 Источник: [dvarinq.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L258) · [netcdf.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L965) · [netcdf.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L967)
@@ -11851,8 +11463,6 @@ EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-583)
 
 Источник: [dvarinq.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L561) · [netcdf.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1009) · [netcdf.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1011)
@@ -11889,8 +11499,6 @@ EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill
 ```lm2
 document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-502)
 
@@ -11934,8 +11542,6 @@ EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size
 document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-167)
 
 Источник: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017) · [netcdf.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1019)
@@ -11976,8 +11582,6 @@ EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , u
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfilter.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-59)
 
@@ -12022,8 +11626,6 @@ EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , si
 document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-95)
 
 Источник: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L71) · [netcdf_filter.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L88) · [netcdf_filter.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L89)
@@ -12061,8 +11663,6 @@ EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-378)
 
 Источник: [dvarinq.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L357) · [netcdf.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L983) · [netcdf.h:985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L985)
@@ -12099,8 +11699,6 @@ EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-546)
 
@@ -12140,8 +11738,6 @@ EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int *
 document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-733)
 
 Источник: [dvarinq.c:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L687) · [netcdf.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L974) · [netcdf.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L976)
@@ -12179,8 +11775,6 @@ EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int
 document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dfilter.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-348)
 
 Источник: [dfilter.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L331) · [netcdf_filter.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L108)
@@ -12216,8 +11810,6 @@ EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ```lm2
 document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-225)
 
@@ -12265,15 +11857,11 @@ EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_inq_varid`](../document.lm2#L71584):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-60)
 
@@ -12310,8 +11898,6 @@ EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dgroup.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-207)
 
 Источник: [dgroup.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L197) · [netcdf.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L701) · [netcdf.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L703)
@@ -12345,8 +11931,6 @@ EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 ```lm2
 document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-156)
 
@@ -12384,8 +11968,6 @@ EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-249)
 
 Источник: [dvarinq.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L231) · [netcdf.h:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1265)
@@ -12422,8 +12004,6 @@ EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarinq.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-202)
 
 Источник: [dvarinq.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L184) · [netcdf.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1259)
@@ -12459,8 +12039,6 @@ EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
 ```lm2
 document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarinq.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-178)
 
@@ -12501,8 +12079,6 @@ EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datu
 ```lm2
 document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvlen.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-120)
 
@@ -12552,8 +12128,6 @@ EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * n
 document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-141)
 
 Источник: [dcompound.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L109) · [netcdf.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L739) · [netcdf.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L741)
@@ -12599,8 +12173,6 @@ EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , 
 document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dcompound.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-99)
 
 Источник: [dcompound.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L72) · [netcdf.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L734) · [netcdf.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L736)
@@ -12645,7 +12217,17 @@ EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , cons
 document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_a4d3e31cc08e79af"></a>
+**Пример на LMX · `nc_insert_enum`**
+
+Проверим, успешно ли завершился вызов `nc_insert_enum`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [denum.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-71)
 
@@ -12703,15 +12285,11 @@ status = nc_open("foo.nc", 0, &ncid);
 if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_open`](../document.lm2#L71021):**
 
 ```lm2
 document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-694)
 
@@ -12771,15 +12349,11 @@ EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * me
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_open_mem`](../document.lm2#L71124):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-806)
 
@@ -12838,15 +12412,11 @@ EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_open_memio`](../document.lm2#L70921):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-871)
 
@@ -12916,15 +12486,11 @@ EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Inf
     err = nc_open_par(filename, omode, MPI_COMM_WORLD, MPI_INFO_NULL, &ncid); FATAL_ERR
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_open_par`](../document.lm2#L70829):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dparallel.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-208)
 
@@ -12966,8 +12532,6 @@ EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int 
 document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dparallel.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-261)
 
 Источник: [dparallel.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L228) · [netcdf_par.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L53)
@@ -13000,8 +12564,6 @@ EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
 document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dplugins.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-209)
 
 Источник: [netcdf_filter.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L144) · [netcdf_filter.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L158)
@@ -13033,8 +12595,6 @@ EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dplugins.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-162)
 
@@ -13072,8 +12632,6 @@ EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dplugins.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-271)
 
@@ -13144,15 +12702,11 @@ nc_put_att_double_example Пример
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_put_att`](../document.lm2#L72172):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-222)
 
@@ -13193,8 +12747,6 @@ EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_ty
 document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-460)
 
 Источник: [dattput.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L436) · [netcdf.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1202)
@@ -13233,8 +12785,6 @@ EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_typ
 ```lm2
 document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-426)
 
@@ -13275,8 +12825,6 @@ EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type 
 document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-358)
 
 Источник: [dattput.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L334) · [netcdf.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1181)
@@ -13315,8 +12863,6 @@ EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type
 ```lm2
 document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-392)
 
@@ -13357,8 +12903,6 @@ EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_
 document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-596)
 
 Источник: [dattput.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L572) · [netcdf.h:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1223)
@@ -13397,8 +12941,6 @@ EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_typ
 ```lm2
 document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-256)
 
@@ -13439,8 +12981,6 @@ EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_typ
 document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-324)
 
 Источник: [dattput.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L300) · [netcdf.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1174)
@@ -13478,8 +13018,6 @@ EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_
 ```lm2
 document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-75)
 
@@ -13549,15 +13087,23 @@ nc_put_att_text_example Пример
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_put_att_text`](../document.lm2#L72633):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_090a6d7088166c4a"></a>
+**Пример на LMX · `nc_put_att_text`**
+
+Проверим, успешно ли завершился вызов `nc_put_att_text`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dattput.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-153)
 
@@ -13600,8 +13146,6 @@ EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_typ
 document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-494)
 
 Источник: [dattput.c:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L470) · [netcdf.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1901) · [netcdf.h:1903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1903)
@@ -13640,8 +13184,6 @@ EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_typ
 ```lm2
 document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-290)
 
@@ -13682,8 +13224,6 @@ EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type
 document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-562)
 
 Источник: [dattput.c:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L538) · [netcdf.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1216)
@@ -13722,8 +13262,6 @@ EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc
 ```lm2
 document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dattput.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-631)
 
@@ -13764,8 +13302,6 @@ EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_ty
 document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dattput.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-528)
 
 Источник: [dattput.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L504) · [netcdf.h:1209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1209)
@@ -13780,9 +13316,9 @@ document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_void_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13800,7 +13336,17 @@ EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
 document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_fbb74916c051a8c7"></a>
+**Пример на LMX · `nc_put_var`**
+
+Проверим, успешно ли завершился вызов `nc_put_var`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_var(ncid varid op)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922)
 
@@ -13816,10 +13362,10 @@ document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_void_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13837,7 +13383,17 @@ EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const v
 document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0e65af8e3e8bb5d8"></a>
+**Пример на LMX · `nc_put_var1`**
+
+Проверим, успешно ли завершился вызов `nc_put_var1`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarput.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-783)
 
@@ -13853,10 +13409,10 @@ document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_double_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13872,8 +13428,6 @@ EXTERNL int nc_put_var1_double ( int ncid , int varid , const size_t * indexp , 
 document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-831)
 
 Источник: [netcdf.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1330) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -13888,10 +13442,10 @@ document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_float_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13907,8 +13461,6 @@ EXTERNL int nc_put_var1_float ( int ncid , int varid , const size_t * indexp , c
 document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-825)
 
 Источник: [netcdf.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1324) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -13923,10 +13475,10 @@ document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_int_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13942,8 +13494,6 @@ EXTERNL int nc_put_var1_int ( int ncid , int varid , const size_t * indexp , con
 document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-813)
 
 Источник: [netcdf.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1312) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -13958,10 +13508,10 @@ document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_long_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -13977,8 +13527,6 @@ EXTERNL int nc_put_var1_long ( int ncid , int varid , const size_t * indexp , co
 document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-819)
 
 Источник: [netcdf.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1318) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -13993,10 +13541,10 @@ document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_longlong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14012,8 +13560,6 @@ EXTERNL int nc_put_var1_longlong ( int ncid , int varid , const size_t * indexp 
 document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-855)
 
 Источник: [netcdf.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1352) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14028,10 +13574,10 @@ document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_schar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14047,8 +13593,6 @@ EXTERNL int nc_put_var1_schar ( int ncid , int varid , const size_t * indexp , c
 document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-795)
 
 Источник: [netcdf.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1296) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14063,10 +13607,10 @@ document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_short_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14082,8 +13626,6 @@ EXTERNL int nc_put_var1_short ( int ncid , int varid , const size_t * indexp , c
 document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-807)
 
 Источник: [netcdf.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1304) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14098,10 +13640,10 @@ document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14117,8 +13659,6 @@ EXTERNL int nc_put_var1_string ( int ncid , int varid , const size_t * indexp , 
 document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-867)
 
 Источник: [netcdf.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1368) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14133,10 +13673,10 @@ document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14154,8 +13694,6 @@ EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , co
 document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-789)
 
 Источник: [netcdf.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1279) · [netcdf.h:1282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1282) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14170,10 +13708,10 @@ document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14189,8 +13727,6 @@ EXTERNL int nc_put_var1_ubyte ( int ncid , int varid , const size_t * indexp , c
 document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-837)
 
 Источник: [netcdf.h:1909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1909) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14205,10 +13741,10 @@ document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14224,8 +13760,6 @@ EXTERNL int nc_put_var1_uchar ( int ncid , int varid , const size_t * indexp , c
 document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-801)
 
 Источник: [netcdf.h:1288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1288) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14240,10 +13774,10 @@ document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uint_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14259,8 +13793,6 @@ EXTERNL int nc_put_var1_uint ( int ncid , int varid , const size_t * indexp , co
 document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-849)
 
 Источник: [netcdf.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1344) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14275,10 +13807,10 @@ document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ulonglong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14294,8 +13826,6 @@ EXTERNL int nc_put_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-861)
 
 Источник: [netcdf.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1360) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14310,10 +13840,10 @@ document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
 | `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ushort_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14329,8 +13859,6 @@ EXTERNL int nc_put_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-843)
 
 Источник: [netcdf.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1336) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14345,9 +13873,9 @@ document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_double_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14363,8 +13891,6 @@ EXTERNL int nc_put_var_double ( int ncid , int varid , const double * op )
 document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-970)
 
 Источник: [netcdf.h:1794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1794) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14379,9 +13905,9 @@ document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_float_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14397,8 +13923,6 @@ EXTERNL int nc_put_var_float ( int ncid , int varid , const float * op )
 document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-964)
 
 Источник: [netcdf.h:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1788) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14413,9 +13937,9 @@ document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_int_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14431,8 +13955,6 @@ EXTERNL int nc_put_var_int ( int ncid , int varid , const int * op )
 document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-952)
 
 Источник: [netcdf.h:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1776) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14447,9 +13969,9 @@ document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_long_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14465,8 +13987,6 @@ EXTERNL int nc_put_var_long ( int ncid , int varid , const long * op )
 document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-958)
 
 Источник: [netcdf.h:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1782) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14481,9 +14001,9 @@ document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_longlong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14499,8 +14019,6 @@ EXTERNL int nc_put_var_longlong ( int ncid , int varid , const long long * op )
 document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-994)
 
 Источник: [netcdf.h:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1812) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14515,9 +14033,9 @@ document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_schar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14533,8 +14051,6 @@ EXTERNL int nc_put_var_schar ( int ncid , int varid , const signed char * op )
 document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-934)
 
 Источник: [netcdf.h:1764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1764) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14549,9 +14065,9 @@ document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_short_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14567,8 +14083,6 @@ EXTERNL int nc_put_var_short ( int ncid , int varid , const short * op )
 document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-946)
 
 Источник: [netcdf.h:1770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1770) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14583,9 +14097,9 @@ document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_char_ptr_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14601,8 +14115,6 @@ EXTERNL int nc_put_var_string ( int ncid , int varid , const char * * op )
 document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1006)
 
 Источник: [netcdf.h:1824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1824) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14617,9 +14129,9 @@ document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_char_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14637,8 +14149,6 @@ EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
 document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-928)
 
 Источник: [netcdf.h:1749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1749) · [netcdf.h:1752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1752) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14653,9 +14163,9 @@ document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14671,8 +14181,6 @@ EXTERNL int nc_put_var_ubyte ( int ncid , int varid , const unsigned char * op )
 document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-976)
 
 Источник: [netcdf.h:1937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1937) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14687,9 +14195,9 @@ document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14705,8 +14213,6 @@ EXTERNL int nc_put_var_uchar ( int ncid , int varid , const unsigned char * op )
 document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-940)
 
 Источник: [netcdf.h:1758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1758) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14721,9 +14227,9 @@ document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_uint_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14739,8 +14245,6 @@ EXTERNL int nc_put_var_uint ( int ncid , int varid , const unsigned int * op )
 document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-988)
 
 Источник: [netcdf.h:1806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1806) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14755,9 +14259,9 @@ document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_ulonglong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14773,8 +14277,6 @@ EXTERNL int nc_put_var_ulonglong ( int ncid , int varid , const unsigned long lo
 document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1000)
 
 Источник: [netcdf.h:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1818) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14789,9 +14291,9 @@ document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `op` | `const_ushort_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14807,8 +14309,6 @@ EXTERNL int nc_put_var_ushort ( int ncid , int varid , const unsigned short * op
 document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-982)
 
 Источник: [netcdf.h:1800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1800) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14823,11 +14323,11 @@ document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_void_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14845,7 +14345,17 @@ EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c839cd27849faf59"></a>
+**Пример на LMX · `nc_put_vara`**
+
+Проверим, успешно ли завершился вызов `nc_put_vara`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarput.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-633)
 
@@ -14861,11 +14371,11 @@ document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_double_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14881,8 +14391,6 @@ EXTERNL int nc_put_vara_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-702)
 
 Источник: [netcdf.h:1435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1435) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14897,11 +14405,11 @@ document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_float_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14917,8 +14425,6 @@ EXTERNL int nc_put_vara_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-694)
 
 Источник: [netcdf.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1427) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14933,11 +14439,11 @@ document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_int_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14953,8 +14459,6 @@ EXTERNL int nc_put_vara_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-678)
 
 Источник: [netcdf.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1411) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14969,11 +14473,11 @@ document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_long_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -14989,8 +14493,6 @@ EXTERNL int nc_put_vara_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-686)
 
 Источник: [netcdf.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1419) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15005,11 +14507,11 @@ document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_longlong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15025,8 +14527,6 @@ EXTERNL int nc_put_vara_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-734)
 
 Источник: [netcdf.h:1459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1459) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15041,11 +14541,11 @@ document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_schar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15061,8 +14561,6 @@ EXTERNL int nc_put_vara_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-654)
 
 Источник: [netcdf.h:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1395) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15077,11 +14575,11 @@ document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_short_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15097,8 +14595,6 @@ EXTERNL int nc_put_vara_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-670)
 
 Источник: [netcdf.h:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1403) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15113,11 +14609,11 @@ document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_char_ptr_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15133,8 +14629,6 @@ EXTERNL int nc_put_vara_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-750)
 
 Источник: [netcdf.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1475) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15149,11 +14643,11 @@ document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_char_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15171,8 +14665,6 @@ EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-646)
 
 Источник: [netcdf.h:1376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1376) · [netcdf.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1379) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15187,11 +14679,11 @@ document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15207,8 +14699,6 @@ EXTERNL int nc_put_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-710)
 
 Источник: [netcdf.h:1915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1915) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15223,11 +14713,11 @@ document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15243,8 +14733,6 @@ EXTERNL int nc_put_vara_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-662)
 
 Источник: [netcdf.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1387) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15259,11 +14747,11 @@ document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_uint_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15279,8 +14767,6 @@ EXTERNL int nc_put_vara_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-726)
 
 Источник: [netcdf.h:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1451) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15295,11 +14781,11 @@ document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_ulonglong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15315,8 +14801,6 @@ EXTERNL int nc_put_vara_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-742)
 
 Источник: [netcdf.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1467) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15331,11 +14815,11 @@ document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `op` | `const_ushort_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15351,8 +14835,6 @@ EXTERNL int nc_put_vara_ushort ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-718)
 
 Источник: [netcdf.h:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1443) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15367,13 +14849,13 @@ document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_void_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15391,8 +14873,6 @@ EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1243)
 
 Источник: [netcdf.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L935) · [netcdf.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L937) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15407,13 +14887,13 @@ document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_double_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15429,8 +14909,6 @@ EXTERNL int nc_put_varm_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1320)
 
 Источник: [netcdf.h:1689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1689) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15445,13 +14923,13 @@ document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_float_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15467,8 +14945,6 @@ EXTERNL int nc_put_varm_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1310)
 
 Источник: [netcdf.h:1679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1679) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15483,13 +14959,13 @@ document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_int_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15505,8 +14981,6 @@ EXTERNL int nc_put_varm_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1290)
 
 Источник: [netcdf.h:1659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1659) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15521,13 +14995,13 @@ document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_long_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15543,8 +15017,6 @@ EXTERNL int nc_put_varm_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1300)
 
 Источник: [netcdf.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1669) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15559,13 +15031,13 @@ document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_longlong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15581,8 +15053,6 @@ EXTERNL int nc_put_varm_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1360)
 
 Источник: [netcdf.h:1719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1719) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15597,13 +15067,13 @@ document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_schar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15619,8 +15089,6 @@ EXTERNL int nc_put_varm_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1260)
 
 Источник: [netcdf.h:1639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1639) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15635,13 +15103,13 @@ document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_short_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15657,8 +15125,6 @@ EXTERNL int nc_put_varm_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1280)
 
 Источник: [netcdf.h:1649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1649) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15673,13 +15139,13 @@ document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15695,8 +15161,6 @@ EXTERNL int nc_put_varm_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1380)
 
 Источник: [netcdf.h:1739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1739) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15711,13 +15175,13 @@ document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15735,8 +15199,6 @@ EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1251)
 
 Источник: [netcdf.h:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1616) · [netcdf.h:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1619) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15751,13 +15213,13 @@ document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15773,8 +15235,6 @@ EXTERNL int nc_put_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1330)
 
 Источник: [netcdf.h:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1929) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15789,13 +15249,13 @@ document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15811,8 +15271,6 @@ EXTERNL int nc_put_varm_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1270)
 
 Источник: [netcdf.h:1629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1629) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15827,13 +15285,13 @@ document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uint_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15849,8 +15307,6 @@ EXTERNL int nc_put_varm_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1350)
 
 Источник: [netcdf.h:1709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1709) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15865,13 +15321,13 @@ document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ulonglong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15887,8 +15343,6 @@ EXTERNL int nc_put_varm_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1370)
 
 Источник: [netcdf.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1729) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15903,13 +15357,13 @@ document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
 | `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ushort_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15925,8 +15379,6 @@ EXTERNL int nc_put_varm_ushort ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1340)
 
 Источник: [netcdf.h:1699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1699) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -15941,12 +15393,12 @@ document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_void_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -15964,7 +15416,17 @@ EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const s
 document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_cbe044c35f1a5049"></a>
+**Пример на LMX · `nc_put_vars`**
+
+Проверим, успешно ли завершился вызов `nc_put_vars`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvarput.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1048)
 
@@ -15980,12 +15442,12 @@ document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_double_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16001,8 +15463,6 @@ EXTERNL int nc_put_vars_double ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1124)
 
 Источник: [netcdf.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1556) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16017,12 +15477,12 @@ document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_float_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16038,8 +15498,6 @@ EXTERNL int nc_put_vars_float ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1114)
 
 Источник: [netcdf.h:1546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1546) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16054,12 +15512,12 @@ document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_int_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16075,8 +15533,6 @@ EXTERNL int nc_put_vars_int ( int ncid , int varid , const size_t * startp , con
 document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1094)
 
 Источник: [netcdf.h:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1526) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16091,12 +15547,12 @@ document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_long_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16112,8 +15568,6 @@ EXTERNL int nc_put_vars_long ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1104)
 
 Источник: [netcdf.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1536) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16128,12 +15582,12 @@ document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_longlong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16149,8 +15603,6 @@ EXTERNL int nc_put_vars_longlong ( int ncid , int varid , const size_t * startp 
 document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1164)
 
 Источник: [netcdf.h:1586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1586) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16165,12 +15617,12 @@ document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_schar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16186,8 +15638,6 @@ EXTERNL int nc_put_vars_schar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1065)
 
 Источник: [netcdf.h:1506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1506) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16202,12 +15652,12 @@ document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_short_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16223,8 +15673,6 @@ EXTERNL int nc_put_vars_short ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1084)
 
 Источник: [netcdf.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1516) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16239,12 +15687,12 @@ document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_char_ptr_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16260,8 +15708,6 @@ EXTERNL int nc_put_vars_string ( int ncid , int varid , const size_t * startp , 
 document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1184)
 
 Источник: [netcdf.h:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1606) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16276,12 +15722,12 @@ document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_char_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16299,8 +15745,6 @@ EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1056)
 
 Источник: [netcdf.h:1483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1483) · [netcdf.h:1486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1486) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16315,12 +15759,12 @@ document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16336,8 +15780,6 @@ EXTERNL int nc_put_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1134)
 
 Источник: [netcdf.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1921) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16352,12 +15794,12 @@ document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_uchar_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16373,8 +15815,6 @@ EXTERNL int nc_put_vars_uchar ( int ncid , int varid , const size_t * startp , c
 document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1074)
 
 Источник: [netcdf.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1496) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16389,12 +15829,12 @@ document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_uint_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16410,8 +15850,6 @@ EXTERNL int nc_put_vars_uint ( int ncid , int varid , const size_t * startp , co
 document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1154)
 
 Источник: [netcdf.h:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1576) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16426,12 +15864,12 @@ document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_ulonglong_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16447,8 +15885,6 @@ EXTERNL int nc_put_vars_ulonglong ( int ncid , int varid , const size_t * startp
 document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dvarput.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1174)
 
 Источник: [netcdf.h:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1596) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -16463,12 +15899,12 @@ document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
-| `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `ncid` | `int` | [in] Идентификатор открытого набора данных или группы netCDF, где хранится переменная. |
+| `varid` | `int` | [in] Идентификатор переменной в этом наборе данных или группе netCDF. |
+| `startp` | `const_size_t_ptr` | [in] Начальные индексы выбранного участка массива, по одному на каждое измерение с отсчётом от нуля. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждому измерению в том же порядке, что и в startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки в элементах по каждому измерению. При NULL шаг по всем измерениям равен 1. |
+| `op` | `const_ushort_ptr` | [in] Буфер значений для записи в выбранные элементы переменной. |
 
 **Тип результата LMX:** `int`.
 
@@ -16483,8 +15919,6 @@ EXTERNL int nc_put_vars_ushort ( int ncid , int varid , const size_t * startp , 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvarput.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-1144)
 
@@ -16527,7 +15961,17 @@ EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element ,
 document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_d846a8435725ec33"></a>
+**Пример на LMX · `nc_put_vlen_element`**
+
+Проверим, успешно ли завершился вызов `nc_put_vlen_element`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvlen.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-150)
 
@@ -16564,7 +16008,17 @@ EXTERNL char * nc_rc_get ( const char * key )
 document\netcdf\netcdf\nc_rc_get(input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_d543c83e660c4612"></a>
+**Пример на LMX · `nc_rc_get`**
+
+Сохраним адрес, возвращённый `nc_rc_get`, и проверим его перед обращением к данным.
+
+```lm2
+@char: address document\netcdf\netcdf\nc_rc_get(key)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [drc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-80)
 
@@ -16601,8 +16055,6 @@ EXTERNL int nc_rc_set ( const char * key , const char * value )
 ```lm2
 document\netcdf\netcdf\nc_rc_set(input_key input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [drc.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-106)
 
@@ -16645,8 +16097,6 @@ EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_
 document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dinstance.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-95)
 
 Источник: [dinstance.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L63) · [netcdf.h:1862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1862) · [netcdf.h:1880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1880)
@@ -16679,8 +16129,6 @@ EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , s
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dinstance.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-146)
 
@@ -16733,15 +16181,11 @@ EXTERNL int nc_redef ( int ncid )
     if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_redef`](../document.lm2#L70449):**
 
 ```lm2
 document\netcdf\netcdf\nc_redef(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-993)
 
@@ -16804,15 +16248,11 @@ function nc_rename_att() изменяет имя атрибута. В класс
      if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_rename_att`](../document.lm2#L71821):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [datt.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-113)
 
@@ -16875,15 +16315,11 @@ nc_rename_dim_example Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_rename_dim`](../document.lm2#L71695):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ddim.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-285)
 
@@ -16922,8 +16358,6 @@ EXTERNL int nc_rename_grp ( int grpid , const char * name )
 ```lm2
 document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-317)
 
@@ -16991,15 +16425,23 @@ nc_rename_var_example Пример
    if (status != NC_NOERR) handle_error(status);
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_rename_var`](../document.lm2#L71757):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8ed84bddddd0cca2"></a>
+**Пример на LMX · `nc_rename_var`**
+
+Проверим, успешно ли завершился вызов `nc_rename_var`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_rename_var(ncid varid name)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dvar.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-948)
 
@@ -17050,8 +16492,6 @@ alignment применяется ко всем вновь записанным �
 document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ddispatch.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-359)
 
 Источник: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L312) · [netcdf.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L632) · [netcdf.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L634)
@@ -17087,8 +16527,6 @@ EXTERNL int nc_set_base_pe ( int ncid , int pe )
 ```lm2
 document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1551)
 
@@ -17135,8 +16573,6 @@ cache фрагментов HDF5 для каждого dataset используе
 document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [nc4cache.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-66)
 
 Источник: [nc4cache.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libsrc4/nc4cache.c#L16) · [netcdf.h:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1030) · [netcdf.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1032)
@@ -17169,8 +16605,6 @@ EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 ```lm2
 document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C — варианты исходников:** [nc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=ru#line-120) · [nc3internal.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1124)
 
@@ -17228,15 +16662,11 @@ EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
     ...    write data with no prefilling
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_set_fill`](../document.lm2#L76099):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1504)
 
@@ -17273,8 +16703,6 @@ EXTERNL int nc_set_log_level ( int new_level )
 ```lm2
 document\netcdf\netcdf\nc_set_log_level(input_new_level)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nc4internal.c:1816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=ru#line-1816)
 
@@ -17322,7 +16750,17 @@ HDF5 записывает метаданные — B-деревья index фра
 document\netcdf\netcdf\nc_set_meta_block_size(input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9d464f50b7e6f1ea"></a>
+**Пример на LMX · `nc_set_meta_block_size`**
+
+Проверим, успешно ли завершился вызов `nc_set_meta_block_size`.
+
+```lm2
+int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ddispatch.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-442)
 
@@ -17393,15 +16831,11 @@ nc_def_var_chunk_cache_example Example.
    SUMMARIZE_ERR;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_set_var_chunk_cache`](../document.lm2#L76725):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dvar.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1398)
 
@@ -17435,8 +16869,6 @@ EXTERNL int nc_show_metadata ( int ncid )
 ```lm2
 document\netcdf\netcdf\nc_show_metadata(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dgroup.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-333)
 
@@ -17481,15 +16913,11 @@ EXTERNL const char * nc_strerror ( int ncerr )
      }
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_strerror`](../document.lm2#L70398):**
 
 ```lm2
 document\netcdf\netcdf\nc_strerror(input_ncerr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C — варианты исходников:** [tst_h_mem.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=ru#line-20) · [derror.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-87)
 
@@ -17522,8 +16950,6 @@ EXTERNL int nc_sync ( int ncid )
 ```lm2
 document\netcdf\netcdf\nc_sync(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dfile.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1225)
 
@@ -17599,15 +17025,11 @@ nc_var_par_access_example Пример
 
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`nc_var_par_access`](../document.lm2#L70642):**
 
 ```lm2
 document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dparallel.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-381)
 
@@ -17639,7 +17061,17 @@ EXTERNL int ncabort ( int ncid )
 document\netcdf\netcdf\ncabort(input_ncid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b335966267a3c2e3"></a>
+**Пример на LMX · `ncabort`**
+
+Проверим, успешно ли завершился вызов `ncabort`.
+
+```lm2
+int: status document\netcdf\netcdf\ncabort(ncid)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dv2i.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-700)
 
@@ -17675,8 +17107,6 @@ EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int nci
 document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1511)
 
 Источник: [dv2i.c:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1495) · [netcdf.h:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2091)
@@ -17708,8 +17138,6 @@ EXTERNL int ncattdel ( int ncid , int varid , const char * name )
 ```lm2
 document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1604)
 
@@ -17743,8 +17171,6 @@ EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
 ```lm2
 document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1479)
 
@@ -17780,8 +17206,6 @@ EXTERNL int ncattinq ( int ncid , int varid , const char * name , nc_type * xtyp
 document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1440)
 
 Источник: [dv2i.c:1423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1423) · [netcdf.h:2085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2085)
@@ -17814,8 +17238,6 @@ EXTERNL int ncattname ( int ncid , int varid , int attnum , char * name )
 ```lm2
 document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1543)
 
@@ -17852,8 +17274,6 @@ EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype 
 document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1405)
 
 Источник: [dv2i.c:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1388) · [netcdf.h:2081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2081)
@@ -17887,8 +17307,6 @@ EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char 
 document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1574)
 
 Источник: [dv2i.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1559) · [netcdf.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2098)
@@ -17918,8 +17336,6 @@ EXTERNL int ncaux_abort_compound ( void * tag )
 ```lm2
 document\netcdf\netcdf\ncaux_abort_compound(input_tag)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-104)
 
@@ -17954,8 +17370,6 @@ EXTERNL int ncaux_add_field ( void * tag , const char * name , nc_type field_typ
 ```lm2
 document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-126)
 
@@ -17992,8 +17406,6 @@ EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode 
 document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-72)
 
 Источник: [daux.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L66) · [netcdf_aux.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L93)
@@ -18024,8 +17436,6 @@ EXTERNL int ncaux_class_alignment ( int ncclass , size_t * alignp )
 ```lm2
 document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-209)
 
@@ -18117,8 +17527,6 @@ EXTERNL int ncaux_dump_data ( int ncid , nc_type xtypeid , void * memory , size_
 document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-960)
 
 Источник: [netcdf_aux.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L54)
@@ -18149,8 +17557,6 @@ EXTERNL int ncaux_end_compound ( void * tag , nc_type * xtypeid )
 ```lm2
 document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-166)
 
@@ -18186,8 +17592,6 @@ decode — 1, если function должна применять алгоритм
 document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-401)
 
 Источник: [daux.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L388) · [netcdf_aux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L73)
@@ -18215,8 +17619,6 @@ EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-643)
 
@@ -18253,8 +17655,6 @@ EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , s
 document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-435)
 
 Источник: [daux.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L418) · [netcdf_aux.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L69)
@@ -18289,8 +17689,6 @@ EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nui
 document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-518)
 
 Источник: [daux.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L507) · [netcdf_aux.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L71)
@@ -18323,8 +17721,6 @@ EXTERNL int ncaux_h5filterspec_parselist ( const char * txt0 , int * formatp , s
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-564)
 
@@ -18362,8 +17758,6 @@ EXTERNL int ncaux_inq_any_type ( int ncid , nc_type typeid , char * name , size_
 document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-927)
 
 Источник: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L57)
@@ -18399,7 +17793,17 @@ EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
 document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_efdddc69cc41b8fd"></a>
+**Пример на LMX · `ncaux_parse_provenance`**
+
+Сверим ответ `ncaux_parse_provenance` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [daux.c:1317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1317)
 
@@ -18437,8 +17841,6 @@ EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char *
 document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1141)
 
 Источник: [netcdf_aux.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L187) · [netcdf_aux.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L195)
@@ -18473,8 +17875,6 @@ EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1097)
 
@@ -18511,8 +17911,6 @@ EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1045)
 
@@ -18558,8 +17956,6 @@ dir := <OS specific directory path>
 document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-981)
 
 Источник: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L105) · [netcdf_aux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L127)
@@ -18603,8 +17999,6 @@ EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char 
 document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1171)
 
 Источник: [daux.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L1160) · [netcdf_aux.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L197) · [netcdf_aux.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L205)
@@ -18640,8 +18034,6 @@ EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
 document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1120)
 
 Источник: [netcdf_aux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L176) · [netcdf_aux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L185)
@@ -18675,8 +18067,6 @@ EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1234)
 
 Источник: [netcdf_aux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L223) · [netcdf_aux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L233)
@@ -18709,7 +18099,17 @@ EXTERNL int ncaux_plugin_path_stringlen ( void )
 document\netcdf\netcdf\ncaux_plugin_path_stringlen()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_0a93cb48c4b246cc"></a>
+**Пример на LMX · `ncaux_plugin_path_stringlen`**
+
+Сверим ответ `ncaux_plugin_path_stringlen` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [daux.c:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1204)
 
@@ -18743,8 +18143,6 @@ EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1266)
 
@@ -18790,8 +18188,6 @@ dir := <OS specific directory path>
 document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1062)
 
 Источник: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L140) · [netcdf_aux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L164)
@@ -18825,8 +18221,6 @@ EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * c
 ```lm2
 document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [daux.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-866)
 
@@ -18880,8 +18274,6 @@ EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t c
 document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-902)
 
 Источник: [daux.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L886) · [netcdf_aux.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L26) · [netcdf_aux.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L49)
@@ -18917,8 +18309,6 @@ EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size
 document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-918)
 
 Источник: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L908) · [netcdf_aux.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L50)
@@ -18953,8 +18343,6 @@ EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-938)
 
 Источник: [daux.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L933) · [netcdf_aux.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L83) · [netcdf_aux.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L84)
@@ -18987,8 +18375,6 @@ EXTERNL int ncaux_writefile ( const char * filename , size_t size , void * conte
 document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [daux.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-880)
 
 Источник: [netcdf_aux.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L79)
@@ -19018,8 +18404,6 @@ EXTERNL int ncclose ( int ncid )
 ```lm2
 document\netcdf\netcdf\ncclose(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-606)
 
@@ -19051,8 +18435,6 @@ EXTERNL int nccreate ( const char * path , int cmode )
 ```lm2
 document\netcdf\netcdf\nccreate(input_path input_cmode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-511)
 
@@ -19086,8 +18468,6 @@ EXTERNL int ncdimdef ( int ncid , const char * name , long len )
 document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-726)
 
 Источник: [dv2i.c:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L711) · [netcdf.h:2069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2069)
@@ -19118,8 +18498,6 @@ EXTERNL int ncdimid ( int ncid , const char * name )
 ```lm2
 document\netcdf\netcdf\ncdimid(input_ncid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-761)
 
@@ -19154,8 +18532,6 @@ EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
 document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-788)
 
 Источник: [dv2i.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L773) · [netcdf.h:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2075)
@@ -19188,8 +18564,6 @@ EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
 document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-825)
 
 Источник: [dv2i.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L811) · [netcdf.h:2078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2078)
@@ -19219,8 +18593,6 @@ EXTERNL int ncendef ( int ncid )
 ```lm2
 document\netcdf\netcdf\ncendef(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-583)
 
@@ -19256,8 +18628,6 @@ EXTERNL int ncinquire ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , 
 document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-635)
 
 Источник: [dv2i.c:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L618) · [netcdf.h:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2066)
@@ -19288,8 +18658,6 @@ EXTERNL int ncopen ( const char * path , int mode )
 ```lm2
 document\netcdf\netcdf\ncopen(input_path input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-536)
 
@@ -19326,8 +18694,6 @@ OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t 
 ```lm2
 seq\netcdf\ncproplistadd(input_plist input_key input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncproplist.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-142)
 
@@ -19367,8 +18733,6 @@ OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void 
 seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncproplist.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-171)
 
 Источник: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L161) · [ncproplist.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L107) · [ncproplist.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L108)
@@ -19406,8 +18770,6 @@ OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , cons
 ```lm2
 seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncproplist.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-203)
 
@@ -19450,8 +18812,6 @@ OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * va
 seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncproplist.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-223)
 
 Источник: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L210) · [ncproplist.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L110) · [ncproplist.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L111)
@@ -19487,8 +18847,6 @@ OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 seq\netcdf\ncproplistclone(input_src input_clone)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncproplist.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-247)
 
 Источник: [ncproplist.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L245) · [ncproplist.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L113) · [ncproplist.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L114)
@@ -19520,8 +18878,6 @@ OPTEXPORT int ncproplistfree ( NCproplist * )
 ```lm2
 seq\netcdf\ncproplistfree(input_arg1)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ncproplist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-123)
 
@@ -19562,8 +18918,6 @@ NC_NOERR, если ключ найден, NC_ENOOBJECT, если ключ не �
 seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncproplist.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-309)
 
 Источник: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L300) · [ncproplist.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L116) · [ncproplist.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L120)
@@ -19602,8 +18956,6 @@ OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * key
 seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ncproplist.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-343)
 
 Источник: [ncproplist.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L333) · [ncproplist.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L127) · [ncproplist.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L128)
@@ -19635,8 +18987,6 @@ OPTEXPORT NCproplist * ncproplistnew ( void )
 ```lm2
 seq\netcdf\ncproplistnew()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [ncproplist.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-74)
 
@@ -19670,7 +19020,17 @@ EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
 document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8c40be87d49f1d65"></a>
+**Пример на LMX · `ncrecget`**
+
+Проверим, успешно ли завершился вызов `ncrecget`.
+
+```lm2
+int: status document\netcdf\netcdf\ncrecget(ncid recnum datap)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dv2i.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1723)
 
@@ -19705,8 +19065,6 @@ EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * re
 document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1666)
 
 Источник: [dv2i.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1651) · [netcdf.h:2148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2148)
@@ -19739,7 +19097,17 @@ EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
 document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ff7c2f6b919d93f9"></a>
+**Пример на LMX · `ncrecput`**
+
+Проверим, успешно ли завершился вызов `ncrecput`.
+
+```lm2
+int: status document\netcdf\netcdf\ncrecput(ncid recnum datap)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [dv2i.c:1754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1754)
 
@@ -19770,8 +19138,6 @@ EXTERNL int ncredef ( int ncid )
 ```lm2
 document\netcdf\netcdf\ncredef(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-560)
 
@@ -19804,8 +19170,6 @@ EXTERNL int ncsetfill ( int ncid , int fillmode )
 document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1636)
 
 Источник: [dv2i.c:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1623) · [netcdf.h:2048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2048)
@@ -19835,8 +19199,6 @@ EXTERNL int ncsync ( int ncid )
 ```lm2
 document\netcdf\netcdf\ncsync(input_ncid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-677)
 
@@ -19872,7 +19234,17 @@ EXTERNL int nctypelen ( nc_type datatype )
 document\netcdf\netcdf\nctypelen(input_datatype)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_4df8717902fc9622"></a>
+**Пример на LMX · `nctypelen`**
+
+Сверим ответ `nctypelen` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed document\netcdf\netcdf\nctypelen(datatype)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [dvar.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1091)
 
@@ -19908,8 +19280,6 @@ EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims 
 document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-856)
 
 Источник: [dv2i.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L840) · [netcdf.h:2104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2104)
@@ -19944,8 +19314,6 @@ EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long *
 document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1082)
 
 Источник: [dv2i.c:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1066) · [netcdf.h:2125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2125)
@@ -19978,8 +19346,6 @@ EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
 ```lm2
 document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1002)
 
@@ -20017,8 +19383,6 @@ EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long 
 document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1304)
 
 Источник: [dv2i.c:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1286) · [netcdf.h:2141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2141)
@@ -20054,8 +19418,6 @@ EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long 
 document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1178)
 
 Источник: [dv2i.c:1161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1161) · [netcdf.h:2133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2133)
@@ -20086,8 +19448,6 @@ EXTERNL int ncvarid ( int ncid , const char * name )
 ```lm2
 document\netcdf\netcdf\ncvarid(input_ncid input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-887)
 
@@ -20125,8 +19485,6 @@ EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , i
 document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-920)
 
 Источник: [dv2i.c:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L902) · [netcdf.h:2111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2111)
@@ -20161,8 +19519,6 @@ EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long *
 document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1040)
 
 Источник: [dv2i.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1024) · [netcdf.h:2121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2121)
@@ -20195,8 +19551,6 @@ EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void 
 ```lm2
 document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dv2i.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-965)
 
@@ -20234,8 +19588,6 @@ EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long 
 document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1231)
 
 Источник: [dv2i.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1213) · [netcdf.h:2137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2137)
@@ -20271,8 +19623,6 @@ EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long 
 document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1125)
 
 Источник: [dv2i.c:1108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1108) · [netcdf.h:2129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2129)
@@ -20305,8 +19655,6 @@ EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
 document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dv2i.c:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1373)
 
 Источник: [dv2i.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dv2i.c#L1359) · [netcdf.h:2145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2145)
@@ -20333,13 +19681,9 @@ static void util_initialize ( void )
 document\netcdf\netcdf\util_initialize()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [netcdf_vutils.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-419)
 
 Источник: [netcdf_vutils.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L34)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -20364,8 +19708,6 @@ static void vlistexpand ( VList * l )
 ```lm2
 document\netcdf\netcdf\vlistexpand(input_l)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-95)
 
@@ -20397,8 +19739,6 @@ static void * vlistfirst ( VList * l )
 document\netcdf\netcdf\vlistfirst(input_l)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-132)
 
 Источник: [netcdf_vutils.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L43)
@@ -20427,8 +19767,6 @@ static void vlistfree ( VList * l )
 document\netcdf\netcdf\vlistfree(input_l)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-87)
 
 Источник: [netcdf_vutils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L39)
@@ -20456,8 +19794,6 @@ static void vlistfreeall ( VList * l )
 ```lm2
 document\netcdf\netcdf\vlistfreeall(input_l)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-174)
 
@@ -20490,8 +19826,6 @@ static void * vlistget ( VList * l , size_t index )
 document\netcdf\netcdf\vlistget(input_l input_index)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-115)
 
 Источник: [netcdf_vutils.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L41)
@@ -20521,8 +19855,6 @@ static void vlistinsert ( VList * l , size_t pos , void * elem )
 ```lm2
 document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-145)
 
@@ -20554,8 +19886,6 @@ static VList * vlistnew ( void )
 document\netcdf\netcdf\vlistnew()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [netcdf_vutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-77)
 
 Источник: [netcdf_vutils.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L37) · [netcdf_vutils.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L38)
@@ -20584,8 +19914,6 @@ static void vlistpush ( VList * l , void * elem )
 ```lm2
 document\netcdf\netcdf\vlistpush(input_l input_elem)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-123)
 
@@ -20618,8 +19946,6 @@ static void * vlistremove ( VList * l , size_t pos )
 document\netcdf\netcdf\vlistremove(input_l input_pos)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-159)
 
 Источник: [netcdf_vutils.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L45)
@@ -20648,8 +19974,6 @@ static void vsappend ( VString * vs , const char elem )
 ```lm2
 document\netcdf\netcdf\vsappend(input_vs input_elem)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-242)
 
@@ -20681,8 +20005,6 @@ static void vsappendn ( VString * vs , const char * elem , size_t n )
 document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-222)
 
 Источник: [netcdf_vutils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L50)
@@ -20713,8 +20035,6 @@ static VString * vsclone ( VString * vs )
 document\netcdf\netcdf\vsclone(input_vs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-384)
 
 Источник: [netcdf_vutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L59)
@@ -20742,8 +20062,6 @@ static void vsexpand ( VString * vs )
 ```lm2
 document\netcdf\netcdf\vsexpand(input_vs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-201)
 
@@ -20775,8 +20093,6 @@ static char * vsextract ( VString * vs )
 document\netcdf\netcdf\vsextract(input_vs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-402)
 
 Источник: [netcdf_vutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L57)
@@ -20804,8 +20120,6 @@ static void vsfree ( VString * vs )
 ```lm2
 document\netcdf\netcdf\vsfree(input_vs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-193)
 
@@ -20838,8 +20152,6 @@ static char * vsgetp ( VString * vs , size_t index )
 document\netcdf\netcdf\vsgetp(input_vs input_index)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-372)
 
 Источник: [netcdf_vutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L58)
@@ -20871,8 +20183,6 @@ static void vsinsertn ( VString * vs , size_t pos , const void * s , size_t slen
 document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-259)
 
 Источник: [netcdf_vutils.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L52) · [netcdf_vutils.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L253)
@@ -20901,13 +20211,9 @@ static VString * vsnew ( void )
 document\netcdf\netcdf\vsnew()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [netcdf_vutils.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-183)
 
 Источник: [netcdf_vutils.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L47)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
@@ -20934,8 +20240,6 @@ static void vsremoven ( VString * vs , size_t pos , size_t elide )
 ```lm2
 document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-310)
 
@@ -20965,8 +20269,6 @@ static void vssetalloc ( VString * vs , size_t newalloc )
 ```lm2
 document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [netcdf_vutils.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-339)
 
@@ -20998,8 +20300,6 @@ static void vssetcontents ( VString * vs , char * contents , size_t length )
 document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [netcdf_vutils.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-360)
 
 Источник: [netcdf_vutils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_vutils.h#L56)
@@ -21029,7 +20329,18 @@ static void vssetlength ( VString * vs , size_t newlen )
 document\netcdf\netcdf\vssetlength(input_vs input_newlen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b8767810bf7c623a"></a>
+**Пример на LMX · `vssetlength`**
+
+Вызовем `vssetlength` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    document\netcdf\netcdf\vssetlength(vs newlen)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация в заголовке:** [netcdf_vutils.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-345)
 

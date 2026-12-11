@@ -1,0 +1,2 @@
+float: radians math\linear\cglm\quat_angle(q)
+float: degrees radians * 57.29578

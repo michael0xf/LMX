@@ -1,0 +1,4 @@
+C99Signatures_platform_extra_sdl3:
+    Facades:
+        SDL_sqrt :: math\sdl\double\x
+        SDL_atan :: math\sdl\double\x

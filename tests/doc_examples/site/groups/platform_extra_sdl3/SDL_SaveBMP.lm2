@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\sdl\SaveBMP(surface file)
+if: flag
+    matches += 1

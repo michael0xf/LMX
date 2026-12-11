@@ -1,0 +1,3 @@
+if: settingsChanged
+    document\netcdf\netcdf\vssetlength(vs newlen)
+    settingsChanged := 0

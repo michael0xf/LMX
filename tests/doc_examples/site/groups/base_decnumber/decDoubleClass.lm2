@@ -1,0 +1,5 @@
+ReadDecDoubleClass:
+    @number\decimal\decnumber\const_decDouble: inputDecDouble1
+    return: number\decimal\decnumber\enum_decClass
+    run:
+        return: number\decimal\decnumber\decDoubleClass(inputDecDouble1)

@@ -1,0 +1,4 @@
+ReadXXHVersionNumber:
+    return: hash\xxhash_modern\XXH_CONSTF_unsigned
+    run:
+        return: hash\xxhash_modern\XXH_versionNumber()

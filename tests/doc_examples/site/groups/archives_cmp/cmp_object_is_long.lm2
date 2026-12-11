@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\binary\cmp\cmp_object_is_long(obj)
+if: flag
+    matches += 1

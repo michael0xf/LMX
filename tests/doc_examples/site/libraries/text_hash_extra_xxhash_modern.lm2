@@ -1,0 +1,7 @@
+TextHash:
+    const_void_ptr: bytes
+    return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+    run:
+        size_t: length 3
+        hash\xxhash_modern\XXH32_hash_t: seed 0
+        return: hash\xxhash_modern\XXH32(bytes length seed)

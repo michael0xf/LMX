@@ -1,0 +1,5 @@
+HalfAmplitude:
+    return: float
+    run:
+        float: factor 0.5
+        return: audio\miniaudio\ma_volume_linear_to_db(factor)

@@ -1,0 +1,4 @@
+int: matches 0
+uint32_t: flag number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+if: flag
+    matches += 1

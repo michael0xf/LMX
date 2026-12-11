@@ -22,8 +22,6 @@ Both LMX variants and both reference languages have two state arrays. During a g
 
 ## LMX: shared mechanism
 
-This file is included exactly once in each selected variant. A complete variant consists of the shared part and one of the two clients below; its boundary is not limited to the client call.
-
 ```lmx
 Buffers:
     @: current 0
@@ -210,18 +208,6 @@ This compares implementation of the mechanism itself, not a call to an invented 
 
 One sequential state owner. Buffer swapping is not claimed to be atomic across threads. There is no display, VSync, GPU synchronization, locking, hardware performance check, or promise of tear-free output. The code illustrates generation publication, not a graphics driver.
 
-Calls, test-input parsing, assertions, and result serialization are in test adapters. They are consistently excluded from the boundary of the mechanism being compared. Memory costs and system resource-allocation failures are not compared through a portable error code.
-
-## Validation
-
-[Shared fixtures and expected results](tests/fixture_expectations.json), [executable run](tests/validate.py), [report](tests/validation_results.json). The reference implementations run on the tool versions stated in the report. For the new LMX listings, **parser: NOT_RUN; runtime: NOT_RUN**: the working archive does not provide the LMX parser or runtime. Agreement between sources, Markdown, and JSON is checked separately and is not claimed as syntax validation.
-
-## English explanation
-
-A binary ring evolves synchronously from two neighbours of the previous generation. Every call owns two buffers and leaves its input unchanged. Validate negative steps before cell values. Empty and one-/two-cell rings are covered. Ordered folds preserve the mutable two-buffer lifecycle; they are not advertised as allocation-free or pure.
-
-
-
 ## Sources
 
 - [Robert Nystrom — Double Buffer](https://gameprogrammingpatterns.com/double-buffer.html) — Current and next state, completing writes before swapping.
@@ -238,4 +224,4 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

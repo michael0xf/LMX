@@ -1,0 +1,6 @@
+MatchSlots:
+    @seq\stc\const_cregex: expression
+    return: int
+    run:
+        int: captures seq\stc\cregex_captures(expression)
+        return: captures + 1

@@ -1,0 +1,5 @@
+HttpSeries:
+    @net\http\llhttp\llhttp_t: parser
+    return: uint8_t
+    run:
+        return: net\http\llhttp\llhttp_get_http_major(parser)

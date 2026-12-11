@@ -1,14 +1,14 @@
 # 022. DAO — Data Access Object
 
-Прикладной код зависит от операций доступа, а не от устройства хранилища.
+Объект доступа к данным, или DAO, скрывает детали хранилища за методами чтения и записи.
 
-## Общий сценарий
+## Пример
 
 Один сервис читает баланс id=7 через DAO. Подставить адаптер БД с результатом 100, затем тестовый DAO с результатом 25.
 
-**Ожидаемое наблюдение:** Сервис возвращает 100 и 25 без изменения своей реализации.
+**Результат** — сервис возвращает 100 и 25 без изменения своей реализации.
 
-**Граница сравнения:** Ядро сценария. Проверка интерфейса не гарантирует корректность SQL или транзакций. Структуры адаптеров создаются и снабжаются зависимостями явно.
+Проверка интерфейса не гарантирует корректность SQL или транзакций. Структуры адаптеров создаются и снабжаются зависимостями явно.
 
 ## LMX
 
@@ -51,8 +51,6 @@ def read(dao, id):
     return dao.read_balance(id)
 ```
 
-Проверка интерфейса не гарантирует корректность SQL или транзакций. Структуры адаптеров создаются и снабжаются зависимостями явно.
-
 [Отдельный листинг](examples/python/022_dao.py)
 
 ## C#
@@ -71,19 +69,13 @@ public static class Service {
 }
 ```
 
-Проверка интерфейса не гарантирует корректность SQL или транзакций. Структуры адаптеров создаются и снабжаются зависимостями явно.
-
 [Отдельный листинг](examples/csharp/022_dao.cs)
-
-## Разбор LMX
-
-Балансовый DAO — обычная переданная структура с методом readBalance. Реализация DbDao хранит явно заданный db; FixedDao предназначен для теста.
 
 ## Сопоставление
 
 Структурная совместимость LMX, duck typing Python и интерфейс C# выражают одинаковую границу. DAO здесь возвращает scalar, а Repository обычно предоставляет доменную коллекцию.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -91,36 +83,10 @@ public static class Service {
 | Python | 214 | 8 |
 | C# | 349 | 11 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Application code depends on access operations rather than storage details.
-
-**Scenario.** Call the same service with a database DAO returning 100 and a test DAO returning 25.
-
-**Expected observation.** The service returns 100 and 25 without modification.
-
-**LMX.** The DAO is an explicitly passed Structure with readBalance. DbDao has an explicit database dependency; FixedDao is a test adapter.
-
-**Comparison.** LMX structural compatibility, Python duck typing and a C# interface express the boundary. This scalar DAO differs from a domain collection Repository.
-
-**Scope and limitations.** Interface admission does not establish SQL correctness or transaction guarantees; adapters and dependencies are supplied explicitly.
-
-### Dependencies and execution boundaries
-
-- **LMX:** The DAO is an explicitly passed Structure with readBalance. DbDao has an explicit database dependency; FixedDao is a test adapter.
-- **Python:** Interface admission does not establish SQL correctness or transaction guarantees; adapters and dependencies are supplied explicitly.
-- **C#:** Interface admission does not establish SQL correctness or transaction guarantees; adapters and dependencies are supplied explicitly.
-
-## Источники / Sources
+## Источники
 
 - [Oracle — Core J2EE Patterns: Data Access Object](https://www.oracle.com/java/technologies/dataaccessobject.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

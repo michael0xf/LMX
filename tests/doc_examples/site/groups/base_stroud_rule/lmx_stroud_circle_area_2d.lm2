@@ -1,0 +1,2 @@
+double: diameter 1.2
+double: area math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)

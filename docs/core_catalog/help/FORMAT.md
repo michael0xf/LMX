@@ -1,32 +1,26 @@
 # LMX library help format, version 2
 
-The form uses ordinary LMX structures, arrays, `::` signatures and DATA/CODE
-methods. Reading the help as a graph preserves its example and test bodies as
-data.
+A [library topic](README.md) is an LMX structure containing a short description,
+a direct call and a check. Its entries can be inspected as data. Calling the
+example or the check evaluates its method body.
 
 ## Identity and links
 
-The root key is `C99Help_<slug>`, where `<slug>` is the exact component ID with
-characters outside `A–Z`, `a–z`, `0–9` and `_` replaced by `_`. The filename is
-`bindings/<slug>.help.lm2`. Adapters share package trees in
-`bindings/<package>.lm2`; `adapterFile` selects the file containing this topic's
-operation. A component can provide operations in several package files.
+For component `base:zlib`, the topic file is
+[base_zlib.help.lm2](../bindings/base_zlib.help.lm2) and the root key is
+`C99Help_base_zlib`. Replace every character outside `A–Z`, `a–z`, `0–9` and
+`_` in a component ID with an underscore to form the filename stem.
 
-The `.lm2` source supplies the L2 role for exact native `c.*` type names in
-example DATA, signatures and CODE locals. The graph needs no additional `L2:`
-wrapper. The navigation index and any source-only companion remain ordinary
-`.lmx` data files.
+`formatVersion` identifies this format. `component`, `revision` and `language`
+identify the library, the topic revision and the language of the original
+description. Paths in `adapterFile`, `nativeFile` and `methodGuide` are relative
+to the topic file. They lead to the adapter, its C declarations and the
+selected function’s reference.
 
-Ready root fields include `int: formatVersion 2` and string fields `language`,
-`component`, `revision`, `adapterFile`, `nativeFile` and `methodGuide`. `language` identifies the language of the original `Brief`
-and the other prose sections. All file links are relative to the topic file. Versions and
-licenses come from the retained source manifest, rather than being inferred
-from current upstream releases.
-
-`bindings/_help_index.lmx` contains `C99LibraryHelpIndex` with the component
-count and one ready entry per component. Each entry stores component, title,
-file and root key. It is navigation data, not an automatic loader or a runner.
-Its titles use the original `Brief` language.
+The `.lm2` extension selects L2. A common type such as `size_t` is used
+directly. A type defined by a library includes the library path when used
+outside that library, as in `archive\zlib\uLong`. See the
+[type registry](../types/README.en.md#type-registry).
 
 ## Brief and fixture
 
@@ -105,47 +99,16 @@ stores both callable paths and the LMX file containing them.
 
 ### Source structure and semantic completion
 
-Every topic and every generated example uses the same source rule. The parser
-constructs nesting from indentation, records ordinary level decreases, and
-keeps `return` and `end` forms where they are written. Block completion is
-optional everywhere, including CODE and decreases through several indentation
-levels. Neither parsing nor semantic checking requires a fence, return or end
-to close every block. A fence of 3–80 dashes remains an explicit boundary;
-blank-line boundaries and matching brackets retain their structural contracts.
+Each method has its own body. The parent holds its parameter and result
+declarations. Indentation determines which statements belong to the method,
+as shown in the [square example](README.md#source-layout-and-completion).
+See [the grammar](../../spec/LMX_grammar.en.md#parser-semantic-boundary) and
+[the completion rules](../../spec/LMX_semantics.en.md#completion-semantics).
 
-`return` is never a trailer. Its DATA form describes a result, and its CODE
-form acts only at its written level. It never reattaches to an earlier Frame.
-An empty inline tail does not create an exception. The semantic handler may
-interpret the optional completion role of an ordinary `end` node; it preserves
-that node's written graph position. Result and control-flow checks remain
-semantic checks, without an obligatory block-closing rule.
-
-A headed form in CODE calls its target; Structure declarations belong to DATA.
-Keep a method's result description in its DATA and its executable return
-inside its CODE. One occurrence does not simultaneously describe a result and
-complete the preceding method; the [square example](README.md#source-layout-and-completion)
-shows the two forms at their own levels.
-
-For example, a `return: 0` at the same indentation as an `if`/`else` pair
-belongs to their enclosing body; it is not the final field of the `else`
-body. The [complete fragment](README.md#source-layout-and-completion) fixes
-that expected placement for help writers and generators. Existing explicit
-markers can remain in written examples, but a generator must not insert a
-marker merely to compensate for a parser that moves the following return.
-[The parser/checker boundary](../../spec/LMX_grammar.en.md#parser-semantic-boundary)
-and [completion checks](../../spec/LMX_semantics.en.md#completion-semantics)
-are the common contract.
-
-Future MIX support retains this division inside each nested document. The
-help format adds no separate parser or completion mechanism, and does not
-assert MIX support in the temporary first-build translator. The maintenance
-audits below remain source-format checks, not evidence of production semantic
-validation or execution.
-
-A check must call the selected adapter through the example, then compare a
-concrete operation-specific result. Merely finding a signature, reading help
-metadata or checking source-file checksums is not a behavioral test. A void operation needs observable output assertions. A status-return
-operation that primarily produces output should check that output as well.
+A check calls the example and examines its effect. When the operation writes
+an output buffer, inspect the bytes and their count as well as any status
+code. For a method without a return value, use the change it made to an
+object or stream.
 
 Supported assertions in the generator are exact scalar equality, a finite
 accepted set, a bounded numerical range, absolute-error tolerance, an independent
@@ -153,8 +116,7 @@ fixture expectation and exact byte-array length/content. Floating comparisons
 with a tolerance reject NaN. Byte comparisons check length before indexing.
 
 The method returns `1` only after every assertion succeeds and `0` on mismatch.
-It preserves unexpected exceptions. `Tests.status` describes the actual
-execution status and remains `NOT_RUN` for this delivery.
+Unexpected exceptions propagate to the caller.
 
 ## Observation contracts
 
@@ -162,7 +124,7 @@ When native output cannot be read as the declared primitive return, `Contracts`
 contains ordinary named signatures. Each signature takes `input0`, `input1`,
 and so on in the exact native parameter types, followed by `nativeResult` in
 the exact native result type for a non-void operation. It returns its declared
-scalar or `[]u8` shape. The test saves the selected observer references and
+scalar or `[]uint8_t` shape. The test saves the selected observer references and
 input values in CODE locals before the native call and copies the observers'
 real `throws` contracts. The call supplies those snapshots and the actual
 native result to each observation after the operation completes.
@@ -173,9 +135,6 @@ they must not return the expected value merely because it appears in the help.
 Follow-up side effects, when necessary for a scenario, are stated explicitly
 and occur in the documented sequence. Their checked outcomes remain visible in
 the LMX test body.
-
-An observation signature describes a dependency. It is not an implementation
-of native decoding, an ABI certificate or evidence of test execution.
 
 ## Source evidence and size
 
@@ -227,4 +186,4 @@ example files with a different hash from their source manifest are recorded
 in `coverage.json` under `evidence_issues` and are not presented as original
 upstream examples. Upstream excerpts retain their source
 license and link to the complete program, including initialization and
-cleanup. Every example's execution status is explicit.
+cleanup.

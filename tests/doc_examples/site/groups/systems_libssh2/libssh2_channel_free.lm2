@@ -1,0 +1,2 @@
+int: observed net\ssh\libssh2\channel_free(channel)
+int: matches observed = expected

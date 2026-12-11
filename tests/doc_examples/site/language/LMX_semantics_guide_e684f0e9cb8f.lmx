@@ -1,0 +1,11 @@
+Item:
+    int: value 7
+
+Other:
+    int: value 7
+
+OccurrenceProbe:
+    return: size_t
+    find:
+        []@: fields [@Item @Other @Item]
+        return: sys\indexof(@Item, 1, fields)

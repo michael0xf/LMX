@@ -1,0 +1,5 @@
+ReadXXH64Digest:
+    @hash\xxhash_modern\XXH_NOESCAPE_const_XXH64_state_t: statePtr
+    return: hash\xxhash_modern\XXH_PUREF_XXH64_hash_t
+    run:
+        return: hash\xxhash_modern\XXH64_digest(statePtr)

@@ -1,0 +1,2 @@
+size_t: observed math\spline\tinyspline\ts_bspline_order(spline)
+int: matches observed = expected

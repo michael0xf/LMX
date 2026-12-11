@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glTexBumpParameterfvATI(pname param)
+    calls += 1

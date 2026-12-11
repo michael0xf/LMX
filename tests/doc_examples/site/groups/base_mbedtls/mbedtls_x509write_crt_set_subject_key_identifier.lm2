@@ -1,0 +1,2 @@
+int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+int: succeeded status = 0

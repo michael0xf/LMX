@@ -1,0 +1,6 @@
+ScientificText:
+    @char: buffer
+    return: int
+    run:
+        double: value 1.0
+        return: text\ryu\d2s_buffered_n(value buffer)

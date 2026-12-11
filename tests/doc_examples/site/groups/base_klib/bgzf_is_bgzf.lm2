@@ -1,0 +1,4 @@
+int: matches 0
+int: flag seq\klib\bgzf_is_bgzf(fn)
+if: flag
+    matches += 1

@@ -1,0 +1,7 @@
+ParseLoopback:
+    int: family
+    const_char_ptr: address
+    @: bytes
+    return: int
+    run:
+        return: net\dns\cares\ares_inet_pton(family address bytes)

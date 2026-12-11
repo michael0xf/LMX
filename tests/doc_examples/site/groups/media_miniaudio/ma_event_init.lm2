@@ -1,0 +1,5 @@
+PrepareWakeup:
+    @audio\miniaudio\ma_event: event
+    return: audio\miniaudio\ma_result
+    run:
+        return: audio\miniaudio\ma_event_init(event)

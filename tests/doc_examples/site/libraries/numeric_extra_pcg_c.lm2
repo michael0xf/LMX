@@ -1,0 +1,5 @@
+OutputWord:
+    return: uint32_t
+    run:
+        uint32_t: state 42
+        return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)

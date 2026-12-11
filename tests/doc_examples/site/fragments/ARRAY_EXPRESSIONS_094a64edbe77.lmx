@@ -1,0 +1,5 @@
+@: matrix A [*] B
+@: outer A [*: ()] B
+@: sums A [+: ()] B
+@: shortest A [+: 1:0; reduce := min] B
+# [6 7; 8 9]

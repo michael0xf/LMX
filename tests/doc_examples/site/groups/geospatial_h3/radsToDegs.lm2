@@ -1,0 +1,2 @@
+double: latitude 0.785398163397
+double: degrees geo\h3\radsToDegs(latitude)

@@ -179,9 +179,7 @@ uses a binary chain or `choice(patterns := (...))`; `|=` retains normal
 compound-assignment semantics. No target is selected by trying alternative
 readings of the call's arguments.
 
-The archive supplies the high-level branch and source acceptance cases.
-Connection to the existing kernel `|` implementation and production execution
-remain **NOT_RUN**. Whole/RAW/PLACE/TYPE roles and optional depth retain their
+Whole/RAW/PLACE/TYPE roles and optional depth retain their
 ordinary contracts; no mode property is installed in the operator template.
 
 ## Common kernel gates and failure contract
@@ -227,7 +225,7 @@ Errors for invalid counts/ranges/arity, encoding and position remain the declare
 
 ## Verification and pending acceptance
 
-[PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md) fixes the source-role, literal/callable, exact result and finite failure boundaries. [GENERIC_OPERATIONS.md](../../GENERIC_OPERATIONS.md) records generic-domain and both-form observations; current status remains source-only and runtime **NOT_RUN**.
+[PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md) fixes the source-role, literal/callable, exact result and finite failure boundaries. [GENERIC_OPERATIONS.md](../../GENERIC_OPERATIONS.md) records generic-domain and both-form observations.
 
 [tests/regex/fixtures.json](tests/regex/fixtures.json) indexes **41** current numbered requirements and **57** source fixtures. The original 35 requirements retain their fixtures; four boundary fixtures cover prefix/suffix behavior, including end-reaching alternatives, overlap, empty success and encoding failures. The traceability for requirements 39–41 explicitly records the remaining empty-input combinations, boundary/profile/lookaround combinations and declared-callback-failure integration gate. These source fixtures do not establish complete runtime coverage. The source files deliberately include failure cases. They are acceptance material, not automatically imported program modules, and each has `pending_lmx_execution` status.
 

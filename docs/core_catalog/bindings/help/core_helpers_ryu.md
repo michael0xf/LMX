@@ -2,11 +2,35 @@
 
 Pinned source version: `pinned snapshot 2026-02-09 (upstream CMake version 2.0)`. License: Apache-2.0.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `d2s_buffered_n`
+
+Write the number 1 in scientific notation. Supply a writable `buffer` of at least 25 bytes.
+
+```lm2
+ScientificText:
+    @char: buffer
+    return: int
+    run:
+        double: value 1.0
+        return: text\ryu\d2s_buffered_n(value buffer)
+```
+
+The first three bytes contain `1E0`. The function returns length 3 and omits the terminating zero.
+
+[`d2s_buffered_n`](#method-capi_03546f11cfae0158)
+
+## Function examples
+
+[`d2s`](#worked-capi_fd0a3185c5797f11)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_11025e2f6345f24a"></a>
 ## `d2exp`
@@ -31,8 +55,6 @@ char * d2exp ( double d , uint32_t precision )
 ```lm2
 text\ryu\d2exp(input_d input_precision)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [d2fixed.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-814)
 
@@ -63,8 +85,6 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 ```lm2
 text\ryu\d2exp_buffered(input_d input_precision input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [d2fixed.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-809)
 
@@ -98,8 +118,6 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [d2fixed.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-566)
 
 Source: [ryu.h:38](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
@@ -131,8 +149,6 @@ char * d2fixed ( double d , uint32_t precision )
 text\ryu\d2fixed(input_d input_precision)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [d2fixed.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-557)
 
 Source: [ryu.h:36](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
@@ -162,8 +178,6 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 ```lm2
 text\ryu\d2fixed_buffered(input_d input_precision input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [d2fixed.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-552)
 
@@ -197,8 +211,6 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [d2fixed.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-358)
 
 Source: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
@@ -229,7 +241,17 @@ char * d2s ( double f )
 text\ryu\d2s(input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_fd0a3185c5797f11"></a>
+**LMX example · `d2s`**
+
+Save the address returned by `d2s` and check it before accessing the data.
+
+```lm2
+@char: address text\ryu\d2s(f)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [d2s.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-505)
 
@@ -259,8 +281,6 @@ void d2s_buffered ( double f , char * result )
 ```lm2
 text\ryu\d2s_buffered(input_f input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [d2s.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-498)
 
@@ -293,8 +313,6 @@ int d2s_buffered_n ( double f , char * result )
 text\ryu\d2s_buffered_n(input_f input_result)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [d2s.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454)
 
 Source: [ryu.h:26](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
@@ -325,8 +343,6 @@ char * f2s ( float f )
 text\ryu\f2s(input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [f2s.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-341)
 
 Source: [ryu.h:32](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
@@ -355,8 +371,6 @@ void f2s_buffered ( float f , char * result )
 ```lm2
 text\ryu\f2s_buffered(input_f input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [f2s.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-334)
 
@@ -388,8 +402,6 @@ int f2s_buffered_n ( float f , char * result )
 ```lm2
 text\ryu\f2s_buffered_n(input_f input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [f2s.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-308)
 

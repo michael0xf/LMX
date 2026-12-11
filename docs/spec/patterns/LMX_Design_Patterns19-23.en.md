@@ -1,10 +1,6 @@
 # Design patterns in Lingvamyxa: 19–23
 
-English edition. 21 November 2026.
-
-This covers the five remaining patterns in the list of 23: Singleton, Abstract Factory, Flyweight, Mediator and Interpreter. The first eighteen appear in the preceding parts of the series. The order is instructional, not a popularity ranking. A concise Python implementation is the architectural starting point: related LMX methods share DATA, with demo placed in the same natural group.
-
-Each pattern has a common scenario in LMX, Python, Java, C++, C#, TypeScript, Go and Rust. The individual comparison files contain all eight programs and their measurements. This guide reproduces exactly the same LMX programs and explains how they work.
+Each section illustrates a way to organize a program. Follow the calls and compare the result with the number in the table. The link beside each heading lets you compare solutions in eight languages.
 
 ## Reading the examples
 
@@ -41,6 +37,12 @@ The main metric counts non-whitespace characters in each main application progra
 
 ## 19. Singleton
 
+Singleton gives different parts of a program access to one instance.
+
+We request the settings twice, write 7 to `value` through the first reference, then read it through the second.
+
+[Compare eight solutions](19_singleton_comparison.en.md)
+
 One provider repeatedly returns references to the same settings object.
 
 ```lmx
@@ -69,6 +71,12 @@ Uniqueness is scoped to one provider in one serial execution context; in LMX thi
 [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton) · [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)
 
 ## 20. Abstract Factory
+
+Abstract Factory creates a family of objects designed to work together.
+
+Each theme needs a button and a frame. `Light` gives them values 1 and 10, while `Dark` gives them 2 and 20. `render` passes the button to the frame from the same theme. The results are 11 and 22.
+
+[Compare eight solutions](20_abstract_factory_comparison.en.md)
 
 One consumer obtains two matching products from the selected factory family.
 
@@ -164,6 +172,12 @@ Client:
 ```
 ## 21. Flyweight
 
+Flyweight lets many objects share the part of their data that stays the same.
+
+A glyph’s kind determines its width. Key 0 retrieves the same thin glyph of width 2 twice. Key 1 retrieves a wide glyph of width 3. We supply the position separately. `render` computes `10 * width + position`.
+
+[Compare eight solutions](21_flyweight_comparison.en.md)
+
 Repeated requests for a kind return one shared object; each use supplies its own external state.
 
 <!-- counted-lmx: primary -->
@@ -230,6 +244,12 @@ glyphs:
 ```
 ## 22. Mediator
 
+A mediator coordinates objects that report their actions to it.
+
+The switch turns on and sends event 1. `notify` starts the fan. When the fan stops, event 2 turns the switch off.
+
+[Compare eight solutions](22_mediator_comparison.en.md)
+
 Two components report their actions to a mediator; only the mediator determines the other component’s response.
 
 ```lmx
@@ -273,6 +293,12 @@ This synchronous example has two fixed components and two events. Each event ide
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
 ## 23. Interpreter
+
+Interpreter defines what an expression means so it can be evaluated with different data.
+
+The `add` operation sums its left and right values. The expression `(n add 3) add n` gives 7 for `n = 2` and 13 for `n = 5`. The example adds these two results.
+
+[Compare eight solutions](23_interpreter_comparison.en.md)
 
 One retained expression, `(x + 3) + x`, is evaluated with two values of its variable. LMX stores it in the graph of `calculate`, where the variable is named `n`; Python retains the same composition in the `tree` closure.
 
@@ -319,11 +345,3 @@ The actual DATA selects the operator: check bilateral `left`, `depth`, `right` b
 **LMX: 156** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)
-
-## Verification
-
-The LMX listings are identical to the individual comparison files. They are aligned with the current rules and the author’s clarifications. Execution and review status for the other languages is recorded in each comparison file. The Excel and PDF figures were calculated from these same listings.
-
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms

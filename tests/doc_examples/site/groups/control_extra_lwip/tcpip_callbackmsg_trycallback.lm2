@@ -1,0 +1,2 @@
+net\lwip\err_t: observed net\lwip\tcpip_callbackmsg_trycallback(msg)
+int: matched observed = expectedStatus

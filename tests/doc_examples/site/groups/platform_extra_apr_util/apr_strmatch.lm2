@@ -1,0 +1,2 @@
+const_char_ptr: address text\search\apr_util\strmatch(pattern s slen)
+int: hasAddress address != 0

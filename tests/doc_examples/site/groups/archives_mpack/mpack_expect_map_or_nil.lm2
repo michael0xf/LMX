@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\binary\mpack\mpack_expect_map_or_nil(reader count)
+if: flag
+    matches += 1

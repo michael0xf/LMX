@@ -1,0 +1,9 @@
+[2][3]int: matrix [0 0 0; 0 0 0]
+[3]int: row [10 20 30]
+[2][1]int: column [100; 200]
+
+matrix[:][:] .: row
+# matrix: [10 20 30; 10 20 30]
+
+matrix[:][:] .: column
+# matrix: [100 100 100; 200 200 200]

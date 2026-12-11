@@ -1,0 +1,5 @@
+DecodeFixed:
+    return: float
+    run:
+        number\fixed\libfixmath\fix16_t: encoded 98304
+        return: number\fixed\libfixmath\fix16_to_float(encoded)

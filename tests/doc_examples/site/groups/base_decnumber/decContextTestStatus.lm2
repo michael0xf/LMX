@@ -1,0 +1,2 @@
+uint32_t: observed number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+int: matches observed = expected

@@ -1,0 +1,1 @@
+SelectSignature :: (int: count; []char: text; return: int)

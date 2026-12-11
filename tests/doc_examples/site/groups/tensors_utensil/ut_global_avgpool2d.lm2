@@ -1,0 +1,2 @@
+@tensor\utensil\ut_tensor: address tensor\utensil\ut_global_avgpool2d(x)
+int: hasAddress address != 0

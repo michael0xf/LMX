@@ -2,11 +2,33 @@
 
 Pinned source version: `ffb2d2cb74a1`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `qoi_decode`
+
+Supply the QOI decoder with 22 zero bytes, space for an image descriptor and a request for four output channels.
+
+```lm2
+DecodeInvalidHeader:
+    const_void_ptr: data
+    @image\qoi\qoi_desc: descriptor
+    return: @
+    run:
+        int: size 22
+        int: channels 4
+        return: image\qoi\qoi_decode(data size descriptor channels)
+```
+
+With no QOI signature, decoding returns a null pointer. Discard the descriptor fields on this error path.
+
+[`qoi_decode`](#method-capi_3d56ff4bdb00c6eb)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_3d56ff4bdb00c6eb"></a>
 ## `qoi_decode`
@@ -41,8 +63,6 @@ The returned pixel data should be free()d after use.
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [qoi.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488)
 
@@ -83,8 +103,6 @@ The returned qoi data should be free()d after use.
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [qoi.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-356)
 
@@ -138,15 +156,13 @@ if (pixels == NULL) {
 	printf("Couldn't load/decode %s\n", argv[1]);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
+Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
 **Call shape [`qoi_read`](../image.lm2#L73866):**
 
 ```lm2
 image\qoi\qoi_read(input_filename input_desc input_channels)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [qoi.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619)
 
@@ -197,15 +213,13 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
+Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
 **Call shape [`qoi_write`](../image.lm2#L73850):**
 
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [qoi.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-595)
 

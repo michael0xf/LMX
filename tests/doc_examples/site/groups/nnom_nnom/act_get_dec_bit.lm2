@@ -1,0 +1,2 @@
+int32_t: observed ml\nnom\act_get_dec_bit(givenType dec_bit)
+int: matches observed = expected

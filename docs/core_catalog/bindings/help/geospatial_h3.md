@@ -2,11 +2,36 @@
 
 Pinned source version: `4.6.0`. License: Apache-2.0.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `degsToRads`
+
+The input coordinates use degrees and H3 expects radians. Convert the latitude of a point on the equator.
+
+```lm2
+EquatorLatitude:
+    return: double
+    run:
+        double: degrees 0.0
+        return: geo\h3\degsToRads(degrees)
+```
+
+A latitude of zero stays zero. Apply the same conversion to longitude when preparing the coordinate pair.
+
+[`degsToRads`](#method-capi_3932e2695b69a859)
+
+## Function examples
+
+[`getBaseCellNumber`](#worked-capi_31873a8f9b583c71) · [`getHexagonEdgeLengthAvgM`](#worked-capi_aea13d36c02cf902) · [`isValidVertex`](#worked-capi_503af3039c6f7c7a) · [`maxPolygonToCellsSize`](#worked-capi_184917989a2e6a8e)
+
+[`radsToDegs`](#worked-capi_18a4a69943cea89d)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_f066040a58337ee6"></a>
 ## `areNeighborCells`
@@ -32,8 +57,6 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 ```lm2
 geo\h3\areNeighborCells(input_origin input_destination input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [directedEdge.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-38)
 
@@ -66,8 +89,6 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 geo\h3\cellAreaKm2(input_h input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [area.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-210)
 
 Source: [h3api.h.in:405](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
@@ -99,8 +120,6 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 geo\h3\cellAreaM2(input_h input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [area.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-225)
 
 Source: [h3api.h.in:408](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L408)
@@ -131,8 +150,6 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 ```lm2
 geo\h3\cellAreaRads2(input_h input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [area.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-120)
 
@@ -177,15 +194,13 @@ for (int v = 0; v < boundary.numVerts; v++) {
     printf("Boundary vertex #%d: %lf, %lf\n", v,
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`cellToBoundary`](../geo.lm2#L3093):**
 
 ```lm2
 geo\h3\cellToBoundary(input_h3 input_gp)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1211)
 
@@ -219,8 +234,6 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 geo\h3\cellToCenterChild(input_h input_childRes input_child)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-536)
 
 Source: [h3api.h.in:616](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
@@ -252,8 +265,6 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 ```lm2
 geo\h3\cellToChildPos(input_child input_parentRes input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1387)
 
@@ -287,8 +298,6 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 geo\h3\cellToChildren(input_h input_childRes input_children)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-499)
 
 Source: [h3api.h.in:606](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
@@ -320,8 +329,6 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 ```lm2
 geo\h3\cellToChildrenSize(input_h input_childRes input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-460)
 
@@ -365,15 +372,13 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`cellToLatLng`](../geo.lm2#L3176):**
 
 ```lm2
 geo\h3\cellToLatLng(input_h3 input_g)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1195)
 
@@ -408,8 +413,6 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [localij.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-536)
 
 Source: [h3api.h.in:853](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
@@ -441,8 +444,6 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 ```lm2
 geo\h3\cellToParent(input_h input_parentRes input_parent)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-416)
 
@@ -476,8 +477,6 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 geo\h3\cellToVertex(input_origin input_vertexNum input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vertex.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-213)
 
 Source: [h3api.h.in:788](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L788)
@@ -508,8 +507,6 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 ```lm2
 geo\h3\cellToVertexes(input_origin input_vertexes)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vertex.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-301)
 
@@ -555,15 +552,13 @@ int main(int argc, char *argv[]) {
                radsToDegs(boundary.verts[v].lat),
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`cellsToDirectedEdge`](../geo.lm2#L2840):**
 
 ```lm2
 geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [directedEdge.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-132)
 
@@ -597,8 +592,6 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [algos.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1193)
 
 Source: [h3api.h.in:343](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L343)
@@ -631,8 +624,6 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 ```lm2
 geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1467)
 
@@ -678,15 +669,13 @@ for (int i = 0; i < inputSize; i++) {
     if (compacted[i] != 0) {
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`compactCells`](../geo.lm2#L3540):**
 
 ```lm2
 geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-556)
 
@@ -720,8 +709,6 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 ```lm2
 geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-135)
 
@@ -765,15 +752,13 @@ int main(int argc, char *argv[]) {
     }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`degsToRads`](../geo.lm2#L2817):**
 
 ```lm2
 geo\h3\degsToRads(input_degrees)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-101)
 
@@ -805,8 +790,6 @@ const char * describeH3Error ( H3Error err )
 geo\h3\describeH3Error(input_err)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-74)
 
 Source: [h3api.h.in:121](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
@@ -834,8 +817,6 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 ```lm2
 geo\h3\destroyLinkedMultiPolygon(input_polygon)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [linkedGeo.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=en#line-112)
 
@@ -880,15 +861,13 @@ for (int v = 0; v < boundary.numVerts; v++) {
 // The edge is 16a2a1072b59ffff
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`directedEdgeToBoundary`](../geo.lm2#L3082):**
 
 ```lm2
 geo\h3\directedEdgeToBoundary(input_edge input_gb)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [directedEdge.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-258)
 
@@ -921,8 +900,6 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 geo\h3\directedEdgeToCells(input_edge input_originDestination)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [directedEdge.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-214)
 
 Source: [h3api.h.in:750](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
@@ -953,8 +930,6 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 ```lm2
 geo\h3\edgeLengthKm(input_edge input_length)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-318)
 
@@ -987,8 +962,6 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 geo\h3\edgeLengthM(input_edge input_length)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [latLng.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-331)
 
 Source: [h3api.h.in:433](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
@@ -1019,8 +992,6 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 ```lm2
 geo\h3\edgeLengthRads(input_edge input_length)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-294)
 
@@ -1054,8 +1025,6 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [vertex.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-327)
 
 Source: [h3api.h.in:806](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L806)
@@ -1086,7 +1055,17 @@ int getBaseCellNumber ( H3Index h )
 geo\h3\getBaseCellNumber(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_31873a8f9b583c71"></a>
+**LMX example · `getBaseCellNumber`**
+
+Compare the result of `getBaseCellNumber` with a threshold of 16, including the boundary.
+
+```lm2
+int: measured geo\h3\getBaseCellNumber(h)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [h3Index.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-98)
 
@@ -1119,8 +1098,6 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 geo\h3\getDirectedEdgeDestination(input_edge input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [directedEdge.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-172)
 
 Source: [h3api.h.in:739](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L739)
@@ -1151,8 +1128,6 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 ```lm2
 geo\h3\getDirectedEdgeOrigin(input_edge input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [directedEdge.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-156)
 
@@ -1185,8 +1160,6 @@ H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 geo\h3\getHexagonAreaAvgKm2(input_res input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [latLng.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-223)
 
 Source: [h3api.h.in:390](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L390)
@@ -1217,8 +1190,6 @@ H3Error getHexagonAreaAvgM2 ( int res , double * out )
 ```lm2
 geo\h3\getHexagonAreaAvgM2(input_res input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-238)
 
@@ -1251,8 +1222,6 @@ H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [latLng.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-253)
 
 Source: [h3api.h.in:416](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
@@ -1284,7 +1253,21 @@ H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_aea13d36c02cf902"></a>
+**LMX example · `getHexagonEdgeLengthAvgM`**
+
+Collect the inputs of `getHexagonEdgeLengthAvgM` in one method description.
+
+```lm2
+ReadGetHexagonEdgeLengthAvgM:
+    int: res
+    @double: givenOut
+    return: geo\h3\H3Error
+    run:
+        return: geo\h3\getHexagonEdgeLengthAvgM(res givenOut)
+```
+
+Calling `run` yields a `H3Error` value that another method of the same input type can receive.
 
 **C implementation:** [latLng.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-266)
 
@@ -1316,8 +1299,6 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 ```lm2
 geo\h3\getIcosahedronFaces(input_h3 input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1249)
 
@@ -1351,8 +1332,6 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 geo\h3\getIndexDigit(input_h input_res input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-116)
 
 Source: [h3api.h.in:535](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
@@ -1383,8 +1362,6 @@ H3Error getNumCells ( int res , int64_t * out )
 ```lm2
 geo\h3\getNumCells(input_res input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-279)
 
@@ -1417,8 +1394,6 @@ H3Error getPentagons ( int res , H3Index * out )
 geo\h3\getPentagons(input_res input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1337)
 
 Source: [h3api.h.in:504](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
@@ -1449,8 +1424,6 @@ H3Error getRes0Cells ( H3Index * out )
 geo\h3\getRes0Cells(input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [baseCells.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-931)
 
 Source: [h3api.h.in:493](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L493)
@@ -1480,8 +1453,6 @@ int getResolution ( H3Index h )
 ```lm2
 geo\h3\getResolution(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-87)
 
@@ -1514,8 +1485,6 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 geo\h3\greatCircleDistanceKm(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [latLng.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-199)
 
 Source: [h3api.h.in:377](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L377)
@@ -1547,8 +1516,6 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 geo\h3\greatCircleDistanceM(input_a input_b)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [latLng.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-211)
 
 Source: [h3api.h.in:381](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
@@ -1579,8 +1546,6 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 ```lm2
 geo\h3\greatCircleDistanceRads(input_a input_b)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [latLng.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-171)
 
@@ -1626,15 +1591,13 @@ for (int i = 0; i < maxNeighboring; i++) {
         printf("%" PRIx64 "\n", neighboring[i]);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`gridDisk`](../geo.lm2#L2963):**
 
 ```lm2
 geo\h3\gridDisk(input_origin input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-201)
 
@@ -1669,8 +1632,6 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [algos.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-222)
 
 Source: [h3api.h.in:290](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L290)
@@ -1703,8 +1664,6 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 ```lm2
 geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-328)
 
@@ -1739,8 +1698,6 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [algos.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-671)
 
 Source: [h3api.h.in:267](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
@@ -1772,8 +1729,6 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 ```lm2
 geo\h3\gridDiskUnsafe(input_origin input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-649)
 
@@ -1807,8 +1762,6 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 ```lm2
 geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-767)
 
@@ -1854,15 +1807,13 @@ printf(
     "distance in km: %lfkm\n",
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`gridDistance`](../geo.lm2#L2881):**
 
 ```lm2
 geo\h3\gridDistance(input_origin input_h3 input_distance)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [localij.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-597)
 
@@ -1896,8 +1847,6 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 geo\h3\gridPathCells(input_start input_end input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [localij.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-768)
 
 Source: [h3api.h.in:844](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
@@ -1929,8 +1878,6 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 ```lm2
 geo\h3\gridPathCellsSize(input_start input_end input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [localij.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-624)
 
@@ -1964,8 +1911,6 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 geo\h3\gridRing(input_origin input_k input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [algos.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-369)
 
 Source: [h3api.h.in:305](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
@@ -1997,8 +1942,6 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 ```lm2
 geo\h3\gridRingUnsafe(input_origin input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-797)
 
@@ -2032,8 +1975,6 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 geo\h3\h3ToString(input_h input_str input_sz)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-196)
 
 Source: [h3api.h.in:562](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
@@ -2063,8 +2004,6 @@ int isPentagon ( H3Index h )
 ```lm2
 geo\h3\isPentagon(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-845)
 
@@ -2096,8 +2035,6 @@ int isResClassIII ( H3Index h )
 geo\h3\isResClassIII(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [h3Index.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-838)
 
 Source: [h3api.h.in:672](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
@@ -2127,8 +2064,6 @@ int isValidCell ( H3Index h )
 ```lm2
 geo\h3\isValidCell(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-343)
 
@@ -2160,8 +2095,6 @@ int isValidDirectedEdge ( H3Index edge )
 geo\h3\isValidDirectedEdge(input_edge)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [directedEdge.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-189)
 
 Source: [h3api.h.in:719](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
@@ -2191,8 +2124,6 @@ int isValidIndex ( H3Index h )
 ```lm2
 geo\h3\isValidIndex(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-388)
 
@@ -2224,7 +2155,17 @@ int isValidVertex ( H3Index vertex )
 geo\h3\isValidVertex(input_vertex)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_503af3039c6f7c7a"></a>
+**LMX example · `isValidVertex`**
+
+Compare the result of `isValidVertex` with a reference value `expected` of the same type.
+
+```lm2
+int: observed geo\h3\isValidVertex(vertex)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [vertex.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-396)
 
@@ -2270,15 +2211,13 @@ printf("The index is: %" PRIx64 "\n", indexed);
 CellBoundary boundary;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`latLngToCell`](../geo.lm2#L3554):**
 
 ```lm2
 geo\h3\latLngToCell(input_g input_res input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1042)
 
@@ -2313,8 +2252,6 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [localij.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-570)
 
 Source: [h3api.h.in:862](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L862)
@@ -2345,8 +2282,6 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 ```lm2
 geo\h3\maxFaceCount(input_h3 input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1233)
 
@@ -2391,15 +2326,13 @@ for (int i = 0; i < maxNeighboring; i++) {
     // number of indexes.
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`maxGridDiskSize`](../geo.lm2#L3380):**
 
 ```lm2
 geo\h3\maxGridDiskSize(input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-169)
 
@@ -2431,8 +2364,6 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 ```lm2
 geo\h3\maxGridRingSize(input_k input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-345)
 
@@ -2467,7 +2398,23 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_184917989a2e6a8e"></a>
+**LMX example · `maxPolygonToCellsSize`**
+
+Collect the inputs of `maxPolygonToCellsSize` in one method description.
+
+```lm2
+ReadMaxPolygonToCellsSize:
+    @geo\h3\const_GeoPolygon: geoPolygon
+    int: res
+    uint32_t: flags
+    @int64_t: givenOut
+    return: geo\h3\H3Error
+    run:
+        return: geo\h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
+```
+
+Calling `run` yields a `H3Error` value that another method of the same input type can receive.
 
 **C implementation:** [algos.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-880)
 
@@ -2502,8 +2449,6 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [polyfill.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-732)
 
 Source: [h3api.h.in:329](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
@@ -2535,8 +2480,6 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 geo\h3\originToDirectedEdges(input_origin input_edges)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [directedEdge.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-234)
 
 Source: [h3api.h.in:761](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L761)
@@ -2565,13 +2508,9 @@ int pentagonCount ( void )
 geo\h3\pentagonCount()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [h3Index.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1329)
 
 Source: [h3api.h.in:501](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L501)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: pentagonCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L501)
 
@@ -2601,8 +2540,6 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 ```lm2
 geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [algos.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1004)
 
@@ -2637,8 +2574,6 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 ```lm2
 geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [polyfill.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-700)
 
@@ -2682,7 +2617,7 @@ double radsToDegs ( double radians )
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`radsToDegs`](../geo.lm2#L2826):**
 
@@ -2690,7 +2625,17 @@ Excerpt from the original upstream usage program; open the source for includes, 
 geo\h3\radsToDegs(input_radians)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_18a4a69943cea89d"></a>
+**LMX example · `radsToDegs`**
+
+Convert latitude from radians to degrees for a map label.
+
+```lm2
+double: latitude 0.785398163397
+double: degrees geo\h3\radsToDegs(latitude)
+```
+
+The result is approximately 45° north.
 
 **C implementation:** [latLng.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-109)
 
@@ -2720,13 +2665,9 @@ int res0CellCount ( void )
 geo\h3\res0CellCount()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [baseCells.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-922)
 
 Source: [h3api.h.in:490](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: res0CellCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
 
@@ -2754,8 +2695,6 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 ```lm2
 geo\h3\reverseDirectedEdge(input_edge input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [directedEdge.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-301)
 
@@ -2800,15 +2739,13 @@ int main(int argc, char *argv[]) {
     cellToLatLng(h3HQ1, &geoHQ1);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`stringToH3`](../geo.lm2#L3294):**
 
 ```lm2
 geo\h3\stringToH3(input_str input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-179)
 
@@ -2856,15 +2793,13 @@ int uncompactedCount = 0;
 printf("Uncompacted:\n");
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`uncompactCells`](../geo.lm2#L3512):**
 
 ```lm2
 geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-779)
 
@@ -2911,15 +2846,13 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 // have a higher resolution than uncompactRes.
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+Example license — Apache-2.0.
 
 **Call shape [`uncompactCellsSize`](../geo.lm2#L3494):**
 
 ```lm2
 geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [h3Index.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-806)
 
@@ -2951,8 +2884,6 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 ```lm2
 geo\h3\vertexToLatLng(input_vertex input_point)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [vertex.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-364)
 

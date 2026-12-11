@@ -261,8 +261,6 @@ permit narrowing admission when the actual type does not establish the
 receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
-These are documentation examples; production parser/translator/runtime acceptance is **NOT_RUN**.
-
 A declaration establishes a new place. When CODE executes two distinct variable declarations with the same name at one level, the second is rejected whether or not it supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
 
 For `int: x` without a value, the graph leaf is only the TypeRef of `uninit:int`:
@@ -1024,8 +1022,7 @@ Demo:
 `Demo\run()` is expected to return **30**. The two merge operations have separate
 maps and copy Product's mutable payload and method owner independently. The
 first product reads 10, the second 20; the later explicit source write to 99
-does not change either copy. These are normative expectations, with production
-parser/translator/runtime execution **NOT_RUN**. A shallow `copy(@Product)`
+does not change either copy. A shallow `copy(@Product)`
 would retain the original records and cannot make that independence claim.
 
 A qualified `independent: immutable` branch retains its original physical
@@ -1223,7 +1220,6 @@ multiple TYPEs on the right of `->` still require one explicit group.
 supplies no final result TYPE and does not mean nullary construction. Anonymous
 groups are not automatically stripped or recursively opened as TYPE lists.
 [Signature grouping](LMX_semantics.en.md#signature-grouping).
-These are normative targets; parser/translator/runtime execution is **NOT_RUN**.
 
 The source-form role chooses a declared representation of one family, after
 which the concrete receiving contract applies ordinary admission. Maybe, Result and Array do not become
@@ -1308,7 +1304,7 @@ method remains unquoted in its ordinary use.
 ```lmx
 []int: values [1 2 3]
 @: selected compress(source := values, mask := values > 1)
-@: joined concat(parts := (values; values))
+@: joined concat(parts := (values, values))
 @: found index(items := values, accepts := @Positive\run)
 ```
 

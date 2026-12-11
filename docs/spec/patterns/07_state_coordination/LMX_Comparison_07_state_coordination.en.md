@@ -1,10 +1,6 @@
 # State coordination: Message and shared memory
 
-Revision of November 29, 2026. Complete listing sizes.
-
-## State coordination: Message and shared memory
-
-### Comparisons
+Each number counts the non-whitespace characters in one solution. Read across a row to compare solutions to the same task. The smallest count is underlined in green.
 
 | ID | Pattern | LMX | Java | Rust | Boundary |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -19,8 +15,4 @@ Java shows monitors, volatile, and TLS; Rust shows Mutex/RwLock, OnceLock, and s
 
 All six original patterns are retained separately. The LMX alternative based on Message provides the selected observations, but does not claim to be a shared-memory RW lock, DCL fast path, or OS-thread-local storage. Differences in parallelism, affinity, and latency are stated for each example.
 
-All non-whitespace Unicode characters in the complete listing shown are counted, including declarations, local helper methods, comments, and Throws. Error lists are copied from called methods where this preserves the contract; the copy text and all additional failures are included in the size. Green underlining marks the smallest number in a comparable row; ties highlight all winners.
-
-LMX parser/runtime: NOT_RUN for modified listings. Source and publication checks do not constitute execution of the language. Code size does not measure speed or memory usage.
-
-The same numerical data is used in Markdown, PDF, and XLSX. The machine-readable source is PUBLICATION_DATA.json at the root of the patterns directory; the generator is tools/build_publication_data.py.
+[How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

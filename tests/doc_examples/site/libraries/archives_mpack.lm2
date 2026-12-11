@@ -1,0 +1,6 @@
+HasThreeItems:
+    @document\binary\mpack\mpack_tag_t: arrayTag
+    return: int
+    run:
+        uint32_t: count document\binary\mpack\mpack_tag_array_count(arrayTag)
+        return: count = 3

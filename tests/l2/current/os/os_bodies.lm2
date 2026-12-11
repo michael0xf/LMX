@@ -8,7 +8,7 @@ OsCase:
         int: v
         return: int
         run:
-            return: Twice\run(v) + Add\run(1; 0)
+            return: Twice\run(v) + Add\run(1, 0)
         end: run
     end: Common
     os:
@@ -28,7 +28,7 @@ OsCase:
                 int: x
                 return: int
                 run:
-                    return: Add\run(x; x)
+                    return: Add\run(x x)
                 end: run
             end: Twice
             Marker:
@@ -56,7 +56,7 @@ OsCase:
                 int: x
                 return: int
                 run:
-                    int: doubled Add\run(x; 0)
+                    int: doubled Add\run(x 0)
                     doubled := doubled + x
                     return: doubled
                 end: run
@@ -77,7 +77,7 @@ OsCase:
             return: 80
         if: Common\run(3) != 7
             return: 81
-        if: Add\run(40; 2) != 42
+        if: Add\run(40 2) != 42
             return: 82
         return: 6 + marker
 end: OsCase

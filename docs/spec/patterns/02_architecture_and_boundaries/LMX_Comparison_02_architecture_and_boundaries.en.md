@@ -1,10 +1,6 @@
 # Architecture and component boundaries
 
-December 1, 2026 revision. Full listing sizes.
-
-## Architecture and component boundaries
-
-### Comparisons
+Each number counts the non-whitespace characters in one solution. Read across a row to compare solutions to the same task. The smallest count is underlined in green.
 
 | ID | Pattern | LMX | Java | Go | Scope |
 | ---: | --- | ---: | ---: | ---: | --- |
@@ -23,10 +19,6 @@ December 1, 2026 revision. Full listing sizes.
 
 Java represents explicit interfaces, classes, and modular server development; Go represents function composition and small service contracts. The pair makes it possible to check whether a pattern requires a class hierarchy or whether matching boundaries and effects suffice.
 
-All 11 original entries are retained. Layered, Hexagonal, Clean, and Onion overlap in their techniques but differ in their emphasis on dependency directions. Message owns mutable state. Microservices/EDA/Strangler account for the documented HTTP and Message transport; their listings show the core and precise ports, rather than promising implemented infrastructure.
+Layered, Hexagonal, Clean, and Onion overlap in their techniques but differ in their emphasis on dependency directions. Message owns mutable state. Microservices/EDA/Strangler account for the documented HTTP and Message transport; their listings show the core and precise ports, rather than promising implemented infrastructure.
 
-All non-whitespace Unicode characters in the full displayed listing are counted, including declarations, local helper methods, comments, and Throws. Error lists are copied from called methods wherever this preserves the contract; the copy text and all additional failures are included in the size. The minimum value in each comparable row is underlined in green; ties highlight all winners.
-
-LMX parser/runtime: NOT_RUN for modified listings. Source and publication checks do not constitute language execution. Code size does not measure speed or memory consumption.
-
-The same numeric data is used in Markdown, PDF, and XLSX. The machine-readable source is PUBLICATION_DATA.json at the root of the patterns directory; the generator is tools/build_publication_data.py.
+[How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

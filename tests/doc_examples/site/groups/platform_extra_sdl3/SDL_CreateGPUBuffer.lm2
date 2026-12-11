@@ -1,0 +1,2 @@
+@image\gpu\sdl\SDL_GPUBuffer: address image\gpu\sdl\CreateGPUBuffer(device createinfo)
+int: hasAddress address != 0

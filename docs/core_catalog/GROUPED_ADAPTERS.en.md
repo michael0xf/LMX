@@ -1,14 +1,14 @@
 # Shared DATA and library groups for adapters
 
-Lingvamyxa (LMX) adapters live in [bindings](bindings). Each package `.lm2` source contains one complete top-level package graph. For example, [math.lm2](bindings/math.lm2) contains `math`, its libraries and subpackages. The extension supplies L2, so individual C calls do not need another `L2:` block.
+An adapter is an LMX method that passes arguments to a C function and returns its result. In the [square example](bindings/help/platform_extra_sdl3.md#example), the adapter passes an area to SDL’s square root function. The application uses the side length to calculate the perimeter.
+
+A package keeps its adapters in one file. For example, [math.lm2](bindings/math.lm2) groups mathematical operations from different libraries. The `.lm2` extension selects L2, where methods can call C functions.
 
 ## Shared declarations
 
-Within a package and library, methods whose complete argument and result declarations match share one DATA parent. Types, names, argument order, and result presence/type are preserved. Each method retains its own body.
+DATA describes what a method receives and returns. In SDL, square root and arctangent both take one argument `x` of type `double` and return a `double`. Both methods therefore share the declaration at `math\sdl\double\x`.
 
-Group names such as `double`, `float`, `x` and `xy` are ordinary graph data names. Following a path does not invoke a same-named method. These names organize similar declarations; they do not add a new signature identity or dispatch mechanism.
-
-SDL's `sqrt` and `atan` share `math\sdl\double\x`, which declares `double: x` and `return: double` once. `SDL_double_x :: math\sdl\double\x` describes that DATA. The library contains real typed references named `sqrt` and `atan`, each pointing to its corresponding child CODE.
+`SDL_double_x :: math\sdl\double\x` gives that declaration a name. The references `sqrt` and `atan` point to two distinct method bodies under the same parent. Other methods in the library can share this parent only if their argument names, types, order and result declaration all match.
 
 ## Calls and library selection
 
@@ -25,42 +25,48 @@ The common `math\sqrt` and `math\atan` references currently select SDL. [binding
 
 ## Arguments and binding
 
-Ordinary adapters do not mark every input `required`. An uninitialized source-graph record does not cancel an available lexical value in the active frame. Calls sharing active DATA retain its places under the ordinary rules; a supplied argument updates its corresponding place. A value from another caller namespace uses receiving-side `dynamic` permission.
+In `sqrt(81.0)`, the value 81 goes into field `x`. Methods sharing the active DATA can read this field. Supplying another argument updates the corresponding field.
 
-When no admissible value exists, `uninit:T` does not satisfy consumption of initialized `T`. The separate `required` contract demands an explicitly supplied argument for that particular invocation, including when the frame or initializer data already contain a value. See the [semantics](../spec/LMX_semantics.en.md#required-receiver).
+A receiver uses `dynamic` to allow a value from another caller namespace. Marking a field `required` means the argument must be explicitly supplied on that call, even when the field already has a value. See [argument binding](../spec/LMX_semantics.en.md#required-receiver).
 
 ## Native types and C calls
 
-A method receives arguments through its shared DATA and calls the selected library's concrete `c.<name>`. Argument and result declarations retain the native contract: pointers, structures passed by value, callbacks and integers of different widths remain distinct. Component declarations in `bindings/native/` associate source types and selected headers with the C gates.
+Inside `sqrt`, the expression `c.SDL_sqrt(x)` calls the library function. The [type registry](types/README.en.md#type-registry) maps shared LMX types to C. Library-specific types are declared alongside their adapters.
 
-A pointer passes an existing address; the caller supplies a valid object, sufficient storage and the required lifetime. Passing a structure by value follows its C declaration. A callback retains its exact signature, calling convention and lifetime. The method help after the arguments carries the resource, output and error contracts found in its sources. Application conversions and resource management use ordinary LMX methods.
+A pointer gives the library the address of existing data. In the [stream example](bindings/help/archives_nanopb.md#example), the caller reserves space for the encoded bytes. The function returns a status and writes the encoded number to the buffer. Keep that buffer available until writing is complete.
 
-Calls use the selected definitions in `bindings/` and the library's native build profile. The header census in `bindings/source/catalog/` and generation plans in `bindings/source/plans/` serve preparation and verification tools. The adapter body refers directly to the C name.
+Each library reference opens with a worked example and continues with individual function entries. Names beginning with `input_` in a call shape stand for values in the argument table. Consult the function description and source for ownership, storage lifetime and error handling.
 
-A source declaration does not establish availability in every build. Conditional branches, platform types, varargs, application hooks and missing definitions retain their precise status. Supported forms are checked against the selected headers, compiler definitions and link targets; individual checks do not establish acceptance of the entire collection.
+### One method per option
 
-For example, generate the native declarations needed by `ZSTD_CCtxParams_init_advanced`:
+One libcurl function, `curl_easy_getinfo`, answers several questions. Its second argument determines the answer type. To query the server response code, pass the address of a `long` as the third argument. Elapsed time requires the address of a `double`.
+
+LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net\curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L449) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
+
+These methods in `bindings/typed/` share the [LMX type registry](types/README.en.md#type-registry). For instance, `@long` is the address of a long integer. Look up library-specific types such as `CURLcode` at the beginning of the library’s adapter file.
+
+## Selecting a library
+
+Some functions need additional build settings. For example, generate the declarations for `ZSTD_CCtxParams_init_advanced` from the project root.
 
 ```sh
 python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_catalog --entry capi_69505a85fb6391d9 --output-dir build/native-profile
 ```
 
-The consumer adds `build/native-profile` to its generated-header search path and selects the actual Zstandard headers, compiler definitions and libraries for its build. The emitter writes helpers from the retained native declarations, preserving their type qualifiers. Emitting these headers does not compile or link the library. A consumer selects all reachable entries of its program; the remaining component headers in that generated include set are empty.
+Add `build/native-profile` to the header search path. Configure the Zstandard headers and library for the selected functions.
 
 ## Help and regeneration
 
-After the arguments, help includes the method's own source comments and usage examples where those exist in the retained headers, library documentation or example programs. Missing individual prose and example coverage is recorded in `bindings/help/index.json.gz`; a declaration-only card identifies that gap. A generated `call_shape` illustrates the arguments and call syntax and is counted separately from substantive documentation or an example of the operation's behavior. Ownership and error conventions are not inferred from names.
-
-Upstream examples and call templates whose inputs come from the caller are identified separately. Inputs receive admissible values through the ordinary binding rules. A template in a separate DATA scope forwards its arguments explicitly; methods within the same active lexical DATA can use their shared places.
-
-From the project root:
+After changing adapters, refresh the declarations, help and source links in this order.
 
 ```sh
 python3 docs/core_catalog/tools/build_adapter_drafts.py --catalog-root docs/core_catalog --bindings-only
 python3 docs/core_catalog/tools/build_library_help.py --catalog-root docs/core_catalog --refresh-binding-sources
 python3 docs/core_catalog/tools/build_c_catalog.py --catalog-root docs/core_catalog --regenerate-projections
 python3 docs/core_catalog/tools/check_adapter_drafts.py --catalog-root docs/core_catalog --report build/grouped-adapters-check.json
+python3 docs/core_catalog/tools/build_method_help.py --generate
 python3 tools/build_site_index.py --refresh-adapter-help
+python3 tests/doc_examples/tools/author/merge_doc_examples.py . --site
 ```
 
-Canonical generation facts remain in `bindings/source/`. `--bindings-only` uses the retained declaration and profile facts. `bindings/index.json.gz` is a derived path/line projection for documentation and checks; the actual bodies and typed references are written in `.lm2` sources. A method link opens its first declaration beside its DATA and help. The site refresh copies method help and reviewed component examples, then updates source anchors. `--refresh-adapter-links` updates only the source links.
+The C declaration inventory lives in `bindings/source/`. Method paths and line numbers are in `bindings/index.json.gz`. Use `--refresh-adapter-links` to update source links alone. The [help format](help/FORMAT.md) explains how examples, inputs and checks fit together.

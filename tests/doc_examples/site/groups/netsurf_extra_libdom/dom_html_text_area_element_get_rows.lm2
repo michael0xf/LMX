@@ -1,0 +1,2 @@
+document\dom\libdom\dom_exception: observed document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+int: matched observed = expectedStatus

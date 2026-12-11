@@ -1,0 +1,2 @@
+@ml\kann\kad_node_t: address ml\kann\kad_matmul(x y)
+int: hasAddress address != 0

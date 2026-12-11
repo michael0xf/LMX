@@ -1,14 +1,14 @@
 # 001. MVC (Model-View-Controller)
 
-Модель хранит состояние; контроллер обрабатывает действие; представление читает модель.
+Пользователь нажимает кнопку. Контроллер передаёт действие модели, которая хранит данные, а представление запрашивает у неё новое значение.
 
-## Общий сценарий
+## Пример
 
 Увеличить счётчик с 5 до 6 и получить значение через отдельное представление.
 
-**Ожидаемое наблюдение:** 6; контроллер не записывает поле отображения.
+**Результат** — на экране 6. Контроллер не записывает значение в поле отображения.
 
-**Граница сравнения:** Ядро сценария. Показано разделение ролей и чтение по запросу. Подписка наблюдателей, DOM, отрисовка и многопользовательская изоляция не реализованы.
+Показано разделение ролей и чтение по запросу. Подписка наблюдателей, DOM, отрисовка и многопользовательская изоляция не реализованы.
 
 ## LMX
 
@@ -37,7 +37,7 @@ Demo:
         return: View\render()
 ```
 
-Вызов Demo\run(). Состояние модели изменяется явным node\count. Model, View и Controller принадлежат одному последовательному Message.
+Вызов `Demo\run()`. Контроллер просит модель увеличить поле `node\count`. После этого представление читает обновлённое значение. Действия выполняются по очереди.
 
 [Отдельный листинг](examples/lmx/001_mvc.lm3)
 
@@ -60,7 +60,7 @@ function demo() {
 }
 ```
 
-Внешний вызов demo(); DOM и HTTP-сервер не входят в ядро.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/typescript/001_mvc.ts)
 
@@ -90,19 +90,15 @@ static class Example {
 }
 ```
 
-Внешний вызов Example.Demo(); графический toolkit и web-host не входят в ядро.
+Вызов `Example.Demo()`.
 
 [Отдельный листинг](examples/csharp/001_mvc.cs)
 
-## Разбор LMX
-
-Вызов Demo\run(). Состояние модели изменяется явным node\count. Model, View и Controller принадлежат одному последовательному Message.
-
 ## Сопоставление
 
-Во всех трёх вариантах сохранены три роли. У LMX ссылки на модель находятся в DATA, у контрольных языков — в полях экземпляров.
+Заметьте, кто обновляет экран. Контроллеру достаточно изменить модель, а представление само запросит новое значение. В LMX ссылка на модель хранится в данных метода (`DATA`), в TypeScript и C# — в поле объекта.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -110,36 +106,10 @@ static class Example {
 | TypeScript | 302 | 14 |
 | C# | 422 | 21 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-The model owns state, the controller handles input, and the view reads the model.
-
-**Scenario.** Increment a counter from 5 to 6 and read it through a separate view.
-
-**Expected observation.** 6; the controller never writes a displayed-value field.
-
-**LMX.** Call Demo\run(). Explicit node\count changes model state. Model, View, and Controller belong to one serial Message.
-
-**Comparison.** All variants preserve the three roles. LMX stores model references in DATA; the controls use instance fields.
-
-**Scope and limitations.** This shows role separation and pull rendering. Observer subscription, DOM rendering, and multi-user isolation are outside the example.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). Explicit node\count changes model state. Model, View, and Controller belong to one serial Message.
-- **TypeScript:** Call demo(); the DOM and HTTP server are outside the core.
-- **C#:** Call Example.Demo(); a GUI toolkit and web host are outside the core.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — GUI Architectures](https://martinfowler.com/eaaDev/uiArchs.html) — Раздел MVC и отделение представления.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

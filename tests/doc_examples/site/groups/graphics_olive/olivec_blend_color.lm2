@@ -1,0 +1,3 @@
+if: hasItem
+    image\olive\olivec_blend_color(c1 c2)
+    calls += 1

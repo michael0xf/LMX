@@ -24,8 +24,6 @@ The existing graphlib.TopologicalSorter accepts predecessor relations, has a sep
 
 TopoCount, TopoEnqueue, and TopoRemove are each written once. The procedural form explicitly traverses rows and the queue. The functional form uses map for rows and initial vertices, foldl for each edge row, and collect until the queue is exhausted. Both forms call the same shared Topological\run, which distinguishes none from some(empty array). Python None and Java null mean absence in the fixture, not an empty successful result.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `Topological\run(graph TopoProcedural\run)` |
@@ -225,12 +223,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `topo_cycle` | `{"graph":[[1],[0],[]]}` | `null` |
 | `topo_self` | `{"graph":[[0]]}` | `null` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -240,4 +232,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

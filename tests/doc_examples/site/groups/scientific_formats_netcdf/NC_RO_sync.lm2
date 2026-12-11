@@ -1,0 +1,2 @@
+int: observed document\netcdf\netcdf\NC_RO_sync(ncid)
+int: matches observed = expected

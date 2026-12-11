@@ -1,0 +1,5 @@
+ReadTvmpchCccfCopy:
+    audio\dsp\liquid_dsp\tvmpch_cccf: _q
+    return: audio\dsp\liquid_dsp\tvmpch_cccf
+    run:
+        return: audio\dsp\liquid_dsp\tvmpch_cccf_copy(_q)

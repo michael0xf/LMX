@@ -1,39 +1,12 @@
 # 10. State: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+In State, the current state determines the next action of an object.
 
-## Task
+## How the example works
 
-The two states closed and opened return 0 and 1 and transition the machine to each other. Three successive calls must produce 0, 1, 0. The client calls the current reference instead of checking a numeric state code.
+`current` holds a method reference. `closed` returns 0 and selects `opened`. In turn, `opened` returns 1 and selects `closed`. Three calls produce 0, 1 and 0. The example returns their sum.
 
-**External LMX invocation:** `machine\demo()`. **Expected result: 1.**
-
-These are behavioral states represented as callables, without a mandatory State class hierarchy. The demonstration creates a separate MachineState and explicitly passes it to each state. The method replaces state\current, so the next call selects new behavior. A new demo creates a new context.
-
-## LMX architecture
-
-In Python, Machine holds the current reference, which denotes a bound method. LMX holds current in a separate MachineState; demo explicitly passes state to the selected closed or opened method. Each method changes state\current, and the next call selects new behavior from the same structure.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 264 | 397 | 18 | 1.00× |
-| Python | 250 | 362 | 18 | 0.95× |
-| Java | 326 | 481 | 23 | 1.23× |
-| C++ | 307 | 435 | 22 | 1.16× |
-| C# | 267 | 443 | 27 | 1.01× |
-| TypeScript | 283 | 414 | 21 | 1.07× |
-| Go | 325 | 429 | 24 | 1.23× |
-| Rust | 340 | 481 | 23 | 1.29× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `machine\demo()` returns **1**.
 
 ## 1. LMX
 
@@ -57,11 +30,10 @@ machine:
         result += state\current(state)
         return: result
 ```
-External invocation: `machine\demo()`. It is excluded from the measurement.
-
-demo creates a MachineState with current = closed. The first call returns 0 and selects opened; the second returns 1 and selects closed; the third returns 0. The calls are split into three statements, so the order of effects does not depend on precedence within a single arithmetic expression. The sum is 1.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class Machine:
@@ -83,9 +55,10 @@ def demo():
     result += machine.state()
     return result
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 import java.util.function.IntSupplier;
@@ -112,9 +85,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Machine {
@@ -140,9 +114,10 @@ int demo() {
     return result;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 using System;
@@ -173,9 +148,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Machine {
@@ -200,9 +176,10 @@ function demo(): number {
     return result;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -230,9 +207,10 @@ func demo() int {
     return result
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 struct Machine {
@@ -259,24 +237,30 @@ pub fn demo() -> i32 {
     result
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-The three successive calls and mutable state reference in demo's local context are preserved. Links to the rules have been moved to docs.
+Each method determines the transition out of its state. The caller simply invokes `current`.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 264 | 397 | 18 | 1.00× |
+| Python | 250 | 362 | 18 | 0.95× |
+| Java | 326 | 481 | 23 | 1.23× |
+| C++ | 307 | 435 | 22 | 1.16× |
+| C# | 267 | 443 | 27 | 1.01× |
+| TypeScript | 283 | 414 | 21 | 1.07× |
+| Go | 325 | 429 | 24 | 1.23× |
+| Rust | 340 | 481 | 23 | 1.29× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
-
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)

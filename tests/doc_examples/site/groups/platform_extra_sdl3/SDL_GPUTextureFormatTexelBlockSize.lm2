@@ -1,0 +1,5 @@
+ReadGPUTextureFormatTexelBlockSize:
+    image\gpu\sdl\SDL_GPUTextureFormat: format
+    return: image\gpu\sdl\Uint32
+    run:
+        return: image\gpu\sdl\GPUTextureFormatTexelBlockSize(format)

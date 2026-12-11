@@ -2,11 +2,34 @@
 
 Pinned source version: `snapshot 782eea126dc5`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lmx_fp16_ieee_to_float`
+
+The file holds an IEEE binary16 value. Decode bit pattern `0x3E00` as a float.
+
+```lm2
+DecodeHalf:
+    return: float
+    run:
+        uint16_t: bits 0x3E00
+        return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
+```
+
+The value is 1.5. Converting the pattern as an ordinary integer would produce a different number.
+
+[`lmx_fp16_ieee_to_float`](#method-capi_e39a35e284e54833)
+
+## Function examples
+
+[`fp16_ieee_to_fp32_value`](#worked-capi_489e42148ed8b5b6)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
@@ -35,8 +58,6 @@ floating-point operations and bitcasts between integer and floating-point variab
 ```lm2
 number\float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494)
 
@@ -71,8 +92,6 @@ note: The implementation doesn't use any floating-point operations.
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319)
 
@@ -109,8 +128,6 @@ floating-point operations and bitcasts between integer and floating-point variab
 number\float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392)
 
 Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L385) · [fp16.h:392](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L392)
@@ -146,8 +163,6 @@ floating-point operations and bitcasts between integer and floating-point variab
 number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **Implementation in header:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256)
 
 Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L249) · [fp16.h:256](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
@@ -181,8 +196,6 @@ note: The implementation doesn't use any floating-point operations.
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33)
 
@@ -219,7 +232,17 @@ floating-point operations and bitcasts between integer and floating-point variab
 number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_489e42148ed8b5b6"></a>
+**LMX example · `fp16_ieee_to_fp32_value`**
+
+Read a 16-bit IEEE 754 pixel value as a float.
+
+```lm2
+uint16_t: bits 0x3800
+float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
+```
+
+The pattern 0x3800 represents 0.5, half of full intensity.
 
 **Implementation in header:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115)
 
@@ -251,8 +274,6 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 number\float\fp16\lmx_fp16_alt_from_float(input_value)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [lmx_fp16.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-6)
 
 Source: [lmx_fp16.h:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L8)
@@ -283,8 +304,6 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [lmx_fp16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-5)
 
 Source: [lmx_fp16.h:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h#L7)
@@ -314,8 +333,6 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 ```lm2
 number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lmx_fp16.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-4)
 
@@ -348,8 +365,6 @@ Explicit scalar C entries for header-only FP16; no native half ABI needed.
 ```lm2
 number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lmx_fp16.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-3)
 

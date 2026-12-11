@@ -1,4 +1,4 @@
-# DRAFT. Only work is deferred. Control, queries and replies keep their routes.
+# Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId
     int: value

@@ -2,7 +2,30 @@
 
 Pinned source version: `R0.03 + official patch1 (2023-05-17; build view)`. License: ChaN permissive notice.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `jd_prepare`
+
+The source contains 16 zero bytes. Supply a fresh decoder, a 4096-byte workspace and a `readBytes` callback returning 0 at end of input.
+
+```lm2
+ReadJpegHeader:
+    @image\tjpgdec\JDEC: decoder
+    image\tjpgdec\jd_prepare_infunc_callback: readBytes
+    @: pool
+    @: source
+    return: image\tjpgdec\JRESULT
+    run:
+        size_t: capacity 4096
+        return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
+```
+
+The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents further decoding.
+
+[`jd_prepare`](#method-capi_2d369764c2d816c7)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
@@ -30,8 +53,6 @@ JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) 
 ```lm2
 image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tjpgd.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-1118)
 
@@ -68,8 +89,6 @@ TJpgDec API functions
 ```lm2
 image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [tjpgd.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-962)
 

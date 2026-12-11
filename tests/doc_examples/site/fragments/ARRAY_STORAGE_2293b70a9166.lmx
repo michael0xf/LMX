@@ -1,0 +1,4 @@
+[]int: arr2 [10 20]
+@: whole [arr2]
+@: empty []
+@: pair [1 2]

@@ -1,0 +1,2 @@
+const_char_ptr: address image\libspng\spng_strerror(err)
+int: hasAddress address != 0

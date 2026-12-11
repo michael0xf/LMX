@@ -1,0 +1,11 @@
+int: a 1
+int: b 2
+int: d 4
+@: result a + b + [10 20] + d
+# [17 27], with grouping ((a + b) + [10 20]) + d.
+
+@: arr0 [1 2]
+@: arr1 [10 20]
+@: arr2 [100 200]
+@: totals arr0 + arr1 + arr2
+# [111 222]

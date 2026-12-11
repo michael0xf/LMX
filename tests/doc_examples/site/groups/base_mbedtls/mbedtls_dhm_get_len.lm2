@@ -1,0 +1,2 @@
+size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+int: matches observed = expected

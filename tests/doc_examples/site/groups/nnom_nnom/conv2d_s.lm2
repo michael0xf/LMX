@@ -1,0 +1,2 @@
+@ml\nnom\nnom_layer_t: address ml\nnom\conv2d_s(config)
+int: hasAddress address != 0

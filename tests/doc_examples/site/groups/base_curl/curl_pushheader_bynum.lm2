@@ -1,0 +1,2 @@
+@char: address net\curl\curl_pushheader_bynum(h num)
+int: hasAddress address != 0

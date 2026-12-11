@@ -12,7 +12,7 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libfixmath | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L12184) | Signed 16.16 fixed-point arithmetic. |
+| libfixmath | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L12184) | Signed 16.16 fixed-point arithmetic. |
 
 ## Contents
 
@@ -42,8 +42,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205)
 
   Source: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L205)
@@ -60,8 +58,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_from_dbl(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85)
 
   Source: [fix16.h:85](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L85)
@@ -77,8 +73,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   ```lm2
   number\fixed\libfixmath\fix16_from_float(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76)
 
@@ -98,7 +92,20 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_from_int(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_cd4c00569622717f"></a>
+  **LMX example · `fix16_from_int`**
+
+  Collect the inputs of `fix16_from_int` in one method description.
+
+  ```lm2
+  ReadFix16FromInt:
+      int: a
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_from_int(a)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **Implementation in header:** [fix16.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-57)
 
@@ -118,8 +125,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_from_str(input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_str.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-76)
 
   Source: [fix16.h:240](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L240) · [fix16.h:244](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L244)
@@ -135,8 +140,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   ```lm2
   number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201)
 
@@ -154,8 +157,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_to_dbl(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59)
 
   Source: [fix16.h:59](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L59)
@@ -172,8 +173,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_to_float(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58)
 
   Source: [fix16.h:58](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L58)
@@ -189,8 +188,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   ```lm2
   number\fixed\libfixmath\fix16_to_int(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61)
 
@@ -210,8 +207,6 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_str.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-44)
 
   Source: [fix16.h:235](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L235) · [fix16.h:238](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L238)
@@ -221,36 +216,21 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_to_str](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L238)
 
 <a id="example-capi_1dd2bf772f44f74d"></a>
-### Call template: `number\fixed\fix16_to_float`
+### LMX example · `fix16_to_float`
 
-Convert the fixed-point encoding 98304 to the exactly representable float 1.5.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Q16.16 reserves 16 binary digits for the fractional part. Convert the raw integer 98304 to a floating-point value.
 
 ```lm2
-Examples:
-    usage:
-        number\fixed\libfixmath\fix16_t: a
-        return: float
-        run:
-            return: number\fixed\fix16_to_float(a)
+DecodeFixed:
+    return: float
+    run:
+        number\fixed\libfixmath\fix16_t: encoded 98304
+        return: number\fixed\libfixmath\fix16_to_float(encoded)
 ```
 
-Native inputs of this example:
+Dividing by 65536 gives 1.5, the value returned by the conversion.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `a` | `98304` — An admitted fix16_t with raw signed int32_t value 98304, representing 1.5. |
-
-Conditions of this example:
-
-- Use fix16_t from the pinned native header; its value uses signed Q16.16 representation.
-
-The check expects the native result: `1.5`.
-
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L61)
-
-Test execution status: `NOT_RUN`.
+[`fix16_to_float`](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_1dd2bf772f44f74d) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L61)
 
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
@@ -264,8 +244,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116)
 
@@ -283,7 +261,21 @@ Test execution status: `NOT_RUN`.
   number\fixed\libfixmath\fix16_max(input_x input_y)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f1fe33966d5d494f"></a>
+  **LMX example · `fix16_max`**
+
+  Collect the inputs of `fix16_max` in one method description.
+
+  ```lm2
+  ReadFix16Max:
+      number\fixed\libfixmath\fix16_t: x
+      number\fixed\libfixmath\fix16_t: y
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_max(x y)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **Implementation in header:** [fix16.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-114)
 
@@ -300,8 +292,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   number\fixed\libfixmath\fix16_min(input_x input_y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112)
 
@@ -333,8 +323,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_abs(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106)
 
   Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L95) · [fix16.h:106](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L106)
@@ -352,8 +340,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_add(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-9)
 
@@ -375,8 +361,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [fix16.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-293) · [fix16.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-379)
 
   Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L374) · [fix16.h:140](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L140)
@@ -393,8 +377,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-510)
 
   Source: [fix16.h:163](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L163)
@@ -410,8 +392,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-518)
 
@@ -431,8 +411,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-502)
 
   Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L160) · [fix16.h:162](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L162)
@@ -450,8 +428,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_mod(input_x input_y)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-475)
 
@@ -471,8 +447,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation — source variants:** [fix16.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-71) · [fix16.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-116) · [fix16.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-177)
 
   Source: [fix16.h:136](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L136) · [fix16.h:138](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L138)
@@ -490,8 +464,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_sadd(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-40)
 
@@ -511,8 +483,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-459)
 
   Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149)
@@ -530,8 +500,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-258)
 
@@ -551,7 +519,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_sq(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_0516cccff336be1e"></a>
+  **LMX example · `fix16_sq`**
+
+  Collect the inputs of `fix16_sq` in one method description.
+
+  ```lm2
+  ReadFix16Sq:
+      number\fixed\libfixmath\fix16_t: x
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_sq(x)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **Implementation in header:** [fix16.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-216)
 
@@ -569,8 +550,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_ssub(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-51)
 
   Source: [fix16.h:132](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L132)
@@ -586,8 +565,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_sub(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-25)
 
@@ -607,8 +584,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix_abs(input_in)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fix16.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246)
 
   Source: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L246)
@@ -626,8 +601,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fract32_invert(input_inFract)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fract32.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-27)
 
@@ -647,8 +620,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fract32.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-36)
 
   Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L33) · [fract32.h:35](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fract32.h#L35)
@@ -666,8 +637,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fract32.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-32)
 
@@ -692,7 +661,17 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\uint32_log2(input_inVal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f94f26a077d4e61b"></a>
+  **LMX example · `uint32_log2`**
+
+  Compare the result of `uint32_log2` with a reference value `expected` of the same type.
+
+  ```lm2
+  uint32_t: observed number\fixed\libfixmath\uint32_log2(inVal)
+  int: matches observed = expected
+  ```
+
+  The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [uint32.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Fuint32.c&lang=en#line-5)
 
@@ -715,7 +694,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_ceil(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5c0074ee8322ff16"></a>
+  **LMX example · `fix16_ceil`**
+
+  Collect the inputs of `fix16_ceil` in one method description.
+
+  ```lm2
+  ReadFix16Ceil:
+      number\fixed\libfixmath\fix16_t: x
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_ceil(x)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **Implementation in header:** [fix16.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-110)
 
@@ -732,8 +724,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_floor(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [fix16.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108)
 
@@ -761,8 +751,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_acos(input_inValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_trig.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-156)
 
   Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L188) · [fix16.h:190](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L190)
@@ -780,8 +768,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_asin(input_inValue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16_trig.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-134)
 
@@ -801,8 +787,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_atan(input_inValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_trig.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-230)
 
   Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L192) · [fix16.h:194](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L194)
@@ -820,8 +804,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16_trig.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-161)
 
@@ -841,7 +823,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_cos(input_inAngle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f2280b5d9af141f7"></a>
+  **LMX example · `fix16_cos`**
+
+  Collect the inputs of `fix16_cos` in one method description.
+
+  ```lm2
+  ReadFix16Cos:
+      number\fixed\libfixmath\fix16_t: inAngle
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_cos(inAngle)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **C implementation:** [fix16_trig.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-118)
 
@@ -861,8 +856,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_sin(input_inAngle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_trig.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-56)
 
   Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L172) · [fix16.h:174](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L174)
@@ -881,8 +874,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_trig.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-23)
 
   Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L168) · [fix16.h:170](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L170)
@@ -900,8 +891,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_tan(input_inAngle)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16_trig.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-125)
 
@@ -926,7 +915,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_exp(input_inValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e5be00fd202178d4"></a>
+  **LMX example · `fix16_exp`**
+
+  Collect the inputs of `fix16_exp` in one method description.
+
+  ```lm2
+  ReadFix16Exp:
+      number\fixed\libfixmath\fix16_t: inValue
+      return: number\fixed\libfixmath\fix16_t
+      run:
+          return: number\fixed\libfixmath\fix16_exp(inValue)
+  ```
+
+  Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
   **C implementation:** [fix16_exp.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-17)
 
@@ -946,8 +948,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_log(input_inValue)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_exp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-73)
 
   Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L223) · [fix16.h:225](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L225)
@@ -965,8 +965,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_log2(input_x)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16_exp.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-177)
 
@@ -986,8 +984,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_slog2(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [fix16_exp.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-204)
 
   Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L201) · [fix16.h:231](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L231)
@@ -1005,8 +1001,6 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [fix16_sqrt.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-12)
 
@@ -1033,7 +1027,21 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_618bdcb3cef9e74d"></a>
+  **LMX example · `fract32_create`**
+
+  Collect the inputs of `fract32_create` in one method description.
+
+  ```lm2
+  ReadFract32Create:
+      uint32_t: inNumerator
+      uint32_t: inDenominator
+      return: number\fixed\libfixmath\fract32_t
+      run:
+          return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)
+  ```
+
+  Calling `run` yields a `fract32_t` value that another method of the same input type can receive.
 
   **C implementation:** [fract32.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-5)
 

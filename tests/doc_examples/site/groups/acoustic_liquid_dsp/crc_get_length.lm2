@@ -1,0 +1,2 @@
+uint: measured audio\dsp\liquid_dsp\crc_get_length(_scheme)
+int: atLeast16 measured >= 16

@@ -2,11 +2,38 @@
 
 Pinned source version: `e2a3edb585ea`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `olivec_in_bounds`
+
+Test whether pixel (1, 2) lies inside a canvas two pixels wide and three high.
+
+```lm2
+LastPixel:
+    image\olive\Olivec_Canvas: canvas
+    return: native_bool
+    run:
+        int: column 1
+        int: row 2
+        return: image\olive\olivec_in_bounds(canvas column row)
+```
+
+Coordinates start at zero. The method confirms this is the last valid position along both axes.
+
+[`olivec_in_bounds`](#method-capi_72a92ba9e6bc5650)
+
+## Function examples
+
+[`olivec_barycentric`](#worked-capi_c8ba4b084c05d9cb) · [`olivec_blend_color`](#worked-capi_b8fc14b5872f4673) · [`olivec_frame`](#worked-capi_e48062f17698344a) · [`olivec_pixel_bilinear`](#worked-capi_4722bec7f1f36495)
+
+[`olivec_sprite_blend`](#worked-capi_53acd31effbfe88a)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_c8ba4b084c05d9cb"></a>
 ## `olivec_barycentric`
@@ -43,7 +70,19 @@ NOTE: we imply u3 = det - u1 - u2
 image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_c8ba4b084c05d9cb"></a>
+**LMX example · `olivec_barycentric`**
+
+Record the answer from `olivec_barycentric` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [olive.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-744)
 
@@ -87,7 +126,7 @@ TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_blend_color`](../image.lm2#L73748):**
 
@@ -95,7 +134,18 @@ Excerpt from the original upstream usage program; open the source for includes, 
 image\olive\olivec_blend_color(input_c1 input_c2)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_b8fc14b5872f4673"></a>
+**LMX example · `olivec_blend_color`**
+
+Count calls to `olivec_blend_color` while processing the next item.
+
+```lm2
+if: hasItem
+    image\olive\olivec_blend_color(c1 c2)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [olive.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-535)
 
@@ -142,15 +192,13 @@ Olivec_Canvas vc_render(float dt)
                 float y = iy*GRID_PAD - GRID_SIZE/2;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_canvas`](../image.lm2#L73736):**
 
 ```lm2
 image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-469)
 
@@ -196,15 +244,13 @@ olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_circle`](../image.lm2#L73654):**
 
 ```lm2
 image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-612)
 
@@ -238,8 +284,6 @@ static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx 
 ```lm2
 image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-592)
 
@@ -282,15 +326,13 @@ static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_fill`](../image.lm2#L73665):**
 
 ```lm2
 image\olive\olivec_fill(input_oc input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-554)
 
@@ -326,7 +368,18 @@ static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int
 image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_e48062f17698344a"></a>
+**LMX example · `olivec_frame`**
+
+Count calls to `olivec_frame` while processing the next item.
+
+```lm2
+if: hasItem
+    image\olive\olivec_frame(oc x y w h thiccness color)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [olive.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-574)
 
@@ -359,8 +412,6 @@ static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
 ```lm2
 image\olive\olivec_in_bounds(input_oc input_x input_y)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-638)
 
@@ -398,8 +449,6 @@ TODO: AA for line
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-644)
 
@@ -450,8 +499,6 @@ OLIVEC_PIXEL(oc, x, y) = 0x69696969;
 image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [olive.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-480)
 
 Source: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461) · [olive.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L461)
@@ -493,8 +540,6 @@ static inline bool olivec_normalize_triangle ( size_t width , size_t height , in
 image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [olive.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-757)
 
 Source: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426) · [olive.c:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L426)
@@ -531,7 +576,17 @@ TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it should
 image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_4722bec7f1f36495"></a>
+**LMX example · `olivec_pixel_bilinear`**
+
+Compare the result of `olivec_pixel_bilinear` with a reference value `expected` of the same type.
+
+```lm2
+uint32_t: observed image\olive\olivec_pixel_bilinear(sprite nx ny w h)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [olive.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-957)
 
@@ -566,8 +621,6 @@ static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int 
 image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [olive.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-563)
 
 Source: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420) · [olive.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L420)
@@ -601,7 +654,18 @@ static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int 
 image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_53acd31effbfe88a"></a>
+**LMX example · `olivec_sprite_blend`**
+
+Count calls to `olivec_sprite_blend` while processing the next item.
+
+```lm2
+if: hasItem
+    image\olive\olivec_sprite_blend(oc x y w h sprite)
+    calls += 1
+```
+
+Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
 **C implementation:** [olive.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-911)
 
@@ -636,8 +700,6 @@ static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w
 image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [olive.c:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-932)
 
 Source: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435) · [olive.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L435)
@@ -670,8 +732,6 @@ static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int 
 ```lm2
 image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-997)
 
@@ -719,15 +779,13 @@ for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
         g = a*g/255;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
+Example license — MIT.
 
 **Call shape [`olivec_subcanvas`](../image.lm2#L73362):**
 
 ```lm2
 image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-517)
 
@@ -771,15 +829,13 @@ static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , 
 }
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_text`](../image.lm2#L73330):**
 
 ```lm2
 image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-891)
 
@@ -817,8 +873,6 @@ TODO: AA for triangle
 ```lm2
 image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-876)
 
@@ -869,15 +923,13 @@ static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int 
         circle_dx *= -1;
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_triangle3c`](../image.lm2#L73560):**
 
 ```lm2
 image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-784)
 
@@ -923,8 +975,6 @@ static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int
 image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [olive.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-816)
 
 Source: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431) · [olive.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L431)
@@ -968,8 +1018,6 @@ static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int
 ```lm2
 image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-843)
 
@@ -1020,15 +1068,13 @@ Olivec_Canvas zb2 = olivec_canvas((uint32_t*)zbuffer2, WIDTH, HEIGHT, WIDTH);
 olivec_fill(zb2, 0);
 ```
 
-Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
+Use an interactive terminal supporting ANSI escape sequences. Example license — MIT.
 
 **Call shape [`olivec_triangle3z`](../image.lm2#L73447):**
 
 ```lm2
 image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [olive.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-800)
 

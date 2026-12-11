@@ -1,0 +1,7 @@
+ReadXmlAutomataNewCounter:
+    @document\xml\libxml2\xmlAutomata: am
+    int: min
+    int: max
+    return: document\xml\libxml2\XML_DEPRECATED_int
+    run:
+        return: document\xml\libxml2\xmlAutomataNewCounter(am min max)

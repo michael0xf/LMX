@@ -1,0 +1,2 @@
+@image\capture\sdl\SDL_Surface: address image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+int: hasAddress address != 0

@@ -1,0 +1,2 @@
+@: address os\memory\apr_util\rmm_addr_get(rmm entity)
+int: hasAddress address != 0

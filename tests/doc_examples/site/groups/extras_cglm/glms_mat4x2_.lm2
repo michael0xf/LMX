@@ -1,0 +1,5 @@
+ReadGlmsMat4x2:
+    math\linear\cglm\zero: inputZero1
+    return: math\linear\cglm\mat4x2s
+    run:
+        return: math\linear\cglm\glms_mat4x2_(inputZero1)

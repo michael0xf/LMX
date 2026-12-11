@@ -1,39 +1,12 @@
 # 17. Memento: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 10–18.
+A memento stores an object’s state so the object can restore it later.
 
-## Task
+## How the example works
 
-Editor saves the values 5 and 9, then changes to 13. demo stores two snapshots without examining their contents and passes them to their owner for restoration. Reads after restoration produce 5 and 9; the result is 59.
+The editor saves snapshots at 5 and 9, then changes the value to 13. We restore the first and then the second snapshot. To show both readings, we put the first in the tens place and the second in the units place.
 
-**External LMX invocation:** `Editor\demo()`. **Expected result: 59.**
-
-This is a minimal Memento with an API-use contract: the caretaker neither reads nor changes a snapshot's internals. No version claims protection against deliberate access, snapshot immutability, owner validation, or history limits. The state consists of one number; external resources are not copied.
-
-## LMX architecture
-
-Editor owns state and the set/read operations. The nested history group describes the snapshot input and Editor result. save returns an explicitly grouped copy of Editor's live graph — `(merge(@Editor, ()))`; restore writes the saved value to the original Editor's lexical node\state field. The snapshots are not references to one mutable state. Python uses the same save/restore scheme and an object copy. [Field streams and grouping][S]
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 338 | 567 | 26 | 1.00× |
-| Python | 396 | 558 | 29 | 1.17× |
-| Java | 460 | 786 | 36 | 1.36× |
-| C++ | 381 | 562 | 32 | 1.13× |
-| C# | 450 | 749 | 34 | 1.33× |
-| TypeScript | 440 | 623 | 32 | 1.30× |
-| Go | 450 | 591 | 34 | 1.33× |
-| Rust | 456 | 649 | 35 | 1.35× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `Editor\demo()` returns **59**.
 
 ## 1. LMX
 
@@ -65,11 +38,10 @@ Editor:
         history\restore(snapshot := second)
         return: low * 10 + read()
 ```
-External invocation: `Editor\demo()`. It is excluded from the measurement.
-
-The first save captures 5, and the second captures 9. set(13) changes only the current Editor. restore(first) restores 5, which is retained in low; restore(second) restores 9. The calculation is 5×10+9. The caretaker calls only save, restore, and the ordinary read of the current object. `read` explicitly accesses `node\state` because set/restore change the stored graph. Bare state could retain the previous prepared value in the shared active DATA; a graph write does not update it automatically.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 from copy import copy
@@ -102,9 +74,10 @@ def demo():
     editor.restore(second)
     return low * 10 + editor.read()
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -144,9 +117,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Editor {
@@ -182,9 +156,10 @@ int demo() {
     return low * 10 + editor.read();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -222,9 +197,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Editor {
@@ -260,9 +236,10 @@ function demo(): number {
     return low * 10 + editor.read();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -300,9 +277,10 @@ func demo() int {
     return low * 10 + editor.read()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 #[derive(Clone, Default)]
@@ -341,20 +319,33 @@ pub fn demo() -> i32 {
     low * 10 + editor.read()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+The result is 59. The program chooses when to restore each snapshot, and the editor handles the contents of the snapshots.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 338 | 567 | 26 | 1.00× |
+| Python | 396 | 558 | 29 | 1.17× |
+| Java | 460 | 786 | 36 | 1.36× |
+| C++ | 381 | 562 | 32 | 1.13× |
+| C# | 450 | 749 | 34 | 1.33× |
+| TypeScript | 440 | 623 | 32 | 1.30× |
+| Go | 450 | 591 | 34 | 1.33× |
+| Rust | 456 | 649 | 35 | 1.35× |
+
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
+
+[Collecting fields into a single object](../LMX_semantics.en.md#merge-two-forms)
 
 - [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento)
 - [Refactoring.Guru — Memento in Python](https://refactoring.guru/design-patterns/memento/python/example)
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms

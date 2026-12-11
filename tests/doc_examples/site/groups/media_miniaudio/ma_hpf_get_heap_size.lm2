@@ -1,0 +1,9 @@
+RemoveRumble:
+    @audio\miniaudio\const_ma_hpf_config: highPass
+    return: int
+    run:
+        size_t: bytes 0
+        audio\miniaudio\ma_result: status audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+        if: status != 0
+            return: 0
+        return: bytes <= 512

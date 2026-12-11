@@ -1,0 +1,5 @@
+ReadStringAllocationSize:
+    text\gb\gbString_const: str
+    return: text\gb\isize
+    run:
+        return: text\gb\string_allocation_size(str)

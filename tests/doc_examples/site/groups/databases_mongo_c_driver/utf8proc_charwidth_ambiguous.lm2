@@ -1,0 +1,5 @@
+ReadUtf8procCharwidthAmbiguous:
+    db\document\mongo_c_driver\utf8proc_int32_t: codepoint
+    return: db\document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
+    run:
+        return: db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)

@@ -9,7 +9,7 @@ const TEXT_EXTENSIONS = new Set([
   "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json", "jl", "lisp", "cl", "lsp",
   "pl", "pm", "py", "py3", "rs", "scala", "sc", "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf",
   "css", "html", "htm", "xml", "yaml", "yml", "toml", "ini", "cfg", "csv", "tsv", "sql", "cmake", "proto",
-  "log", "sha256", "list",
+  "log", "sha256", "list", "patch",
 ]);
 // Published build helpers and vendor notices without a usual text extension.
 // This only admits literal display; none of these files are executed.

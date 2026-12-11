@@ -1,0 +1,2 @@
+int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+int: succeeded status = 0

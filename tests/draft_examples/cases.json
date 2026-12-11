@@ -1,6 +1,6 @@
 {
   "schema": "lmx-draft-examples-cases-v1",
-  "revision": "2026-12-05",
+  "revision": "2026-12-11",
   "status": "DRAFT_PENDING_PRODUCTION",
   "execution": {
     "production_p0": "NOT_RUN",
@@ -177,7 +177,7 @@
       "id": "runtime_ask",
       "canonical": "docs/runtime_server/examples/02_user_ask.lmx",
       "mirror": "src/runtime_server/02_user_ask.lmx",
-      "sha256": "a5ba62481473a49fa0a00a5d0ca1069d4b52f6bb6dcc02b1bfc4591247b46679",
+      "sha256": "ffe9732e1e2d34eaa8f02db9f8f4df1370fb0289ae4dcc9e6ba504c83ba22fde",
       "bytes": 972,
       "execution": {
         "production_p0": "NOT_RUN",
@@ -340,8 +340,8 @@
       "id": "map_messages",
       "canonical": "docs/com.mtk.map/examples/message_case.lmx",
       "mirror": "src/com.mtk.map/examples/message_case.lmx",
-      "sha256": "d7900f674d8d761745184d28dd3c10ef190ad950c32e6818ff2a24d85c7d5b24",
-      "bytes": 1428,
+      "sha256": "89cc0e4c973ddffff5baeb15f68abc9fa8488a37196a41ff3439f153b138adba",
+      "bytes": 1427,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -544,8 +544,8 @@
       "id": "map_tags",
       "canonical": "docs/com.mtk.map/examples/tag_cases.lmx",
       "mirror": "src/com.mtk.map/examples/tag_cases.lmx",
-      "sha256": "6a4c0d1acd38012827e07f9862049e0ed81b40114e4859b4c4c471c2a378b80f",
-      "bytes": 7990,
+      "sha256": "241180324a48dc62512a5fc96e8a719c165460bbea1716c7a8d6cef8e14c24c2",
+      "bytes": 7873,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -646,8 +646,8 @@
       "id": "p0_integration",
       "canonical": "docs/com.mtk.map/p0/example.lmx",
       "mirror": "src/com.mtk.map/p0/example.lmx",
-      "sha256": "b828c6caa67fe4b1df18c452e9ab4573b7e910fd230a8da82f10525fc1c8467a",
-      "bytes": 7671,
+      "sha256": "d0a4a1a13915bd7982ae356cf1f91ee3a02709ed608420dbdceaa6736dfe362b",
+      "bytes": 7567,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -821,8 +821,8 @@
       "id": "p0_cases",
       "canonical": "docs/com.mtk.map/p0/cases.lmx",
       "mirror": "src/com.mtk.map/p0/cases.lmx",
-      "sha256": "f202411a57ec32df4c2e21b5e18e036adbcff4612fe0b5574e47c83a473af9b6",
-      "bytes": 3080,
+      "sha256": "f58ba262d92211ff5e2d557d023712680ca562789f3921465fd5f3561b50681b",
+      "bytes": 2973,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",

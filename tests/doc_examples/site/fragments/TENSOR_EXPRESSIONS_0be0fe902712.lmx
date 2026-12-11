@@ -1,0 +1,1 @@
+return: fuse(window(Image, kernel := [3 3], step := [1 1]) [*: 2:0, 3:1] Kernel)

@@ -1,0 +1,2 @@
+int: observed io\device\sdl\hid_get_input_report(dev data length)
+int: matches observed = expected

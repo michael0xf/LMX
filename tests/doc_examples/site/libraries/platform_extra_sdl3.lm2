@@ -1,0 +1,6 @@
+SquarePerimeter:
+    return: double
+    run:
+        double: area 81.0
+        double: side math\sdl\sqrt(area)
+        return: side * 4.0

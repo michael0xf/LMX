@@ -10,10 +10,10 @@ Group: `document\config`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22619) | Memory, strings, containers, files and system services. |
-| LibYAML | [Help](../../docs/core_catalog/bindings/documents_libyaml.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22809) | YAML scanning, parsing and emitting with explicit parser/emitter and event lifetimes. |
-| tomlc99 | [Help](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L23642) | Parse TOML configuration tables and inspect their typed values; parsed arrays borrow their owning TOML table. |
-| inih | [Help](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22694) | INI parsing calls a synchronous handler for parsed entries and reports the first malformed line. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22619) | Memory, strings, containers, files and system services. |
+| LibYAML | [Help](../../docs/core_catalog/bindings/documents_libyaml.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_libyaml.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22809) | YAML scanning, parsing and emitting with explicit parser/emitter and event lifetimes. |
+| tomlc99 | [Help](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_tomlc99.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L23642) | Parse TOML configuration tables and inspect their typed values; parsed arrays borrow their owning TOML table. |
+| inih | [Help](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L22694) | INI parsing calls a synchronous handler for parsed entries and reports the first malformed line. |
 
 ## Contents
 
@@ -41,8 +41,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\gb\ini_error_string(input_err)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [gb_ini.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-245)
 
   Source: [gb_ini.h:245](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L245)
@@ -59,8 +57,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\gb\ini_parse(input_filename input_handler_func input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [gb_ini.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-333)
 
   Source: [gb_ini.h:242](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L242)
@@ -76,8 +72,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\gb\ini_parse_file(input_file input_handler_func input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [gb_ini.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-347)
 
@@ -97,8 +91,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\inih\ini_parse(input_filename input_handler input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ini.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
   Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69)
@@ -116,8 +108,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\inih\ini_parse_file(input_file input_handler input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ini.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
@@ -137,8 +127,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [ini.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
   Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88)
@@ -156,8 +144,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\inih\ini_parse_string(input_string input_handler input_user)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [ini.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
@@ -177,7 +163,19 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9e33c6ee265ffd85"></a>
+  **LMX example · `ini_parse_string_length`**
+
+  Parse an INI buffer of known length. Send each name and value to the handler and keep the first line number that reports an error.
+
+  ```lm2
+  int: status document\config\inih\ini_parse_string_length(source byteCount handler context)
+  int: errorLine 0
+  if: status > 0
+      errorLine := status
+  ```
+
+  Success returns 0. A positive result identifies a line with an error. A negative result indicates a failure during reading or processing.
 
   **C implementation:** [ini.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 
@@ -196,8 +194,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1402)
 
@@ -229,15 +225,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
     printf("\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23715):**
 
   ```lm2
   document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1480)
 
@@ -267,15 +261,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
       /* Display a parser error message. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23385):**
 
   ```lm2
   document\config\libyaml\yaml_parser_delete(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-220)
 
@@ -305,15 +297,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23377):**
 
   ```lm2
   document\config\libyaml\yaml_parser_initialize(input_parser)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-177)
 
@@ -330,8 +320,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\libyaml\yaml_parser_load(input_parser input_document)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [loader.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Floader.c&lang=en#line-87)
 
@@ -361,15 +349,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
       }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23222):**
 
   ```lm2
   document\config\libyaml\yaml_parser_parse(input_parser input_event)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [parser.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=en#line-189)
 
@@ -387,8 +373,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\libyaml\yaml_parser_scan(input_parser input_token)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [scanner.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fscanner.c&lang=en#line-749)
 
   Source: [yaml.h:1408](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1408) · [yaml.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1401)
@@ -405,8 +389,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-342)
 
   Source: [yaml.h:1384](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1384) · [yaml.h:1380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1380)
@@ -422,8 +404,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-326)
 
@@ -453,15 +433,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   yaml_emitter_set_unicode(&emitter, unicode);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23198):**
 
   ```lm2
   document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-309)
 
@@ -479,8 +457,6 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-289)
 
   Source: [yaml.h:1347](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1347) · [yaml.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1342)
@@ -490,42 +466,23 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [Repository: libyaml: yaml_parser_set_input_string](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1347)
 
 <a id="example-capi_1117ef09b39579e4"></a>
-### Call template: `document\config\ini_parse_string`
+### LMX example · `ini_parse_string`
 
-Parse [app] followed by an unterminated [broken section header and check that the error line is 2.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Supply a C string with `[app]` and `[broken` on separate lines. Pass an application context and a handler that accepts all valid entries.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: string
-        document\config\inih\ini_handler: handler
-        @: user
-        return: int
-        run:
-            return: document\config\ini_parse_string(string handler user)
+ErrorLine:
+    const_char_ptr: text
+    document\config\inih\ini_handler: handler
+    @: context
+    return: int
+    run:
+        return: document\config\inih\ini_parse_string(text handler context)
 ```
 
-Native inputs of this example:
+The second header lacks a closing bracket. The parser returns 2, the first erroneous line number.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `string` | A NUL-terminated input containing the exact bytes [app], newline, [broken, newline. |
-| `handler` | An admitted synchronous ini_handler compatible with the selected INI_HANDLER_LINENO profile; it returns success immediately for any valid callback. |
-| `user` | A valid fixture-owned callback context, or an admitted null pointer if the handler ignores user. |
-
-Conditions of this example:
-
-- The malformed second line lacks ']'; this oracle does not depend on whether bare key names are permitted.
-- The callback is a C-callable synchronous computation and does not wait for an asynchronous Message result.
-- The input and callback context are borrowed for the parse. Copy any strings the handler needs to retain beyond its invocation.
-
-The check expects the native result: `2`.
-
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L72)
-
-Test execution status: `NOT_RUN`.
+[`ini_parse_string`](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L72)
 
 <a id="purpose-lookup"></a>
 ## Value lookup and conversion
@@ -559,15 +516,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
       continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23744):**
 
   ```lm2
   document\config\tomlc99\toml_array_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1956)
 
@@ -586,8 +541,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   ```lm2
   document\config\tomlc99\toml_array_type(input_arr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1930)
 
@@ -617,15 +570,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   d = toml_int_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23766):**
 
   ```lm2
   document\config\tomlc99\toml_bool_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2272)
 
@@ -655,15 +606,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   d = toml_timestamp_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23772):**
 
   ```lm2
   document\config\tomlc99\toml_double_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2286)
 
@@ -693,15 +642,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   d = toml_double_at(curarr, i);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23778):**
 
   ```lm2
   document\config\tomlc99\toml_int_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2279)
 
@@ -720,8 +667,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   ```lm2
   document\config\tomlc99\toml_key_exists(input_tab input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1880)
 
@@ -751,15 +696,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   fprintf(stderr, "ERROR: unable to decode value in array\n");
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23802):**
 
   ```lm2
   document\config\tomlc99\toml_raw_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1924)
 
@@ -791,15 +734,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23785):**
 
   ```lm2
   document\config\tomlc99\toml_string_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2265)
 
@@ -829,15 +770,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   static void print_array(toml_array_t *curarr) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23755):**
 
   ```lm2
   document\config\tomlc99\toml_table_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1960)
 
@@ -867,15 +806,13 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23791):**
 
   ```lm2
   document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2293)
 
@@ -893,8 +830,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-797)
 
   Source: [yaml.h:555](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L555) · [yaml.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L549)
@@ -910,8 +845,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   ```lm2
   document\config\libyaml\yaml_document_get_node(input_document input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1165)
 
@@ -929,8 +862,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   document\config\libyaml\yaml_document_get_root_node(input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1180)
 
   Source: [yaml.h:881](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L881) · [yaml.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L875)
@@ -946,8 +877,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   ```lm2
   document\config\libyaml\yaml_get_max_nest_level()
   ```
-
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   **C implementation:** [parser.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=en#line-172)
 
@@ -965,8 +894,6 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-19)
 
   Source: [yaml.h:70](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L70) · [yaml.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L64)
@@ -983,7 +910,17 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   document\config\libyaml\yaml_get_version_string()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_fe32af449fdb6bfb"></a>
+  **LMX example · `yaml_get_version_string`**
+
+  Save the address returned by `yaml_get_version_string` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address document\config\libyaml\yaml_get_version_string()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [api.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-9)
 
@@ -994,34 +931,21 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [Repository: libyaml: yaml_get_version_string](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L59)
 
 <a id="example-capi_1a91736824a0826b"></a>
-### Example: `document\config\yaml_get_max_nest_level`
+### LMX example · `yaml_get_max_nest_level`
 
-Read the default nesting limit of the pinned parser.
-
-```lm2
-Examples:
-    usage:
-        return: int
-        run:
-            return: document\config\yaml_get_max_nest_level()
-```
-
-With these initialized values, the call in CODE is:
+Check whether 20 nested YAML levels fit within the parser’s depth limit.
 
 ```lm2
-C99Help_documents_libyaml\Examples\usage\run()
+DepthWithinLimit:
+    return: int
+    run:
+        int: limit document\config\libyaml\yaml_get_max_nest_level()
+        return: limit >= 20
 ```
 
-Conditions of this example:
+The default limit of 1000 levels leaves ample room. The parser checks the document syntax separately.
 
-- Run in a fresh library context before any yaml_set_max_nest_level call.
-- Admit YAML_DECLARE(int) as the exact signed-int return ABI before extracting the primitive result.
-
-The check expects the native result: `1000`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L43) · [LMX test](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L55)
-
-Test execution status: `NOT_RUN`.
+[`yaml_get_max_nest_level`](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1a91736824a0826b) · [Reference inputs](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L55)
 
 <a id="purpose-update"></a>
 ## Updating and writing
@@ -1042,8 +966,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [toml.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-41)
 
   Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
@@ -1059,8 +981,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1290)
 
@@ -1078,8 +998,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1195)
 
   Source: [yaml.h:898](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L898) · [yaml.h:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L888)
@@ -1096,8 +1014,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1245)
 
   Source: [yaml.h:915](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L915) · [yaml.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L907)
@@ -1113,8 +1029,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_document_delete(input_document)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1123)
 
@@ -1144,15 +1058,13 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23339):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_delete(input_emitter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-392)
 
@@ -1170,8 +1082,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dumper.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=en#line-112)
 
   Source: [yaml.h:1999](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1999) · [yaml.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1993)
@@ -1187,8 +1097,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-572)
 
@@ -1218,15 +1126,13 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
       /* Get the next event. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L22945):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-524)
 
@@ -1244,8 +1150,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-511)
 
   Source: [yaml.h:1888](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1888) · [yaml.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1883)
@@ -1262,8 +1166,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-536)
 
   Source: [yaml.h:1909](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1909) · [yaml.h:1904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1904)
@@ -1279,8 +1181,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-495)
 
@@ -1310,15 +1210,13 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   while (!done)
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L22986):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-478)
 
@@ -1335,8 +1233,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-457)
 
@@ -1366,15 +1262,13 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L22965):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-560)
 
@@ -1392,7 +1286,18 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_f3e7d40768469049"></a>
+  **LMX example · `yaml_emitter_set_width`**
+
+  Call `yaml_emitter_set_width` only after a settings change.
+
+  ```lm2
+  if: settingsChanged
+      document\config\libyaml\yaml_emitter_set_width(emitter width)
+      settingsChanged := 0
+  ```
+
+  The next pass skips the call. Set the flag again when the settings change.
 
   **C implementation:** [api.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-548)
 
@@ -1410,8 +1315,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_event_delete(input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-985)
 
   Source: [yaml.h:657](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L657) · [yaml.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L653)
@@ -1428,8 +1331,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   document\config\libyaml\yaml_set_max_nest_level(input_max)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [parser.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=en#line-179)
 
   Source: [yaml.h:1491](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1491) · [yaml.h:1487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1487)
@@ -1445,8 +1346,6 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
   ```lm2
   document\config\libyaml\yaml_token_delete(input_token)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-584)
 
@@ -1490,15 +1389,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23863):**
 
   ```lm2
   document\config\tomlc99\toml_array_in(input_tab input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1906)
 
@@ -1518,7 +1415,17 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\tomlc99\toml_array_key(input_arr)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_9f74ed88731bde31"></a>
+  **LMX example · `toml_array_key`**
+
+  Save the address returned by `toml_array_key` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address document\config\tomlc99\toml_array_key(arr)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [toml.c:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1942)
 
@@ -1550,15 +1457,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     const char *raw;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L23987):**
 
   ```lm2
   document\config\tomlc99\toml_array_kind(input_arr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1928)
 
@@ -1590,15 +1495,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24014):**
 
   ```lm2
   document\config\tomlc99\toml_array_nelem(input_arr)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1940)
 
@@ -1628,15 +1531,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   d = toml_int_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23814):**
 
   ```lm2
   document\config\tomlc99\toml_bool_in(input_arr input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2333)
 
@@ -1666,15 +1567,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   d = toml_timestamp_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23820):**
 
   ```lm2
   document\config\tomlc99\toml_double_in(input_arr input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2347)
 
@@ -1706,15 +1605,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     } else {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_free`](../../docs/core_catalog/bindings/document.lm2#L24058):**
 
   ```lm2
   document\config\tomlc99\toml_free(input_tab)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1583)
 
@@ -1744,15 +1641,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   d = toml_double_in(curtab, key);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23826):**
 
   ```lm2
   document\config\tomlc99\toml_int_in(input_arr input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2340)
 
@@ -1784,15 +1679,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
       print_raw(raw);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23898):**
 
   ```lm2
   document\config\tomlc99\toml_key_in(input_tab input_keyidx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1865)
 
@@ -1822,15 +1715,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     abort();
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23885):**
 
   ```lm2
   document\config\tomlc99\toml_raw_in(input_tab input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1897)
 
@@ -1862,15 +1753,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
       sprintf(millisec, ".%03d", *ts.millisec);
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23939):**
 
   ```lm2
   document\config\tomlc99\toml_rtob(input_s input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2055)
 
@@ -1887,8 +1776,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\tomlc99\toml_rtod(input_s input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2205)
 
@@ -1918,15 +1805,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
       millisec[0] = 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23926):**
 
   ```lm2
   document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2146)
 
@@ -1958,15 +1843,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     char millisec[10];
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23952):**
 
   ```lm2
   document\config\tomlc99\toml_rtoi(input_s input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2073)
 
@@ -1996,15 +1879,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   } else if (0 == toml_rtob(s, &bval)) {
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L23964):**
 
   ```lm2
   document\config\tomlc99\toml_rtos(input_s input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2210)
 
@@ -2034,15 +1915,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
       printf("{\"type\":\"%s\",\"value\":\"%04d-%02d-%02dT%02d:%02d:%02d%"
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L23976):**
 
   ```lm2
   document\config\tomlc99\toml_rtots(input_s input_ret)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1966)
 
@@ -2074,15 +1953,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23833):**
 
   ```lm2
   document\config\tomlc99\toml_string_in(input_arr input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2323)
 
@@ -2112,15 +1989,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   }
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23874):**
 
   ```lm2
   document\config\tomlc99\toml_table_in(input_tab input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1915)
 
@@ -2140,8 +2015,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\tomlc99\toml_table_key(input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [toml.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1952)
 
   Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L150) · [toml.h:151](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
@@ -2159,8 +2032,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\tomlc99\toml_table_narr(input_tab)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1948)
 
@@ -2180,8 +2051,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\tomlc99\toml_table_nkval(input_tab)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [toml.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1946)
 
   Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L141) · [toml.h:142](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
@@ -2199,8 +2068,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\tomlc99\toml_table_ntab(input_tab)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1950)
 
@@ -2230,15 +2097,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
     continue;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: TOML в stdin либо пользовательском файле.
+  Supply TOML on standard input or name an input file. Example license — MIT.
 
   **Call shape [`toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23839):**
 
   ```lm2
   document\config\tomlc99\toml_timestamp_in(input_arr input_key)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [toml.c:2354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2354)
 
@@ -2258,8 +2123,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [toml.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-198)
 
   Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L193) · [toml.h:157](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
@@ -2278,8 +2141,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [toml.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-97)
 
   Source: [toml.c:93](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L93) · [toml.h:156](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L156)
@@ -2295,8 +2156,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1363)
 
@@ -2314,8 +2173,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1335)
 
   Source: [yaml.h:945](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L945) · [yaml.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L937)
@@ -2331,8 +2188,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-781)
 
@@ -2350,8 +2205,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-1036)
 
   Source: [yaml.h:834](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L834) · [yaml.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L818)
@@ -2368,8 +2221,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-702)
 
   Source: [yaml.h:524](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L524) · [yaml.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L510)
@@ -2385,8 +2236,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_emitter_close(input_emitter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [dumper.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=en#line-86)
 
@@ -2416,15 +2265,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   return 0;
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23025):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [emitter.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Femitter.c&lang=en#line-281)
 
@@ -2441,8 +2288,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_emitter_flush(input_emitter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [writer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fwriter.c&lang=en#line-32)
 
@@ -2472,15 +2317,13 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   /* Set the emitter parameters. */
   ```
 
-  Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: YAML в stdin, результат в stdout.
+  Read YAML from standard input and send the result to standard output. Example license — MIT.
 
   **Call shape [`yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23326):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_initialize(input_emitter)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-355)
 
@@ -2498,8 +2341,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_emitter_open(input_emitter)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [dumper.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=en#line-62)
 
   Source: [yaml.h:1969](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1969) · [yaml.h:1963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1963)
@@ -2515,8 +2356,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-969)
 
@@ -2534,8 +2373,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-930)
 
   Source: [yaml.h:635](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L635) · [yaml.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L626)
@@ -2551,8 +2388,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-821)
 
@@ -2570,8 +2405,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-914)
 
   Source: [yaml.h:616](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L616) · [yaml.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L610)
@@ -2587,8 +2420,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   ```lm2
   document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [api.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-875)
 
@@ -2606,8 +2437,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_stream_end_event_initialize(input_event)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-686)
 
   Source: [yaml.h:502](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L502) · [yaml.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L496)
@@ -2624,8 +2453,6 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [api.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=en#line-669)
 
   Source: [yaml.h:490](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L490) · [yaml.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L484)
@@ -2635,33 +2462,18 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [Repository: libyaml: yaml_stream_start_event_initialize](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L490)
 
 <a id="example-capi_f17a05b71ce615c8"></a>
-### Call template: `document\config\toml_array_nelem`
+### LMX example · `toml_array_nelem`
 
-Count the three elements in values = [1, 2, 3].
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Read the TOML entry `values = [1, 2, 3]`. Obtain the array with `toml_array_in` and keep the root table alive.
 
 ```lm2
-Examples:
-    usage:
-        @document\config\tomlc99\const_toml_array_t: arr
-        return: int
-        run:
-            return: document\config\toml_array_nelem(arr)
+ValuesCount:
+    @document\config\tomlc99\const_toml_array_t: values
+    return: int
+    run:
+        return: document\config\tomlc99\toml_array_nelem(values)
 ```
 
-Native inputs of this example:
+The length is 3, so indices 0, 1 and 2 are available. Release the table with `toml_free` after using the array.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `arr` | Non-null toml_array_t returned by toml_array_in(root, "values") after successfully parsing values = [1, 2, 3]. |
-
-Conditions of this example:
-
-- Keep the parsed root alive through the call; release it with toml_free after all borrowed arrays are finished.
-
-The check expects the native result: `3`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L60)
-
-Test execution status: `NOT_RUN`.
+[`toml_array_nelem`](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_f17a05b71ce615c8) · [Reference inputs](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L60)

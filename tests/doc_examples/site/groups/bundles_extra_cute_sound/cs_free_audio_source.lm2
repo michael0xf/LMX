@@ -1,0 +1,3 @@
+if: ownsSource
+    audio\cute_sound\cs_free_audio_source(soundSource)
+    ownsSource := 0

@@ -1,0 +1,2 @@
+uint32_t: observed random\pcg_c\pcg32_random()
+int: matches observed = expected

@@ -1,18 +1,21 @@
-# Обычные, матричные и fused выражения
+# Поэлементные операции и матричное произведение
 
-Обычная арифметика работает поэлементно; [*] выбирает матричное произведение.
-Модификатор .(depth) задаёт глубину обхода; 0 означает максимальную. := выполняет обычное поэлементное
-присваивание со снимком RHS. Минимальный fuse строит свежий Scalar/Map результат.
-[Полная норма](../../TENSOR_EXPRESSIONS.md), [срезы](../../TERNARY_AND_SLICES.ru.md).
-Production parser, translator и LMX runtime: **NOT_RUN**.
+Для двух матриц одной формы `a * b` перемножает элементы на одинаковых позициях.
+У `a [*] b` другой смысл. Каждое число в результате получают из строки `a` и столбца `b`.
+Поэтому для матричного произведения число столбцов слева должно совпадать с числом строк справа.
+
+Выбор операции и [глубина обхода](../../OPERATOR_DEPTH.ru.md) определяют, какие части массива попадут к ней на вход.
+В первом примере сравните формы матриц, а в четвёртом проследите, как меняется результат при выборе глубины.
+
+[Операции над массивами](../../TENSOR_EXPRESSIONS.md) · [Срезы](../../TERNARY_AND_SLICES.ru.md) · [Объединение вычислений](../../FUSION.ru.md)
 
 ## Исходники и ожидания
 
-### Матричное произведение и выбранные scalar cells
+### Два способа умножить матрицы
 
 [Полный исходник](matrix_and_elementwise.lm3).
 
-MatrixExpression получает a shape(2,3)=[1,2,3,4,5,6], b shape(3,2)=[7,8,9,10,11,12], e shape(2,2)=[1,2,3,4]. ElementwiseExpression, напротив, получает три согласованных матрицы ранга 2; SameCoordinates в приведённом ожидании — два вектора. Все аргументы имеют свои полные реальные описания.
+Для `MatrixExpression` возьмём матрицу `a` формы 2 × 3 с элементами от 1 до 6 и матрицу `b` формы 3 × 2 с элементами от 7 до 12. К произведению прибавим матрицу `e` формы 2 × 2 с элементами от 1 до 4. В `ElementwiseExpression` все три матрицы имеют форму 2 × 2. В `SameCoordinates` сравниваются два вектора.
 
 - `MatrixExpression\run(a b e)`: {"shape": [2, 2], "flat": [59, 66, 142, 158]}.
 - `ElementwiseExpression\run(a b e)`: "при shape(2,2), a=[1,2,3,4], b=[5,6,7,8], e=[1,1,1,1]: flat [6,13,22,33], один проход".
@@ -26,7 +29,6 @@ MatrixExpression получает a shape(2,3)=[1,2,3,4,5,6], b shape(3,2)=[7,8,
 # MatrixExpression gives [59 66 142 158] with shape [2,2].
 # ElementwiseExpression instead requires all three full shapes to be equal
 # and rank two; ordinary operators select scalar cells at maximum depth (explicit depth zero).
-# Production parser/runtime: NOT_RUN.
 
 MatrixExpression:
     @: a
@@ -55,11 +57,11 @@ SameCoordinates:
         return: left = right
 ```
 
-### Свежий Scalar/Map результат, последующее присваивание и ленивая ветвь
+### Объединение вычислений и присваивание
 
 [Полный исходник](fused_update.lm3).
 
-Во всех трёх вызовах scale=2 и bias=1 передаются явными аргументами. fuse создаёт свежий результат без промежуточных Arrays внутри Scalar/Map плана; затем обычный := проверяет весь RHS до записи. При отказе построения результата назначение не меняется. ConditionalFusion получает только выбранную ветвь. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.
+Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.
 
 - `FusedUpdate\run([1 2 3], 2, 1)`: [3, 5, 7].
 - `ConditionalFusion\run([1 2 3], 1, 2, 1)`: [2, 4, 6].
@@ -71,7 +73,6 @@ SameCoordinates:
 # these calls supply both actuals, so no same-named caller fields are used.
 # fuse creates a fresh result; ordinary := then snapshots/admit/writes values.
 # With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
-# Production parser/runtime: NOT_RUN.
 
 FusedUpdate:
     []: values
@@ -94,11 +95,11 @@ ConditionalFusion:
         return: fuse(enabled ? values * scale : values + bias)
 ```
 
-### Снимок значений перед перестановкой реальных переменных
+### Как поменять значения местами
 
 [Полный исходник](place_rotation.lm3).
 
-Левая группа содержит настоящие PLACE. Все правые значения готовы до первой записи.
+Перед первой записью вычисляются все значения справа. Поэтому новое значение одного поля не затирает старое значение, которое ещё нужно передать соседнему полю.
 
 - `Rotation\run()`: [2, 3, 1].
 
@@ -106,7 +107,6 @@ ConditionalFusion:
 # The RHS values are captured before the first write to a real left place.
 # The returned Structure has values 2,3,1. The same algorithm accepts other
 # admitted value types; int only makes this small fixture easy to read.
-# Production parser/runtime: NOT_RUN.
 
 Rotation:
     return: @
@@ -119,11 +119,11 @@ Rotation:
         return: (a b c)
 ```
 
-### Целая матрица, обход строк depth=1 и максимальный поэлементный обход
+### Что меняет глубина обхода
 
 [Полный исходник](flat_depth.lm3).
 
-Array формы 2×2 задан левым TYPE. [*] даёт матричное произведение, .(1)[*] — по одному скалярному произведению строк, обычный * — координатное умножение. Минимальный fuse поддерживает последнее с последующим Map.
+При форме 2 × 2 операция `[*]` даёт матричное произведение, `.(1)[*]` даёт скалярные произведения соответствующих строк, а `*` попарно перемножает числа. Последний вариант можно объединить со следующей поэлементной операцией при помощи `fuse`.
 
 - `FlatDepth\run()`: [{"shape": [2, 2], "flat": [19, 22, 43, 50]}, {"shape": [2], "flat": [17, 53]}, {"shape": [2, 2], "flat": [5, 12, 21, 32]}].
 - `FlatDepthFusion\run()`: {"shape": [2, 2], "flat": [6, 13, 22, 33], "output_passes": 1, "result_arrays": 1}.
@@ -146,11 +146,11 @@ FlatDepthFusion:
         return: fuse(a * b + 1)
 ```
 
-### Inline Array в числовой цепочке и typed initializer в матричной цепочке
+### Порядок сложения
 
 [Полный исходник](inline_array_chains.lm3).
 
-InlineChain сохраняет скалярный a+b и порядок цепочки. InlineMatrixChain складывает три плоские матрицы формы 1×2 посредством whole [+]; последний actual создаётся inline TYPE-конструктором. Вложенный Array не передаётся скалярному + в надежде на повторный автоматический Map. Нет автоматической переассоциации или FMA.
+В `InlineChain` сначала вычисляется сумма чисел `a + b`. В `InlineMatrixChain` три матрицы формы 1 × 2 складываются операцией `[+]`, принимающей матрицы целиком. Последняя строится прямо в выражении. В обоих случаях сохраняется заданный порядок действий.
 
 - `InlineChain\run()`: [17, 27].
 - `InlineMatrixChain\run()`: {"shape": [1, 2], "flat": [111, 222]}.
@@ -174,11 +174,11 @@ InlineMatrixChain:
         return: arr0 [+] arr1 [+] ([1][2]int: [100 200])
 ```
 
-### Отдельный отказ: whole child не означает singleton broadcast
+### Массив из одного элемента
 
 [Полный исходник](negative/inline_singleton_mismatch.lm3).
 
-Первое сложение двух числовых векторов даёт [11 22]. Затем внешний Array длины 2 не согласуется с [arr2] длины 1: ordinary + требует равные frames. [arr2] остаётся контейнером из одной ссылки на целый arr2, не становится скаляром и не включает broadcasting.
+Первое сложение векторов даёт `[11 22]`. Следующее требует одинаковой длины массивов, но слева два элемента, а справа один. В `[arr2]` единственный элемент содержит ссылку на весь `arr2`. Автоматического повторения этого элемента не происходит.
 
 - `InlineSingletonMismatch\run()`: {"diagnostic": "translator if known, otherwise interpreter when reached", "catchable_lmx_exception": false}.
 
@@ -193,11 +193,13 @@ InlineSingletonMismatch:
         return: arr0 + arr1 + [arr2]
 ```
 
-### Целая степень, отрицательный показатель и пустая матрица
+### Целая степень матрицы
 
 [Полный исходник](integer_matrix_power.lm3).
 
-Публичный [**] использует один FxMatrixPower\power в ../../patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx после общего square/type/exponent admission. Нулевая степень создаёт identity без проверки обратимости; первая возвращает fresh VALUE. Отрицательная степень выполняет одно решение A X = I и тот же binary order; signed q/2 и q%2!=0 не вычисляют -MIN_INT. Нет лишнего I*A или последнего неиспользуемого квадрата. MinimumIntegerMatrixPower получает минимальный int от target harness; число бит не зафиксировано. Эти ожидания не являются отчётом о запуске LMX.
+[Метод возведения в степень](../../patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx) проверяет, что матрица квадратная, а тип и показатель подходят. При степени 0 результатом служит единичная матрица, даже если исходная необратима. При степени 1 возвращается самостоятельное значение.
+
+Для отрицательной степени метод один раз решает уравнение `A X = I`, затем применяет то же возведение в степень последовательным делением показателя пополам. Операции `q / 2` и `q % 2` позволяют обработать и наименьшее целое, для которого смена знака вызвала бы переполнение. Его передают в `MinimumIntegerMatrixPower` с учётом разрядности типа `int`.
 
 - `MatrixPowerValues\run()`: [{"shape": [2, 2], "flat": [1, 0, 0, 1], "fresh_value": true}, {"shape": [2, 2], "flat": [2, 1, 0, 3], "fresh_value": true}, {"shape": [2, 2], "flat": [4, 5, 0, 9], "fresh_value": true}, {"shape": [2, 2], "flat": [8, 19, 0, 27], "fresh_value": true}, {"shape": [2, 2], "flat": [32, 211, 0, 243], "fresh_value": true}].
 - `NegativeMatrixPowers\run()`: [{"shape": [2, 2], "flat": [0.5, 0, 0, 0.25]}, {"shape": [2, 2], "flat": [0.125, 0, 0, 0.015625]}].
@@ -206,7 +208,6 @@ InlineSingletonMismatch:
 
 ```lmx
 # Whole integer powers use one shared binary order and preserve the input.
-# The production LMX parser, translator and runtime have not executed this file.
 # MatrixPowerValues returns I, A, A^2, A^3 and A^5, each as a fresh VALUE.
 MatrixPowerValues:
     return: @
@@ -243,11 +244,11 @@ EmptyMatrixPower:
         return: (a [**] 0; a [**] 1; a [**] (-1))
 ```
 
-### Общие bridge-модели: reverse view, complex и sparse
+### Как читать массив в обратном порядке
 
 [Полный исходник](matrix_bridge_models.lm3).
 
-Независимые mutable fields создаются глубоким merge(@Model, ()), а copy разделял бы цели полей. Tensor.array получает @values; объявленные shape/axes берутся из shared TYPE, Tensor.access=0 использует исходное размещение. Для ReverseMatrixView harness предоставляет настоящий admitted MatrixReverseAxisAccessAPI provider, удерживающий исходный Array и отражающий ось 1; это required dependency, не скрытый sys export. SparseMatrix.shape описывает собственную логическую CSR-геометрию, которую нельзя вывести из nnz. Resize применяется только к динамическим Array до отдельного storage-copy assignment; uninit:Array отсутствует. Native/LMX execution NOT_RUN.
+Чтобы получить независимые изменяемые поля, модель создают через `merge(@Model, ())`. Обычная копия сохранила бы ссылки на те же данные. Поле `Tensor.array` получает ссылку `@values`, а размеры берутся из описания типа. При `Tensor.access = 0` элементы читаются в исходном порядке. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` удерживает ссылку на массив и обращает порядок вдоль оси 1.
 
 - `ReverseMatrixView\make(reverseAxisAccess := @ProvidedReverseAxis)`: {"model": "BridgeData\\Tensor", "source_type": "[2][3]double", "declared_shape_source": "shared actual Array TYPE", "tensor_fields": ["array", "access"], "resolved_access": {"shape": [2, 3], "strides": [3, -1], "offset": 2, "reachable_range": [0, 5]}, "logical_flat": [3, 2, 1, 6, 5, 4], "native_admission": "REQUIRE_IMPLEMENTATION"}.
 - `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30], "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"}.
@@ -259,7 +260,6 @@ EmptyMatrixPower:
 # Array declarations are always initialized; only unspecified primitive formals
 # remain uninit:T. Tensor borrows the original Array and its shared TYPE.
 # Resize sets the destination length before exact-shape Array assignment.
-# No native admission, conversion or backend execution is claimed.
 # The supplied provider builds an admitted access context mapping axis j to
 # extent-1-j. It reuses the source TYPE, retains the source, validates bounds,
 # and returns an ordinary pointer. It is not a new sys export or a shape header.

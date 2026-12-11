@@ -1,0 +1,2 @@
+int: observed document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+int: matches observed = expected

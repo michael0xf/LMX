@@ -1,0 +1,5 @@
+(a b c) := (c a b)
+(a b) := (copy(@Pair))
+values[::-1] := values
+values[:] := 0
+matrix[:][:] .: row

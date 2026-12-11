@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glTexBuffer(target internalformat buffer)
+    calls += 1

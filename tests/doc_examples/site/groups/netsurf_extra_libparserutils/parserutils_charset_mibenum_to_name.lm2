@@ -1,0 +1,2 @@
+const_char_ptr: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+int: hasAddress address != 0

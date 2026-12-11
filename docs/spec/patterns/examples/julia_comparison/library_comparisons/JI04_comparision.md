@@ -246,8 +246,6 @@ end
 | LMX | 2345 | 4404 | 131 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
-Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.
-
 ## Исходники LMX
 
 - `FxSort` — [../../LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx)

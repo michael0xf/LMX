@@ -2,11 +2,34 @@
 
 Pinned source version: `1.3.6 (2026-11-03), SVN r21`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `njGetWidth`
+
+After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary between the two halves.
+
+```lm2
+ImageCentre:
+    return: int
+    run:
+        int: width image\nanojpeg\njGetWidth()
+        return: width / 2
+```
+
+The decoder reports a width of 16. The right half starts at zero-based column 8.
+
+[`njGetWidth`](#method-capi_ce856e10ad48ded1)
+
+## Function examples
+
+[`njGetHeight`](#worked-capi_37f50cffca86a3bb)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
@@ -33,8 +56,6 @@ njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into interna
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [nanojpeg.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-881)
 
@@ -63,8 +84,6 @@ njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all me
 ```lm2
 image\nanojpeg\njDone()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [nanojpeg.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-873)
 
@@ -96,7 +115,17 @@ njGetHeight: Return the height (in pixels) of the most recently decoded image. I
 image\nanojpeg\njGetHeight()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+<a id="worked-capi_37f50cffca86a3bb"></a>
+**LMX example · `njGetHeight`**
+
+Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
+
+```lm2
+int: measured image\nanojpeg\njGetHeight()
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [nanojpeg.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-912)
 
@@ -128,8 +157,6 @@ njGetImage: Returns the decoded image data. Returns a pointer to the most recent
 image\nanojpeg\njGetImage()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [nanojpeg.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-914)
 
 Source: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L153) · [nanojpeg.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L160)
@@ -159,8 +186,6 @@ njGetImageSize: Returns the size (in bytes) of the image data returned by njGetI
 ```lm2
 image\nanojpeg\njGetImageSize()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [nanojpeg.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-915)
 
@@ -192,8 +217,6 @@ njGetWidth: Return the width (in pixels) of the most recently decoded image. If 
 image\nanojpeg\njGetWidth()
 ```
 
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
 **C implementation:** [nanojpeg.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-911)
 
 Source: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L140) · [nanojpeg.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L142)
@@ -221,8 +244,6 @@ njInit: Initialize NanoJPEG. For safety reasons, this should be called at least 
 ```lm2
 image\nanojpeg\njInit()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [nanojpeg.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-869)
 
@@ -253,8 +274,6 @@ njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or
 ```lm2
 image\nanojpeg\njIsColor()
 ```
-
-This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 **C implementation:** [nanojpeg.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-913)
 

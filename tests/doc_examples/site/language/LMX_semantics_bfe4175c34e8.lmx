@@ -1,0 +1,8 @@
+SumContext:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+
+@SumSignature: sumPtr @SumContext\sum

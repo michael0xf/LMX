@@ -1,49 +1,14 @@
 # 23. Interpreter: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 19–23.
+Interpreter defines what an expression means so it can be evaluated with different data.
 
-## Task
+## How the example works
 
-The stored expression `(x + 3) + x` is evaluated first with `x = 2`, then with `x = 5`; the two results are added. It uses a number, one variable, and addition — the grammar is `E := Number(n) | X | Add(E,E)`. For this task, the LMX variable name `n` corresponds to `x` in the other programs.
+The `add` operation sums its left and right values. The expression `(n add 3) add n` gives 7 for `n = 2` and 13 for `n = 5`. The example adds these two results.
 
-**External LMX invocation:** `operands\example\demo()`. **Expected result: 20.**
-
-In LMX, the expression structure is written in `calculate` and stored in the language's ordinary graph. The other programs explicitly assemble the same expression from nodes or closures in `demo`. The comparison covers implementing this stored computation with two contexts. This short LMX listing does not demonstrate a universal API for constructing arbitrary trees at runtime.
-
-The values and results fit in int32. A separate text parser, arbitrary variable names, and overflow are outside the task. Python, C++, and Go represent nodes as closures; TypeScript uses objects with a closed-over `eval` method. Java and C# use node objects, and Rust uses an enum. Each version evaluates the inner sum, then the outer sum. No separate traversal for printing or serialization is required.
-
-## LMX architecture
-
-The operand is selected by actual DATA: the two-sided `left`, `depth`, `right` pattern is checked first; one-sided forms have `depth`, `right` or `left`, `depth`. `right` is one argument, including an entire group. The grouper selects occurrences without executing them; an operation consumes a value, place, or source expression according to its contract. `\left` and `\right` read the demanded values; `sys\eval` explicitly executes the source occurrence. Precedence is defined by the separate prepared `PRIORITY` property, and the result by its own `return`. [Current contract](../EXPRESSION_GROUPING.md).
-
-The operand is selected by actual DATA: the two-sided `left`, `depth`, `right` pattern is checked first; one-sided forms have `depth`, `right` or `left`, `depth`. `right` is one argument, including an entire group. The grouper selects occurrences without executing them; an operation consumes a value, place, or source expression according to its contract. `\left` and `\right` read the demanded values; `sys\eval` explicitly executes the source occurrence. Precedence is defined by the separate prepared `PRIORITY` property, and the result by its own `return`. [Current contract](../EXPRESSION_GROUPING.md).
-
-The nested `example` group sees `add` lexically, so no separate `import` is necessary. The DATA of `calculate` and `demo` is `example`; the DATA of `add` itself is `operands`. The `n` field does not require `demo` to read it. The single root declaration contains no blank lines that would prematurely close the block. [Binding](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-The operand is selected by actual DATA: the two-sided `left`, `depth`, `right` pattern is checked first; one-sided forms have `depth`, `right` or `left`, `depth`. `right` is one argument, including an entire group. The grouper selects occurrences without executing them; an operation consumes a value, place, or source expression according to its contract. `\left` and `\right` read the demanded values; `sys\eval` explicitly executes the source occurrence. Precedence is defined by the separate prepared `PRIORITY` property, and the result by its own `return`. [Current contract](../EXPRESSION_GROUPING.md).
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes each language's application listing, its imports, required language wrappers, and `demo`. For LMX, the `copy: sys\OPERANDS_TEMPLATE` line is also counted, but the separately shown definition of the provided DATA fragment is excluded, just as standard-library internals are excluded for other languages. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 159 | 266 | 12 | 1.00× |
-| Python | 185 | 247 | 13 | 1.16× |
-| Java | 406 | 540 | 23 | 2.55× |
-| C++ | 312 | 404 | 21 | 1.96× |
-| C# | 379 | 509 | 23 | 2.38× |
-| TypeScript | 324 | 421 | 19 | 2.04× |
-| Go | 286 | 381 | 21 | 1.80× |
-| Rust | 340 | 502 | 24 | 2.14× |
-
-The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
+The call `operands\example\demo()` returns **20**.
 
 ## 1. LMX
-
-### Application code — included in the measurement
 
 <!-- counted-code: LMX -->
 ```lmx
@@ -60,11 +25,10 @@ operands:
         demo:
             return: calculate(2) + calculate(5)
 ```
-External invocation: `operands\example\demo()`. It is excluded from the measurement.
 
-`calculate(2)` produces `(2 + 3) + 2 = 7`, and `calculate(5)` produces `(5 + 3) + 5 = 13`. The `demo` result is `20`. Both calls use the same written expression structure; its evaluation context changes.
+### Inputs to an operation
 
-### Core template — shown for clarity, excluded from the measurement
+The shared template defines the two operands, traversal depth and precedence. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
 
 <!-- uncounted-code: kernel-reference -->
 ```lmx
@@ -75,11 +39,10 @@ sys:
         @: right
         const: int: PRIORITY priority("+")
 ```
-This is the DATA fragment with shared references provided in this example, rather than a user helper extracted from the listing to reduce its size. The measurement retains the cost of using it — the `copy` line in application code. Likewise, other languages count the written import but not the imported standard library's sources.
-
-The template does not declare `return`: the result type belongs to the specific operation. Therefore, `return: int` is defined once in `operands`. The shared operand header is reused; copying does not introduce a rule for replacing same-named DATA declarations. [Call result][R] · [Receiving streams][S]
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 def number(value):
@@ -96,9 +59,10 @@ def demo():
     tree = add(add(v, number(3)), v)
     return tree(2) + tree(5)
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 interface Expr {
@@ -125,9 +89,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 #include <functional>
@@ -152,9 +117,10 @@ int demo() {
     return tree(2) + tree(5);
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 interface IExpr {
@@ -181,9 +147,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 type Expr = { eval(x: number): number };
@@ -206,9 +173,10 @@ function demo(): number {
     return tree.eval(2) + tree.eval(5);
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -233,9 +201,10 @@ func demo() int {
     return tree(2) + tree(5)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 enum Expr {
@@ -263,21 +232,30 @@ pub fn demo() -> i32 {
     tree.eval(2) + tree.eval(5)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+Only the variable changed. Defining `add` once gives every occurrence in the expression the same meaning.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 159 | 266 | 12 | 1.00× |
+| Python | 185 | 247 | 13 | 1.16× |
+| Java | 406 | 540 | 23 | 2.55× |
+| C++ | 312 | 404 | 21 | 1.96× |
+| C# | 379 | 509 | 23 | 2.38× |
+| TypeScript | 324 | 421 | 19 | 2.04× |
+| Go | 286 | 381 | 21 | 1.80× |
+| Rust | 340 | 502 | 24 | 2.14× |
+
+The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)
-
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms
-[R]: ../LMX_semantics.en.md#return-in-data

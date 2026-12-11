@@ -1,0 +1,4 @@
+[2]Struct: var [a b]    # sized typed declaration
+[2]Struct: [a b]        # anonymous initialized value
+Struct[2] := [a b]     # indexed write
+Struct[2]: args        # indexed call

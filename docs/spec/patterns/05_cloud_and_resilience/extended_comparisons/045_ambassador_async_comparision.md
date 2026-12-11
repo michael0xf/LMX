@@ -84,5 +84,3 @@ public static class Example {
 Настоящий Polly; один повтор после первой попытки, без задержки.
 
 [Полная async-реализация](097_retry_library_implementation_generalized_comparision.md). [Основной синхронный клиент](../045_ambassador_comparision.md).
-
-Ни LMX, ни внешние runtime в этой редакции не запускались.

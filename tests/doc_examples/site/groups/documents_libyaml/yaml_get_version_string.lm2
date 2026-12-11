@@ -1,0 +1,2 @@
+const_char_ptr: address document\config\libyaml\yaml_get_version_string()
+int: hasAddress address != 0

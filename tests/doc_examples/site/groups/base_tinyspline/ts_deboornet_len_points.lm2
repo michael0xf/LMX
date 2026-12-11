@@ -1,0 +1,2 @@
+size_t: measured math\spline\tinyspline\ts_deboornet_len_points(net)
+int: atLeast16 measured >= 16

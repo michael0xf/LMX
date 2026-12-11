@@ -1,0 +1,2 @@
+int: observed text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+int: matches observed = expected

@@ -1,0 +1,2 @@
+int: status document\netcdf\pnetcdf\ncmpi_put_varm_uchar(ncid varid start count stride imap op)
+int: succeeded status = 0

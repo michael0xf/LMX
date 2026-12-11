@@ -1,0 +1,4 @@
+size_t: headerBytes archive\zstd\frameHeaderSize(source sourceBytes)
+uint: failed archive\zstd\isError(headerBytes)
+if: failed = 0
+    size_t: firstBlockOffset headerBytes

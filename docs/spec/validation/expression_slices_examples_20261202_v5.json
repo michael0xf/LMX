@@ -16,7 +16,7 @@
       "sha256": "68a21b69242f6cdb7bde133b405067d423624534e29824e57d0b5b1385462119",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 1,
-      "line": 33,
+      "line": 40,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": [
@@ -65,7 +65,7 @@
       "sha256": "cc10f55260457bff65440c220e9be893b4f2118be7983feb19d8aba50f789876",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 2,
-      "line": 44,
+      "line": 51,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": [
@@ -97,7 +97,7 @@
       "sha256": "a1b0d8f83142c6cba701f04fbf6129e08031149923da9eb79608fd72419f3cbe",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 3,
-      "line": 55,
+      "line": 62,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": 42,
@@ -113,7 +113,7 @@
       "sha256": "79c7804806985aecb3b26d6dce93bbc86624c4c117058f55751ae7af7f595b9e",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 4,
-      "line": 71,
+      "line": 78,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": 42,
@@ -129,7 +129,7 @@
       "sha256": "882b1ac90fdc8b72ec84a0d3800c6aea8af8306bd3e91064025f99212fb44cd6",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 5,
-      "line": 87,
+      "line": 94,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": [
@@ -152,7 +152,7 @@
       "sha256": "78c5dbb14f70541ede51f4feb205d773189bd4119014d5fe80332ccecbf12e70",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 6,
-      "line": 99,
+      "line": 106,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": [
@@ -171,7 +171,7 @@
       "sha256": "edd2d34ce3b85797f36f830e93f566d547243180a691d0f8c24585be8f03cd85",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 7,
-      "line": 113,
+      "line": 120,
       "source_markdown_sync": "PASS",
       "expected": {
         "value": 10
@@ -186,7 +186,7 @@
       "sha256": "bb1e6550657405b2e58ce7bf9c12fc594f67a7a52fa12946a9779623b3169643",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 8,
-      "line": 125,
+      "line": 132,
       "source_markdown_sync": "PASS",
       "expected": {
         "inputs": [
@@ -219,7 +219,7 @@
       "sha256": "40575aee87e51352e031095c6371b590b918e51e16a60709d62fc32fd7f0e298",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 9,
-      "line": 136,
+      "line": 143,
       "source_markdown_sync": "PASS",
       "expected": {
         "inputs": [
@@ -248,7 +248,7 @@
       "sha256": "b2c6984a2d425b1452180f49a83c7dfcfebf8d286320b641afeab54ed309f30f",
       "markdown": "spec/examples/expression_slices/README.md",
       "block": 10,
-      "line": 148,
+      "line": 155,
       "source_markdown_sync": "PASS",
       "expected": {
         "failure": "SequenceStep",

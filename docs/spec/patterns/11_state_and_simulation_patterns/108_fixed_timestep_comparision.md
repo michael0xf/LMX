@@ -1,10 +1,10 @@
 # 108. Fixed Timestep Game Loop
 
-Накопитель времени отделяет фиксированные шаги симуляции от границ кадров.
+Симуляция продвигается шагами одинаковой длительности. Накопитель времени определяет, сколько таких шагов нужно сделать перед очередным кадром.
 
 В варианте Game Loop с фиксированным шагом накопленное время расходуется отдельными update, а остаток переносится в следующий кадр. Это механизм из [главы Nystrom](https://github.com/munificent/game-programming-patterns/blob/master/book/game-loop.markdown). Здесь он отделён от часов и воспроизводится на конечном потоке дельт.
 
-## Пара языков
+## Почему выбраны эти языки
 
 C++ представляет обновление симуляции в движке, JavaScript — обновление между браузерными кадрами. Для воспроизводимого сравнения оба получают готовые временные дельты; платформенный цикл событий и часы остаются за границей примера.
 
@@ -132,7 +132,7 @@ Frames:
 
 `Frame\advance` сначала копирует числовое состояние; поэтому вывод предыдущего кадра не меняется. Его результат `FxStdPair\make(next next)` — существующая пара `(новый аккумулятор, результат кадра)`, которую ожидает `mapAccumL`; это не новая встроенная функция. Следующий callback снова работает с копией. При положительных целых `next\lag / next\step` задаёт число целых update; результат и порядок переходов сохраняются.
 
-Операционный вызов после запуска корня: `Frames\run(10, [6 4 25 0 5])`. Отдельный `Main` не вводится. Функциональная форма не сокращает шаги до закрытой формулы: формула используется только независимым тестовым оракулом.
+Вызов `Frames\run(10, [6 4 25 0 5])`. Отдельный `Main` не вводится. Функциональная форма не сокращает шаги до закрытой формулы: формула используется только независимым тестовым оракулом.
 
 ## C++
 
@@ -208,22 +208,12 @@ export function frames(step, deltas) {
 
 Вызовы, парсинг тестовых входов, assertions и сериализация результатов находятся в тестовых адаптерах. Они одинаково вынесены за границу сравниваемого механизма. Расходы памяти и системные ошибки выделения ресурсов не сравниваются по переносимому коду ошибки.
 
-## Проверка
-
-[Общие fixtures и ожидаемые результаты](tests/fixture_expectations.json), [исполняемый прогон](tests/validate.py), [отчёт](tests/validation_results.json). Контрольные реализации выполняются на указанных в отчёте версиях инструментов. Для новых LMX-листингов **parser: NOT_RUN; runtime: NOT_RUN**: парсер и runtime LMX в рабочем архиве не предоставлены. Совпадение исходников, Markdown и JSON проверяется отдельно и не объявляется синтаксической проверкой.
-
-## English explanation
-
-A finite delta stream feeds a fixed-step accumulator. Each whole step performs a real state transition; each input frame produces an independent snapshot. Preflight rejects invalid time data before updates. Conservation of elapsed time and a closed-form simulation oracle are tested. The example does not implement clock scheduling, rendering, frame pacing, interpolation, or a real-time guarantee.
-
-
-
 ## Источники
 
 - [Robert Nystrom — Game Loop, original author repository](https://github.com/munificent/game-programming-patterns/blob/master/book/game-loop.markdown) — Накопитель lag, фиксированные update и перенос остатка.
 - [ECMAScript — Array.prototype.map](https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map) — Один результат на каждый обработанный элемент массива.
 
-Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
+Норма LMX: [CORE](../../CORE.md), [семантика](../../LMX_semantics.ru.md), [правила сравнения](../COMPARISON_RULES.md). Используемые общие операции: [collections.lmx](../LMX_Fn_Receivers/src/collections.lmx), [coreStandardFunctional.lmx](../LMX_Fn_Receivers/src/coreStandardFunctional.lmx), [coreStandardNumeric.lmx](../LMX_Fn_Receivers/src/coreStandardNumeric.lmx), [публикация имён](../LMX_Fn_Receivers/src/public.lmx).
 
 ## Размер полного исходника
 
@@ -234,4 +224,4 @@ A finite delta stream feeds a fixed-step accumulator. Each whole step performs a
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 
-Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.
+Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).

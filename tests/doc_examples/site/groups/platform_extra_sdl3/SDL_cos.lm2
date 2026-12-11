@@ -1,0 +1,2 @@
+double: angle 1.0471975512
+double: metres 8.0 * math\sdl\cos(angle)

@@ -1,0 +1,2 @@
+uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+int: matches observed = expected

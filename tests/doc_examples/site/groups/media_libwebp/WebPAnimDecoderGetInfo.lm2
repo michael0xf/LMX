@@ -1,0 +1,6 @@
+ReadWebPAnimDecoderGetInfo:
+    @image\libwebp\const_WebPAnimDecoder: dec
+    @image\libwebp\WebPAnimInfo: info
+    return: image\libwebp\WEBP_NODISCARD_int
+    run:
+        return: image\libwebp\WebPAnimDecoderGetInfo(dec info)

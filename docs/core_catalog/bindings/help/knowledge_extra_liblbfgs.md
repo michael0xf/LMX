@@ -2,7 +2,36 @@
 
 Pinned source version: `1.10.0 snapshot`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `lbfgs`
+
+Minimize the sum of 16 squares. Start at a zero vector from `lbfgs_malloc`. The `evaluate` callback returns the sum and writes twice each coordinate as the gradient. Supply a result slot and default options, leaving progress and context null.
+
+```lm2
+AtMinimum:
+    @math\optimize\liblbfgs\lbfgsfloatval_t: point
+    @math\optimize\liblbfgs\lbfgsfloatval_t: value
+    math\optimize\liblbfgs\lbfgs_evaluate_t: evaluate
+    math\optimize\liblbfgs\lbfgs_progress_t: progress
+    @: context
+    @math\optimize\liblbfgs\lbfgs_parameter_t: options
+    return: int
+    run:
+        int: count 16
+        return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
+```
+
+Code 2 means the initial point is already a minimum. The sum is zero. Release the vector with `lbfgs_free`.
+
+[`lbfgs`](#method-capi_3269b6dba5e31cab)
+
+## Function examples
+
+[`lbfgs_malloc`](#worked-capi_8e3faacc08ad183c)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
@@ -39,8 +68,6 @@ non-zero value indicates an error.
 math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [lbfgs.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-249)
 
 Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
@@ -70,8 +97,6 @@ Free an array of variables.
 ```lm2
 math\optimize\liblbfgs\lbfgs_free(input_x)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lbfgs.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-239)
 
@@ -111,7 +136,17 @@ optimization.
 math\optimize\liblbfgs\lbfgs_malloc(input_n)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_8e3faacc08ad183c"></a>
+**LMX example · `lbfgs_malloc`**
+
+Save the address returned by `lbfgs_malloc` and check it before accessing the data.
+
+```lm2
+@math\optimize\liblbfgs\lbfgsfloatval_t: address math\optimize\liblbfgs\lbfgs_malloc(n)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-227)
 
@@ -146,8 +181,6 @@ and overwrite parameter values if necessary.
 math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
 **C implementation:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-244)
 
 Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
@@ -179,8 +212,6 @@ Get string description of an lbfgs() return code.
 ```lm2
 math\optimize\liblbfgs\lbfgs_strerror(input_err)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [lbfgs.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-647)
 

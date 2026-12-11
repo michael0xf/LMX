@@ -1,4 +1,4 @@
-# DRAFT. One pending business request; ordinary post owns transport correlation.
+# Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
     i64: token 0
     int: value 0

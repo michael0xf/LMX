@@ -1,43 +1,12 @@
 # 09. Visitor: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+Visitor groups the operations for different kinds of elements in one place.
 
-## Task and scope
+## How the example works
 
-Actions directly contains the on_number/on_pair methods and demo. They form the action context received by the called accept; additional signature descriptions, Demo, and reference copies are unnecessary.
+The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `dynamic` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
 
-**Expected result: 12.**
-
-Two visits select an action according to the node kind and available context. Both NoAction handlers are preserved. Storing and recursively traversing an arbitrary tree are excluded.
-
-## LMX architecture
-
-The shared rejection body is defined once in on_number; on_pair obtains it through an ordinary copy of fields. accept declares dynamic: on_number or dynamic: on_pair in CODE and receives the handler from the caller's namespace. The handlers likewise declare the value/left/right they read in CODE; the nullary signatures remain unchanged. Actions has no source modifiers.
-
-Python separates Actions from NumberNode and PairNode. In LMX, these correspond to Actions and two nodes in Nodes. The action methods are already available in demo's context; additional reference copies and renaming node fields are unnecessary.
-
-The structure provides the shared DATA of related methods. A method accesses the fields it needs; the remaining fields do not require a separate wrapper for demo. An ordinary reference `@: name method` retains method without calling it; `name(...)` calls the selected Structure. The program still uses the types of declared fields and the rules of specific calls. [Binding and references](../LMX_semantics.en.md#binding-places)
-
-A blank line closes the root syntactic block. An internal `---` is retained where the enclosing structure must continue. `node\` selects a lexical relationship, rather than a traversal to parent. [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is the **number of non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. Whitespace is excluded only from the measurement; the source retains its required formatting. The total size and number of physical lines are also provided. Normalization: LF, no leading or trailing blank lines, and one LF after the final line.
-
-The entire displayed listing is counted: declarations, imports, required language wrappers, methods, and the demonstration. The external invocation, main, printing, test harness, Markdown, and runtime/standard-library implementation are excluded. Names are not normalized. Python omits optional annotations; equivalent static guarantees are not claimed. The table measures these programs, rather than a theoretical minimum for each language.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 462 | 829 | 40 | 1.00× |
-| Python | 482 | 673 | 33 | 1.04× |
-| Java | 717 | 1080 | 42 | 1.55× |
-| C++ | 627 | 883 | 43 | 1.36× |
-| C# | 597 | 957 | 41 | 1.29× |
-| TypeScript | 619 | 881 | 40 | 1.34× |
-| Go | 716 | 991 | 49 | 1.55× |
-| Rust | 713 | 965 | 43 | 1.54× |
-
-A ratio greater than 1 means a longer listing by non-whitespace character count.
+The call `Actions\demo()` returns **12**.
 
 ## 1. LMX
 
@@ -83,13 +52,10 @@ Actions:
         ---
         return: result
 ```
-External invocation: `Actions\demo()`. It is excluded from the measurement.
-
-The names on_number and on_pair are available in the namespace of Actions\demo without source modifiers. The receiving dynamic declaration in accept's CODE selects the handler from caller-context; the Nodes fallback remains at lower priority. In the handler's CODE, dynamic: value or dynamic: left right create their own local values with types computed from accept's context. These declarations are not part of the callback's DATA and do not change its nullary signature; no node-context write occurs here. Removing Actions\on_pair selects Nodes\on_pair, which raises NoAction; catch sets -1.
-
-Number passes value = 3 through the current context; Pair passes left = 4 and right = 5. The handlers return 3 and 9. Removing Actions.on_pair selects Nodes.on_pair, raises NoAction, and makes demo return −1.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class NoAction(Exception):
@@ -126,9 +92,10 @@ def demo():
         result = -1
     return result
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 import java.util.function.IntUnaryOperator;
@@ -174,9 +141,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 #include <functional>
@@ -223,9 +191,10 @@ int demo() {
     return result;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 using System;
@@ -270,9 +239,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class NoAction extends Error {}
@@ -316,9 +286,10 @@ function demo(): number {
     }
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -371,9 +342,10 @@ func demo() int {
     return first + second
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 struct NoAction;
@@ -420,29 +392,29 @@ pub fn demo() -> i32 {
     result.unwrap_or(-1)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-The dynamically selected handlers and lexical fallback with NoAction are preserved. Links to the rules have been moved to docs.
+The element selects the action and the visitor supplies the calculation. If a handler is missing, the fallback signals `NoAction` and the example returns −1 in place of the sum.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 462 | 829 | 40 | 1.00× |
+| Python | 482 | 673 | 33 | 1.04× |
+| Java | 717 | 1080 | 42 | 1.55× |
+| C++ | 627 | 883 | 43 | 1.36× |
+| C# | 597 | 957 | 41 | 1.29× |
+| TypeScript | 619 | 881 | 40 | 1.34× |
+| Go | 716 | 991 | 49 | 1.55× |
+| Rust | 713 | 965 | 43 | 1.54× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
+## Sources
 
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
-
-## Sources for rules and examples
-
-- [Binding](../LMX_semantics.en.md#binding-places), [structural calls](../LMX_semantics.en.md#structural-call), and the optional standalone [`Name :: DATA` contract](../LMX_semantics.en.md#fn-signature).
-- [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [importing root const declarations](../LMX_semantics.en.md#import-receiver).
-- [A blank line closes a root block](../LMX_grammar.en.md#levels).
-
-Previously used online examples of the pattern's roles are retained as sources. The programs shown are adaptations of a shared scenario, rather than verbatim copies or measurements of those pages' length.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — Visitor](https://refactoring.guru/design-patterns/visitor)
 - [Refactoring.Guru — Visitor in Go, conceptual example](https://refactoring.guru/design-patterns/visitor/go/example)

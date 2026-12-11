@@ -5,7 +5,7 @@ define: L2Tm struct tm
 Check:
     return: int
     run:
-        @c.L2Tm: t c.calloc(1U; c.sizeof(c.L2Tm))
+        @c.L2Tm: t c.calloc(1U, c.sizeof(c.L2Tm))
         if: t = 0
             return: 80
         t\tm_year := 123

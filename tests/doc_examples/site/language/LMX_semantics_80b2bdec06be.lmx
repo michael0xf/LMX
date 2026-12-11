@@ -1,0 +1,8 @@
+stream:
+    int: reads 0
+    return: int
+    next:
+        node\reads += 1
+        if: node\reads <= 3
+            return: node\reads * 5
+        return: -1

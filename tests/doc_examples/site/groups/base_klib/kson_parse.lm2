@@ -1,0 +1,2 @@
+@seq\klib\kson_t: address seq\klib\kson_parse(json)
+int: hasAddress address != 0

@@ -1,0 +1,9 @@
+Worker:
+    return: int
+    work:
+        int: x 5
+        if: x = 5
+            int: x 9
+            x := x + 1
+        end: if
+        return: x

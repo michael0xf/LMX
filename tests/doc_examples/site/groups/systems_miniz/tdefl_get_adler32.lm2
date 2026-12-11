@@ -1,0 +1,5 @@
+ReadTdeflGetAdler32:
+    @archive\miniz\tdefl_compressor: d
+    return: archive\miniz\mz_uint32
+    run:
+        return: archive\miniz\tdefl_get_adler32(d)

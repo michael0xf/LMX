@@ -1,0 +1,5 @@
+ReadH5VLgetConnectorId:
+    document\hdf5\hdf5\hid_t: obj_id
+    return: document\hdf5\hdf5\hid_t
+    run:
+        return: document\hdf5\hdf5\H5VLget_connector_id(obj_id)

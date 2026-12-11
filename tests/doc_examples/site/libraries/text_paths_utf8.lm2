@@ -1,0 +1,6 @@
+EuroSignStorage:
+    return: size_t
+    run:
+        text\utf8\utf8_int32_t: codePoint 0x20AC
+        size_t: bytes text\utf8\utf8codepointsize(codePoint)
+        return: bytes + 1

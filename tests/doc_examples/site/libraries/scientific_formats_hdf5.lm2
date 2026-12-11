@@ -1,0 +1,5 @@
+DataPoints:
+    document\hdf5\hdf5\hid_t: space
+    return: document\hdf5\hdf5\hssize_t
+    run:
+        return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)

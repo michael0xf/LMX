@@ -1,0 +1,3 @@
+if: settingsChanged
+    document\config\libyaml\yaml_emitter_set_width(emitter width)
+    settingsChanged := 0

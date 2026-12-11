@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag ui\terminal\isocline\ic_char_is_white(s len)
+if: flag
+    matches += 1

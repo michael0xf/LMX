@@ -1,14 +1,14 @@
 # 037. Application Controller
 
-Единое место принимает решения о переходах между экранами.
+Контроллер приложения определяет, какой экран или действие следует за предыдущим шагом пользователя.
 
-## Общий сценарий
+## Пример
 
 На экране 1 успешная проверка переводит на экран 2; отказ оставляет экран 1.
 
-**Ожидаемое наблюдение:** 2 после успешного перехода; (screen=1, valid=0) возвращает 1.
+**Результат** — 2 после успешного перехода; (screen=1, valid=0) возвращает 1.
 
-**Граница сравнения:** Ядро сценария. Два экрана и одно событие. История, восстановление сессии, back navigation и маршрутизация транспортных запросов добавляются отдельно.
+Два экрана и одно событие. История, восстановление сессии, back navigation и маршрутизация транспортных запросов добавляются отдельно.
 
 ## LMX
 
@@ -26,7 +26,7 @@ Navigation:
         return: submit(valid := 1)
 ```
 
-Вызов Navigation\demo(). node\screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
+Вызов `Navigation\demo()`. node\screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
 
 [Отдельный листинг](examples/lmx/037_application_controller.lm3)
 
@@ -43,7 +43,7 @@ class Navigation {
 function demo() { return new Navigation().submit(true); }
 ```
 
-Внешний вызов demo(); DOM и HTTP-сервер не входят в ядро.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/typescript/037_application_controller.ts)
 
@@ -62,19 +62,15 @@ static class Example {
 }
 ```
 
-Внешний вызов Example.Demo(); графический toolkit и web-host не входят в ядро.
+Вызов `Example.Demo()`.
 
 [Отдельный листинг](examples/csharp/037_application_controller.cs)
-
-## Разбор LMX
-
-Вызов Navigation\demo(). node\screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
 
 ## Сопоставление
 
 Смысл паттерна — концентрация правил перехода. Автоматический переход от изменения любого поля модели во всех трёх вариантах отсутствует.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -82,36 +78,10 @@ static class Example {
 | TypeScript | 165 | 8 |
 | C# | 177 | 10 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-One place decides navigation between screens.
-
-**Scenario.** On screen 1 a valid submission goes to screen 2; invalid input stays on screen 1.
-
-**Expected observation.** 2 after a successful transition; (screen=1, valid=0) returns 1.
-
-**LMX.** Call Navigation\demo(). node\screen belongs to one navigation owner; a multi-user service uses a separate session Message, not a global variable.
-
-**Comparison.** The pattern centralizes transition decisions. None of the variants automatically navigates on arbitrary model mutation.
-
-**Scope and limitations.** Two screens and one event. History, session restoration, back navigation, and transport routing require additional logic.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Navigation\demo(). node\screen belongs to one navigation owner; a multi-user service uses a separate session Message, not a global variable.
-- **TypeScript:** Call demo(); the DOM and HTTP server are outside the core.
-- **C#:** Call Example.Demo(); a GUI toolkit and web host are outside the core.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Application Controller](https://martinfowler.com/eaaCatalog/applicationController.html) — Централизация навигации и потока приложения.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

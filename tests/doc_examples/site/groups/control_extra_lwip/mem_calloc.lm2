@@ -1,0 +1,2 @@
+@: address net\lwip\mem_calloc(count size)
+int: hasAddress address != 0

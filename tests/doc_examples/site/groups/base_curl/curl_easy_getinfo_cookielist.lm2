@@ -1,0 +1,5 @@
+@net\curl\struct_curl_slist: cookies
+net\curl\CURLcode: status net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+int: hasCookies status = 0 && cookies != 0
+if: hasCookies
+    net\curl\curl_slist_free_all(cookies)

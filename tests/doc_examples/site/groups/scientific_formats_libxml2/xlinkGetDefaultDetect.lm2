@@ -1,0 +1,4 @@
+ReadXlinkGetDefaultDetect:
+    return: document\xml\libxml2\XML_DEPRECATED_xlinkNodeDetectFunc
+    run:
+        return: document\xml\libxml2\xlinkGetDefaultDetect()

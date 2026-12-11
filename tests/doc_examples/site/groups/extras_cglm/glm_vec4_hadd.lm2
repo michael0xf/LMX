@@ -1,0 +1,2 @@
+float: total math\linear\cglm\vec4_hadd(readings)
+float: mean total / 4.0

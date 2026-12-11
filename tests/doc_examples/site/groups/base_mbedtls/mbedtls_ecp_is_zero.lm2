@@ -1,0 +1,2 @@
+int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+int: matches observed = expected

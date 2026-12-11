@@ -1,0 +1,2 @@
+int: observed image\stb\stbir_build_samplers(resize)
+int: matches observed = expected

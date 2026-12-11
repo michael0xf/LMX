@@ -1,0 +1,2 @@
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
+int: matched observed = expectedStatus

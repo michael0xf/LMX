@@ -1,0 +1,2 @@
+net\lwip\err_t: observed net\lwip\sys_mutex_new(mutex)
+int: matched observed = expectedStatus

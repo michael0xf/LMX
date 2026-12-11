@@ -1,0 +1,2 @@
+@char: address net\lwip\ip4addr_ntoa(addr)
+int: hasAddress address != 0

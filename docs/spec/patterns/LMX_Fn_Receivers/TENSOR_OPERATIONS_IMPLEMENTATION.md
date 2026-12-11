@@ -2,9 +2,7 @@
 
 This document specifies the reusable bodies in
 [src/array_expression_ops.lmx](src/array_expression_ops.lmx), the ordinary contexts
-consumed by them, and the remaining production integration. These source bodies
-are not evidence that the production parser, translator, interpreter, optimizer
-or C adapters have executed the new forms. **LMX runtime: NOT_RUN.**
+consumed by them, and the remaining production integration.
 
 ## One parser and one Expression grouping implementation
 

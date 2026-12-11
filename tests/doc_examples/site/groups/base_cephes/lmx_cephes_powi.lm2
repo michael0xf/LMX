@@ -1,0 +1,6 @@
+GridCells:
+    return: double
+    run:
+        double: side 8.0
+        int: dimensions 3
+        return: math\cephes\powi(side dimensions)

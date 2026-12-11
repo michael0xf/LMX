@@ -1,0 +1,9 @@
+# numeric_extra_libfixmatrix
+
+[Примеры по группам функций](../README.md)
+
+| Тестовый исходник | Где встречается в документации |
+| --- | --- |
+| [`fa16_norm.lm2`](fa16_norm.lm2) | [numeric_extra_libfixmatrix.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#worked-capi_c894517d45a4f507) · [numeric_extra_libfixmatrix.ru.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#worked-capi_c894517d45a4f507) · [math-linear--bounds.en.md](../../../../../html/operators/math-linear--bounds.en.md#worked-capi_c894517d45a4f507) · [math-linear--bounds.ru.md](../../../../../html/operators/math-linear--bounds.ru.md#worked-capi_c894517d45a4f507) |
+| [`mf16_fill.lm2`](mf16_fill.lm2) | [numeric_extra_libfixmatrix.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#worked-capi_d47daf5b099cb261) · [numeric_extra_libfixmatrix.ru.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#worked-capi_d47daf5b099cb261) · [math-linear--matrices-02.en.md](../../../../../html/operators/math-linear--matrices-02.en.md#worked-capi_d47daf5b099cb261) · [math-linear--matrices-02.ru.md](../../../../../html/operators/math-linear--matrices-02.ru.md#worked-capi_d47daf5b099cb261) |
+| [`v2d_norm.lm2`](v2d_norm.lm2) | [numeric_extra_libfixmatrix.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#worked-capi_116d8407d7e2e312) · [numeric_extra_libfixmatrix.ru.md](../../../../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#worked-capi_116d8407d7e2e312) · [math-linear--vectors-04.en.md](../../../../../html/operators/math-linear--vectors-04.en.md#worked-capi_116d8407d7e2e312) · [math-linear--vectors-04.ru.md](../../../../../html/operators/math-linear--vectors-04.ru.md#worked-capi_116d8407d7e2e312) |

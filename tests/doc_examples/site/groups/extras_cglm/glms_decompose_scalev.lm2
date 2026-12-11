@@ -1,0 +1,5 @@
+ReadGlmsDecomposeScalev:
+    math\linear\cglm\mat4s: m
+    return: math\linear\cglm\vec3s
+    run:
+        return: math\linear\cglm\glms_decompose_scalev(m)

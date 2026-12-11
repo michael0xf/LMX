@@ -1,0 +1,2 @@
+int: measured image\gpu\sdl\GetNumGPUDrivers()
+int: atLeast16 measured >= 16

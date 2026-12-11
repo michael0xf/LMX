@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+if: flag
+    matches += 1

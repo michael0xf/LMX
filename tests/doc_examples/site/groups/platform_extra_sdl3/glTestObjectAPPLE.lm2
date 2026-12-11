@@ -1,0 +1,6 @@
+ReadGlTestObjectAPPLE:
+    image\gpu\sdl\GLenum: object
+    image\gpu\sdl\GLuint: name
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glTestObjectAPPLE(object name)

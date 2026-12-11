@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag io\input\sdl\GetWindowRelativeMouseMode(window)
+if: flag
+    matches += 1

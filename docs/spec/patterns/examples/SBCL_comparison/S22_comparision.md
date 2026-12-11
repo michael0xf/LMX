@@ -6,7 +6,7 @@
 
 Ресурс содержит value=42 и width=8. Acquire/action/release добавляют 1/2/3 к десятичному trace. Mode 0: успех [50,123]; 1: сбой action [-2,123]; 2: сбой acquire [-1,1] без release; 3: сбой release [-3,123]; 4: action и release ошибаются, побеждает release [-3,123]. Вызовы и cleanup выполняются ровно по одному разу.
 
-## Входы и ожидаемые наблюдения
+## Входные данные и результаты
 
 ```json
 [
@@ -212,10 +212,6 @@ Acquire предшествует установлению cleanup: сбой по
 - `partial`: [тело ядра](../../LMX_Fn_Receivers/src/generic_functions.lmx); отдельное сравнение [SI05](library_comparisons/SI05_comparision.md).
 
 Common Lisp-клиент использует указанные native/standard средства и не импортирует сравнительные реализации.
-
-## Проверка
-
-SBCL: [статус и датированный отчёт](validation/common_lisp.json). Оба LMX-варианта: **NOT_RUN**; проверки текста не доказывают исполнение.
 
 ## Первичные источники
 

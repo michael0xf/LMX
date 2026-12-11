@@ -1,0 +1,2 @@
+os\thread\apr\apr_status_t: observed os\thread\apr\global_mutex_destroy(mutex)
+int: matched observed = expectedStatus

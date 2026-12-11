@@ -1,0 +1,5 @@
+ReadLfsFsSize:
+    @fs\littlefs\lfs_t: lfs
+    return: fs\littlefs\lfs_ssize_t
+    run:
+        return: fs\littlefs\lfs_fs_size(lfs)

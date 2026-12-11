@@ -1,0 +1,2 @@
+net\curl\CURLcode: status net\curl\curl_easy_setopt_fnmatch_function(easy match)
+int: matcherReady status = 0

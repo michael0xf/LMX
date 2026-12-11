@@ -1,0 +1,3 @@
+if: settingsChanged
+    image\gpu\sokol\scb_reset(cb)
+    settingsChanged := 0

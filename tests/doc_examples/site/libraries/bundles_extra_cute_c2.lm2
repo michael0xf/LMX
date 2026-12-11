@@ -1,0 +1,6 @@
+OverlappingDiscs:
+    geo\collision\cute_c2\c2Circle: first
+    geo\collision\cute_c2\c2Circle: second
+    return: int
+    run:
+        return: geo\collision\cute_c2\c2CircletoCircle(first second)

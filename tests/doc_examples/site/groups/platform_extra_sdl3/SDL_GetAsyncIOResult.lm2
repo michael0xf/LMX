@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag io\sdl\GetAsyncIOResult(queue outcome)
+if: flag
+    matches += 1

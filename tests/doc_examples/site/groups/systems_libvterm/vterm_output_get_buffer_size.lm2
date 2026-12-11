@@ -1,0 +1,2 @@
+size_t: measured ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+int: atLeast16 measured >= 16

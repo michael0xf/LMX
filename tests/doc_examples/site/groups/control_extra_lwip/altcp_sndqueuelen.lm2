@@ -1,0 +1,5 @@
+ReadAltcpSndqueuelen:
+    @net\lwip\struct_altcp_pcb: conn
+    return: net\lwip\u16_t
+    run:
+        return: net\lwip\altcp_sndqueuelen(conn)

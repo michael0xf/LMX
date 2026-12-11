@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\sdl\SetHintWithPriority(name givenValue priority)
+if: flag
+    matches += 1

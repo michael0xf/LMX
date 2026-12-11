@@ -1,0 +1,5 @@
+ReadDomAttrGetType:
+    @document\dom\libdom\dom_attr: a
+    return: document\dom\libdom\dom_attr_type
+    run:
+        return: document\dom\libdom\dom_attr_get_type(a)

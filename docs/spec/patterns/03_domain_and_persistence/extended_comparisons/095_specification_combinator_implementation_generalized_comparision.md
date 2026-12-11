@@ -84,7 +84,7 @@ FxAllOf:
 
 [Исходник](source/lmx/095_specification_combinator_implementation_generalized.lm3)
 
-Точные общие определения FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN.
+Точные общие определения FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы.
 
 ## Python
 

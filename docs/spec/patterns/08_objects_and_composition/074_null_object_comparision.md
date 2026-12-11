@@ -1,14 +1,14 @@
 # 074. Null Object
 
-Нейтральная реализация выполняет тот же контракт, позволяя не проверять null у клиента.
+Вместо отсутствующего обработчика передают объект с тем же интерфейсом, который при вызове ничего не меняет.
 
-## Общий сценарий
+## Пример
 
 Выполнить работу с value=10 и отключённым журналированием через объект с пустым поведением.
 
-**Ожидаемое наблюдение:** 10; logger вызван один раз и не изменяет состояние.
+**Результат** — 10; logger вызван один раз и не изменяет состояние.
 
-**Граница сравнения:** Ядро сценария. Пустое поведение допустимо только для необязательного журнала. Такой объект не следует использовать для сокрытия обязательного отказа платежа или записи.
+Пустое поведение допустимо только для необязательного журнала. Такой объект не следует использовать для сокрытия обязательного отказа платежа или записи.
 
 ## LMX
 
@@ -29,7 +29,7 @@ Client:
         return: execute(value := 10)
 ```
 
-Вызов Client\demo(). Silent\write — существующий метод-процедура; initialized null-reference 0 или uninit вместо него не подставляются.
+Вызов `Client\demo()`. Silent\write — существующий метод-процедура; initialized null-reference 0 или uninit вместо него не подставляются.
 
 [Отдельный листинг](examples/lmx/074_null_object.lm3)
 
@@ -47,7 +47,7 @@ class Example {
 }
 ```
 
-Внешний вызов Example.demo(); main и печать не считаются.
+Вызов `Example.demo()`.
 
 [Отдельный листинг](examples/java/074_null_object.java)
 
@@ -65,19 +65,15 @@ def demo():
     return execute(10)
 ```
 
-Внешний вызов demo(); все показанные классы и функции входят в измерение.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/python/074_null_object.py)
-
-## Разбор LMX
-
-Вызов Client\demo(). Silent\write — существующий метод-процедура; initialized null-reference 0 или uninit вместо него не подставляются.
 
 ## Сопоставление
 
 Нейтральный callable достаточен, если контракт состоит из одной операции. Это функциональная реализация Null Object, без принудительного отдельного класса.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -85,36 +81,10 @@ def demo():
 | Java | 205 | 9 |
 | Python | 98 | 7 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A neutral implementation satisfies the same contract so the client needs no null check.
-
-**Scenario.** Run work with value=10 and logging disabled by a neutral implementation.
-
-**Expected observation.** 10; the logger is called once and changes no state.
-
-**LMX.** Call Client\demo(). Silent\write is an existing procedure; neither initialized null 0 nor uninit substitutes for it.
-
-**Comparison.** A neutral callable is sufficient for a one-operation contract. This is a functional Null Object without a mandatory wrapper class.
-
-**Scope and limitations.** Neutral behavior is suitable for an optional log. It should not hide a required payment or persistence failure.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Client\demo(). Silent\write is an existing procedure; neither initialized null 0 nor uninit substitutes for it.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Special Case](https://martinfowler.com/eaaCatalog/specialCase.html) — Нейтральный объект с ожидаемым интерфейсом вместо null.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

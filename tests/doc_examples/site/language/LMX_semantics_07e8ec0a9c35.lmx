@@ -1,0 +1,13 @@
+PrioritiesTemplate:
+    []char: name
+    return: int
+
+Priorities:
+    []char: name
+    return: int
+    lookup:
+        return: sys\priority(name)
+
+PrioritySignature :: @PrioritiesTemplate
+@PrioritiesTemplate: priorities_data @Priorities
+@PrioritySignature: priority_fn @Priorities\lookup

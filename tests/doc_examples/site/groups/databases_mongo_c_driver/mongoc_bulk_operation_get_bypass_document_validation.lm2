@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+if: flag
+    matches += 1

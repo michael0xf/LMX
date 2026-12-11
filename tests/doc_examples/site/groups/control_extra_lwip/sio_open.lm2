@@ -1,0 +1,5 @@
+ReadSioOpen:
+    net\lwip\u8_t: devnum
+    return: net\lwip\sio_fd_t
+    run:
+        return: net\lwip\sio_open(devnum)

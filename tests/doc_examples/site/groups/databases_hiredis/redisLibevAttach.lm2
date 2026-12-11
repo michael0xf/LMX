@@ -1,0 +1,2 @@
+int: observed db\redis\hiredis\redisLibevAttach(ac)
+int: matches observed = expected

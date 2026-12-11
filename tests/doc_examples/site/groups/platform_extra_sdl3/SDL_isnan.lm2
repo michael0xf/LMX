@@ -1,0 +1,5 @@
+MissingSample:
+    return: int
+    run:
+        double: sample 0.0
+        return: math\sdl\isnan(sample)

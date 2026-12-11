@@ -59,9 +59,9 @@ OsCase:
     end: os
     run:
         State\last := 0
-        int: first Mix\run(3; 4; @State)
+        int: first Mix\run(3 4 @State)
         int: seen State\last
-        int: second Mix\run(5; 1; @State)
+        int: second Mix\run(5 1 @State)
         if: seen != first
             return: 81
         if: second != first - 26

@@ -1,0 +1,6 @@
+LeadingZeros:
+    return: video\h264bsd\u32
+    run:
+        video\h264bsd\u32: word 1
+        video\h264bsd\u32: bitCount 8
+        return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)

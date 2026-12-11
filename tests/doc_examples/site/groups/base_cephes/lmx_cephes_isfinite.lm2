@@ -1,0 +1,5 @@
+ValidReading:
+    return: int
+    run:
+        double: reading 23.5
+        return: math\cephes\isfinite(reading)

@@ -1,0 +1,2 @@
+@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc: address document\html\libxml2\htmlEntityValueLookup(givenValue)
+int: hasAddress address != 0

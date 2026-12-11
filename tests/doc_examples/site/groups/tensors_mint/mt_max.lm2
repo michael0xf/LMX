@@ -1,0 +1,2 @@
+@tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
+int: hasAddress address != 0

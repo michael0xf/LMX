@@ -1,0 +1,9 @@
+ReadCpMakeAtlas:
+    int: atlasWidth
+    int: atlasHeight
+    @image\cute_png\const_cp_image_t: pngs
+    int: png_count
+    @image\cute_png\cp_atlas_image_t: imgs_out
+    return: image\cute_png\cp_image_t
+    run:
+        return: image\cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)

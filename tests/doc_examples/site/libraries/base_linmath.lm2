@@ -1,0 +1,6 @@
+RoundTrip:
+    math\linear\linmath\vec2_const: displacement
+    return: float
+    run:
+        float: distance math\linear\linmath\vec2_len(displacement)
+        return: distance * 2.0

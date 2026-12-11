@@ -1,0 +1,5 @@
+BsonSeriesTwo:
+    return: int
+    run:
+        int: major document\bson\mongo_c_driver\bson_get_major_version()
+        return: major = 2

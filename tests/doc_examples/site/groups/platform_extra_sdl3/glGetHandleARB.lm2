@@ -1,0 +1,5 @@
+ReadGlGetHandleARB:
+    image\gpu\sdl\GLenum: pname
+    return: image\gpu\sdl\GLAPI_GLhandleARB_APIENTRY
+    run:
+        return: image\gpu\sdl\glGetHandleARB(pname)

@@ -1,0 +1,5 @@
+ReadGlGenFragmentShadersATI:
+    image\gpu\sdl\GLuint: range
+    return: image\gpu\sdl\GLAPI_GLuint_APIENTRY
+    run:
+        return: image\gpu\sdl\glGenFragmentShadersATI(range)

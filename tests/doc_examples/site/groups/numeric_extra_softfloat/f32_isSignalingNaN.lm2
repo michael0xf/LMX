@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+if: flag
+    matches += 1

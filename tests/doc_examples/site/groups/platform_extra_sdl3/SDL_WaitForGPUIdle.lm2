@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\gpu\sdl\WaitForGPUIdle(device)
+if: flag
+    matches += 1

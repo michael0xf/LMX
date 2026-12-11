@@ -1,0 +1,5 @@
+ReadSljitGetGeneratedCodeSize:
+    @code\jit\sljit\struct_sljit_compiler: compiler
+    return: code\jit\sljit\sljit_uw
+    run:
+        return: code\jit\sljit\sljit_get_generated_code_size(compiler)

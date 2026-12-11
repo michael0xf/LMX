@@ -1,0 +1,3 @@
+if: releasePending
+    math\ode\liblsoda\lsoda_free(ctx)
+    releasePending := 0

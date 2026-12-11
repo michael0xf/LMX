@@ -1,0 +1,7 @@
+ParallelLookup:
+    int: dataset
+    const_char_ptr: name
+    @int: variableId
+    return: int
+    run:
+        return: document\netcdf\pnetcdf\ncmpi_inq_varid(dataset name variableId)

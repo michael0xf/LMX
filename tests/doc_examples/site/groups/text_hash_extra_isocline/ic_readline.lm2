@@ -1,0 +1,2 @@
+@char: address ui\terminal\isocline\ic_readline(prompt_text)
+int: hasAddress address != 0

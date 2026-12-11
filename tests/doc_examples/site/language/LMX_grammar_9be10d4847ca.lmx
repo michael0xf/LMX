@@ -1,0 +1,5 @@
+Document:
+    section:
+        leaf: 1
+end: heading
+return: "label"

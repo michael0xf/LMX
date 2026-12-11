@@ -1,0 +1,5 @@
+DecodeHalf:
+    return: float
+    run:
+        uint16_t: bits 0x3E00
+        return: number\float\fp16\lmx_fp16_ieee_to_float(bits)

@@ -1,14 +1,14 @@
 # 075. Object Pool
 
-Пул выдаёт ресурс во временное пользование и принимает его обратно для повторного использования.
+Дорогой в создании объект можно использовать повторно. Пул выдаёт свободный экземпляр и принимает его обратно после работы.
 
-## Общий сценарий
+## Пример
 
 Пул ёмкости 1: взять ресурс, получить отказ на второй take, вернуть первый и получить ту же ссылку.
 
-**Ожидаемое наблюдение:** 1 означает first=again и busy=null.
+**Результат** — 1 означает first=again и busy=null.
 
-**Граница сравнения:** Ядро сценария. Один доверенный клиент, один корректный return. Валидация чужого/двойного return, reset ресурса, таймаут и гарантированное освобождение при исключении здесь не реализованы.
+Один доверенный клиент, один корректный return. Валидация чужого/двойного return, reset ресурса, таймаут и гарантированное освобождение при исключении здесь не реализованы.
 
 ## LMX
 
@@ -39,7 +39,7 @@ Demo:
         return: first = again && busy = 0
 ```
 
-Вызов Demo\run(). Pool принадлежит одному Message и обслуживает последовательные запросы. Для конкурентных клиентов take/give вызываются почтовым протоколом владельца, а не чужими прямыми записями в free.
+Вызов `Demo\run()`. Pool принадлежит одному Message и обслуживает последовательные запросы. Для конкурентных клиентов take/give вызываются почтовым протоколом владельца, а не чужими прямыми записями в free.
 
 [Отдельный листинг](examples/lmx/075_object_pool.lm3)
 
@@ -62,7 +62,7 @@ class Example {
 }
 ```
 
-Внешний вызов Example.demo(); main и печать не считаются.
+Вызов `Example.demo()`.
 
 [Отдельный листинг](examples/java/075_object_pool.java)
 
@@ -89,23 +89,15 @@ def demo():
     return int(first is again and busy is None)
 ```
 
-Внешний вызов demo(); все показанные классы и функции входят в измерение.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/python/075_object_pool.py)
-
-## Разбор LMX
-
-Вызов Demo\run(). Pool принадлежит одному Message и обслуживает последовательные запросы. Для конкурентных клиентов take/give вызываются почтовым протоколом владельца, а не чужими прямыми записями в free.
 
 ## Сопоставление
 
 Все варианты показывают reuse identity, состояние занятости и возврат. Автоматическая очистка арены LMX не заменяет release внешнего ресурса.
 
-### Небольшие варианты записи
-
-Позиционные аргументы можно записать именованными, булев return — через if/return. Такие местные изменения записи и вызовов уже показанных leaf-методов не повторяются целыми листингами.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -113,36 +105,10 @@ def demo():
 | Java | 350 | 14 |
 | Python | 280 | 16 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A pool lends a resource and accepts it back for reuse.
-
-**Scenario.** A capacity-one pool: acquire, refuse a second acquisition, return the first, and acquire the same reference.
-
-**Expected observation.** 1 means first=again and busy=null.
-
-**LMX.** Call Demo\run(). Pool belongs to one Message and handles requests serially. Concurrent clients use the owner’s Message protocol for take/give rather than writing free directly.
-
-**Comparison.** All versions show identity reuse, occupancy, and return. LMX arena collection does not replace release of a foreign resource.
-
-**Scope and limitations.** One trusted client and one valid return. Foreign/double-return validation, resource reset, timeouts, and exception-safe release are not implemented.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). Pool belongs to one Message and handles requests serially. Concurrent clients use the owner’s Message protocol for take/give rather than writing free directly.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
-
-## Источники / Sources
+## Источники
 
 - [Apache Commons Pool — lifecycle and pooling interfaces](https://commons.apache.org/proper/commons-pool/) — Жизненный цикл acquire/reuse/return ресурса.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

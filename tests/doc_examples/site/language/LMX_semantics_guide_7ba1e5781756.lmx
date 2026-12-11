@@ -1,0 +1,5 @@
+@: D (
+    return: int
+    Inner(return: 7)
+    Call(return: Inner())
+)

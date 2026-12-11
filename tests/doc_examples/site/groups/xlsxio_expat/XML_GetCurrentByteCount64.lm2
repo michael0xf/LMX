@@ -1,0 +1,2 @@
+uint64_t: measured document\markup\expat\XML_GetCurrentByteCount64(parser)
+int: atLeast16 measured >= 16

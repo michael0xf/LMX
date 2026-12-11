@@ -1,0 +1,6 @@
+ReadF128Add:
+    number\float\softfloat\float128_t: inputFloat128T1
+    number\float\softfloat\float128_t: inputFloat128T2
+    return: number\float\softfloat\float128_t
+    run:
+        return: number\float\softfloat\f128_add(inputFloat128T1 inputFloat128T2)

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\path\cwalk\cwk_path_has_extension(path)
+if: flag
+    matches += 1

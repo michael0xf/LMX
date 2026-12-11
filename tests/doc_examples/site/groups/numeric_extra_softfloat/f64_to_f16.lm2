@@ -1,0 +1,5 @@
+ReadF64ToF16:
+    number\float\softfloat\float64_t: inputFloat64T1
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\f64_to_f16(inputFloat64T1)

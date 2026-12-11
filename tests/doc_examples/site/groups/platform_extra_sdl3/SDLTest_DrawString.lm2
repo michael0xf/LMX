@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag code\test\sdl\SDLTest_DrawString(renderer x y s)
+if: flag
+    matches += 1

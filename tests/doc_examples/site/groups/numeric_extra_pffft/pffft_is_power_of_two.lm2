@@ -1,0 +1,5 @@
+BlockLength:
+    return: int
+    run:
+        int: samples 768
+        return: math\transform\pffft\pffft_is_power_of_two(samples)

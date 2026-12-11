@@ -1,0 +1,6 @@
+ReadGlmsLookAnyupLhZo:
+    math\linear\cglm\vec3s: eye
+    math\linear\cglm\vec3s: dir
+    return: math\linear\cglm\mat4s
+    run:
+        return: math\linear\cglm\glms_look_anyup_lh_zo(eye dir)

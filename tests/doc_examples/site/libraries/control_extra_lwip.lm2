@@ -1,0 +1,5 @@
+SingleAddressMask:
+    return: net\lwip\u8_t
+    run:
+        net\lwip\u32_t: mask 0xFFFFFFFF
+        return: net\lwip\ip4_addr_netmask_valid(mask)

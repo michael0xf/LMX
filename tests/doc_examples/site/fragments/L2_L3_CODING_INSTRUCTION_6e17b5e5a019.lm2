@@ -1,0 +1,15 @@
+tree:
+    Node:
+        @Node: left 0
+        @Node: right 0
+    item:
+        @Node: item
+        return: size_t
+        count:
+            @Node: here item
+            size_t: total 1U
+            if: here\left != 0
+                total := total + count(here\left)
+            if: here\right != 0
+                total := total + count(here\right)
+            return: total

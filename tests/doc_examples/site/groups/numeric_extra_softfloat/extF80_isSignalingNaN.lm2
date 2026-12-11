@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+if: flag
+    matches += 1

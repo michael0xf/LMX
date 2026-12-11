@@ -1,0 +1,5 @@
+PrimalityRounds:
+    return: int
+    run:
+        int: bitCount 2048
+        return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)

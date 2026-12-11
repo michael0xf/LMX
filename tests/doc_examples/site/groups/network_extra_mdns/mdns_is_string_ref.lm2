@@ -1,0 +1,4 @@
+int: matches 0
+int: flag net\discovery\mdns\mdns_is_string_ref(val)
+if: flag
+    matches += 1

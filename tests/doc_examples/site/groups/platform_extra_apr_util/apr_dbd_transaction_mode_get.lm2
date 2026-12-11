@@ -1,0 +1,2 @@
+int: observed db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+int: matches observed = expected

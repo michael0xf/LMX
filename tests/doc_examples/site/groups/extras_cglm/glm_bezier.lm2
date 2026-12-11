@@ -1,0 +1,2 @@
+float: observed math\linear\cglm\bezier(s p0 c0 c1 p1)
+float: difference observed - reference

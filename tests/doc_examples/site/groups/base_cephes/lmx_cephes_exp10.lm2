@@ -1,0 +1,5 @@
+KilometreInMetres:
+    return: double
+    run:
+        double: exponent 3.0
+        return: math\cephes\exp10(exponent)

@@ -1,0 +1,2 @@
+net\curl\CURLMcode: status net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+int: installed status = 0

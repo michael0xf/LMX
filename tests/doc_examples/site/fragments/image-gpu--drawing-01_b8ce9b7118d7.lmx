@@ -1,0 +1,9 @@
+DispatchSize:
+    size_t: count 1000
+    size_t: groupSize 64
+    return: size_t
+    groups:
+        size_t: full count / groupSize
+        if: count % groupSize != 0
+            return: full + 1
+        return: full

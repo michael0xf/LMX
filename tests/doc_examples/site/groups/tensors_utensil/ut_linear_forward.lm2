@@ -1,0 +1,2 @@
+@tensor\utensil\ut_tensor: address tensor\utensil\ut_linear_forward(l x)
+int: hasAddress address != 0

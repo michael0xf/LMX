@@ -1,0 +1,6 @@
+SameThread:
+    os\thread\tinycthread\thrd_t: owner
+    os\thread\tinycthread\thrd_t: worker
+    return: int
+    run:
+        return: os\thread\tinycthread\thrd_equal(owner worker)

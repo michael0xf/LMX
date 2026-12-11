@@ -1,14 +1,14 @@
 # 073. Service Locator
 
-Клиент получает сервис через явно выбранный реестр.
+Компонент сам запрашивает нужную службу у общего каталога по известному ему ключу.
 
-## Общий сценарий
+## Пример
 
 По ключу 1 получить источник 42; неизвестный ключ направляется к fallback 0.
 
-**Ожидаемое наблюдение:** 42.
+**Результат** — 42.
 
-**Граница сравнения:** Ядро сценария. Замены реализаций и динамического dictionary нет в этом минимуме. Добавление locator не делает зависимости клиента явными в его сигнатуре.
+Замены реализаций и динамического dictionary нет в этом минимуме. Добавление locator не делает зависимости клиента явными в его сигнатуре.
 
 ## LMX
 
@@ -36,7 +36,7 @@ Client:
         return: service()
 ```
 
-Вызов Client\demo(). Locator — пользовательская Structure, явно доступная через DATA. Он не создаёт встроенного process-global namespace.
+Вызов `Client\demo()`. Locator — пользовательская Structure, явно доступная через DATA. Он не создаёт встроенного process-global namespace.
 
 [Отдельный листинг](examples/lmx/073_service_locator.lm3)
 
@@ -53,7 +53,7 @@ class Example {
 }
 ```
 
-Внешний вызов Example.demo(); main и печать не считаются.
+Вызов `Example.demo()`.
 
 [Отдельный листинг](examples/java/073_service_locator.java)
 
@@ -71,19 +71,15 @@ def demo():
     return client(Locator())
 ```
 
-Внешний вызов demo(); все показанные классы и функции входят в измерение.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/python/073_service_locator.py)
-
-## Разбор LMX
-
-Вызов Client\demo(). Locator — пользовательская Structure, явно доступная через DATA. Он не создаёт встроенного process-global namespace.
 
 ## Сопоставление
 
 В отличие от DI конкретный сервис клиент запрашивает внутри своей логики. Все реализации используют один фиксированный ключ и определённый fallback.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -91,36 +87,10 @@ def demo():
 | Java | 238 | 8 |
 | Python | 151 | 7 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-The client retrieves a service from an explicitly chosen registry.
-
-**Scenario.** Resolve key 1 to a source returning 42; unknown keys use a fallback returning 0.
-
-**Expected observation.** 42.
-
-**LMX.** Call Client\demo(). Locator is a user Structure explicitly available through DATA, not a built-in process-global namespace.
-
-**Comparison.** Unlike DI, the client requests the concrete service within its own logic. Every version uses one fixed key and a defined fallback.
-
-**Scope and limitations.** Dynamic dictionaries and service replacement are outside this minimum. A locator does not make each service dependency explicit in the client signature.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Client\demo(). Locator is a user Structure explicitly available through DATA, not a built-in process-global namespace.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Service Locator versus Dependency Injection](https://martinfowler.com/articles/injection.html) — Авторское сравнение locator и injection.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

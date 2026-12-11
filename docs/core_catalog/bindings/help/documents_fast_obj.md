@@ -2,11 +2,36 @@
 
 Pinned source version: `v1.3`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `fast_obj_read_with_callbacks`
+
+Supply the path `unused.obj` and null pointers for the file callbacks and their context. This exercises the loader without file access.
+
+```lm2
+MissingFileHandlers:
+    const_char_ptr: filename
+    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    @: context
+    return: @image\scene\fast_obj\fastObjMesh
+    run:
+        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
+```
+
+The loader returns a null pointer before opening the file. Reading the mesh requires the callback table.
+
+[`fast_obj_read_with_callbacks`](#method-capi_5849ffce6b154bdf)
+
+## Function examples
+
+[`fast_obj_read`](#worked-capi_41fe1c6e5be4d9fe)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_9b483bfca972ec7c"></a>
 ## `fast_obj_destroy`
@@ -28,8 +53,6 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 ```lm2
 image\scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1378)
 
@@ -61,7 +84,17 @@ fastObjMesh * fast_obj_read ( const char * path )
 image\scene\fast_obj\fast_obj_read(input_path)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_41fe1c6e5be4d9fe"></a>
+**LMX example · `fast_obj_read`**
+
+Save the address returned by `fast_obj_read` and check it before accessing the data.
+
+```lm2
+@image\scene\fast_obj\fastObjMesh: address image\scene\fast_obj\fast_obj_read(path)
+int: hasAddress address != 0
+```
+
+Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **Implementation in header:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1411)
 
@@ -94,8 +127,6 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 ```lm2
 image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **Implementation in header:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1423)
 

@@ -22,7 +22,7 @@ OsCase:
                 int: n
                 return: @UnaryInt
                 run:
-                    @: product (merge(@AdderProduct; ()))
+                    @: product (merge(@AdderProduct, ()))
                     @: owner parent(@product\Apply)
                     owner\offset := n
                     return: @product\Apply\run
@@ -34,7 +34,7 @@ OsCase:
                 int: n
                 return: @UnaryInt
                 run:
-                    @: product (merge(@AdderProduct; ()))
+                    @: product (merge(@AdderProduct, ()))
                     @: owner parent(@product\Apply)
                     owner\offset := n
                     return: @product\Apply\run

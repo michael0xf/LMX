@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag sensor\fusion\FusionVectorIsZero(v)
+if: flag
+    matches += 1

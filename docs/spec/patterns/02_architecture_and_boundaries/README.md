@@ -1,23 +1,20 @@
 # Архитектура и границы компонентов
 
-[Руководство RU](LMX_Design_Patterns.ru.md) · [Guide EN](LMX_Design_Patterns.en.md)
+В каждом примере проследите, откуда приходит запрос, какие данные нужны приложению и кто их предоставляет. Так становятся видны границы между прикладными правилами и внешними службами.
 
-Все 11 исходных позиций сохранены. Layered, Hexagonal, Clean и Onion перекрываются по приёмам, но различаются акцентом на направления зависимостей. Message служит владельцем изменяемого состояния. Microservices/EDA/Strangler учитывают описанный HTTP и Message transport; их листинги показывают ядро и точные порты, а не обещают реализованную инфраструктуру.
+[Руководство](LMX_Design_Patterns.ru.md) · [English guide](LMX_Design_Patterns.en.md) · [Таблица](LMX_Comparison_02_architecture_and_boundaries.md) · [Как сравнивать примеры](../COMPARISON_METHODOLOGY.ru.md)
 
-[LMX_Comparison_02_architecture_and_boundaries.xlsx](LMX_Comparison_02_architecture_and_boundaries.xlsx) · [LMX_Comparison_02_architecture_and_boundaries.pdf](LMX_Comparison_02_architecture_and_boundaries.pdf) · [LMX_Comparison_02_architecture_and_boundaries.md](LMX_Comparison_02_architecture_and_boundaries.md)
+## Примеры
 
-Редактируемый источник материалов — patterns.json. Листинги вынесены в examples.
-
-## Редакция 22 ноября 2026
-
-[Единое ядро и обзор изменений](../CORE_RECEIVERS_REVIEW.md) · [правила выбора основного варианта](../COMPARISON_RULES.md) · [каталог ресиверов](../RECEIVERS.md) · [общая статистика](../STATISTICS_2026-11-22.md). Основные листинги, сохранённые поясняющие варианты и стоимость общих реализаций учитываются раздельно.
-
-## Редакция 23 ноября 2026
-
-Иностранные clients используют реальные библиотечные средства. Самостоятельные реализации сохранены как отдельные сравнения с ядром LMX. Местные изменения аргументов/return/leaf-вызовов не дублируются целыми листингами. [Реестр этой проверки](../validation/group_library_revision_20261123.json).
-
-## Запуск R0 и вызов сценария
-
-Программа всегда начинает выполнение с **R0**, обычного L3 Thread под родительской заглушкой, без DATA и пользовательских actuals. Отсутствие DATA пропускает только обработку входов; локальные переменные, обычные вызовы, диспетчеризация и выходы сохраняются. Именованный сценарий вызывается из уже запущенного корня или обработчика обычным механизмом и не заменяет точку старта.
-
-Для фрагмента указываются его принимающий контекст и обычный вызов сценария. Описание DATA получает эту роль только по существующему договору принимающей операции; оно не превращает CODE корня в DATA и не вводит отдельный профиль загрузки или выбор Main. Родительская заглушка может передать свои значения обычным сообщением корню; внутренние параметры запуска Thread не становятся пользовательскими actuals. См. [запуск корня](../../LMX_semantics.en.md#root-entry).
+- [005. Layered Architecture](005_layered_architecture_comparision.md)
+- [006. Hexagonal Architecture (Ports and Adapters)](006_hexagonal_architecture_comparision.md)
+- [007. Clean Architecture](007_clean_architecture_comparision.md)
+- [008. Onion Architecture](008_onion_architecture_comparision.md)
+- [009. Microservices](009_microservices_comparision.md)
+- [010. Event-Driven Architecture](010_event_driven_architecture_comparision.md)
+- [013. Pipe and Filter](013_pipe_and_filter_comparision.md)
+- [014. Blackboard](014_blackboard_comparision.md)
+- [015. Microkernel / Plug-in](015_microkernel_comparision.md)
+- [046. Anti-Corruption Layer (ACL)](046_anti_corruption_layer_comparision.md)
+- [047. Strangler Fig](047_strangler_fig_comparision.md)
+- [093. Pipe — implementation](093_pipe_implementation_comparision.md)

@@ -1,8 +1,8 @@
 # Сравнительные примеры реализации на LMX шаблонов проектирования
 
-131 пример реализации на Lingvamyxa (LMX) и других языках: 23 базовых шаблона и 108 примеров в 11 тематических разделах. Перед списком каждого раздела приведены ссылки на его таблицы сравнения.
+**Шаблон проектирования** — способ решить задачу, которая встречается в разных программах. Например, как сообщить об изменении сразу нескольким получателям? В «Наблюдателе» (Observer) отправитель вызывает подписанные методы. Каждый получатель сам решает, что делать с сообщением.
 
-Таблицы сравнивают размеры приведённых листингов; условия сравнения описаны в соответствующих материалах.
+Начните с задачи и результата. Затем сравните, где в каждом языке хранятся данные и кто передаёт управление. В таблицах можно сопоставить размеры конкретных листингов. За 23 базовыми шаблонами идут 112 примеров в 11 тематических разделах.
 
 ## Базовые шаблоны
 
@@ -34,6 +34,8 @@
 
 ## 01. Интерфейс и навигация
 
+Когда пользователь меняет значение на экране, кто обновляет данные и кто перерисовывает представление? Сравните путь одного действия в MVC, MVP и MVVM.
+
 [Таблица сравнения](../docs/spec/patterns/01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.md)
 
 - [001. MVC (Model-View-Controller)](../docs/spec/patterns/01_ui_and_navigation/001_mvc_comparision.md)
@@ -45,6 +47,8 @@
 - [037. Application Controller](../docs/spec/patterns/01_ui_and_navigation/037_application_controller_comparision.md)
 
 ## 02. Архитектура и границы
+
+Проследите путь запроса через приложение. Какие части придётся менять, если заменить источник данных или способ общения с пользователем?
 
 [Таблица сравнения](../docs/spec/patterns/02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries.md)
 
@@ -62,6 +66,8 @@
 - [093. Pipe — implementation](../docs/spec/patterns/02_architecture_and_boundaries/093_pipe_implementation_comparision.md)
 
 ## 03. Предметная область и хранение данных
+
+Объект в программе и строка в таблице могут иметь разную форму. Найдите, кто переводит одну в другую и в какой момент изменения попадают в хранилище.
 
 [Таблица сравнения](../docs/spec/patterns/03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence.md)
 
@@ -90,6 +96,8 @@
 
 ## 04. События и согласованность
 
+Что произойдёт, если одно событие придёт дважды или запись завершится раньше отправки сообщения? Эти примеры показывают, как согласовать изменения в нескольких местах.
+
 [Таблица сравнения](../docs/spec/patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.md)
 
 - [011. CQRS](../docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.md)
@@ -103,6 +111,8 @@
 - [086. Idempotent Consumer / Transactional Inbox](../docs/spec/patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.md)
 
 ## 05. Облачные системы и устойчивость к сбоям
+
+При временном сбое иногда стоит повторить запрос. Сравните этот случай с перегрузкой, когда новые попытки лишь увеличивают очередь.
 
 [Таблица сравнения](../docs/spec/patterns/05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.md)
 
@@ -123,6 +133,8 @@
 
 ## 06. Асинхронность и сообщения
 
+У отправки задания и получения результата разные моменты времени. Проследите, кто хранит задание, кто выполняет его и как ответ возвращается отправителю.
+
 [Таблица сравнения](../docs/spec/patterns/06_async_and_messages/LMX_Comparison_06_async_and_messages.md)
 
 - [058. Thread Pool](../docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.md)
@@ -136,8 +148,14 @@
 - [088. Structured Concurrency](../docs/spec/patterns/06_async_and_messages/088_structured_concurrency_comparision.md)
 - [089. Supervision Tree](../docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.md)
 - [090. MapReduce](../docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.md)
+- [109. Request-Response / Ask](../docs/spec/patterns/06_async_and_messages/109_request_response_ask_comparision.md)
+- [110. Become / Selective Stash](../docs/spec/patterns/06_async_and_messages/110_become_selective_stash_comparision.md)
+- [111. Phased Message Lifecycle](../docs/spec/patterns/06_async_and_messages/111_phased_message_lifecycle_comparision.md)
+- [112. External Blocking Adapter](../docs/spec/patterns/06_async_and_messages/112_external_blocking_adapter_comparision.md)
 
 ## 07. Координация состояния
+
+Несколько участников хотят изменить одни данные. Сравните, когда приходится ждать, когда можно продолжать чтение и когда достаточно собственной копии.
 
 [Таблица сравнения](../docs/spec/patterns/07_state_coordination/LMX_Comparison_07_state_coordination.md)
 
@@ -149,6 +167,8 @@
 - [070. Monitor Object](../docs/spec/patterns/07_state_coordination/070_monitor_object_comparision.md)
 
 ## 08. Объекты и композиция
+
+Кто создаёт нужный объект и как его получает вызывающий? В одних решениях объект передают готовым, в других выбирают по имени или берут из пула.
 
 [Таблица сравнения](../docs/spec/patterns/08_objects_and_composition/LMX_Comparison_08_objects_and_composition.md)
 
@@ -165,6 +185,8 @@
 
 ## 09. Функциональные вычисления
 
+Метод можно передать другому методу или получить как результат. Проследите, какие аргументы известны заранее и какие понадобятся при следующем вызове.
+
 [Таблица сравнения](../docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.md)
 
 - [082. Monad](../docs/spec/patterns/09_functional_computation/082_monad_comparision.md)
@@ -178,6 +200,8 @@
 
 ## 10. Алгоритмы
 
+Сравнивайте решения по шагам. Что известно до первого шага, что сохраняется после каждого шага и при каком условии ответ готов?
+
 [Таблица сравнения](../docs/spec/patterns/10_algorithms/LMX_Comparison_10_algorithms.md)
 
 - [100. Lower bound / двоичный поиск границы](../docs/spec/patterns/10_algorithms/100_lower_bound_comparision.md)
@@ -188,6 +212,8 @@
 - [105. Dijkstra / кратчайшие взвешенные пути](../docs/spec/patterns/10_algorithms/105_dijkstra_comparision.md)
 
 ## 11. Состояние и моделирование
+
+Здесь важен момент, когда изменение становится видимым. Сравните подготовку следующего кадра, отложенный пересчёт и обновление модели через равные интервалы времени.
 
 [Таблица сравнения](../docs/spec/patterns/11_state_and_simulation_patterns/LMX_Comparison_11_state_and_simulation_patterns.md)
 

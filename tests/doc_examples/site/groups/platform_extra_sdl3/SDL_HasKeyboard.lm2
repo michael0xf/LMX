@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag io\input\sdl\HasKeyboard()
+if: flag
+    matches += 1

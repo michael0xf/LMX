@@ -12,7 +12,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5474) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
+| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#example) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5474) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
 
 <a id="purpose-projection"></a>
 ## Contours and tessellation output
@@ -37,8 +37,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-927)
 
   Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L200) · [tesselator.h:208](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L208)
@@ -56,8 +54,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   ```lm2
   geo\tessellation\libtess2\tessDeleteTess(input_tess)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tess.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-665)
 
@@ -77,8 +73,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessGetElementCount(input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1119)
 
   Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L241) · [tesselator.h:242](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L242)
@@ -96,8 +90,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   ```lm2
   geo\tessellation\libtess2\tessGetElements(input_tess)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tess.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1124)
 
@@ -117,8 +109,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessGetStatus(input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1129)
 
   Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L253) · [tesselator.h:257](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L257)
@@ -137,7 +127,17 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessGetVertexCount(input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_26428dc780dcabde"></a>
+  **LMX example · `tessGetVertexCount`**
+
+  Compare the result of `tessGetVertexCount` with a threshold of 16, including the boundary.
+
+  ```lm2
+  int: measured geo\tessellation\libtess2\tessGetVertexCount(tess)
+  int: atLeast16 measured >= 16
+  ```
+
+  The test is false for 15 and true for 16. The measured value remains available.
 
   **C implementation:** [tess.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1104)
 
@@ -157,8 +157,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1114)
 
   Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L235) · [tesselator.h:239](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L239)
@@ -176,8 +174,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   ```lm2
   geo\tessellation\libtess2\tessGetVertices(input_tess)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tess.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1109)
 
@@ -199,8 +195,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-601)
 
   Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
@@ -218,8 +212,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   ```lm2
   geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [tess.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-999)
 
@@ -242,8 +234,6 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [tess.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1013)
 
   Source: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
@@ -253,34 +243,18 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [Repository: libtess2: tessTesselate](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
 
 <a id="example-capi_91d3e09bf582cb8b"></a>
-### Call template: `geo\tessellation\tessGetElementCount`
+### LMX example · `tessGetElementCount`
 
-Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Supply the contour (0, 0), (1, 0), (0, 1). Use `tessTesselate` to make three-vertex polygons and query the output count after success.
 
 ```lm2
-Examples:
-    usage:
-        @geo\tessellation\libtess2\TESStesselator: tess
-        return: int
-        run:
-            return: geo\tessellation\tessGetElementCount(tess)
+TriangleCount:
+    @geo\tessellation\libtess2\TESStesselator: mesh
+    return: int
+    run:
+        return: geo\tessellation\libtess2\tessGetElementCount(mesh)
 ```
 
-Native inputs of this example:
+The contour is already triangular. Three vertices produce one element.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `tess` | A live TESStesselator after tessAddContour with the three two-dimensional vertices and a successful tessTesselate using TESS_WINDING_ODD, TESS_POLYGONS, polySize=3 and vertexSize=2. |
-
-Conditions of this example:
-
-- Create the tessellator successfully and check tessTesselate returned 1 before reading output counts. Use the selected TESSreal layout and correct vertex stride.
-- The tessellator owns generated vertex and index arrays. Keep it live while reading results and destroy it with tessDeleteTess.
-
-The check expects the native result: `1`.
-
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L61)
-
-Test execution status: `NOT_RUN`.
+[`tessGetElementCount`](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L61)

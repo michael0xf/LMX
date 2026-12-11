@@ -1,0 +1,5 @@
+ReadMpRatReduce:
+    number\bigint\imath\mp_rat: r
+    return: number\bigint\imath\mp_result
+    run:
+        return: number\bigint\imath\mp_rat_reduce(r)

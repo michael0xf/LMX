@@ -1,0 +1,11 @@
+DepthProbe:
+    @: left
+    int: depth
+    @: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    read:
+        return: depth
+
+@: myOperator DepthProbe\read
+int: observed 10 .(1 + 1)myOperator 20

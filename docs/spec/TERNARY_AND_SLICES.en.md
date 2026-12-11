@@ -1,15 +1,13 @@
 # Conditional expressions and sequence slices
 
-Array assignment copies elements into the existing destination storage after preparation and admission; it preserves descriptor identity, parent, TypeRef, length, storage address and reserve. It does not resize or alias the RHS. Pointer address assignment uses the existing conversion table and satisfies on the address, including numeric RHS and zero; bare @ admits numeric addresses and a typed pointer checks the address for its target requirement. Array target assignment through a pointer follows the storage-copy contract. See [Array lifetime](ARRAY_STORAGE.en.md#array-declaration) and [typed pointer assignment](LMX_semantics.en.md#pointer-assignment).
-
-Revision 27 November 2026. This is the current conditional/slice contract of the common Expression grammar and [tensor specification](TENSOR_EXPRESSIONS.md). The [executable reference model](tools/ternary_slices_reference.py) checks normalization and consumption contracts separately from the production LMX parser, translator and runtime; those production executions remain **NOT_RUN**.
+In `values[flag ? 1 : 2:6]` the first colon separates two possible start positions. The second separates the start from the end of the slice. We will read the two operations in that order.
 
 <a id="conditional"></a>
 ## 1. Conditional expression `condition ? yes : no`
 
-`?:` is the canonical name of one conditional operation. Its expression spelling is `condition ? yes : no`; its receiver spelling is `` `?:`(condition yes no) ``. Both use one selection body and the existing transport of RAW occurrences with their live source context. The receiver is not an eager function call with three already computed arguments.
+In `condition ? yes : no` the condition is evaluated first. A nonzero integer selects `yes` and zero selects `no`. The truth test is the same as for `if`. Both spellings, including `` `?:`(condition yes no) ``, defer the branches until one is selected.
 
-Obtain the condition exactly once under the same int truth contract as `if`: zero is false and nonzero is true. Obtain only the selected arm, exactly once. The other arm performs no calls, assignments or dynamic exits. Structural checks and available static contract checks on both arms do not execute them. The method's declared `throws` accounts for possible exits from the condition and either arm; lazy execution does not erase the static exit contract.
+Each check evaluates the condition once and the selected branch once. The other branch performs no calls or assignments. The `throws` description covers both branches because the choice may be unknown in advance.
 
 The result is the selected arm's whole ordinary value, preserving reference identity and lifetime. An Array is neither spread nor copied and does not become a truth mask. The receiving requirement admits the actual result normally; differing arm types do not silently become int or double.
 
@@ -176,13 +174,7 @@ For `[]int: nums [0 1 2 3 4 5 6]`:
 <a id="receiver-algorithms"></a>
 ## 8. Receiver bodies and implementation boundaries
 
-This section specifies the phases shared by the existing namespace, `if`
-admission, Array access and storage mechanisms. It does not introduce a second
-evaluator or new public system functions. LMX examples are in
-[expression_slices](examples/expression_slices/README.md); the executable
-**host verification model** is separately kept in
-[ternary_slices_reference.py](tools/ternary_slices_reference.py). A passing
-host test is not evidence that these receiver contracts run in production LMX.
+Follow the evaluation order in the [slice examples](examples/expression_slices/README.md). The [bounds model](tools/ternary_slices_reference.py) shows how start, stop and step turn into indexes.
 
 ### One conditional body
 
@@ -273,15 +265,13 @@ existing LMX body [FxArrayAssignPrepared](patterns/LMX_Fn_Receivers/src/array_ex
 FxArrayAssignPrepared\assign(context source)
 ```
 
-This body snapshots the source, admits every mapped RHS value, then writes
-through the prepared common accessors. Its presence does not establish
-production support for extended slice descriptors or PLACE preparation.
+The source values are saved first. Each value to be written is then checked. Writing to the selected places begins only after those checks, so overlapping slices preserve the original inputs.
 
 ### Source/instance context and fusion
 
 A copied VALUE slice is not silently a retained View. An explicitly requested View is an ordinary Array whose system `parent` supplies the instance access/source context; its immutable type descriptor supplies type/rank/extents, not per-instance backing or alias information. Copying a reference does not reparent its target. The common accessor must preserve the source and validate the current geometry; no new Array user field is introduced. [View contract](TENSOR_EXPRESSIONS.md#geometry-and-parent).
 
-`destination := fuse(expression)` and `slice .: fuse(expression)` first obtain the fresh final result under the initial Scalar/Map `fuse` contract, then perform ordinary assignment. Merging the store, a reduction, or a contraction requires a separately supported capability and cannot be promised from syntax alone. Production support of the new square-source parser and these new execution contracts remains **NOT_RUN**.
+`destination := fuse(expression)` and `slice .: fuse(expression)` first obtain the fresh final result under the initial Scalar/Map `fuse` contract, then perform ordinary assignment. Merging the store, a reduction, or a contraction requires a separately supported capability and cannot be promised from syntax alone.
 
 ## Sources for the adopted slicing policy
 

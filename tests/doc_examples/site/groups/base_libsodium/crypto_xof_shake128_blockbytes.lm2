@@ -1,0 +1,2 @@
+size_t: measured crypto\libsodium\crypto_xof_shake128_blockbytes()
+int: atLeast16 measured >= 16

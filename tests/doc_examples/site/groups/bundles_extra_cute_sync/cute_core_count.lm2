@@ -1,0 +1,2 @@
+int: cores os\thread\cute_sync\cute_core_count()
+int: workers cores > 1 ? cores - 1 : 1

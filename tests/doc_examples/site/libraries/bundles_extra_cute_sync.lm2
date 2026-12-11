@@ -1,0 +1,6 @@
+JobsLeft:
+    @os\thread\cute_sync\cute_atomic_int_t: completed
+    return: int
+    run:
+        int: finished os\thread\cute_sync\cute_atomic_get(completed)
+        return: 50 - finished

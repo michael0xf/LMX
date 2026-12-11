@@ -1,0 +1,2 @@
+@io\device\sdl\SDL_hid_device_info: address io\device\sdl\hid_enumerate(vendor_id product_id)
+int: hasAddress address != 0

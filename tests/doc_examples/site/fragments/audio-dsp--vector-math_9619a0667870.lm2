@@ -1,0 +1,10 @@
+MatrixProduct:
+    @float: x
+    @float: y
+    @float: z
+    uint: rows
+    uint: inner
+    uint: columns
+    return: int
+    run:
+        return: audio\dsp\liquid_dsp\matrixf_mul(_x := x, _rx := rows, _cx := inner, _y := y, _ry := inner, _cy := columns, _z := z, _rz := rows, _cz := columns)

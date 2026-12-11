@@ -1,0 +1,2 @@
+const_char_ptr: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+int: hasAddress address != 0

@@ -1,0 +1,2 @@
+os\apr\apr_status_t: observed os\apr\os_proc_mutex_get(ospmutex pmutex)
+int: matched observed = expectedStatus

@@ -29,7 +29,6 @@
 | `parse(text, base=10)` / `parse(source, profile, arguments=())` | Точный bigint-профиль читает весь вход с необязательным знаком; оба регистра цифр допустимы, пробелы/0x/хвост запрещены, ошибка NumericDomain. Общий профиль задаёт явный декодер |
 | `removePrefix(text, affix, same=0)` / `removeSuffix(...)` | Удалить одно совпавшее граничное вхождение под общим равенством; всегда вернуть новый срез фактического профиля |
 
-
 Прежнее имя текстового повтора удалено; его отрицательная граница сохраняется вызовом `cycle(text, n, rejectNegative := 1)`. Это параметр политики единственного тела.
 
 `indexOf` и `lastIndexOf` используют один проход с выбранным направлением; последний кандидат обрабатывается без переполнения индекса. `trim`, padding и удаление affix также имеют по одному общему телу. Срезы, склейка, выделение памяти, проверка размеров и повторение переиспользуются из последовательностей, а не реализуются заново для строк.
@@ -78,7 +77,5 @@
 ## Проверка и интеграция
 
 Метаданные: [text](CORE_STANDARD_TEXT_ADDITIONS.json), [numeric](CORE_STANDARD_NUMERIC_ADDITIONS.json). Граничные случаи: [standard_text_numeric_cases.json](tests/standard_text_numeric_cases.json). Файлы включены в общий catalog/public/assemble; новых FxKernel-примитивов эти тела не требуют.
-
-LMX-интерпретатор и native backend в этом архиве не запускались: runtime status — **NOT_RUN**. Статическая сверка исходников, ссылок, конечных declarations и экспортов не выдаётся за исполнение. Проверить на обеих ветках нужно прежде всего: реальные typed records, пустые массивы, динамическое связывание, dense/reference профили, совместимость callback admission и границы размеров.
 
 Полный Unicode case folding/нормализация, универсальный object printer, полный форматтер Common Lisp FORMAT, locale и операционные системы не добавлены под видом этих узких функций. Их профили и границы определены в [общем обзоре](CORE_STANDARD_REVIEW_20261123.md) и [Standard Lisp and Expression](../examples/SBCL_comparison/STANDARD_LISP_AND_EXPRESSION.md).

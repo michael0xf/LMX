@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-05",
+  "revision": "2026-12-11",
   "kind": "pending_production_parser_inputs",
   "production_parser": "NOT_RUN",
   "production_runtime": "NOT_RUN",
@@ -67,10 +67,10 @@
       "id": "array_expressions__002_fused_update",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
-      "sha256": "7429e8362953afef11f843a7da14e6fa0b59205505e4599e52a30a3590b35b43",
-      "bytes": 895,
+      "sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
+      "bytes": 857,
       "incoming_sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
-      "source_revision_id": "array_expressions__002_fused_update.v5.7429e8362953",
+      "source_revision_id": "array_expressions__002_fused_update.20261211.a192de185563",
       "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
@@ -87,14 +87,15 @@
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
-      "bytes": 2549,
+      "sha256": "81f7791291ae6cc76597219706fbcf4dc6284c63b7f3621e7f2b34cac0131abd",
+      "bytes": 2477,
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "incoming_sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
-      "source_revision_id": "array_expressions__008_matrix_bridge_models.20261205.f059ab7e48e1",
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read). The semicolon on line 20 delimits anonymous Structures: two anonymous Structures (lead's decision 1; §2.3 line 332, graph rule line 1441)."
+      "source_revision_id": "array_expressions__008_matrix_bridge_models.20261211.81f7791291ae",
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read).",
+      "arguments": "reverseAxisAccess(array := @values, axis := 1) supplies two named arguments. The semicolon inside [1 2 3; 4 5 6] still separates rows."
     },
     {
       "id": "dynamic_binding__008_frame_value_binding",

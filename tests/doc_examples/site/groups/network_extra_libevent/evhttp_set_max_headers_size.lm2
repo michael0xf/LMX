@@ -1,0 +1,3 @@
+if: settingsChanged
+    net\event\libevent\evhttp_set_max_headers_size(http max_headers_size)
+    settingsChanged := 0

@@ -47,5 +47,5 @@ OsTwin:
     end: Seen
     run:
         State\trace := 0
-        int: r1 Placed\run(@Note\run; 3)
+        int: r1 Placed\run(@Note\run 3)
         return: r1 + Seen\run() + 1

@@ -1,0 +1,4 @@
+[]int: var [1 2]
+[]int: vr2 [1 2 3]
+[5]int: var5 [1 2 3 4 5]
+[N]int: varN

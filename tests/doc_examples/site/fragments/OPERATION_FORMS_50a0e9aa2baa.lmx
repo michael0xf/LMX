@@ -1,0 +1,2 @@
+return: some(x) bind half bind half
+return: bind(bind(some(x), half), half)

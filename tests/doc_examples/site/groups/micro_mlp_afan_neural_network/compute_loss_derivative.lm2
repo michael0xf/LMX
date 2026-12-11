@@ -1,0 +1,2 @@
+double: observed ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+double: difference observed - reference

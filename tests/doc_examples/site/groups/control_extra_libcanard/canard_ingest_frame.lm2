@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
+if: flag
+    matches += 1

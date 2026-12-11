@@ -1,0 +1,2 @@
+int: observed io\device\sdl\hid_write(dev data length)
+int: matches observed = expected

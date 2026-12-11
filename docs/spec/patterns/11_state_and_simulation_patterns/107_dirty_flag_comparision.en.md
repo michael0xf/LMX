@@ -22,8 +22,6 @@ Input arrays are independent of internal storage after creation and `reset`. A `
 
 ## LMX: shared mechanism
 
-This file is included exactly once in each selected variant. A complete variant consists of the shared part and one of the two clients below; its boundary is not limited to the client call.
-
 ```lmx
 CachedMaximum:
     @: values 0
@@ -192,18 +190,6 @@ The functional LMX form, C++ max_element, and JavaScript reduce with Math.max us
 
 One sequential owner. This is a cache of one derived value, not memoization over argument history. There is no background recomputation, concurrent readers, disk persistence, deduplication of equal writes, or speedup measurement. Speedup depends on write and read frequency; the mere presence of a flag does not prove a time benefit.
 
-Calls, test-input parsing, assertions, and result serialization are in test adapters. They are consistently excluded from the boundary of the mechanism being compared. Memory costs and system resource-allocation failures are not compared through a portable error code.
-
-## Validation
-
-[Shared fixtures and expected results](tests/fixture_expectations.json), [executable run](tests/validate.py), [report](tests/validation_results.json). The reference implementations run on the tool versions stated in the report. For the new LMX listings, **parser: NOT_RUN; runtime: NOT_RUN**: the working archive does not provide the LMX parser or runtime. Agreement between sources, Markdown, and JSON is checked separately and is not claimed as syntax validation.
-
-## English explanation
-
-A cached maximum is invalidated by reset and every successful indexed write, including a same-value write. Reads recompute at most once between mutations. Empty input yields the scenario fallback zero. Invalid writes are atomic. Reset copies the caller input and preserves the lifetime rebuild count. Tests inspect cache state and rebuild counts, not only returned maxima.
-
-
-
 ## Sources
 
 - [Robert Nystrom — Dirty Flag, original author repository](https://github.com/munificent/game-programming-patterns/blob/master/book/dirty-flag.markdown) — A flag for stale derived data and a unified mutation boundary.
@@ -221,4 +207,4 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

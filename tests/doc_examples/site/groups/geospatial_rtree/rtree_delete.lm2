@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag geo\rtree\rtree_delete(tr min max data)
+if: flag
+    matches += 1

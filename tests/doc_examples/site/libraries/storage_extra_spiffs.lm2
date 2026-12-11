@@ -1,0 +1,8 @@
+ReadThreeBytes:
+    @fs\spiffs\spiffs: filesystem
+    fs\spiffs\spiffs_file: file
+    @: buffer
+    return: fs\spiffs\s32_t
+    run:
+        fs\spiffs\s32_t: count 3
+        return: fs\spiffs\SPIFFS_read(filesystem file buffer count)

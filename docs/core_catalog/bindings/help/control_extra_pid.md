@@ -2,11 +2,36 @@
 
 Pinned source version: `snapshot b871f94ebbeb`. License: MIT.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `PIDController_Update`
+
+Set the proportional gain to 2 and both other gains to zero. Set the time step and filter constant to 1, the output limits to −10 and 10, then call `PIDController_Init`.
+
+```lm2
+ProportionalResponse:
+    @control\pid\PIDController: controller
+    return: float
+    run:
+        float: desired 3.0
+        float: actual 1.0
+        return: control\pid\PIDController_Update(controller desired actual)
+```
+
+The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4.
+
+[`PIDController_Update`](#method-capi_939f3e869425716a)
+
+## Function examples
+
+[`PIDController_Init`](#worked-capi_3b81ddd5a532c191)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_3b81ddd5a532c191"></a>
 ## `PIDController_Init`
@@ -29,7 +54,18 @@ void PIDController_Init ( PIDController * pid )
 control\pid\PIDController_Init(input_pid)
 ```
 
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+<a id="worked-capi_3b81ddd5a532c191"></a>
+**LMX example · `PIDController_Init`**
+
+Call `PIDController_Init` only after a settings change.
+
+```lm2
+if: settingsChanged
+    control\pid\PIDController_Init(pid)
+    settingsChanged := 0
+```
+
+The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [PID.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
@@ -62,8 +98,6 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 ```lm2
 control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [PID.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 

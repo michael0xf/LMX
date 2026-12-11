@@ -9,7 +9,7 @@ Chat:
     []char: question
     return: @LmxServerAgentJob
     ask:
-        return: LmxServerAgent\ask(service := node\service; model := node\model; sink := node\sink; question := question; roundLimit := 4; timeoutMs := 30000)
+        return: LmxServerAgent\ask(service := node\service, model := node\model, sink := node\sink, question := question, roundLimit := 4, timeoutMs := 30000)
 
 # The callable's DATA is Receiver: exactly one formal event. State is in the
 # enclosing ordinary owner, so it does not add hidden signature positions.

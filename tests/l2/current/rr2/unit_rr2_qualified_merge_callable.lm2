@@ -12,7 +12,7 @@ Box:
 Check:
     return: int
     run:
-        @: h independent: const: immutable: (merge(@Box; (int: v 5)))
+        @: h independent: const: immutable: (merge(@Box, (int: v 5)))
         if: h\v != 5
             return: 81
         @: w (copy(@Wide))

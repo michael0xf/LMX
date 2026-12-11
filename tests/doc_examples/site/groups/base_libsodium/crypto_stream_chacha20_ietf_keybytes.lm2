@@ -1,0 +1,2 @@
+size_t: bytes crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+size_t: hexDigits bytes * 2

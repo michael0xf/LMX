@@ -2,11 +2,70 @@
 
 Закреплённая версия исходников: `3.6.7`. Лицензия: Apache-2.0.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `mbedtls_version_get_number`
+
+Номер версии Mbed TLS занимает четыре байта. Для выпуска 3.6.7 он равен `0x03060700`.
+
+```lm2
+MbedMajorVersion:
+    return: uint
+    run:
+        uint: version crypto\mbedtls\mbedtls_version_get_number()
+        return: version >> 24
+```
+
+Сдвиг на 24 разряда оставляет число 3. Оно указывает основную версию библиотеки.
+
+[`mbedtls_version_get_number`](#method-capi_b30b8cb798a1ae9c)
+
+## Примеры вызовов
+
+[`mbedtls_aes_self_test`](#worked-capi_6355911b98313bfc) · [`mbedtls_asn1_get_len`](#worked-capi_e01732b891deb179) · [`mbedtls_asn1_write_len`](#worked-capi_b433f1b00a1f97c1) · [`mbedtls_camellia_self_test`](#worked-capi_e27e9e53b0f35970)
+
+[`mbedtls_ccm_self_test`](#worked-capi_9f830c39cb741946) · [`mbedtls_cipher_get_iv_size`](#worked-capi_3aa2417f793de706) · [`mbedtls_cipher_info_has_variable_iv_size`](#worked-capi_e628d2c2d29ecf36) · [`mbedtls_cmac_self_test`](#worked-capi_cf99d7e45cabf378)
+
+[`mbedtls_ctr_drbg_free`](#worked-capi_455beb97ea308731) · [`mbedtls_ctr_drbg_init`](#worked-capi_b8598684b6849903) · [`mbedtls_ctr_drbg_set_nonce_len`](#worked-capi_949a89670e975fe7) · [`mbedtls_des_self_test`](#worked-capi_7e7511bfd0c09f6e)
+
+[`mbedtls_dhm_get_len`](#worked-capi_2638bc299427e9e9) · [`mbedtls_ecdsa_can_do`](#worked-capi_0b17f78b1f5992b4) · [`mbedtls_ecp_is_zero`](#worked-capi_f9de9a19508f4f61) · [`mbedtls_hmac_drbg_self_test`](#worked-capi_3d7c399fec9194fc)
+
+[`mbedtls_low_level_strerr`](#worked-capi_55436e5495f22bfd) · [`mbedtls_md5_self_test`](#worked-capi_dc4c752f7b206c5b) · [`mbedtls_md_get_size_from_type`](#worked-capi_3526697e9aa236d2) · [`mbedtls_memory_buffer_alloc_self_test`](#worked-capi_d2a1a37b5c874c7e)
+
+[`mbedtls_mpi_bitlen`](#worked-capi_5feb1e07ff2962e4) · [`mbedtls_mpi_free`](#worked-capi_45da6e3acb2b9ed0) · [`mbedtls_mpi_init`](#worked-capi_c25b4836965862f6) · [`mbedtls_mpi_lset`](#worked-capi_e9ebac3da49ab2a5)
+
+[`mbedtls_mpi_size`](#worked-capi_565d48b2b8aca765) · [`mbedtls_net_free`](#worked-capi_6007b5bdcced1ee3) · [`mbedtls_net_init`](#worked-capi_8cd877f4e5b94e37) · [`mbedtls_net_poll`](#worked-capi_413f233c225db932)
+
+[`mbedtls_net_set_block`](#worked-capi_8d04b65ac68cfe7e) · [`mbedtls_nist_kw_self_test`](#worked-capi_e823aa7929f9da55) · [`mbedtls_oid_get_cipher_alg`](#worked-capi_13cf316e51bfea61) · [`mbedtls_oid_get_numeric_string`](#worked-capi_24e946bc69923319)
+
+[`mbedtls_pk_get_len`](#worked-capi_0c98c202987af0aa) · [`mbedtls_pkcs5_self_test`](#worked-capi_b472d17fc095f685) · [`mbedtls_platform_set_calloc_free`](#worked-capi_249e120be9073bff) · [`mbedtls_platform_set_exit`](#worked-capi_0e5afdb261fc146b)
+
+[`mbedtls_poly1305_self_test`](#worked-capi_0595337b25e050f6) · [`mbedtls_psa_get_random`](#worked-capi_dc98c576d164b73a) · [`mbedtls_rsa_get_len`](#worked-capi_9276a00f80261aff) · [`mbedtls_sha1_self_test`](#worked-capi_bbefdb203fce0d67)
+
+[`mbedtls_ssl_cache_free`](#worked-capi_795ffe3e44f5d086) · [`mbedtls_ssl_cache_remove`](#worked-capi_162ac2f2b9b4b41d) · [`mbedtls_ssl_check_pending`](#worked-capi_8fa7b1f1b08677fa) · [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](#worked-capi_c2247abdfd7ddbcf)
+
+[`mbedtls_ssl_conf_max_frag_len`](#worked-capi_045f75a2976a6e08) · [`mbedtls_ssl_conf_psk_opaque`](#worked-capi_86cda8e0f50add2e) · [`mbedtls_ssl_free`](#worked-capi_144d5377e6f3d506) · [`mbedtls_ssl_get_version`](#worked-capi_02859286543d80c9)
+
+[`mbedtls_ssl_init`](#worked-capi_3b844e25a57e75b7) · [`mbedtls_ssl_is_handshake_over`](#worked-capi_5287956b5db49442) · [`mbedtls_ssl_session_get_id_len`](#worked-capi_ef1f92a96f78ef03) · [`mbedtls_ssl_session_reset`](#worked-capi_947631777c9cecc2)
+
+[`mbedtls_ssl_set_hs_ecjpake_password_opaque`](#worked-capi_696d0506754a164e) · [`mbedtls_ssl_set_hs_psk_opaque`](#worked-capi_fd684eab918b6822) · [`mbedtls_ssl_set_session`](#worked-capi_b5c6e7cc0487f26a) · [`mbedtls_version_check_feature`](#worked-capi_13985606d745bab4)
+
+[`mbedtls_x509_crl_parse_file`](#worked-capi_f0c7221f1541f815) · [`mbedtls_x509_crt_is_revoked`](#worked-capi_5eb58b4ce8e2f6d4) · [`mbedtls_x509_csr_free`](#worked-capi_51658d764a5b20e8) · [`mbedtls_x509_csr_info`](#worked-capi_9f6b08930795f386)
+
+[`mbedtls_x509_csr_init`](#worked-capi_29b7bbdb871e3583) · [`mbedtls_x509_parse_subject_alt_name`](#worked-capi_f6819595785594db) · [`mbedtls_x509_time_is_past`](#worked-capi_101ccdbd31d66311) · [`mbedtls_x509write_crt_set_subject_key_identifier`](#worked-capi_ddab7ee83b58725f)
+
+[`mbedtls_x509write_crt_set_version`](#worked-capi_b62a65e226a8b98a) · [`psa_aead_set_lengths`](#worked-capi_1f24662b2c8e3974) · [`psa_close_key`](#worked-capi_dfd2c111724eb6f1) · [`psa_crypto_driver_pake_get_peer_len`](#worked-capi_5a1d0cfd383b2367)
+
+[`psa_generate_key`](#worked-capi_5eab350cca19aac6) · [`psa_generate_random`](#worked-capi_f1c3ad50ee95cf3c) · [`psa_key_attributes_init`](#worked-capi_25848a56a473e3c9) · [`psa_key_derivation_get_capacity`](#worked-capi_bac40cc3f1cab66d)
+
+[`psa_key_id_is_builtin`](#worked-capi_6d432b0170e1b2c7) · [`psa_set_key_slot_number`](#worked-capi_8f3143edf734a7dc) · [`psa_sign_hash_get_num_ops`](#worked-capi_c39097a504378de3) · [`session_id_bytes`](#worked-capi_217fa96c0d098830)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_8ac0e16b86dc86be"></a>
 ## `mbedtls_aes_cmac_prf_128`
@@ -38,8 +97,6 @@ int mbedtls_aes_cmac_prf_128 ( const unsigned char * key , size_t key_len , cons
 ```lm2
 crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cmac.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-387)
 
@@ -90,8 +147,6 @@ AES-CBC буферное шифрование/дешифрование
 crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1072)
 
 Источник: [aes.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1069) · [aes.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L253) · [aes.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L295)
@@ -139,8 +194,6 @@ AES-CFB128 буферное шифрование/дешифрование
 crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1292)
 
 Источник: [aes.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1289) · [aes.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L349) · [aes.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L389)
@@ -186,8 +239,6 @@ AES-CFB8 буферного шифрования/дешифрования.
 ```lm2
 crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1354)
 
@@ -253,8 +304,6 @@ AES-CTR шифрования/дешифрования buffer.
 crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1437)
 
 Источник: [aes.c:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1434) · [aes.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L499) · [aes.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L572)
@@ -295,8 +344,6 @@ AES-ECB блочное шифрование/дешифрование
 ```lm2
 crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1024)
 
@@ -349,8 +396,6 @@ AES-OFB (Output Feedback Mode) шифрование/дешифрование buf
 crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1398)
 
 Источник: [aes.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1395) · [aes.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L443) · [aes.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L489)
@@ -398,8 +443,6 @@ AES-XTS buffer шифрование/дешифрование.
 crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1189)
 
 Источник: [aes.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1180) · [aes.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L304) · [aes.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L340)
@@ -429,8 +472,6 @@ void mbedtls_aes_free ( mbedtls_aes_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_aes_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-497)
 
@@ -463,8 +504,6 @@ void mbedtls_aes_init ( mbedtls_aes_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_aes_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-492)
 
@@ -501,7 +540,18 @@ MBEDTLS_CHECK_RETURN_CRITICAL int mbedtls_aes_self_test ( int verbose )
 crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6355911b98313bfc"></a>
+**Пример на LMX · `mbedtls_aes_self_test`**
+
+Проверим `AES` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_aes_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [aes.c:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1817)
 
@@ -540,8 +590,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_setkey_dec ( mbedtls_aes_context * 
 crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-687)
 
 Источник: [aes.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L683) · [aes.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L159) · [aes.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L175)
@@ -579,8 +627,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_setkey_enc ( mbedtls_aes_context * 
 crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-576)
 
 Источник: [aes.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L572) · [aes.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L139) · [aes.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L155)
@@ -610,8 +656,6 @@ void mbedtls_aes_xts_free ( mbedtls_aes_xts_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-513)
 
@@ -644,8 +688,6 @@ void mbedtls_aes_xts_init ( mbedtls_aes_xts_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-507)
 
@@ -682,8 +724,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_xts_setkey_dec ( mbedtls_aes_xts_co
 crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-806)
 
 Источник: [aes.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L201) · [aes.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L218)
@@ -718,8 +758,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_xts_setkey_enc ( mbedtls_aes_xts_co
 ```lm2
 crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aes.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-782)
 
@@ -757,7 +795,7 @@ int mbedtls_aria_crypt_cbc ( mbedtls_aria_context * ctx , int mode , size_t leng
 ARIA-CBC буферное шифрование/дешифрование
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает с выровненными блоками, то есть входной размер должен быть кратен размеру блока ARIA, равному 16 byte.
 
@@ -769,8 +807,6 @@ ARIA-CBC буферное шифрование/дешифрование
 ```lm2
 crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-512)
 
@@ -809,7 +845,7 @@ int mbedtls_aria_crypt_cfb128 ( mbedtls_aria_context * ctx , int mode , size_t l
 ARIA-CFB128 буферное шифрование/дешифрование
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
 Если вам необходимо сохранить содержимое IV, вам необходимо либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
@@ -819,8 +855,6 @@ ARIA-CFB128 буферное шифрование/дешифрование
 ```lm2
 crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-563)
 
@@ -857,7 +891,7 @@ int mbedtls_aria_crypt_ctr ( mbedtls_aria_context * ctx , size_t length , size_t
 ARIA-CTR шифрования/дешифрования buffer.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: никогда нельзя повторно использовать значение nonce с одним и тем же ключом. Это приведет к шифрованию void для двух сообщений, зашифрованных с помощью одного и того же nonce и ключа.
 
@@ -886,8 +920,6 @@ ARIA-CTR шифрования/дешифрования buffer.
 ```lm2
 crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-620)
 
@@ -922,15 +954,13 @@ mbedtls_aria_init(), и mbedtls_aria_setkey_enc() или mbedtls_aria_setkey_dec
 Зашифровать блок
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_aria_crypt_ecb`](../crypto.lm2#L16198):**
 
 ```lm2
 crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-441)
 
@@ -963,8 +993,6 @@ void mbedtls_aria_free ( mbedtls_aria_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_aria_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-499)
 
@@ -1000,8 +1028,6 @@ void mbedtls_aria_init ( mbedtls_aria_context * ctx )
 crypto\mbedtls\mbedtls_aria_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aria.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-493)
 
 Источник: [aria.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L492) · [aria.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L63) · [aria.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L71)
@@ -1036,8 +1062,6 @@ int mbedtls_aria_self_test ( int verbose )
 crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aria.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-811)
 
 Источник: [aria.c:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L808) · [aria.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L331) · [aria.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L336)
@@ -1067,15 +1091,13 @@ int mbedtls_aria_setkey_dec ( mbedtls_aria_context * ctx , const unsigned char *
 Установить ключ дешифрования
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_aria_setkey_dec`](../crypto.lm2#L16171):**
 
 ```lm2
 crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-409)
 
@@ -1106,15 +1128,13 @@ int mbedtls_aria_setkey_enc ( mbedtls_aria_context * ctx , const unsigned char *
 Установить cryptographic key
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_aria_setkey_enc`](../crypto.lm2#L16181):**
 
 ```lm2
 crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [aria.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-347)
 
@@ -1149,8 +1169,6 @@ const mbedtls_asn1_named_data * mbedtls_asn1_find_named_data ( const mbedtls_asn
 ```lm2
 crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-453)
 
@@ -1187,8 +1205,6 @@ void MBEDTLS_DEPRECATED mbedtls_asn1_free_named_data ( mbedtls_asn1_named_data *
 crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-420)
 
 Источник: [asn1.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L599) · [asn1.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L611)
@@ -1219,8 +1235,6 @@ void mbedtls_asn1_free_named_data_list ( mbedtls_asn1_named_data * * head )
 crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-433)
 
 Источник: [asn1.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L614) · [asn1.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L622)
@@ -1250,8 +1264,6 @@ void mbedtls_asn1_free_named_data_list_shallow ( mbedtls_asn1_named_data * name 
 ```lm2
 crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-445)
 
@@ -1288,8 +1300,6 @@ int mbedtls_asn1_get_alg ( unsigned char * * p , const unsigned char * end , mbe
 crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-351)
 
 Источник: [asn1.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L546) · [asn1.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L562)
@@ -1323,8 +1333,6 @@ int mbedtls_asn1_get_alg_null ( unsigned char * * p , const unsigned char * end 
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-399)
 
@@ -1361,8 +1369,6 @@ An ASN.1 , error code, если входные данные не начинаю�
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-182)
 
@@ -1402,8 +1408,6 @@ error code ASN.1 , если ввод не начинается с действи
 crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-271)
 
 Источник: [asn1parse.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L268) · [asn1.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L332) · [asn1.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L350)
@@ -1438,8 +1442,6 @@ error code ASN.1 , если ввод не начинается с действи
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-80)
 
@@ -1477,8 +1479,6 @@ error code ASN.1 , если ввод не начинается с допусти
 crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-155)
 
 Источник: [asn1.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L291) · [asn1.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L308)
@@ -1514,8 +1514,6 @@ error code ASN.1 , если ввод не начинается с допусти
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-148)
 
@@ -1555,7 +1553,17 @@ ASN.1 DER  процедуры декодирования
 crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e01732b891deb179"></a>
+**Пример на LMX · `mbedtls_asn1_get_len`**
+
+Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_asn1_get_len(p end len)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [asn1parse.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-28)
 
@@ -1592,8 +1600,6 @@ error code ASN.1 , если ввод не начинается с допусти
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-163)
 
@@ -1645,8 +1651,6 @@ error code ASN.1 , если ввод не начинается с действи
 crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-339)
 
 Источник: [asn1parse.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L336) · [asn1.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L354) · [asn1.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L401)
@@ -1684,8 +1688,6 @@ int mbedtls_asn1_get_tag ( unsigned char * * p , const unsigned char * end , siz
 ```lm2
 crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1parse.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-61)
 
@@ -1725,8 +1727,6 @@ void mbedtls_asn1_sequence_free ( mbedtls_asn1_sequence * seq )
 crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-293)
 
 Источник: [asn1.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L405) · [asn1.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L426)
@@ -1763,8 +1763,6 @@ mbedtls_asn1_named_data * mbedtls_asn1_store_named_data ( mbedtls_asn1_named_dat
 ```lm2
 crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-376)
 
@@ -1846,8 +1844,6 @@ A, перенаправленного из callback.
 crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1parse.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-220)
 
 Источник: [asn1parse.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L216) · [asn1.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L428) · [asn1.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L513)
@@ -1886,8 +1882,6 @@ int mbedtls_asn1_write_algorithm_identifier ( unsigned char * * p , const unsign
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-160)
 
@@ -1929,8 +1923,6 @@ int mbedtls_asn1_write_algorithm_identifier_ext ( unsigned char * * p , const un
 crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-167)
 
 Источник: [asn1write.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L158) · [asn1write.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L174)
@@ -1959,7 +1951,7 @@ int mbedtls_asn1_write_bitstring ( unsigned char * * p , const unsigned char * s
 Запишите тег битовой строки (#MBEDTLS_ASN1_BIT_STRING) и значение в format ASN.1 .
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -1968,8 +1960,6 @@ int mbedtls_asn1_write_bitstring ( unsigned char * * p , const unsigned char * s
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-312)
 
@@ -2008,8 +1998,6 @@ int mbedtls_asn1_write_bool ( unsigned char * * p , const unsigned char * start 
 crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-188)
 
 Источник: [asn1write.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L179) · [asn1write.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L192)
@@ -2047,8 +2035,6 @@ int mbedtls_asn1_write_enum ( unsigned char * * p , const unsigned char * start 
 crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-231)
 
 Источник: [asn1write.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L211) · [asn1write.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L224)
@@ -2077,7 +2063,7 @@ int mbedtls_asn1_write_ia5_string ( unsigned char * * p , const unsigned char * 
 Запишите string в format ASN.1 , используя тег кодирования string IA5String (#MBEDTLS_ASN1_IA5_STRING).
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -2086,8 +2072,6 @@ int mbedtls_asn1_write_ia5_string ( unsigned char * * p , const unsigned char * 
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-262)
 
@@ -2126,8 +2110,6 @@ int mbedtls_asn1_write_int ( unsigned char * * p , const unsigned char * start ,
 crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-226)
 
 Источник: [asn1write.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L195) · [asn1write.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L209)
@@ -2165,7 +2147,17 @@ int mbedtls_asn1_write_len ( unsigned char * * p , const unsigned char * start ,
 crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b433f1b00a1f97c1"></a>
+**Пример на LMX · `mbedtls_asn1_write_len`**
+
+Сверим ответ `mbedtls_asn1_write_len` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [asn1write.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-24)
 
@@ -2204,8 +2196,6 @@ int mbedtls_asn1_write_mpi ( unsigned char * * p , const unsigned char * start ,
 crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-101)
 
 Источник: [asn1write.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L89) · [asn1write.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L103)
@@ -2236,7 +2226,7 @@ int mbedtls_asn1_write_named_bitstring ( unsigned char * * p , const unsigned ch
 Как указано в RFC 5280 Приложении B, конечные нули опускаются при кодировании именованных битовых строк в DER.
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в обратном направлении внутри buffer данных.
 
@@ -2245,8 +2235,6 @@ int mbedtls_asn1_write_named_bitstring ( unsigned char * * p , const unsigned ch
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-268)
 
@@ -2284,8 +2272,6 @@ int mbedtls_asn1_write_null ( unsigned char * * p , const unsigned char * start 
 crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-142)
 
 Источник: [asn1write.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L107) · [asn1write.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L119)
@@ -2314,7 +2300,7 @@ int mbedtls_asn1_write_octet_string ( unsigned char * * p , const unsigned char 
 Запишите тег октетной string (#MBEDTLS_ASN1_OCTET_STRING) и значение в format ASN.1 .
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -2323,8 +2309,6 @@ int mbedtls_asn1_write_octet_string ( unsigned char * * p , const unsigned char 
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-341)
 
@@ -2364,8 +2348,6 @@ int mbedtls_asn1_write_oid ( unsigned char * * p , const unsigned char * start ,
 crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-149)
 
 Источник: [asn1write.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L121) · [asn1write.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L135)
@@ -2394,7 +2376,7 @@ int mbedtls_asn1_write_printable_string ( unsigned char * * p , const unsigned c
 Запишите string в format ASN.1 , используя тег кодирования string PrintableString (#MBEDTLS_ASN1_PRINTABLE_STRING).
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -2403,8 +2385,6 @@ int mbedtls_asn1_write_printable_string ( unsigned char * * p , const unsigned c
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-255)
 
@@ -2444,8 +2424,6 @@ int mbedtls_asn1_write_raw_buffer ( unsigned char * * p , const unsigned char * 
 crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-82)
 
 Источник: [asn1write.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L72) · [asn1write.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L85)
@@ -2483,8 +2461,6 @@ int mbedtls_asn1_write_tag ( unsigned char * * p , const unsigned char * start ,
 crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [asn1write.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-56)
 
 Источник: [asn1write.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L55) · [asn1write.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L67)
@@ -2514,7 +2490,7 @@ int mbedtls_asn1_write_tagged_string ( unsigned char * * p , const unsigned char
 Запишите string в format ASN.1 , используя определенный тег кодировки string.
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -2523,8 +2499,6 @@ int mbedtls_asn1_write_tagged_string ( unsigned char * * p , const unsigned char
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-236)
 
@@ -2554,7 +2528,7 @@ int mbedtls_asn1_write_utf8_string ( unsigned char * * p , const unsigned char *
 Запишите string UTF8 в format ASN.1 , используя тег кодировки string UTF8String (#MBEDTLS_ASN1_UTF8_STRING).
 
 **Результат:** Количество byte, записанных в `p` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function работает в buffer данных в обратном направлении.
 
@@ -2563,8 +2537,6 @@ int mbedtls_asn1_write_utf8_string ( unsigned char * * p , const unsigned char *
 ```lm2
 crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [asn1write.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-249)
 
@@ -2603,8 +2575,6 @@ int mbedtls_base64_decode ( unsigned char * dst , size_t dlen , size_t * olen , 
 ```lm2
 crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [base64.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-128)
 
@@ -2646,8 +2616,6 @@ int mbedtls_base64_encode ( unsigned char * dst , size_t dlen , size_t * olen , 
 crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [base64.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-61)
 
 Источник: [base64.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L26) · [base64.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L45)
@@ -2679,8 +2647,6 @@ int mbedtls_base64_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [base64.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-277)
 
@@ -2715,8 +2681,6 @@ extern void * mbedtls_calloc ( size_t n , size_t size )
 crypto\mbedtls\mbedtls_calloc(input_n input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-47)
 
 Источник: [platform.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L146) · [platform.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L148)
@@ -2749,7 +2713,7 @@ int mbedtls_camellia_crypt_cbc ( mbedtls_camellia_context * ctx , int mode , siz
 Camellia-CBC буферное шифрование/дешифрование
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
 С другой стороны, если вам необходимо сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
@@ -2759,8 +2723,6 @@ Camellia-CBC буферное шифрование/дешифрование
 ```lm2
 crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-519)
 
@@ -2795,7 +2757,7 @@ int mbedtls_camellia_crypt_cfb128 ( mbedtls_camellia_context * ctx , int mode , 
 Camellia-CFB128 буферное шифрование/дешифрование
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Из-за особенностей режима CFB вам следует использовать один и тот же ключ как для шифрования, так и для дешифрования. В частности, вызовам этой function должно предшествовать расписание ключей через mbedtls_camellia_setkey_enc() независимо от того, является ли `mode` #MBEDTLS_CAMELLIA_ENCRYPT или #MBEDTLS_CAMELLIA_DECRYPT.
 
@@ -2807,8 +2769,6 @@ Camellia-CFB128 буферное шифрование/дешифрование
 ```lm2
 crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-569)
 
@@ -2845,7 +2805,7 @@ int mbedtls_camellia_crypt_ctr ( mbedtls_camellia_context * ctx , size_t length 
 Camellia-CTR буферное шифрование/дешифрование
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: никогда нельзя повторно использовать значение nonce с одним и тем же ключом. Это приведет к шифрованию void для двух сообщений, зашифрованных с помощью одного и того же nonce и ключа.
 
@@ -2874,8 +2834,6 @@ Nonce для каждого сообщения (или информация, д�
 ```lm2
 crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-622)
 
@@ -2907,15 +2865,13 @@ int mbedtls_camellia_crypt_ecb ( mbedtls_camellia_context * ctx , int mode , con
 Camellia-ECB блочное шифрование/дешифрование
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_camellia_crypt_ecb`](../crypto.lm2#L16411):**
 
 ```lm2
 crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-453)
 
@@ -2949,8 +2905,6 @@ NULL, его необходимо инициализировать.
 crypto\mbedtls\mbedtls_camellia_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [camellia.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-279)
 
 Источник: [camellia.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L59) · [camellia.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L66)
@@ -2980,8 +2934,6 @@ void mbedtls_camellia_init ( mbedtls_camellia_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_camellia_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-274)
 
@@ -3015,7 +2967,18 @@ int mbedtls_camellia_self_test ( int verbose )
 crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e27e9e53b0f35970"></a>
+**Пример на LMX · `mbedtls_camellia_self_test`**
+
+Проверим `CAMELLIA` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [camellia.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-862)
 
@@ -3048,15 +3011,13 @@ int mbedtls_camellia_setkey_dec ( mbedtls_camellia_context * ctx , const unsigne
 Расписание ключей Камелии (расшифровка)
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_camellia_setkey_dec`](../crypto.lm2#L16384):**
 
 ```lm2
 crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-403)
 
@@ -3089,15 +3050,13 @@ int mbedtls_camellia_setkey_enc ( mbedtls_camellia_context * ctx , const unsigne
 Расписание ключей Camellia (шифрование)
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_camellia_setkey_enc`](../crypto.lm2#L16393):**
 
 ```lm2
 crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [camellia.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-291)
 
@@ -3141,8 +3100,6 @@ error code, зависящий от шифрования, при сбое выч
 ```lm2
 crypto\mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ccm.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-633)
 
@@ -3191,8 +3148,6 @@ Counter с CBC-MAC (CCM) , , используйте
 crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-572)
 
 Источник: [ccm.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L137) · [ccm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L173)
@@ -3234,8 +3189,6 @@ ctx находится в недопустимом состоянии, недо�
 crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-474)
 
 Источник: [ccm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L478) · [ccm.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L509)
@@ -3268,8 +3221,6 @@ void mbedtls_ccm_free ( mbedtls_ccm_context * ctx )
 crypto\mbedtls\mbedtls_ccm_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-100)
 
 Источник: [ccm.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ccm.c#L97) · [ccm.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L128) · [ccm.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L135)
@@ -3301,8 +3252,6 @@ void mbedtls_ccm_init ( mbedtls_ccm_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_ccm_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ccm.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-47)
 
@@ -3337,7 +3286,18 @@ int mbedtls_ccm_self_test ( int verbose )
 crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9f830c39cb741946"></a>
+**Пример на LMX · `mbedtls_ccm_self_test`**
+
+Проверим `CCM` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [ccm.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-694)
 
@@ -3381,8 +3341,6 @@ ctx находится в недопустимом состоянии, total_ad_
 crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-262)
 
 Источник: [ccm.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L344) · [ccm.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L371)
@@ -3418,8 +3376,6 @@ CCM или error code, зависящий от шифрования, в случ
 ```lm2
 crypto\mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ccm.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-52)
 
@@ -3467,8 +3423,6 @@ error code, зависящий от шифрования, при сбое выч
 ```lm2
 crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ccm.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-622)
 
@@ -3522,8 +3476,6 @@ Counter с CBC-MAC (CCM) , , используйте
 crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-562)
 
 Источник: [ccm.c:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ccm.c#L559) · [ccm.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L179) · [ccm.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L222)
@@ -3565,8 +3517,6 @@ ctx находится в недопустимом состоянии, режи�
 ```lm2
 crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ccm.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-224)
 
@@ -3625,8 +3575,6 @@ ctx, если общая входная длина слишком велика �
 crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-360)
 
 Источник: [ccm.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L410) · [ccm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L473)
@@ -3670,8 +3618,6 @@ ctx находится в недопустимом состоянии, обща�
 crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ccm.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-291)
 
 Источник: [ccm.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L376) · [ccm.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L406)
@@ -3705,7 +3651,7 @@ int mbedtls_chacha20_crypt ( const unsigned char key [ 32 ] , const unsigned cha
 
 **Результат:** `0` об успехе.
 #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA, если обработка byte `size` приведет к переносу счетчика битовых блоков 32.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: никогда не следует использовать одну и ту же пару (ключ, одноразовый номер) более одного раза. Это void даст какие-либо гарантии конфиденциальности для сообщений, зашифрованных с помощью одного и того же nonce и ключа.
 
@@ -3716,8 +3662,6 @@ int mbedtls_chacha20_crypt ( const unsigned char key [ 32 ] , const unsigned cha
 ```lm2
 crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chacha20.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-311)
 
@@ -3750,8 +3694,6 @@ NULL, он должен указывать на инициализированн
 ```lm2
 crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chacha20.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-158)
 
@@ -3787,8 +3729,6 @@ void mbedtls_chacha20_init ( mbedtls_chacha20_context * ctx )
 crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-149)
 
 Источник: [chacha20.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L50) · [chacha20.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L65)
@@ -3821,8 +3761,6 @@ int mbedtls_chacha20_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chacha20.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-526)
 
@@ -3861,8 +3799,6 @@ mbedtls_chacha20_starts(), чтобы установить одноразовы�
 ```lm2
 crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chacha20.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-165)
 
@@ -3904,8 +3840,6 @@ int mbedtls_chacha20_starts ( mbedtls_chacha20_context * ctx , const unsigned ch
 crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chacha20.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-187)
 
 Источник: [chacha20.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L97) · [chacha20.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L116)
@@ -3939,7 +3873,7 @@ mbedtls_chacha20_starts() необходимо вызвать хотя бы од
 
 **Результат:** `0` об успехе.
 #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA, если обработка byte `size` приведет к переносу счетчика битовых блоков 32.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. pointer `input` и `output` должны быть либо равными, либо указывать на неперекрывающиеся buffer.
 
@@ -3951,8 +3885,6 @@ mbedtls_chacha20_starts() необходимо вызвать хотя бы од
 ```lm2
 crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chacha20.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-252)
 
@@ -4000,8 +3932,6 @@ mbedtls_chachapoly_setkey().
 crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chachapoly.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-300)
 
 Источник: [chachapoly.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L300) · [chachapoly.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L328)
@@ -4037,7 +3967,7 @@ mbedtls_chachapoly_setkey().
 
 **Результат:** `0` об успехе.
 #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA, если обработка byte `length` приведет к переносу счетчика битовых блоков 32.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Перед использованием этой function необходимо установить ключ с помощью
 предупреждение: вы никогда не должны использовать один и тот же nonce дважды с одним и тем же ключом.
@@ -4048,8 +3978,6 @@ mbedtls_chachapoly_setkey().
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-286)
 
@@ -4088,8 +4016,6 @@ int mbedtls_chachapoly_finish ( mbedtls_chachapoly_context * ctx , unsigned char
 crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chachapoly.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-213)
 
 Источник: [chachapoly.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L240) · [chachapoly.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L256)
@@ -4119,8 +4045,6 @@ void mbedtls_chachapoly_free ( mbedtls_chachapoly_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-82)
 
@@ -4172,8 +4096,6 @@ mbedtls_chachapoly_update_aad() , как указано выше,
 crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chachapoly.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-72)
 
 Источник: [chachapoly.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L62) · [chachapoly.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L104)
@@ -4207,8 +4129,6 @@ int mbedtls_chachapoly_self_test ( int verbose )
 crypto\mbedtls\mbedtls_chachapoly_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [chachapoly.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-436)
 
 Источник: [chachapoly.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L338) · [chachapoly.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L344)
@@ -4235,15 +4155,13 @@ int mbedtls_chachapoly_setkey ( mbedtls_chachapoly_context * ctx , const unsigne
 Эта function устанавливает симметричный cryptographic key ChaCha20-Poly1305.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_chachapoly_setkey`](../crypto.lm2#L16825):**
 
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-96)
 
@@ -4272,7 +4190,7 @@ int mbedtls_chachapoly_starts ( mbedtls_chachapoly_context * ctx , const unsigne
 Эта function запускает операцию шифрования или дешифрования ChaCha20-Poly1305.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: вы никогда не должны использовать один и тот же nonce дважды с одним и тем же ключом.
 Это void обеспечит любые гарантии конфиденциальности и подлинности сообщений, зашифрованных с использованием одного и того же nonce и ключа.
@@ -4286,8 +4204,6 @@ int mbedtls_chachapoly_starts ( mbedtls_chachapoly_context * ctx , const unsigne
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-106)
 
@@ -4332,8 +4248,6 @@ int mbedtls_chachapoly_update ( mbedtls_chachapoly_context * ctx , size_t len , 
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-158)
 
@@ -4382,8 +4296,6 @@ mbedtls_chachapoly_update().
 ```lm2
 crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [chachapoly.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-145)
 
@@ -4439,8 +4351,6 @@ error code, зависящий от шифрования, в случае сбо
 crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cipher.c:1665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1665)
 
 Источник: [cipher.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1662) · [cipher.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1190) · [cipher.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1239)
@@ -4492,8 +4402,6 @@ error code, зависящий от шифрования, в случае сбо
 crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cipher.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1614)
 
 Источник: [cipher.c:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1611) · [cipher.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1139) · [cipher.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1183)
@@ -4528,8 +4436,6 @@ int mbedtls_cipher_check_tag ( mbedtls_cipher_context_t * ctx , const unsigned c
 ```lm2
 crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1254)
 
@@ -4575,8 +4481,6 @@ function выделяет context, выполняет вычисления и о
 crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cmac.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-347)
 
 Источник: [cmac.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L170) · [cmac.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L197)
@@ -4613,8 +4517,6 @@ int mbedtls_cipher_cmac_finish ( mbedtls_cipher_context_t * ctx , unsigned char 
 crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cmac.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-268)
 
 Источник: [cmac.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L133) · [cmac.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L149)
@@ -4650,8 +4552,6 @@ int mbedtls_cipher_cmac_reset ( mbedtls_cipher_context_t * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cmac.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-327)
 
@@ -4694,8 +4594,6 @@ error code, зависящий от шифрования, в случае сбо
 crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cmac.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-156)
 
 Источник: [cmac.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L75) · [cmac.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L105)
@@ -4735,8 +4633,6 @@ int mbedtls_cipher_cmac_update ( mbedtls_cipher_context_t * ctx , const unsigned
 ```lm2
 crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cmac.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-198)
 
@@ -4785,8 +4681,6 @@ error code, зависящий от шифрования, в случае сбо
 ```lm2
 crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1335)
 
@@ -4841,15 +4735,13 @@ print_buf("out", out, olen);
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_finish`](../crypto.lm2#L17270):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1134)
 
@@ -4898,8 +4790,6 @@ error code, зависящий от шифрования, в случае сбо
 crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cipher.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1025)
 
 Источник: [cipher.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1014) · [cipher.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1057)
@@ -4942,15 +4832,13 @@ exit:
  * Main function
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_free`](../crypto.lm2#L24592):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-207)
 
@@ -4985,8 +4873,6 @@ static inline unsigned int mbedtls_cipher_get_block_size ( const mbedtls_cipher_
 ```lm2
 crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-685)
 
@@ -5033,15 +4919,13 @@ static inline mbedtls_cipher_mode_t mbedtls_cipher_get_cipher_mode ( const mbedt
            ciph, key_bits, mode_str, (unsigned) tag_len);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_get_cipher_mode`](../crypto.lm2#L23820):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-704)
 
@@ -5077,7 +4961,17 @@ static inline int mbedtls_cipher_get_iv_size ( const mbedtls_cipher_context_t * 
 crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3aa2417f793de706"></a>
+**Пример на LMX · `mbedtls_cipher_get_iv_size`**
+
+Сверим ответ `mbedtls_cipher_get_iv_size` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация в заголовке:** [cipher.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-724)
 
@@ -5124,15 +5018,13 @@ exit:
 /*
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_get_key_bitlen`](../crypto.lm2#L23809):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-785)
 
@@ -5167,8 +5059,6 @@ NULL, если `ctx` не был инициализирован.
 crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cipher.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-766)
 
 Источник: [cipher.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L757) · [cipher.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L766)
@@ -5201,8 +5091,6 @@ static inline mbedtls_operation_t mbedtls_cipher_get_operation ( const mbedtls_c
 ```lm2
 crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-804)
 
@@ -5249,15 +5137,13 @@ static void aead_info(const mbedtls_cipher_context_t *ctx, size_t tag_len)
                          : mode == MBEDTLS_MODE_CHACHAPOLY ? "ChachaPoly"
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_get_type`](../crypto.lm2#L23831):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-747)
 
@@ -5293,8 +5179,6 @@ NULL.
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-100)
 
@@ -5341,15 +5225,13 @@ exit:
     return ret;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_info_from_type`](../crypto.lm2#L11013):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-86)
 
@@ -5386,8 +5268,6 @@ const mbedtls_cipher_info_t * mbedtls_cipher_info_from_values ( const mbedtls_ci
 crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [cipher.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-118)
 
 Источник: [cipher.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L417) · [cipher.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L431)
@@ -5422,8 +5302,6 @@ static inline size_t mbedtls_cipher_info_get_block_size ( const mbedtls_cipher_i
 crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cipher.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-545)
 
 Источник: [cipher.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L535) · [cipher.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L545)
@@ -5457,8 +5335,6 @@ static inline size_t mbedtls_cipher_info_get_iv_size ( const mbedtls_cipher_info
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-525)
 
@@ -5495,8 +5371,6 @@ static inline size_t mbedtls_cipher_info_get_key_bitlen ( const mbedtls_cipher_i
 crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cipher.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-484)
 
 Источник: [cipher.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L473) · [cipher.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L484)
@@ -5529,8 +5403,6 @@ static inline mbedtls_cipher_mode_t mbedtls_cipher_info_get_mode ( const mbedtls
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-463)
 
@@ -5577,15 +5449,13 @@ static void aead_info(const mbedtls_cipher_context_t *ctx, size_t tag_len)
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_info_get_name`](../crypto.lm2#L23868):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-505)
 
@@ -5620,8 +5490,6 @@ static inline mbedtls_cipher_type_t mbedtls_cipher_info_get_type ( const mbedtls
 crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [cipher.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-444)
 
 Источник: [cipher.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L435) · [cipher.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L444)
@@ -5655,7 +5523,17 @@ static inline int mbedtls_cipher_info_has_variable_iv_size ( const mbedtls_ciphe
 crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e628d2c2d29ecf36"></a>
+**Пример на LMX · `mbedtls_cipher_info_has_variable_iv_size`**
+
+Сверим ответ `mbedtls_cipher_info_has_variable_iv_size` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация в заголовке:** [cipher.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-583)
 
@@ -5689,8 +5567,6 @@ static inline int mbedtls_cipher_info_has_variable_key_bitlen ( const mbedtls_ci
 ```lm2
 crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [cipher.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-564)
 
@@ -5734,15 +5610,13 @@ CHK(aead_encrypt(&ctx, tag_len,
                  iv1, sizeof(iv1), add_data1, sizeof(add_data1),
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_init`](../crypto.lm2#L24598):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-202)
 
@@ -5775,8 +5649,6 @@ const int * mbedtls_cipher_list ( void )
 ```lm2
 crypto\mbedtls\mbedtls_cipher_list()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [cipher.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-65)
 
@@ -5837,15 +5709,13 @@ int mbedtls_cipher_reset ( mbedtls_cipher_context_t * ctx )
     p += olen;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_reset`](../crypto.lm2#L24581):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-512)
 
@@ -5900,15 +5770,13 @@ int mbedtls_cipher_set_iv ( mbedtls_cipher_context_t * ctx , const unsigned char
     CHK(mbedtls_cipher_finish(ctx, p, &olen));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_set_iv`](../crypto.lm2#L17016):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-413)
 
@@ -5944,8 +5812,6 @@ int mbedtls_cipher_set_padding_mode ( mbedtls_cipher_context_t * ctx , mbedtls_c
 ```lm2
 crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1148)
 
@@ -5996,15 +5862,13 @@ exit:
  * Print out some information.
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_setkey`](../crypto.lm2#L16966):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-303)
 
@@ -6058,15 +5922,13 @@ int mbedtls_cipher_setup ( mbedtls_cipher_context_t * ctx , const mbedtls_cipher
 exit:
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_setup`](../crypto.lm2#L17214):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-246)
 
@@ -6108,8 +5970,6 @@ int MBEDTLS_DEPRECATED mbedtls_cipher_setup_psa ( mbedtls_cipher_context_t * ctx
 ```lm2
 crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-268)
 
@@ -6164,15 +6024,13 @@ CHK(mbedtls_cipher_write_tag(ctx, p, tag_len));
 p += tag_len;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_update`](../crypto.lm2#L17182):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-580)
 
@@ -6221,15 +6079,13 @@ p += olen;
 CHK(mbedtls_cipher_write_tag(ctx, p, tag_len));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_update_ad`](../crypto.lm2#L16983):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-532)
 
@@ -6278,15 +6134,13 @@ exit:
     return ret;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_cipher_write_tag`](../crypto.lm2#L17314):**
 
 ```lm2
 crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [cipher.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1208)
 
@@ -6324,7 +6178,18 @@ int mbedtls_cmac_self_test ( int verbose )
 crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_cf99d7e45cabf378"></a>
+**Пример на LMX · `mbedtls_cmac_self_test`**
+
+Проверим `CMAC` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [cmac.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-915)
 
@@ -6363,8 +6228,6 @@ int mbedtls_ct_memcmp ( const void * a , const void * b , size_t n )
 ```lm2
 crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [constant_time.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fconstant_time.c&lang=ru#line-67)
 
@@ -6406,7 +6269,7 @@ cleanup:
 #endif /* MBEDTLS_CTR_DRBG_C && MBEDTLS_ENTROPY_C */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_free`](../crypto.lm2#L24608):**
 
@@ -6414,7 +6277,18 @@ cleanup:
 crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_455beb97ea308731"></a>
+**Пример на LMX · `mbedtls_ctr_drbg_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    crypto\mbedtls\mbedtls_ctr_drbg_free(ctx)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_ctr_drbg_free`.
 
 **Реализация C:** [ctr_drbg.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-93)
 
@@ -6464,7 +6338,7 @@ if (argc < 2) {
 if ((f = fopen(argv[1], "wb+")) == NULL) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_init`](../crypto.lm2#L24615):**
 
@@ -6472,7 +6346,18 @@ if ((f = fopen(argv[1], "wb+")) == NULL) {
 crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b8598684b6849903"></a>
+**Пример на LMX · `mbedtls_ctr_drbg_init`**
+
+Вызовем `mbedtls_ctr_drbg_init` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    crypto\mbedtls\mbedtls_ctr_drbg_init(ctx)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [ctr_drbg.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-73)
 
@@ -6520,15 +6405,13 @@ int mbedtls_ctr_drbg_random ( void * p_rng , unsigned char * output , size_t out
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_random`](../crypto.lm2#L14236):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-696)
 
@@ -6583,8 +6466,6 @@ additional[:add_len] = additional_input
 crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ctr_drbg.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-609)
 
 Источник: [ctr_drbg.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L590) · [ctr_drbg.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L487) · [ctr_drbg.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L518)
@@ -6621,8 +6502,6 @@ int mbedtls_ctr_drbg_reseed ( mbedtls_ctr_drbg_context * ctx , const unsigned ch
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-504)
 
@@ -6689,15 +6568,13 @@ if (ret != 0) {
     goto cleanup;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_seed`](../crypto.lm2#L17421):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-535)
 
@@ -6733,8 +6610,6 @@ int mbedtls_ctr_drbg_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-949)
 
@@ -6777,8 +6652,6 @@ len должен быть не менее 32 (в byte), чтобы обеспе�
 crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ctr_drbg.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-121)
 
 Источник: [ctr_drbg.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L376) · [ctr_drbg.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L400)
@@ -6816,7 +6689,17 @@ int mbedtls_ctr_drbg_set_nonce_len ( mbedtls_ctr_drbg_context * ctx , size_t len
 crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_949a89670e975fe7"></a>
+**Пример на LMX · `mbedtls_ctr_drbg_set_nonce_len`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ctr_drbg_set_nonce_len`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ctr_drbg.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-127)
 
@@ -6864,15 +6747,13 @@ void mbedtls_ctr_drbg_set_prediction_resistance ( mbedtls_ctr_drbg_context * ctx
         ret = mbedtls_ctr_drbg_write_seed_file(&ctr_drbg, "seedfile");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../crypto.lm2#L17395):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-115)
 
@@ -6908,8 +6789,6 @@ void mbedtls_ctr_drbg_set_reseed_interval ( mbedtls_ctr_drbg_context * ctx , int
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-155)
 
@@ -6964,8 +6843,6 @@ ctx = initial_working_state
 crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ctr_drbg.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-411)
 
 Источник: [ctr_drbg.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L399) · [ctr_drbg.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L463) · [ctr_drbg.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L483)
@@ -7014,15 +6891,13 @@ int mbedtls_ctr_drbg_update_seed_file ( mbedtls_ctr_drbg_context * ctx , const c
             goto cleanup;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../crypto.lm2#L17330):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-753)
 
@@ -7071,15 +6946,13 @@ int mbedtls_ctr_drbg_write_seed_file ( mbedtls_ctr_drbg_context * ctx , const ch
         goto cleanup;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../crypto.lm2#L17339):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ctr_drbg.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-720)
 
@@ -7110,8 +6983,6 @@ void mbedtls_debug_set_threshold ( int threshold )
 ```lm2
 crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [debug.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdebug.c&lang=ru#line-36)
 
@@ -7155,8 +7026,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_crypt_cbc ( mbedtls_des3_context *
 crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-724)
 
 Источник: [des.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L321) · [des.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L346)
@@ -7193,8 +7062,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_crypt_ecb ( mbedtls_des3_context *
 crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-682)
 
 Источник: [des.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L302) · [des.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L316)
@@ -7227,8 +7094,6 @@ void mbedtls_des3_free ( mbedtls_des3_context * ctx )
 crypto\mbedtls\mbedtls_des3_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-284)
 
 Источник: [des.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L102) · [des.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L111)
@@ -7260,8 +7125,6 @@ void mbedtls_des3_init ( mbedtls_des3_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_des3_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-279)
 
@@ -7298,8 +7161,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set2key_dec ( mbedtls_des3_context
 crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-529)
 
 Источник: [des.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L204) · [des.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L217)
@@ -7334,8 +7195,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set2key_enc ( mbedtls_des3_context
 ```lm2
 crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-515)
 
@@ -7372,8 +7231,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set3key_dec ( mbedtls_des3_context
 crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-579)
 
 Источник: [des.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L236) · [des.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L249)
@@ -7408,8 +7265,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set3key_enc ( mbedtls_des3_context
 ```lm2
 crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-565)
 
@@ -7453,8 +7308,6 @@ DES-CBC буферное шифрование/дешифрование
 crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-626)
 
 Источник: [des.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L271) · [des.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L294)
@@ -7491,8 +7344,6 @@ DES-ECB блочное шифрование/дешифрование
 crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-594)
 
 Источник: [des.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L252) · [des.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L266)
@@ -7525,8 +7376,6 @@ void mbedtls_des_free ( mbedtls_des_context * ctx )
 crypto\mbedtls\mbedtls_des_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-270)
 
 Источник: [des.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L80) · [des.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L89)
@@ -7558,8 +7407,6 @@ void mbedtls_des_init ( mbedtls_des_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_des_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-265)
 
@@ -7599,8 +7446,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_key_check_key_parity ( const unsign
 crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-324)
 
 Источник: [des.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/des.c#L321) · [des.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L127) · [des.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L142)
@@ -7634,8 +7479,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_key_check_weak ( const unsigned cha
 ```lm2
 crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-381)
 
@@ -7671,8 +7514,6 @@ void mbedtls_des_key_set_parity ( unsigned char key [ MBEDTLS_DES_KEY_SIZE ] )
 crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-312)
 
 Источник: [des.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L113) · [des.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L125)
@@ -7705,7 +7546,18 @@ MBEDTLS_CHECK_RETURN_CRITICAL int mbedtls_des_self_test ( int verbose )
 crypto\mbedtls\mbedtls_des_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_7e7511bfd0c09f6e"></a>
+**Пример на LMX · `mbedtls_des_self_test`**
+
+Проверим `DES` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_des_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [des.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-834)
 
@@ -7739,8 +7591,6 @@ void mbedtls_des_setkey ( uint32_t SK [ 32 ] , const unsigned char key [ MBEDTLS
 ```lm2
 crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-395)
 
@@ -7777,8 +7627,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_setkey_dec ( mbedtls_des_context * 
 crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [des.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-474)
 
 Источник: [des.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L173) · [des.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L186)
@@ -7813,8 +7661,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_setkey_enc ( mbedtls_des_context * 
 ```lm2
 crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [des.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-464)
 
@@ -7860,8 +7706,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-393)
 
 Источник: [dhm.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L256) · [dhm.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L282)
@@ -7893,8 +7737,6 @@ void mbedtls_dhm_free ( mbedtls_dhm_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_dhm_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dhm.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-446)
 
@@ -7928,8 +7770,6 @@ size_t mbedtls_dhm_get_bitlen ( const mbedtls_dhm_context * ctx )
 crypto\mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-104)
 
 Источник: [dhm.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L287) · [dhm.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L295)
@@ -7962,7 +7802,17 @@ size_t mbedtls_dhm_get_len ( const mbedtls_dhm_context * ctx )
 crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_2638bc299427e9e9"></a>
+**Пример на LMX · `mbedtls_dhm_get_len`**
+
+Сверим ответ `mbedtls_dhm_get_len` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [dhm.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-109)
 
@@ -8000,8 +7850,6 @@ error code `MBEDTLS_ERR_MPI_XXX` в случае сбоя копирования
 crypto\mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-114)
 
 Источник: [dhm.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L307) · [dhm.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L319)
@@ -8031,8 +7879,6 @@ void mbedtls_dhm_init ( mbedtls_dhm_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_dhm_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dhm.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-99)
 
@@ -8078,8 +7924,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-224)
 
 Источник: [dhm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L152) · [dhm.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L184)
@@ -8121,8 +7965,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-309)
 
 Источник: [dhm.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L227) · [dhm.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L251)
@@ -8160,8 +8002,6 @@ error code `MBEDTLS_ERR_DHM_XXX` или `MBEDTLS_ERR_PEM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-470)
 
 Источник: [dhm.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L467) · [dhm.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L334) · [dhm.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L348)
@@ -8197,8 +8037,6 @@ error code `MBEDTLS_ERR_DHM_XXX` или `MBEDTLS_ERR_PEM_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dhm.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-615)
 
@@ -8239,8 +8077,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-147)
 
 Источник: [dhm.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L144) · [dhm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L126) · [dhm.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L148)
@@ -8280,8 +8116,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-290)
 
 Источник: [dhm.c:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L287) · [dhm.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L208) · [dhm.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L224)
@@ -8316,8 +8150,6 @@ int mbedtls_dhm_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [dhm.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-666)
 
@@ -8358,8 +8190,6 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [dhm.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-273)
 
 Источник: [dhm.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L270) · [dhm.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L189) · [dhm.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L204)
@@ -8394,8 +8224,6 @@ mbedtls_ecp_group_id mbedtls_ecc_group_from_psa ( psa_ecc_family_t family , size
 crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_util.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-262)
 
 Источник: [psa_util.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L90) · [psa_util.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L102)
@@ -8429,8 +8257,6 @@ psa_ecc_family_t mbedtls_ecc_group_to_psa ( mbedtls_ecp_group_id grpid , size_t 
 ```lm2
 crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_util.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-189)
 
@@ -8490,15 +8316,13 @@ if (ret != 0) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_calc_secret`](../crypto.lm2#L17847):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-667)
 
@@ -8531,8 +8355,6 @@ int mbedtls_ecdh_can_do ( mbedtls_ecp_group_id gid )
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_can_do(input_gid)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-39)
 
@@ -8583,8 +8405,6 @@ error code MBEDTLS_MPI_XXX при сбое.
 crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdh.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-124)
 
 Источник: [ecdh.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L195) · [ecdh.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L226)
@@ -8620,8 +8440,6 @@ void mbedtls_ecdh_enable_restart ( mbedtls_ecdh_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-233)
 
@@ -8667,15 +8485,13 @@ exit:
 #endif /* MBEDTLS_ECDH_C && MBEDTLS_ECP_DP_CURVE25519_ENABLED &&
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_free`](../crypto.lm2#L24692):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-242)
 
@@ -8722,8 +8538,6 @@ error code MBEDTLS_MPI_XXX при сбое.
 crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdh.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-81)
 
 Источник: [ecdh.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L166) · [ecdh.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L191)
@@ -8757,8 +8571,6 @@ mbedtls_ecp_group_id mbedtls_ecdh_get_grp_id ( mbedtls_ecdh_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-147)
 
@@ -8800,8 +8612,6 @@ int mbedtls_ecdh_get_params ( mbedtls_ecdh_context * ctx , const mbedtls_ecp_key
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-445)
 
@@ -8847,15 +8657,13 @@ mbedtls_ctr_drbg_init(&ctr_drbg);
 mbedtls_printf("  . Seed the random number generator...");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_init`](../crypto.lm2#L24698):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-159)
 
@@ -8914,15 +8722,13 @@ if (ret != 0) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_make_params`](../crypto.lm2#L17862):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-337)
 
@@ -8981,15 +8787,13 @@ if (ret != 0) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_make_public`](../crypto.lm2#L17876):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-537)
 
@@ -9045,15 +8849,13 @@ if (ret != 0) {
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_read_params`](../crypto.lm2#L17772):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-385)
 
@@ -9108,15 +8910,13 @@ if (ret != 0) {
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_read_public`](../crypto.lm2#L17790):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-589)
 
@@ -9169,15 +8969,13 @@ ret = mbedtls_ecdh_make_params(&ctx_cli, &cli_olen, cli_to_srv,
                                sizeof(cli_to_srv),
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdh_setup`](../crypto.lm2#L17804):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdh.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-193)
 
@@ -9211,7 +9009,17 @@ int mbedtls_ecdsa_can_do ( mbedtls_ecp_group_id gid )
 crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0b17f78b1f5992b4"></a>
+**Пример на LMX · `mbedtls_ecdsa_can_do`**
+
+Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_ecdsa_can_do(gid)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [ecdsa.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-226)
 
@@ -9253,8 +9061,6 @@ der несовместим с `bits.` der имеет неверный форма
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_util.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-556)
 
@@ -9300,15 +9106,13 @@ exit:
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdsa_free`](../crypto.lm2#L24709):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-807)
 
@@ -9347,8 +9151,6 @@ int mbedtls_ecdsa_from_keypair ( mbedtls_ecdsa_context * ctx , const mbedtls_ecp
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-784)
 
@@ -9403,15 +9205,13 @@ mbedtls_ecp_group_id grp_id = mbedtls_ecp_keypair_get_group_id(&ctx_sign);
 const mbedtls_ecp_curve_info *curve_info =
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdsa_genkey`](../crypto.lm2#L17948):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-767)
 
@@ -9457,15 +9257,13 @@ memset(message, 0x25, sizeof(message));
 if (argc != 1) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdsa_init`](../crypto.lm2#L24715):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-799)
 
@@ -9507,8 +9305,6 @@ int mbedtls_ecdsa_raw_to_der ( size_t bits , const unsigned char * raw , size_t 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_util.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-433)
 
@@ -9566,15 +9362,13 @@ if ((ret = mbedtls_ecdsa_read_signature(&ctx_verify,
 mbedtls_printf(" ok\n");
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdsa_read_signature`](../crypto.lm2#L17930):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-694)
 
@@ -9623,8 +9417,6 @@ int mbedtls_ecdsa_read_signature_restartable ( mbedtls_ecdsa_context * ctx , con
 crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdsa.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-705)
 
 Источник: [ecdsa.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L702) · [ecdsa.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L561) · [ecdsa.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L592)
@@ -9657,8 +9449,6 @@ void mbedtls_ecdsa_restart_free ( mbedtls_ecdsa_restart_ctx * ctx )
 crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdsa.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-834)
 
 Источник: [ecdsa.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L831) · [ecdsa.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L660) · [ecdsa.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L667)
@@ -9690,8 +9480,6 @@ void mbedtls_ecdsa_restart_init ( mbedtls_ecdsa_restart_ctx * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-820)
 
@@ -9742,8 +9530,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdsa.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-371)
 
 Источник: [ecdsa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L125) · [ecdsa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L162)
@@ -9793,8 +9579,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-461)
 
@@ -9849,8 +9633,6 @@ NULL , если `f_rng_blind` не требует parameter context.
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-388)
 
@@ -9909,8 +9691,6 @@ NULL , если `f_rng` не требует parameter context.
 crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdsa.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-244)
 
 Источник: [ecdsa.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L216) · [ecdsa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L271)
@@ -9956,8 +9736,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-587)
 
@@ -10007,8 +9785,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-479)
 
@@ -10076,15 +9852,13 @@ if ((ret = mbedtls_ecdsa_write_signature(&ctx_sign, MBEDTLS_MD_SHA256,
 mbedtls_printf(" ok (signature length = %u)\n", (unsigned int) sig_len);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecdsa_write_signature`](../crypto.lm2#L17982):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecdsa.c:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-679)
 
@@ -10136,8 +9910,6 @@ error code MBEDTLS_ERR_ASN1_XXX при сбое.
 crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecdsa.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-630)
 
 Источник: [ecdsa.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L481) · [ecdsa.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L522)
@@ -10173,8 +9945,6 @@ int mbedtls_ecjpake_check ( const mbedtls_ecjpake_context * ctx )
 crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecjpake.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-142)
 
 Источник: [ecjpake.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L139) · [ecjpake.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L133) · [ecjpake.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L142)
@@ -10205,15 +9975,13 @@ int mbedtls_ecjpake_derive_secret ( mbedtls_ecjpake_context * ctx , unsigned cha
 Получите общий секрет (TLS: Pre-Master Secret).
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_derive_secret`](../crypto.lm2#L18130):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-759)
 
@@ -10249,8 +10017,6 @@ NULL, он должен указывать на инициализированн
 crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecjpake.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-70)
 
 Источник: [ecjpake.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L67) · [ecjpake.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L272) · [ecjpake.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L280)
@@ -10283,8 +10049,6 @@ void mbedtls_ecjpake_init ( mbedtls_ecjpake_context * ctx )
 crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecjpake.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-50)
 
 Источник: [ecjpake.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L47) · [ecjpake.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L82) · [ecjpake.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L88)
@@ -10314,15 +10078,13 @@ int mbedtls_ecjpake_read_round_one ( mbedtls_ecjpake_context * ctx , const unsig
 Прочтите и обработайте сообщение первого раунда.
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_read_round_one`](../crypto.lm2#L18053):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-516)
 
@@ -10353,15 +10115,13 @@ int mbedtls_ecjpake_read_round_two ( mbedtls_ecjpake_context * ctx , const unsig
 Прочитайте и обработайте сообщение второго раунда (C: 7.4.2.5, S: 7.4.2.6)).
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_read_round_two`](../crypto.lm2#L18064):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-566)
 
@@ -10394,8 +10154,6 @@ int mbedtls_ecjpake_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C — варианты исходников:** [ecjpake.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-831) · [ecjpake.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1053)
 
@@ -10431,8 +10189,6 @@ int mbedtls_ecjpake_set_point_format ( mbedtls_ecjpake_context * ctx , int point
 crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecjpake.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-126)
 
 Источник: [ecjpake.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L118) · [ecjpake.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L130)
@@ -10465,7 +10221,7 @@ int mbedtls_ecjpake_setup ( mbedtls_ecjpake_context * ctx , mbedtls_ecjpake_role
 context настройки
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. В настоящее время стандартом разрешены только значения хеша/кривой — #MBEDTLS_MD_SHA256/#MBEDTLS_ECP_DP_SECP256R1.
 
@@ -10474,8 +10230,6 @@ context настройки
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-93)
 
@@ -10507,15 +10261,13 @@ int mbedtls_ecjpake_write_round_one ( mbedtls_ecjpake_context * ctx , unsigned c
 Сгенерируйте и запишите первое сообщение (TLS: содержимое расширения Client/ServerHello, исключая type расширения и длину в byte).
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_write_round_one`](../crypto.lm2#L18146):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-529)
 
@@ -10547,15 +10299,13 @@ int mbedtls_ecjpake_write_round_two ( mbedtls_ecjpake_context * ctx , unsigned c
 Сгенерируйте и напишите сообщение второго раунда (TLS: содержимое Client/ServerKeyExchange).
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_write_round_two`](../crypto.lm2#L18162):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-652)
 
@@ -10587,15 +10337,13 @@ int mbedtls_ecjpake_write_shared_key ( mbedtls_ecjpake_context * ctx , unsigned 
 Запишите материал общего ключа, который будет передан в function key derivation, как описано в RFC8236.
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../crypto.lm2#L18178):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecjpake.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-793)
 
@@ -10633,8 +10381,6 @@ int mbedtls_ecp_check_budget ( const mbedtls_ecp_group * grp , mbedtls_ecp_resta
 ```lm2
 crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-248)
 
@@ -10675,8 +10421,6 @@ int mbedtls_ecp_check_privkey ( const mbedtls_ecp_group * grp , const mbedtls_mp
 crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3022)
 
 Источник: [ecp.c:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3019) · [ecp.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1132) · [ecp.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1151)
@@ -10713,8 +10457,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое р
 ```lm2
 crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3357)
 
@@ -10757,8 +10499,6 @@ int mbedtls_ecp_check_pubkey ( const mbedtls_ecp_group * grp , const mbedtls_ecp
 crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:2998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2998)
 
 Источник: [ecp.c:2995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2995) · [ecp.h:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1102) · [ecp.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1129)
@@ -10795,8 +10535,6 @@ int mbedtls_ecp_copy ( mbedtls_ecp_point * P , const mbedtls_ecp_point * Q )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-619)
 
@@ -10845,15 +10583,13 @@ dump_pubkey("  + Public key: ", &ctx_sign);
  */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_curve_info_from_grp_id`](../crypto.lm2#L12087):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-430)
 
@@ -10890,8 +10626,6 @@ NULL при сбое.
 crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-466)
 
 Источник: [ecp.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L463) · [ecp.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L578) · [ecp.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L587)
@@ -10927,8 +10661,6 @@ NULL при сбое.
 crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-448)
 
 Источник: [ecp.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L445) · [ecp.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L567) · [ecp.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L576)
@@ -10962,8 +10694,6 @@ const mbedtls_ecp_curve_info * mbedtls_ecp_curve_list ( void )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_curve_list()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [ecp.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-398)
 
@@ -11021,15 +10751,13 @@ if ((ret = mbedtls_ecp_set_public_key(grp_id, &ctx_verify, &Q)) != 0) {
     goto exit;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_export`](../crypto.lm2#L14896):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3413)
 
@@ -11066,8 +10794,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3160)
 
@@ -11107,8 +10833,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3149)
 
@@ -11150,8 +10874,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3132)
 
 Источник: [ecp.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1174) · [ecp.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1201)
@@ -11190,8 +10912,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3108)
 
 Источник: [ecp.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1154) · [ecp.h:1169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1169)
@@ -11223,8 +10943,6 @@ mbedtls_ecp_curve_type mbedtls_ecp_get_type ( const mbedtls_ecp_group * grp )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-488)
 
@@ -11261,8 +10979,6 @@ static inline int mbedtls_ecp_group_a_is_minus_3 ( const mbedtls_ecp_group * grp
 ```lm2
 crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ecp.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-1011)
 
@@ -11301,8 +11017,6 @@ int mbedtls_ecp_group_copy ( mbedtls_ecp_group * dst , const mbedtls_ecp_group *
 crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-633)
 
 Источник: [ecp.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L630) · [ecp.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L671) · [ecp.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L682)
@@ -11337,8 +11051,6 @@ NULL, он должен указывать на инициализированн
 crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-573)
 
 Источник: [ecp.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L570) · [ecp.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L621) · [ecp.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L628)
@@ -11372,8 +11084,6 @@ void mbedtls_ecp_group_init ( mbedtls_ecp_group * grp )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-514)
 
@@ -11414,8 +11124,6 @@ int mbedtls_ecp_group_load ( mbedtls_ecp_group * grp , mbedtls_ecp_group_id id )
 crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp_curves.c:4754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp_curves.c&lang=ru#line-4754)
 
 Источник: [ecp_curves.c:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp_curves.c#L4751) · [ecp.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L845) · [ecp.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L862)
@@ -11450,8 +11158,6 @@ const mbedtls_ecp_group_id * mbedtls_ecp_grp_id_list ( void )
 crypto\mbedtls\mbedtls_ecp_grp_id_list()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [ecp.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-406)
 
 Источник: [ecp.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L403) · [ecp.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L540) · [ecp.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L554)
@@ -11480,7 +11186,7 @@ int mbedtls_ecp_is_zero ( mbedtls_ecp_point * pt )
 
 **Результат:** `1`, если точка равна нулю.
 `0`, если точка ненулевая.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ecp_is_zero`](../crypto.lm2#L24795):**
 
@@ -11488,7 +11194,17 @@ int mbedtls_ecp_is_zero ( mbedtls_ecp_point * pt )
 crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f9de9a19508f4f61"></a>
+**Пример на LMX · `mbedtls_ecp_is_zero`**
+
+Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_ecp_is_zero(pt)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [ecp.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-655)
 
@@ -11525,8 +11241,6 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое р
 crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3395)
 
 Источник: [ecp.h:1445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1445) · [ecp.h:1458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1458)
@@ -11560,8 +11274,6 @@ NULL, он должен указывать на инициализированн
 ```lm2
 crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-605)
 
@@ -11608,15 +11320,13 @@ dump_pubkey("  + Public key: ", &ctx_sign);
 /*
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_keypair_get_group_id`](../crypto.lm2#L24001):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3404)
 
@@ -11649,8 +11359,6 @@ void mbedtls_ecp_keypair_init ( mbedtls_ecp_keypair * key )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-536)
 
@@ -11698,8 +11406,6 @@ f_rng для рандомизации некоторых промежуточн�
 crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2683)
 
 Источник: [ecp.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L927) · [ecp.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L956)
@@ -11745,8 +11451,6 @@ int mbedtls_ecp_mul_restartable ( mbedtls_ecp_group * grp , mbedtls_ecp_point * 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2668)
 
@@ -11797,8 +11501,6 @@ int mbedtls_ecp_muladd ( mbedtls_ecp_group * grp , mbedtls_ecp_point * R , const
 ```lm2
 crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:2875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2875)
 
@@ -11852,8 +11554,6 @@ int mbedtls_ecp_muladd_restartable ( mbedtls_ecp_group * grp , mbedtls_ecp_point
 crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2771)
 
 Источник: [ecp.c:2767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2767) · [ecp.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1055) · [ecp.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1095)
@@ -11891,8 +11591,6 @@ int mbedtls_ecp_point_cmp ( const mbedtls_ecp_point * P , const mbedtls_ecp_poin
 ```lm2
 crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-663)
 
@@ -11938,15 +11636,13 @@ exit:
           ECPARAMS */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_point_free`](../crypto.lm2#L24812):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-546)
 
@@ -11992,15 +11688,13 @@ void mbedtls_ecp_point_init ( mbedtls_ecp_point * pt )
     const char *pers = "ecdsa";
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_point_init`](../crypto.lm2#L24818):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-504)
 
@@ -12046,8 +11740,6 @@ int mbedtls_ecp_point_read_binary ( const mbedtls_ecp_group * grp , mbedtls_ecp_
 crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-771)
 
 Источник: [ecp.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L768) · [ecp.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L767) · [ecp.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L792)
@@ -12085,8 +11777,6 @@ error code `MBEDTLS_ERR_MPI_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-678)
 
@@ -12129,8 +11819,6 @@ int mbedtls_ecp_point_write_binary ( const mbedtls_ecp_group * grp , const mbedt
 ```lm2
 crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-693)
 
@@ -12178,8 +11866,6 @@ int mbedtls_ecp_read_key ( mbedtls_ecp_group_id grp_id , mbedtls_ecp_keypair * k
 crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3196)
 
 Источник: [ecp.c:3193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3193) · [ecp.h:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1284) · [ecp.h:1317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1317)
@@ -12214,8 +11900,6 @@ NULL, он должен указывать на инициализированн
 crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-230)
 
 Источник: [ecp.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L227) · [ecp.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L648) · [ecp.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L655)
@@ -12248,8 +11932,6 @@ void mbedtls_ecp_restart_init ( mbedtls_ecp_restart_ctx * ctx )
 crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-219)
 
 Источник: [ecp.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L216) · [ecp.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L640) · [ecp.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L646)
@@ -12281,8 +11963,6 @@ int mbedtls_ecp_restart_is_enabled ( void )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [ecp.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-118)
 
@@ -12318,8 +11998,6 @@ int mbedtls_ecp_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3548)
 
@@ -12376,8 +12054,6 @@ Set ecp_max_ops
 crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-110)
 
 Источник: [ecp.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L107) · [ecp.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L447) · [ecp.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L510)
@@ -12433,15 +12109,13 @@ if ((ret = mbedtls_ecp_set_public_key(grp_id, &ctx_verify, &Q)) != 0) {
  */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_set_public_key`](../crypto.lm2#L13238):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3172)
 
@@ -12478,8 +12152,6 @@ int mbedtls_ecp_set_zero ( mbedtls_ecp_point * pt )
 ```lm2
 crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-641)
 
@@ -12522,8 +12194,6 @@ int mbedtls_ecp_tls_read_group ( mbedtls_ecp_group * grp , const unsigned char *
 crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-913)
 
 Источник: [ecp.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L910) · [ecp.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L864) · [ecp.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L881)
@@ -12564,8 +12234,6 @@ int mbedtls_ecp_tls_read_group_id ( mbedtls_ecp_group_id * grp , const unsigned 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-929)
 
@@ -12610,8 +12278,6 @@ error code `MBEDTLS_ERR_MPI_XXX` при сбое инициализации.
 crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-846)
 
 Источник: [ecp.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L840) · [ecp.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L796) · [ecp.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L814)
@@ -12650,8 +12316,6 @@ int mbedtls_ecp_tls_write_group ( const mbedtls_ecp_group * grp , size_t * olen 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-966)
 
@@ -12696,8 +12360,6 @@ struct { непрозрачная точка <1..2^8-1>;
 ```lm2
 crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-879)
 
@@ -12744,8 +12406,6 @@ mbedtls_ecp_write_key() устарел и будет удален в будущ�
 crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ecp.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3277)
 
 Источник: [ecp.c:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3273) · [ecp.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1321) · [ecp.h:1365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1365)
@@ -12782,8 +12442,6 @@ int mbedtls_ecp_write_key_ext ( const mbedtls_ecp_keypair * key , size_t * olen 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3309)
 
@@ -12840,15 +12498,13 @@ static void dump_pubkey(const char *title, mbedtls_ecdsa_context *key)
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_ecp_write_public_key`](../crypto.lm2#L14851):**
 
 ```lm2
 crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ecp.c:3344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3344)
 
@@ -12885,8 +12541,6 @@ int mbedtls_entropy_add_source ( mbedtls_entropy_context * ctx , mbedtls_entropy
 ```lm2
 random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-86)
 
@@ -12927,15 +12581,13 @@ cleanup:
 #endif /* MBEDTLS_CTR_DRBG_C && MBEDTLS_ENTROPY_C */
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_entropy_free`](../random.lm2#L755):**
 
 ```lm2
 random\mbedtls\mbedtls_entropy_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-62)
 
@@ -12971,8 +12623,6 @@ int mbedtls_entropy_func ( void * data , unsigned char * output , size_t len )
 random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [entropy.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-270)
 
 Источник: [entropy.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L175) · [entropy.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L186)
@@ -13006,8 +12656,6 @@ thread-safe оболочка для entropy_gather_internal()
 ```lm2
 random\mbedtls\mbedtls_entropy_gather(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-249)
 
@@ -13051,15 +12699,13 @@ if (ret != 0) {
     mbedtls_printf("failed in mbedtls_ctr_drbg_seed: %d\n", ret);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN). Условия запуска: Путь выходного файла первым аргументом; файл будет создан или перезаписан.
+Первый аргумент задаёт путь к выходному файлу. Существующий файл будет перезаписан. Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_entropy_init`](../random.lm2#L761):**
 
 ```lm2
 random\mbedtls\mbedtls_entropy_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-27)
 
@@ -13096,8 +12742,6 @@ int mbedtls_entropy_self_test ( int verbose )
 ```lm2
 random\mbedtls\mbedtls_entropy_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-603)
 
@@ -13140,8 +12784,6 @@ int mbedtls_entropy_source_self_test ( int verbose )
 random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [entropy.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-550)
 
 Источник: [entropy.c:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/entropy.c#L539) · [entropy.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L253) · [entropy.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L266)
@@ -13176,8 +12818,6 @@ int mbedtls_entropy_update_manual ( mbedtls_entropy_context * ctx , const unsign
 random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [entropy.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-173)
 
 Источник: [entropy.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L188) · [entropy.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L198)
@@ -13209,8 +12849,6 @@ int mbedtls_entropy_update_nv_seed ( mbedtls_entropy_context * ctx )
 ```lm2
 random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-383)
 
@@ -13245,8 +12883,6 @@ int mbedtls_entropy_update_seed_file ( mbedtls_entropy_context * ctx , const cha
 random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [entropy.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-442)
 
 Источник: [entropy.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L226) · [entropy.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L238)
@@ -13279,8 +12915,6 @@ int mbedtls_entropy_write_seed_file ( mbedtls_entropy_context * ctx , const char
 ```lm2
 random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [entropy.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-406)
 
@@ -13323,8 +12957,6 @@ static inline int mbedtls_error_add ( int high , int low , const char * file , i
 crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [error.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142)
 
 Источник: [error.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L124) · [error.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L142)
@@ -13352,8 +12984,6 @@ extern void mbedtls_free ( void * ptr )
 ```lm2
 crypto\mbedtls\mbedtls_free(input_ptr)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-52)
 
@@ -13399,8 +13029,6 @@ int mbedtls_gcm_auth_decrypt ( mbedtls_gcm_context * ctx , size_t length , const
 ```lm2
 crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [gcm.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-738)
 
@@ -13449,8 +13077,6 @@ int mbedtls_gcm_crypt_and_tag ( mbedtls_gcm_context * ctx , int mode , size_t le
 crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-703)
 
 Источник: [gcm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L115) · [gcm.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L165)
@@ -13492,8 +13118,6 @@ int mbedtls_gcm_finish ( mbedtls_gcm_context * ctx , unsigned char * output , si
 crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-650)
 
 Источник: [gcm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L323) · [gcm.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L356)
@@ -13523,8 +13147,6 @@ void mbedtls_gcm_free ( mbedtls_gcm_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_gcm_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [gcm.c:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-770)
 
@@ -13560,8 +13182,6 @@ function не привязывает context GCM к конкретному ши�
 crypto\mbedtls\mbedtls_gcm_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-53)
 
 Источник: [gcm.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/gcm.c#L50) · [gcm.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L81) · [gcm.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L92)
@@ -13594,8 +13214,6 @@ int mbedtls_gcm_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_gcm_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [gcm.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-1017)
 
@@ -13633,8 +13251,6 @@ error code, зависящий от шифрования, в случае сбо
 crypto\mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-162)
 
 Источник: [gcm.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L94) · [gcm.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L110)
@@ -13669,8 +13285,6 @@ int mbedtls_gcm_starts ( mbedtls_gcm_context * ctx , int mode , const unsigned c
 ```lm2
 crypto\mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [gcm.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-377)
 
@@ -13724,8 +13338,6 @@ int mbedtls_gcm_update ( mbedtls_gcm_context * ctx , const unsigned char * input
 crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-564)
 
 Источник: [gcm.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L265) · [gcm.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L318)
@@ -13772,8 +13384,6 @@ mbedtls_gcm_context::add_len  и mbedtls_gcm_context::len указывают н�
 crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [gcm.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-467)
 
 Источник: [gcm.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/gcm.c#L450) · [gcm.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L241) · [gcm.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L261)
@@ -13807,8 +13417,6 @@ const char * mbedtls_high_level_strerr ( int error_code )
 ```lm2
 crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [error.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-174)
 
@@ -13851,8 +13459,6 @@ int mbedtls_hkdf ( const mbedtls_md_info_t * md , const unsigned char * salt , s
 ```lm2
 crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hkdf.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-16)
 
@@ -13899,8 +13505,6 @@ int mbedtls_hkdf_expand ( const mbedtls_md_info_t * md , const unsigned char * p
 crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hkdf.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-63)
 
 Источник: [hkdf.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L90) · [hkdf.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L116)
@@ -13945,8 +13549,6 @@ int mbedtls_hkdf_extract ( const mbedtls_md_info_t * md , const unsigned char * 
 crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hkdf.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-36)
 
 Источник: [hkdf.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L61) · [hkdf.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L85)
@@ -13976,8 +13578,6 @@ void mbedtls_hmac_drbg_free ( mbedtls_hmac_drbg_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-408)
 
@@ -14016,8 +13616,6 @@ HMAC_DRBG .
 crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-33)
 
 Источник: [hmac_drbg.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L30) · [hmac_drbg.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L104) · [hmac_drbg.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L116)
@@ -14055,8 +13653,6 @@ HMAC_DRBG случайная function
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-382)
 
@@ -14107,8 +13703,6 @@ HMAC_DRBG случайная function с дополнительными данн
 crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-306)
 
 Источник: [hmac_drbg.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L302) · [hmac_drbg.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L315) · [hmac_drbg.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L346)
@@ -14147,8 +13741,6 @@ HMAC_DRBG пересев: 10.1.2.4 + 9.2
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-210)
 
@@ -14194,8 +13786,6 @@ context p_entropy, buffer для заполнения и длина buffer. f_en
 crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-222)
 
 Источник: [hmac_drbg.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L216) · [hmac_drbg.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L159) · [hmac_drbg.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L186)
@@ -14233,8 +13823,6 @@ int mbedtls_hmac_drbg_seed_buf ( mbedtls_hmac_drbg_context * ctx , const mbedtls
 crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-97)
 
 Источник: [hmac_drbg.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L94) · [hmac_drbg.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L208) · [hmac_drbg.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L221)
@@ -14268,7 +13856,18 @@ int mbedtls_hmac_drbg_self_test ( int verbose )
 crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3d7c399fec9194fc"></a>
+**Пример на LMX · `mbedtls_hmac_drbg_self_test`**
+
+Проверим `HMAC_DRBG` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C — варианты исходников:** [hmac_drbg.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-503) · [hmac_drbg.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-568)
 
@@ -14304,8 +13903,6 @@ void mbedtls_hmac_drbg_set_entropy_len ( mbedtls_hmac_drbg_context * ctx , size_
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-289)
 
@@ -14343,8 +13940,6 @@ void mbedtls_hmac_drbg_set_prediction_resistance ( mbedtls_hmac_drbg_context * c
 crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-280)
 
 Источник: [hmac_drbg.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L277) · [hmac_drbg.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L225) · [hmac_drbg.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L238)
@@ -14381,8 +13976,6 @@ void mbedtls_hmac_drbg_set_reseed_interval ( mbedtls_hmac_drbg_context * ctx , i
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-297)
 
@@ -14422,8 +14015,6 @@ int mbedtls_hmac_drbg_update ( mbedtls_hmac_drbg_context * ctx , const unsigned 
 crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-43)
 
 Источник: [hmac_drbg.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L40) · [hmac_drbg.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L268) · [hmac_drbg.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L285)
@@ -14460,8 +14051,6 @@ int mbedtls_hmac_drbg_update_seed_file ( mbedtls_hmac_drbg_context * ctx , const
 crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [hmac_drbg.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-457)
 
 Источник: [hmac_drbg.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L402) · [hmac_drbg.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L416)
@@ -14496,8 +14085,6 @@ int mbedtls_hmac_drbg_write_seed_file ( mbedtls_hmac_drbg_context * ctx , const 
 ```lm2
 crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [hmac_drbg.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-426)
 
@@ -14535,8 +14122,6 @@ AES-ECB расшифровка блока
 crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-945)
 
 Источник: [aes.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L941) · [aes.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L598) · [aes.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L610)
@@ -14573,8 +14158,6 @@ AES-ECB блочное шифрование
 crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [aes.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-883)
 
 Источник: [aes.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L879) · [aes.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L581) · [aes.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L593)
@@ -14609,8 +14192,6 @@ MD5 Блок данных процесса (только для внутренн
 ```lm2
 crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md5.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-64)
 
@@ -14647,8 +14228,6 @@ RIPEMD-160  Блок данных процесса (только для внут
 crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ripemd160.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-69)
 
 Источник: [ripemd160.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L66) · [ripemd160.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L97) · [ripemd160.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L105)
@@ -14675,7 +14254,7 @@ int mbedtls_internal_sha1_process ( mbedtls_sha1_context * ctx , const unsigned 
 SHA-1  Блок данных процесса (только для внутреннего использования).
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
 
@@ -14684,8 +14263,6 @@ SHA-1  Блок данных процесса (только для внутре�
 ```lm2
 crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-65)
 
@@ -14713,15 +14290,13 @@ int mbedtls_internal_sha256_process ( mbedtls_sha256_context * ctx , const unsig
 Эта function обрабатывает один блок данных в рамках текущего вычисления SHA-256 . Эта function предназначена только для внутреннего использования.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_internal_sha256_process`](../crypto.lm2#L20929):**
 
 ```lm2
 crypto\mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-632)
 
@@ -14749,15 +14324,13 @@ int mbedtls_internal_sha512_process ( mbedtls_sha512_context * ctx , const unsig
 Эта function обрабатывает один блок данных в рамках текущего вычисления SHA-512 . Эта function предназначена только для внутреннего использования.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_internal_sha512_process`](../crypto.lm2#L21064):**
 
 ```lm2
 crypto\mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-748)
 
@@ -14791,8 +14364,6 @@ static inline int mbedtls_key_owner_id_equal ( mbedtls_key_owner_id_t id1 , mbed
 ```lm2
 crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_platform.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57)
 
@@ -14829,8 +14400,6 @@ int mbedtls_lms_calculate_public_key ( mbedtls_lms_public_t * ctx , const mbedtl
 ```lm2
 crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lms.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-654)
 
@@ -14871,8 +14440,6 @@ int mbedtls_lms_export_public_key ( const mbedtls_lms_public_t * ctx , unsigned 
 ```lm2
 crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lms.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-276)
 
@@ -14917,8 +14484,6 @@ int mbedtls_lms_generate_private_key ( mbedtls_lms_private_t * ctx , mbedtls_lms
 crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-571)
 
 Источник: [lms.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L340) · [lms.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L364)
@@ -14958,8 +14523,6 @@ int mbedtls_lms_import_public_key ( mbedtls_lms_public_t * ctx , const unsigned 
 crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-242)
 
 Источник: [lms.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L251) · [lms.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L270)
@@ -14989,8 +14552,6 @@ void mbedtls_lms_private_free ( mbedtls_lms_private_t * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lms.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-542)
 
@@ -15022,8 +14583,6 @@ void mbedtls_lms_private_init ( mbedtls_lms_private_t * ctx )
 crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-537)
 
 Источник: [lms.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L325) · [lms.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L330)
@@ -15054,8 +14613,6 @@ void mbedtls_lms_public_free ( mbedtls_lms_public_t * ctx )
 crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-233)
 
 Источник: [lms.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L243) · [lms.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L249)
@@ -15085,8 +14642,6 @@ void mbedtls_lms_public_init ( mbedtls_lms_public_t * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [lms.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-228)
 
@@ -15134,8 +14689,6 @@ int mbedtls_lms_sign ( mbedtls_lms_private_t * ctx , mbedtls_f_rng_t * f_rng , v
 crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-704)
 
 Источник: [lms.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L392) · [lms.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L429)
@@ -15175,8 +14728,6 @@ int mbedtls_lms_verify ( const mbedtls_lms_public_t * ctx , const unsigned char 
 crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [lms.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-304)
 
 Источник: [lms.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L300) · [lms.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L320)
@@ -15211,7 +14762,17 @@ const char * mbedtls_low_level_strerr ( int error_code )
 crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_55436e5495f22bfd"></a>
+**Пример на LMX · `mbedtls_low_level_strerr`**
+
+Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [error.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-537)
 
@@ -15251,8 +14812,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md ( const mbedtls_md_info_t * md_info 
 crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-685)
 
 Источник: [md.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L318) · [md.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L337)
@@ -15291,8 +14850,6 @@ int mbedtls_md5 ( const unsigned char * input , size_t ilen , unsigned char outp
 crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md5.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-317)
 
 Источник: [md5.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L314) · [md5.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L152) · [md5.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L166)
@@ -15325,8 +14882,6 @@ void mbedtls_md5_clone ( mbedtls_md5_context * dst , const mbedtls_md5_context *
 ```lm2
 crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md5.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-41)
 
@@ -15363,8 +14918,6 @@ MD5 окончательный дайджест
 crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md5.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-255)
 
 Источник: [md5.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L120) · [md5.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L133)
@@ -15396,8 +14949,6 @@ void mbedtls_md5_free ( mbedtls_md5_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_md5_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md5.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-32)
 
@@ -15435,8 +14986,6 @@ http://www.ietf.org/rfc/rfc1321.txt.
 crypto\mbedtls\mbedtls_md5_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md5.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-27)
 
 Источник: [md5.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L7) · [md5.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L50) · [md5.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L60)
@@ -15471,7 +15020,18 @@ int mbedtls_md5_self_test ( int verbose )
 crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_dc4c752f7b206c5b"></a>
+**Пример на LMX · `mbedtls_md5_self_test`**
+
+Проверим `MD5` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_md5_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [md5.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-385)
 
@@ -15506,8 +15066,6 @@ MD5 Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_md5_starts(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md5.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-50)
 
@@ -15544,8 +15102,6 @@ MD5 buffer процесса
 ```lm2
 crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md5.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-203)
 
@@ -15588,8 +15144,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_clone ( mbedtls_md_context_t * dst ,
 crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-334)
 
 Источник: [md.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L199) · [md.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L223)
@@ -15628,8 +15182,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_file ( const mbedtls_md_info_t * md_
 crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-919)
 
 Источник: [md.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L389) · [md.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L407)
@@ -15666,8 +15218,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_finish ( mbedtls_md_context_t * ctx 
 ```lm2
 crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-627)
 
@@ -15715,15 +15265,13 @@ int main(void)
 {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_free`](../crypto.lm2#L24957):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-261)
 
@@ -15756,8 +15304,6 @@ const char * mbedtls_md_get_name ( const mbedtls_md_info_t * md_info )
 ```lm2
 crypto\mbedtls\mbedtls_md_get_name(input_md_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-893)
 
@@ -15803,15 +15349,13 @@ CHK(mbedtls_md_hmac_finish(&ctx, out));
 print_buf("msg2", out, mbedtls_md_get_size(info));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_get_size`](../crypto.lm2#L24062):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_get_size(input_md_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-746)
 
@@ -15845,7 +15389,17 @@ static inline unsigned char mbedtls_md_get_size_from_type ( mbedtls_md_type_t md
 crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3526697e9aa236d2"></a>
+**Пример на LMX · `mbedtls_md_get_size_from_type`**
+
+Сверим ответ `mbedtls_md_get_size_from_type` с контрольным значением `expected` того же типа.
+
+```lm2
+uchar: observed crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация в заголовке:** [md.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-246)
 
@@ -15878,8 +15432,6 @@ mbedtls_md_type_t mbedtls_md_get_type ( const mbedtls_md_info_t * md_info )
 ```lm2
 crypto\mbedtls\mbedtls_md_get_type(input_md_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-755)
 
@@ -15922,8 +15474,6 @@ function выделяет context, выполняет вычисления и о
 ```lm2
 crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1072)
 
@@ -15973,15 +15523,13 @@ CHK(mbedtls_md_hmac_update(&ctx, msg2_part2, sizeof(msg2_part2)));
 CHK(mbedtls_md_hmac_finish(&ctx, out));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_hmac_finish`](../crypto.lm2#L19297):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1026)
 
@@ -16031,15 +15579,13 @@ exit:
     mbedtls_md_free(&ctx);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_hmac_reset`](../crypto.lm2#L24940):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1055)
 
@@ -16090,15 +15636,13 @@ print_buf("msg1", out, mbedtls_md_get_size(info));
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_hmac_starts`](../crypto.lm2#L19215):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-969)
 
@@ -16151,15 +15695,13 @@ CHK(mbedtls_md_hmac_reset(&ctx));     // prepare for new operation
 CHK(mbedtls_md_hmac_update(&ctx, msg2_part1, sizeof(msg2_part1)));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_hmac_update`](../crypto.lm2#L19191):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1017)
 
@@ -16194,8 +15736,6 @@ const mbedtls_md_info_t * mbedtls_md_info_from_ctx ( const mbedtls_md_context_t 
 crypto\mbedtls\mbedtls_md_info_from_ctx(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-908)
 
 Источник: [md.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L375) · [md.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L385)
@@ -16228,8 +15768,6 @@ NULL , если соответствующая информация о дайд�
 ```lm2
 crypto\mbedtls\mbedtls_md_info_from_string(input_md_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-878)
 
@@ -16276,15 +15814,13 @@ CHK(mbedtls_md_hmac_update(&ctx, msg1_part2, sizeof(msg1_part2)));
 CHK(mbedtls_md_hmac_finish(&ctx, out));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_info_from_type`](../crypto.lm2#L12275):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-139)
 
@@ -16330,15 +15866,13 @@ CHK(mbedtls_md_hmac_starts(&ctx, key_bytes, sizeof(key_bytes)));
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_init`](../crypto.lm2#L24963):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-255)
 
@@ -16372,8 +15906,6 @@ const int * mbedtls_md_list ( void )
 ```lm2
 crypto\mbedtls\mbedtls_md_list()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [md.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-830)
 
@@ -16410,8 +15942,6 @@ static inline psa_algorithm_t mbedtls_md_psa_alg_from_type ( mbedtls_md_type_t m
 ```lm2
 crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [psa_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-121)
 
@@ -16463,15 +15993,13 @@ CHK(mbedtls_md_hmac_finish(&ctx, out));
 print_buf("msg1", out, mbedtls_md_get_size(info));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_md_setup`](../crypto.lm2#L19275):**
 
 ```lm2
 crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [md.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-418)
 
@@ -16508,8 +16036,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_starts ( mbedtls_md_context_t * ctx 
 crypto\mbedtls\mbedtls_md_starts(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-510)
 
 Источник: [md.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L262) · [md.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L276)
@@ -16543,8 +16069,6 @@ static inline mbedtls_md_type_t mbedtls_md_type_from_psa_alg ( psa_algorithm_t p
 ```lm2
 crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [psa_util.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-138)
 
@@ -16584,8 +16108,6 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_update ( mbedtls_md_context_t * ctx 
 crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [md.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-571)
 
 Источник: [md.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L278) · [md.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L295)
@@ -16616,8 +16138,6 @@ void mbedtls_memory_buffer_alloc_count_get ( size_t * alloc_count , size_t * fre
 ```lm2
 crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [memory_buffer_alloc.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-515)
 
@@ -16650,8 +16170,6 @@ void mbedtls_memory_buffer_alloc_cur_get ( size_t * cur_used , size_t * cur_bloc
 crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [memory_buffer_alloc.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-533)
 
 Источник: [memory_buffer_alloc.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L105) · [memory_buffer_alloc.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L113)
@@ -16679,8 +16197,6 @@ void mbedtls_memory_buffer_alloc_free ( void )
 ```lm2
 crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [memory_buffer_alloc.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-602)
 
@@ -16715,8 +16231,6 @@ void mbedtls_memory_buffer_alloc_init ( unsigned char * buf , size_t len )
 crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [memory_buffer_alloc.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-566)
 
 Источник: [memory_buffer_alloc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L41) · [memory_buffer_alloc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L56)
@@ -16748,8 +16262,6 @@ void mbedtls_memory_buffer_alloc_max_get ( size_t * max_used , size_t * max_bloc
 crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [memory_buffer_alloc.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-521)
 
 Источник: [memory_buffer_alloc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L90) · [memory_buffer_alloc.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L98)
@@ -16777,8 +16289,6 @@ void mbedtls_memory_buffer_alloc_max_reset ( void )
 ```lm2
 crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [memory_buffer_alloc.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-527)
 
@@ -16812,7 +16322,18 @@ int mbedtls_memory_buffer_alloc_self_test ( int verbose )
 crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_d2a1a37b5c874c7e"></a>
+**Пример на LMX · `mbedtls_memory_buffer_alloc_self_test`**
+
+Проверим `MEMORY_BUFFER_ALLOC` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [memory_buffer_alloc.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-648)
 
@@ -16841,8 +16362,6 @@ void mbedtls_memory_buffer_alloc_status ( void )
 ```lm2
 crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [memory_buffer_alloc.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-496)
 
@@ -16877,8 +16396,6 @@ int mbedtls_memory_buffer_alloc_verify ( void )
 crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C:** [memory_buffer_alloc.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-490)
 
 Источник: [memory_buffer_alloc.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L116) · [memory_buffer_alloc.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L127)
@@ -16908,8 +16425,6 @@ void mbedtls_memory_buffer_set_verify ( int verify )
 ```lm2
 crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [memory_buffer_alloc.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-485)
 
@@ -16949,8 +16464,6 @@ unsigned сложение: X = |A| + |Б|  (HAC 14.7)
 crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1005)
 
 Источник: [bignum.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1002) · [bignum.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L685) · [bignum.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L696)
@@ -16988,8 +16501,6 @@ signed сложение: X = A + b
 ```lm2
 crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1166)
 
@@ -17029,8 +16540,6 @@ signed сложение: X = A + B
 crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1150)
 
 Источник: [bignum.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1147) · [bignum.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L714) · [bignum.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L725)
@@ -17067,7 +16576,17 @@ size_t mbedtls_mpi_bitlen ( const mbedtls_mpi * X )
 crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_5feb1e07ff2962e4"></a>
+**Пример на LMX · `mbedtls_mpi_bitlen`**
+
+Сверим ответ `mbedtls_mpi_bitlen` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed crypto\mbedtls\mbedtls_mpi_bitlen(X)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [bignum.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-478)
 
@@ -17106,8 +16625,6 @@ int mbedtls_mpi_cmp_abs ( const mbedtls_mpi * X , const mbedtls_mpi * Y )
 crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-899)
 
 Источник: [bignum.c:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L896) · [bignum.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L631) · [bignum.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L641)
@@ -17144,8 +16661,6 @@ int mbedtls_mpi_cmp_int ( const mbedtls_mpi * X , mbedtls_mpi_sint z )
 crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-989)
 
 Источник: [bignum.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L986) · [bignum.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L673) · [bignum.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L683)
@@ -17181,8 +16696,6 @@ int mbedtls_mpi_cmp_mpi ( const mbedtls_mpi * X , const mbedtls_mpi * Y )
 ```lm2
 crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-940)
 
@@ -17227,8 +16740,6 @@ int mbedtls_mpi_copy ( mbedtls_mpi * X , const mbedtls_mpi * Y )
 crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-307)
 
 Источник: [bignum.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L299) · [bignum.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L293) · [bignum.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L306)
@@ -17268,8 +16779,6 @@ int mbedtls_mpi_div_int ( mbedtls_mpi * Q , mbedtls_mpi * R , const mbedtls_mpi 
 ```lm2
 crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1521)
 
@@ -17311,8 +16820,6 @@ int mbedtls_mpi_div_mpi ( mbedtls_mpi * Q , mbedtls_mpi * R , const mbedtls_mpi 
 crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1398)
 
 Источник: [bignum.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1395) · [bignum.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L802) · [bignum.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L820)
@@ -17351,8 +16858,6 @@ int mbedtls_mpi_exp_mod ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 ```lm2
 crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1737)
 
@@ -17395,8 +16900,6 @@ NULL, если `f_rng` не требует argument context.
 crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1881)
 
 Источник: [bignum.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L914) · [bignum.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L931)
@@ -17429,7 +16932,18 @@ void mbedtls_mpi_free ( mbedtls_mpi * X )
 crypto\mbedtls\mbedtls_mpi_free(input_X)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_45da6e3acb2b9ed0"></a>
+**Пример на LMX · `mbedtls_mpi_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    crypto\mbedtls\mbedtls_mpi_free(X)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_mpi_free`.
 
 **Реализация C:** [bignum.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-191)
 
@@ -17468,8 +16982,6 @@ int mbedtls_mpi_gcd ( mbedtls_mpi * G , const mbedtls_mpi * A , const mbedtls_mp
 ```lm2
 crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1825)
 
@@ -17511,8 +17023,6 @@ int mbedtls_mpi_gen_prime ( mbedtls_mpi * X , size_t nbits , int flags , mbedtls
 crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:2278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2278)
 
 Источник: [bignum.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1050) · [bignum.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1069)
@@ -17541,15 +17051,13 @@ int mbedtls_mpi_get_bit ( const mbedtls_mpi * X , size_t pos )
 Получите конкретный bit
 
 **Результат:** `0` или `1` в случае успеха, в зависимости от того, установлен ли bit `pos` в `X`.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_mpi_get_bit`](../crypto.lm2#L15223):**
 
 ```lm2
 crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-395)
 
@@ -17590,8 +17098,6 @@ int mbedtls_mpi_grow ( mbedtls_mpi * X , size_t nblimbs )
 crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-209)
 
 Источник: [bignum.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L206) · [bignum.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L261) · [bignum.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L274)
@@ -17626,7 +17132,18 @@ void mbedtls_mpi_init ( mbedtls_mpi * X )
 crypto\mbedtls\mbedtls_mpi_init(input_X)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c25b4836965862f6"></a>
+**Пример на LMX · `mbedtls_mpi_init`**
+
+Вызовем `mbedtls_mpi_init` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    crypto\mbedtls\mbedtls_mpi_init(X)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [bignum.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-181)
 
@@ -17668,8 +17185,6 @@ int mbedtls_mpi_inv_mod ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 ```lm2
 crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2042)
 
@@ -17713,8 +17228,6 @@ int mbedtls_mpi_is_prime_ext ( const mbedtls_mpi * X , int rounds , mbedtls_f_rn
 crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2240)
 
 Источник: [bignum.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1009) · [bignum.h:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1036)
@@ -17750,8 +17263,6 @@ size_t mbedtls_mpi_lsb ( const mbedtls_mpi * X )
 ```lm2
 crypto\mbedtls\mbedtls_mpi_lsb(input_X)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-462)
 
@@ -17790,7 +17301,17 @@ int mbedtls_mpi_lset ( mbedtls_mpi * X , mbedtls_mpi_sint z )
 crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e9ebac3da49ab2a5"></a>
+**Пример на LMX · `mbedtls_mpi_lset`**
+
+Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_mpi_lset(X z)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [bignum.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-377)
 
@@ -17832,8 +17353,6 @@ MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если выделенная длина дву�
 crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-57)
 
 Источник: [bignum.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L54) · [bignum.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L655) · [bignum.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L670)
@@ -17873,8 +17392,6 @@ int mbedtls_mpi_mod_int ( mbedtls_mpi_uint * r , const mbedtls_mpi * A , mbedtls
 ```lm2
 crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1565)
 
@@ -17916,8 +17433,6 @@ int mbedtls_mpi_mod_mpi ( mbedtls_mpi * R , const mbedtls_mpi * A , const mbedtl
 crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1539)
 
 Источник: [bignum.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1536) · [bignum.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L844) · [bignum.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L861)
@@ -17956,8 +17471,6 @@ int mbedtls_mpi_mul_int ( mbedtls_mpi * X , const mbedtls_mpi * A , mbedtls_mpi_
 crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1258)
 
 Источник: [bignum.c:1255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1255) · [bignum.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L786) · [bignum.h:799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L799)
@@ -17995,8 +17508,6 @@ int mbedtls_mpi_mul_mpi ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 ```lm2
 crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1198)
 
@@ -18048,8 +17559,6 @@ N должно быть строго больше `min.`.
 crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1900)
 
 Источник: [bignum.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L935) · [bignum.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L967)
@@ -18092,8 +17601,6 @@ buflen byte.
 crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-825)
 
 Источник: [bignum.c:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L819) · [bignum.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L539) · [bignum.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L551)
@@ -18135,8 +17642,6 @@ buflen byte.
 ```lm2
 crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-798)
 
@@ -18182,8 +17687,6 @@ function возвращает `0` в пустой строке.
 crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-705)
 
 Источник: [bignum.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L702) · [bignum.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L497) · [bignum.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L518)
@@ -18213,15 +17716,13 @@ int mbedtls_mpi_read_string ( mbedtls_mpi * X , int radix , const char * s )
 Импорт из string ASCII.
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_mpi_read_string`](../crypto.lm2#L19340):**
 
 ```lm2
 crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-518)
 
@@ -18262,8 +17763,6 @@ int mbedtls_mpi_safe_cond_assign ( mbedtls_mpi * X , const mbedtls_mpi * Y , uns
 ```lm2
 crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [bignum.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L316) · [bignum.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L344)
 
@@ -18306,8 +17805,6 @@ int mbedtls_mpi_safe_cond_swap ( mbedtls_mpi * X , mbedtls_mpi * Y , unsigned ch
 crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-149)
 
 Источник: [bignum.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L143) · [bignum.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L346) · [bignum.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L373)
@@ -18339,8 +17836,6 @@ int mbedtls_mpi_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2412)
 
@@ -18382,8 +17877,6 @@ int mbedtls_mpi_set_bit ( mbedtls_mpi * X , size_t pos , unsigned char val )
 crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-407)
 
 Источник: [bignum.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L404) · [bignum.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L399) · [bignum.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L414)
@@ -18421,8 +17914,6 @@ int mbedtls_mpi_shift_l ( mbedtls_mpi * X , size_t count )
 crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-866)
 
 Источник: [bignum.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L863) · [bignum.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L605) · [bignum.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L617)
@@ -18459,8 +17950,6 @@ int mbedtls_mpi_shift_r ( mbedtls_mpi * X , size_t count )
 ```lm2
 crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-888)
 
@@ -18501,8 +17990,6 @@ int mbedtls_mpi_shrink ( mbedtls_mpi * X , size_t nblimbs )
 crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-240)
 
 Источник: [bignum.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L236) · [bignum.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L276) · [bignum.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L291)
@@ -18540,7 +18027,17 @@ size_t mbedtls_mpi_size ( const mbedtls_mpi * X )
 crypto\mbedtls\mbedtls_mpi_size(input_X)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_565d48b2b8aca765"></a>
+**Пример на LMX · `mbedtls_mpi_size`**
+
+Сверим ответ `mbedtls_mpi_size` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed crypto\mbedtls\mbedtls_mpi_size(X)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [bignum.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-486)
 
@@ -18578,8 +18075,6 @@ unsigned вычитание: X = |A| - |Б|  (HAC 14.9, 14.10)
 ```lm2
 crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1066)
 
@@ -18619,8 +18114,6 @@ signed вычитание: X = A - b
 crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1182)
 
 Источник: [bignum.c:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1179) · [bignum.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L756) · [bignum.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L768)
@@ -18659,8 +18152,6 @@ signed вычитание: X = A - B
 crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1158)
 
 Источник: [bignum.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1155) · [bignum.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L728) · [bignum.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L739)
@@ -18693,8 +18184,6 @@ void mbedtls_mpi_swap ( mbedtls_mpi * X , mbedtls_mpi * Y )
 ```lm2
 crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-349)
 
@@ -18735,8 +18224,6 @@ buflen byte.
 crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-857)
 
 Источник: [bignum.c:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L854) · [bignum.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L569) · [bignum.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L584)
@@ -18776,8 +18263,6 @@ buflen byte.
 crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-848)
 
 Источник: [bignum.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L845) · [bignum.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L587) · [bignum.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L602)
@@ -18808,15 +18293,13 @@ int mbedtls_mpi_write_file ( const char * p , const mbedtls_mpi * X , int radix 
 Запишите X в открытый файл (или в стандартный вывод, если fout == NULL)
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_mpi_write_file`](../crypto.lm2#L12919):**
 
 ```lm2
 crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [bignum.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-750)
 
@@ -18861,8 +18344,6 @@ int mbedtls_mpi_write_string ( const mbedtls_mpi * X , int radix , char * buf , 
 crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [bignum.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-620)
 
 Источник: [bignum.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L617) · [bignum.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L471) · [bignum.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L493)
@@ -18896,8 +18377,6 @@ mbedtls_ms_time_t mbedtls_ms_time ( void )
 ```lm2
 crypto\mbedtls\mbedtls_ms_time()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C — варианты исходников:** [platform_util.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-223) · [platform_util.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-245)
 
@@ -18936,8 +18415,6 @@ MBEDTLS_ERR_NET_ACCEPT_FAILED, или MBEDTLS_ERR_NET_BUFFER_TOO_SMALL, если
 ```lm2
 net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [net_sockets.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-315)
 
@@ -18983,8 +18460,6 @@ MBEDTLS_ERR_NET_LISTEN_FAILED
 net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [net_sockets.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-203)
 
 Источник: [net_sockets.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L200) · [net_sockets.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L119) · [net_sockets.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L137)
@@ -19018,8 +18493,6 @@ void mbedtls_net_close ( mbedtls_net_context * ctx )
 ```lm2
 net\mbedtls\mbedtls_net_close(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [net_sockets.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-668)
 
@@ -19063,8 +18536,6 @@ MBEDTLS_ERR_NET_CONNECT_FAILED
 net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [net_sockets.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-156)
 
 Источник: [net_sockets.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L153) · [net_sockets.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L102) · [net_sockets.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L117)
@@ -19099,7 +18570,18 @@ void mbedtls_net_free ( mbedtls_net_context * ctx )
 net\mbedtls\mbedtls_net_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6007b5bdcced1ee3"></a>
+**Пример на LMX · `mbedtls_net_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    net\mbedtls\mbedtls_net_free(ctx)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_net_free`.
 
 **Реализация C:** [net_sockets.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-682)
 
@@ -19133,7 +18615,18 @@ void mbedtls_net_init ( mbedtls_net_context * ctx )
 net\mbedtls\mbedtls_net_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8cd877f4e5b94e37"></a>
+**Пример на LMX · `mbedtls_net_init`**
+
+Вызовем `mbedtls_net_init` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    net\mbedtls\mbedtls_net_init(ctx)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [net_sockets.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-148)
 
@@ -19174,7 +18667,17 @@ on, успеха или timeout, или отрицательного кода в
 net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_413f233c225db932"></a>
+**Пример на LMX · `mbedtls_net_poll`**
+
+Сверим ответ `mbedtls_net_poll` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [net_sockets.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-451)
 
@@ -19211,8 +18714,6 @@ int mbedtls_net_recv ( void * ctx , unsigned char * buf , size_t len )
 ```lm2
 net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [net_sockets.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-538)
 
@@ -19258,8 +18759,6 @@ MBEDTLS_ERR_SSL_WANT_READ, если прерывается сигналом.
 net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [net_sockets.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-579)
 
 Источник: [net_sockets.c:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L576) · [net_sockets.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L244) · [net_sockets.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L270)
@@ -19296,8 +18795,6 @@ int mbedtls_net_send ( void * ctx , const unsigned char * buf , size_t len )
 net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [net_sockets.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-627)
 
 Источник: [net_sockets.c:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L624) · [net_sockets.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L230) · [net_sockets.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L242)
@@ -19332,7 +18829,17 @@ int mbedtls_net_set_block ( mbedtls_net_context * ctx )
 net\mbedtls\mbedtls_net_set_block(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8d04b65ac68cfe7e"></a>
+**Пример на LMX · `mbedtls_net_set_block`**
+
+Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
+
+```lm2
+int: status net\mbedtls\mbedtls_net_set_block(ctx)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [net_sockets.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-425)
 
@@ -19366,8 +18873,6 @@ int mbedtls_net_set_nonblock ( mbedtls_net_context * ctx )
 net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [net_sockets.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-436)
 
 Источник: [net_sockets.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L197) · [net_sockets.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L204)
@@ -19399,8 +18904,6 @@ void mbedtls_net_usleep ( unsigned long usec )
 ```lm2
 net\mbedtls\mbedtls_net_usleep(input_usec)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [net_sockets.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-518)
 
@@ -19434,8 +18937,6 @@ void mbedtls_nist_kw_free ( mbedtls_nist_kw_context * ctx )
 crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [nist_kw.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-103)
 
 Источник: [nist_kw.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L100) · [nist_kw.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L91) · [nist_kw.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L97)
@@ -19467,8 +18968,6 @@ void mbedtls_nist_kw_init ( mbedtls_nist_kw_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nist_kw.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-46)
 
@@ -19503,7 +19002,18 @@ int mbedtls_nist_kw_self_test ( int verbose )
 crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_e823aa7929f9da55"></a>
+**Пример на LMX · `mbedtls_nist_kw_self_test`**
+
+Проверим `NIST_KW` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [nist_kw.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-584)
 
@@ -19543,8 +19053,6 @@ int mbedtls_nist_kw_setkey ( mbedtls_nist_kw_context * ctx , mbedtls_cipher_id_t
 ```lm2
 crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [nist_kw.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-51)
 
@@ -19590,8 +19098,6 @@ KWP-AD as определено в SP 800-38F разделе 6.3
 crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [nist_kw.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-323)
 
 Источник: [nist_kw.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L319) · [nist_kw.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L124) · [nist_kw.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L147)
@@ -19635,8 +19141,6 @@ KWP-AE as определено в SP 800-38F разделе 6.3
 crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [nist_kw.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-129)
 
 Источник: [nist_kw.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L125) · [nist_kw.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L99) · [nist_kw.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L120)
@@ -19675,8 +19179,6 @@ int mbedtls_oid_from_numeric_string ( mbedtls_asn1_buf * oid , const char * oid_
 crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [oid.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-1042)
 
 Источник: [oid.c:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/oid.c#L1041) · [oid.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L498) · [oid.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L515)
@@ -19709,8 +19211,6 @@ int mbedtls_oid_get_attr_short_name ( const mbedtls_asn1_buf * oid , const char 
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-259) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
@@ -19745,8 +19245,6 @@ int mbedtls_oid_get_certificate_policies ( const mbedtls_asn1_buf * oid , const 
 crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-363) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
 Источник: [oid.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L675) · [oid.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L683)
@@ -19780,7 +19278,17 @@ int mbedtls_oid_get_cipher_alg ( const mbedtls_asn1_buf * oid , mbedtls_cipher_t
 crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_13cf316e51bfea61"></a>
+**Пример на LMX · `mbedtls_oid_get_cipher_alg`**
+
+Проверим, успешно ли завершился вызов `mbedtls_oid_get_cipher_alg`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация через макрос:** [oid.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-705) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
@@ -19815,8 +19323,6 @@ int mbedtls_oid_get_ec_grp ( const mbedtls_asn1_buf * oid , mbedtls_ecp_group_id
 crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-618) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
 Источник: [oid.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L561) · [oid.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L569)
@@ -19849,8 +19355,6 @@ int mbedtls_oid_get_ec_grp_algid ( const mbedtls_asn1_buf * oid , mbedtls_ecp_gr
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-655) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
@@ -19885,8 +19389,6 @@ int mbedtls_oid_get_extended_key_usage ( const mbedtls_asn1_buf * oid , const ch
 crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-350) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
 Источник: [oid.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L664) · [oid.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L672)
@@ -19920,8 +19422,6 @@ int mbedtls_oid_get_md_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t * 
 crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-795) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
 Источник: [oid.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L653) · [oid.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L661)
@@ -19954,8 +19454,6 @@ int mbedtls_oid_get_md_hmac ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t *
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-879) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
@@ -19993,7 +19491,17 @@ int mbedtls_oid_get_numeric_string ( char * buf , size_t size , const mbedtls_as
 crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_24e946bc69923319"></a>
+**Пример на LMX · `mbedtls_oid_get_numeric_string`**
+
+Сверим ответ `mbedtls_oid_get_numeric_string` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [oid.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-922)
 
@@ -20029,8 +19537,6 @@ int mbedtls_oid_get_oid_by_ec_grp ( mbedtls_ecp_group_id grp_id , const char * *
 crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-619) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
 
 Источник: [oid.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L571) · [oid.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L580)
@@ -20064,8 +19570,6 @@ int mbedtls_oid_get_oid_by_ec_grp_algid ( mbedtls_ecp_group_id grp_id , const ch
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-660) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
 
@@ -20101,8 +19605,6 @@ int mbedtls_oid_get_oid_by_md ( mbedtls_md_type_t md_alg , const char * * oid , 
 crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-796) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
 
 Источник: [oid.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L685) · [oid.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L694)
@@ -20136,8 +19638,6 @@ int mbedtls_oid_get_oid_by_pk_alg ( mbedtls_pk_type_t pk_alg , const char * * oi
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-528) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
 
@@ -20174,8 +19674,6 @@ int mbedtls_oid_get_oid_by_sig_alg ( mbedtls_pk_type_t pk_alg , mbedtls_md_type_
 crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-490) · [тело макроса: oid.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-130)
 
 Источник: [oid.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L630) · [oid.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L640)
@@ -20208,8 +19706,6 @@ int mbedtls_oid_get_pk_alg ( const mbedtls_asn1_buf * oid , mbedtls_pk_type_t * 
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-527) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
@@ -20245,8 +19741,6 @@ int mbedtls_oid_get_pkcs12_pbe_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_t
 crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-912) · [тело макроса: oid.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
 
 Источник: [oid.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L708) · [oid.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L718)
@@ -20281,8 +19775,6 @@ int mbedtls_oid_get_sig_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t *
 crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-483) · [тело макроса: oid.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
 
 Источник: [oid.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L608) · [oid.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L617)
@@ -20315,8 +19807,6 @@ int mbedtls_oid_get_sig_alg_desc ( const mbedtls_asn1_buf * oid , const char * *
 ```lm2
 crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация через макрос:** [oid.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-476) · [тело макроса: oid.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-68)
 
@@ -20351,8 +19841,6 @@ int mbedtls_oid_get_x509_ext_type ( const mbedtls_asn1_buf * oid , int * ext_typ
 crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация через макрос:** [oid.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-328) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
 Источник: [oid.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L517) · [oid.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L525)
@@ -20382,8 +19870,6 @@ PEM освобождение контекстной memory
 ```lm2
 crypto\mbedtls\mbedtls_pem_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pem.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-485)
 
@@ -20420,8 +19906,6 @@ static inline const unsigned char * mbedtls_pem_get_buffer ( mbedtls_pem_context
 crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [pem.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-109)
 
 Источник: [pem.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L97) · [pem.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L109)
@@ -20451,8 +19935,6 @@ PEM Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_pem_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pem.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-38)
 
@@ -20498,8 +19980,6 @@ mbedtls_pem_read_buffer
 crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pem.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-271)
 
 Источник: [pem.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L66) · [pem.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L92)
@@ -20543,8 +20023,6 @@ int mbedtls_pem_write_buffer ( const char * header , const char * footer , const
 crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pem.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-501)
 
 Источник: [pem.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L125) · [pem.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L151)
@@ -20580,8 +20058,6 @@ int mbedtls_pk_can_do ( const mbedtls_pk_context * ctx , mbedtls_pk_type_t type 
 ```lm2
 crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-252)
 
@@ -20622,8 +20098,6 @@ int mbedtls_pk_can_do_ext ( const mbedtls_pk_context * ctx , psa_algorithm_t alg
 crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-268)
 
 Источник: [pk.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L265) · [pk.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L462) · [pk.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L489)
@@ -20661,8 +20135,6 @@ int mbedtls_pk_check_pair ( const mbedtls_pk_context * pub , const mbedtls_pk_co
 ```lm2
 crypto\mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1513)
 
@@ -20710,8 +20182,6 @@ mbedtls_pk_encrypt(), mbedtls_pk_decrypt()  в результирующем cont
 crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1076)
 
 Источник: [pk.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L654) · [pk.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L688)
@@ -20758,8 +20228,6 @@ MBEDTLS_ERR_PK_BAD_INPUT_DATA в случае, если предоставлен
 crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1082)
 
 Источник: [pk.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L690) · [pk.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L721)
@@ -20792,8 +20260,6 @@ int mbedtls_pk_debug ( const mbedtls_pk_context * ctx , mbedtls_pk_debug_item * 
 ```lm2
 crypto\mbedtls\mbedtls_pk_debug(input_ctx input_items)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1564)
 
@@ -20838,8 +20304,6 @@ int mbedtls_pk_decrypt ( mbedtls_pk_context * ctx , const unsigned char * input 
 crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1473)
 
 Источник: [pk.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L930) · [pk.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L954)
@@ -20876,8 +20340,6 @@ static inline mbedtls_ecp_keypair * mbedtls_pk_ec ( const mbedtls_pk_context pk 
 ```lm2
 crypto\mbedtls\mbedtls_pk_ec(input_pk)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [pk.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067)
 
@@ -20922,8 +20384,6 @@ int mbedtls_pk_encrypt ( mbedtls_pk_context * ctx , const unsigned char * input 
 crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1493)
 
 Источник: [pk.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L959) · [pk.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L980)
@@ -20957,8 +20417,6 @@ void mbedtls_pk_free ( mbedtls_pk_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_pk_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-84)
 
@@ -20994,8 +20452,6 @@ size_t mbedtls_pk_get_bitlen ( const mbedtls_pk_context * ctx )
 crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1550)
 
 Источник: [pk.c:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1547) · [pk.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L426) · [pk.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L433)
@@ -21028,7 +20484,17 @@ static inline size_t mbedtls_pk_get_len ( const mbedtls_pk_context * ctx )
 crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0c98c202987af0aa"></a>
+**Пример на LMX · `mbedtls_pk_get_len`**
+
+Сверим ответ `mbedtls_pk_get_len` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed crypto\mbedtls\mbedtls_pk_get_len(ctx)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация в заголовке:** [pk.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442)
 
@@ -21063,8 +20529,6 @@ const char * mbedtls_pk_get_name ( const mbedtls_pk_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1581)
 
@@ -21150,8 +20614,6 @@ if (ret != 0) ...; // error handling omitted
 crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-425)
 
 Источник: [pk.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L494) · [pk.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L603)
@@ -21186,8 +20648,6 @@ mbedtls_pk_type_t mbedtls_pk_get_type ( const mbedtls_pk_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1593)
 
@@ -21239,8 +20699,6 @@ psa_get_key_type(&атрибуты)));
 crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-895)
 
 Источник: [pk.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L607) · [pk.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L650)
@@ -21275,8 +20733,6 @@ const mbedtls_pk_info_t * mbedtls_pk_info_from_type ( mbedtls_pk_type_t pk_type 
 crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-135)
 
 Источник: [pk.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L132) · [pk.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L298) · [pk.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L305)
@@ -21308,8 +20764,6 @@ void mbedtls_pk_init ( mbedtls_pk_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_pk_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-66)
 
@@ -21355,8 +20809,6 @@ int mbedtls_pk_parse_key ( mbedtls_pk_context * ctx , const unsigned char * key 
 crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkparse.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-973)
 
 Источник: [pk.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1082) · [pk.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1116)
@@ -21398,8 +20850,6 @@ int mbedtls_pk_parse_keyfile ( mbedtls_pk_context * ctx , const char * path , co
 ```lm2
 crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkparse.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1347)
 
@@ -21445,8 +20895,6 @@ int mbedtls_pk_parse_public_key ( mbedtls_pk_context * ctx , const unsigned char
 crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkparse.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1180)
 
 Источник: [pkparse.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L1177) · [pk.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1122) · [pk.h:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1150)
@@ -21483,8 +20931,6 @@ int mbedtls_pk_parse_public_keyfile ( mbedtls_pk_context * ctx , const char * pa
 ```lm2
 crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkparse.c:1374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1374)
 
@@ -21524,8 +20970,6 @@ subjectPublicKey     BIT STRING }
 crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkparse.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-517)
 
 Источник: [pkparse.c:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L512) · [pk.h:1270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1270) · [pk.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1280)
@@ -21556,8 +21000,6 @@ void mbedtls_pk_restart_free ( mbedtls_pk_restart_ctx * ctx )
 crypto\mbedtls\mbedtls_pk_restart_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-118)
 
 Источник: [pk.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L337) · [pk.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L343)
@@ -21587,8 +21029,6 @@ void mbedtls_pk_restart_init ( mbedtls_pk_restart_ctx * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_pk_restart_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-109)
 
@@ -21625,8 +21065,6 @@ static inline mbedtls_rsa_context * mbedtls_pk_rsa ( const mbedtls_pk_context pk
 ```lm2
 crypto\mbedtls\mbedtls_pk_rsa(input_pk)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [pk.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044)
 
@@ -21666,8 +21104,6 @@ int mbedtls_pk_setup ( mbedtls_pk_context * ctx , const mbedtls_pk_info_t * info
 ```lm2
 crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-161)
 
@@ -21723,8 +21159,6 @@ int mbedtls_pk_setup_opaque ( mbedtls_pk_context * ctx , const mbedtls_svc_key_i
 crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-181)
 
 Источник: [pk.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L178) · [pk.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L364) · [pk.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L400)
@@ -21762,8 +21196,6 @@ int mbedtls_pk_setup_rsa_alt ( mbedtls_pk_context * ctx , void * key , mbedtls_p
 ```lm2
 crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-220)
 
@@ -21809,8 +21241,6 @@ int mbedtls_pk_sign ( mbedtls_pk_context * ctx , mbedtls_md_type_t md_alg , cons
 ```lm2
 crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1382)
 
@@ -21858,8 +21288,6 @@ int mbedtls_pk_sign_ext ( mbedtls_pk_type_t pk_type , mbedtls_pk_context * ctx ,
 crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1395)
 
 Источник: [pk.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L857) · [pk.h:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L886)
@@ -21906,8 +21334,6 @@ mbedtls_ecp_set_max_ops() для уменьшения блокировки оп�
 crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1328)
 
 Источник: [pk.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L894) · [pk.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L923)
@@ -21953,8 +21379,6 @@ int mbedtls_pk_verify ( mbedtls_pk_context * ctx , mbedtls_md_type_t md_alg , co
 ```lm2
 crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pk.c:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1187)
 
@@ -22006,8 +21430,6 @@ int mbedtls_pk_verify_ext ( mbedtls_pk_type_t type , const void * options , mbed
 crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1198)
 
 Источник: [pk.c:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1195) · [pk.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L784) · [pk.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L815)
@@ -22053,8 +21475,6 @@ mbedtls_ecp_set_max_ops() для уменьшения блокировки оп�
 crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pk.c:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1137)
 
 Источник: [pk.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1134) · [pk.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L758) · [pk.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L778)
@@ -22089,8 +21509,6 @@ int mbedtls_pk_write_key_der ( const mbedtls_pk_context * ctx , unsigned char * 
 crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkwrite.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-514)
 
 Источник: [pk.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1207) · [pk.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1220)
@@ -22124,8 +21542,6 @@ int mbedtls_pk_write_key_pem ( const mbedtls_pk_context * ctx , unsigned char * 
 ```lm2
 crypto\mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkwrite.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-581)
 
@@ -22164,8 +21580,6 @@ int mbedtls_pk_write_pubkey ( unsigned char * * p , unsigned char * start , cons
 crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkwrite.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-421)
 
 Источник: [pkwrite.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkwrite.c#L418) · [pk.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1285) · [pk.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1295)
@@ -22200,8 +21614,6 @@ int mbedtls_pk_write_pubkey_der ( const mbedtls_pk_context * ctx , unsigned char
 crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkwrite.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-447)
 
 Источник: [pk.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1222) · [pk.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1235)
@@ -22235,8 +21647,6 @@ int mbedtls_pk_write_pubkey_pem ( const mbedtls_pk_context * ctx , unsigned char
 ```lm2
 crypto\mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkwrite.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-554)
 
@@ -22281,8 +21691,6 @@ function деривации PKCS#12 использует пароль и сол�
 ```lm2
 crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkcs12.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-326)
 
@@ -22337,8 +21745,6 @@ len + 1 byte, округленный до размера блока блочно
 crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs12.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-132)
 
 Источник: [pkcs12.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L44) · [pkcs12.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L89)
@@ -22387,8 +21793,6 @@ len + 1 byte, округленный до размера блока блочно
 ```lm2
 crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkcs12.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-150)
 
@@ -22440,8 +21844,6 @@ datalen + 1 byte, округленный до размера блока блоч
 crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs5.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-113)
 
 Источник: [pkcs5.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L44) · [pkcs5.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L84)
@@ -22488,8 +21890,6 @@ datalen + 1 byte, округленный до размера блока блоч
 crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs5.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-129)
 
 Источник: [pkcs5.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L92) · [pkcs5.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L125)
@@ -22531,8 +21931,6 @@ PKCS#5 PBKDF2 с использованием HMAC
 crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs5.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-358)
 
 Источник: [pkcs5.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L157) · [pkcs5.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L173)
@@ -22572,8 +21970,6 @@ PKCS#5 PBKDF2 с использованием HMAC без использован
 crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs5.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-369)
 
 Источник: [pkcs5.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L135) · [pkcs5.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L149)
@@ -22606,7 +22002,18 @@ int mbedtls_pkcs5_self_test ( int verbose )
 crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b472d17fc095f685"></a>
+**Пример на LMX · `mbedtls_pkcs5_self_test`**
+
+Проверим `PKCS5` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C — варианты исходников:** [pkcs5.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-399) · [pkcs5.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-460)
 
@@ -22640,8 +22047,6 @@ void mbedtls_pkcs7_free ( mbedtls_pkcs7 * pkcs7 )
 crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs7.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-761)
 
 Источник: [pkcs7.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L758) · [pkcs7.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L240) · [pkcs7.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L246)
@@ -22674,8 +22079,6 @@ void mbedtls_pkcs7_init ( mbedtls_pkcs7 * pkcs7 )
 crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs7.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-35)
 
 Источник: [pkcs7.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L32) · [pkcs7.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L150) · [pkcs7.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L155)
@@ -22705,7 +22108,7 @@ int mbedtls_pkcs7_parse_der ( mbedtls_pkcs7 * pkcs7 , const unsigned char * buf 
 буф. В частности, `buf` может быть уничтожен или повторно использован после возврата этого вызова.
 
 **Результат:** `mbedtls_pkcs7_type` или `buf`, в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Эта function создает внутреннюю копию buffer PKCS #7.
 Примечание. Подписи с внутренними данными не поддерживаются.
@@ -22715,8 +22118,6 @@ int mbedtls_pkcs7_parse_der ( mbedtls_pkcs7 * pkcs7 , const unsigned char * buf 
 ```lm2
 crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [pkcs7.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-553)
 
@@ -22761,8 +22162,6 @@ int mbedtls_pkcs7_signed_data_verify ( mbedtls_pkcs7 * pkcs7 , const mbedtls_x50
 crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs7.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-736)
 
 Источник: [pkcs7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L176) · [pkcs7.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L204)
@@ -22806,8 +22205,6 @@ int mbedtls_pkcs7_signed_hash_verify ( mbedtls_pkcs7 * pkcs7 , const mbedtls_x50
 crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [pkcs7.c:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-747)
 
 Источник: [pkcs7.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L209) · [pkcs7.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L236)
@@ -22842,8 +22239,6 @@ callback энтропийного опроса для конкретной пл�
 ```lm2
 crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C — варианты исходников:** [entropy_poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-45) · [entropy_poll.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-152)
 
@@ -22885,8 +22280,6 @@ gmtime_r() для POSIX и gmtime_s() для Windows). Если это нево�
 crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform_util.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-173)
 
 Источник: [platform_util.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L213) · [platform_util.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L239)
@@ -22920,7 +22313,17 @@ int mbedtls_platform_set_calloc_free ( void * ( * calloc_func ) ( size_t , size_
 crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_249e120be9073bff"></a>
+**Пример на LMX · `mbedtls_platform_set_calloc_free`**
+
+Сверим ответ `mbedtls_platform_set_calloc_free` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [platform.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-57)
 
@@ -22954,7 +22357,17 @@ int mbedtls_platform_set_exit ( void ( * exit_func ) ( int status ) )
 crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0e5afdb261fc146b"></a>
+**Пример на LMX · `mbedtls_platform_set_exit`**
+
+Проверим, успешно ли завершился вызов `mbedtls_platform_set_exit`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [platform.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-254)
 
@@ -22990,8 +22403,6 @@ int mbedtls_platform_set_fprintf ( int ( * fprintf_func ) ( FILE * stream , cons
 crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-210)
 
 Источник: [platform.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L178) · [platform.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L187)
@@ -23024,8 +22435,6 @@ int mbedtls_platform_set_nv_seed ( int ( * nv_seed_read_func ) ( unsigned char *
 ```lm2
 crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-371)
 
@@ -23061,8 +22470,6 @@ int mbedtls_platform_set_printf ( int ( * printf_func ) ( const char * , ... ) )
 crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-185)
 
 Источник: [platform.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L204) · [platform.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L213)
@@ -23094,8 +22501,6 @@ int mbedtls_platform_set_setbuf ( void ( * setbuf_func ) ( FILE * stream , char 
 ```lm2
 crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-232)
 
@@ -23131,8 +22536,6 @@ int mbedtls_platform_set_snprintf ( int ( * snprintf_func ) ( char * s , size_t 
 crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-104)
 
 Источник: [platform.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L240) · [platform.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L248)
@@ -23165,8 +22568,6 @@ int mbedtls_platform_set_time ( mbedtls_time_t ( * time_func ) ( mbedtls_time_t 
 crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-279)
 
 Источник: [platform_time.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_time.h#L59) · [platform_time.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_time.h#L66)
@@ -23198,8 +22599,6 @@ int mbedtls_platform_set_vsnprintf ( int ( * vsnprintf_func ) ( char * s , size_
 ```lm2
 crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-160)
 
@@ -23241,8 +22640,6 @@ int mbedtls_platform_setup ( mbedtls_platform_context * ctx )
 crypto\mbedtls\mbedtls_platform_setup(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-386)
 
 Источник: [platform.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L383) · [platform.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L480) · [platform.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L495)
@@ -23278,8 +22675,6 @@ int mbedtls_platform_std_nv_seed_read ( unsigned char * buf , size_t buf_len )
 crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-293)
 
 Источник: [platform.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L290) · [platform.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L427) · [platform.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L428)
@@ -23310,8 +22705,6 @@ int mbedtls_platform_std_nv_seed_write ( unsigned char * buf , size_t buf_len )
 ```lm2
 crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-315)
 
@@ -23350,8 +22743,6 @@ void mbedtls_platform_teardown ( mbedtls_platform_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-396)
 
@@ -23421,8 +22812,6 @@ int mbedtls_platform_win32_vsnprintf ( char * s , size_t n , const char * fmt , 
 crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [platform.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-115)
 
 Источник: [platform.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L270) · [platform.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L271)
@@ -23470,15 +22859,13 @@ int main(void)
     int ret;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_platform_zeroize`](../crypto.lm2#L14321):**
 
 ```lm2
 crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [platform_util.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-94)
 
@@ -23506,15 +22893,13 @@ int mbedtls_poly1305_finish ( mbedtls_poly1305_context * ctx , unsigned char mac
 Эта function генерирует код аутентификации сообщения Poly1305 (MAC).
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_poly1305_finish`](../crypto.lm2#L20294):**
 
 ```lm2
 crypto\mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [poly1305.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-326)
 
@@ -23545,8 +22930,6 @@ void mbedtls_poly1305_free ( mbedtls_poly1305_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_poly1305_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [poly1305.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-233)
 
@@ -23582,8 +22965,6 @@ void mbedtls_poly1305_init ( mbedtls_poly1305_context * ctx )
 crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [poly1305.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-228)
 
 Источник: [poly1305.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L51) · [poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L66)
@@ -23612,7 +22993,7 @@ int mbedtls_poly1305_mac ( const unsigned char key [ 32 ] , const unsigned char 
 Эта function вычисляет Poly1305 MAC input buffer с предоставленным ключом.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: ключ должен быть уникальным и непредсказуемым для каждого вызова Poly1305.
 
@@ -23621,8 +23002,6 @@ int mbedtls_poly1305_mac ( const unsigned char key [ 32 ] , const unsigned char 
 ```lm2
 crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [poly1305.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-349)
 
@@ -23657,7 +23036,18 @@ int mbedtls_poly1305_self_test ( int verbose )
 crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_0595337b25e050f6"></a>
+**Пример на LMX · `mbedtls_poly1305_self_test`**
+
+Проверим `POLY1305` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [poly1305.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-459)
 
@@ -23685,7 +23075,7 @@ int mbedtls_poly1305_starts ( mbedtls_poly1305_context * ctx , const unsigned ch
 Эта function устанавливает одноразовый ключ аутентификации.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: ключ должен быть уникальным и непредсказуемым для каждого вызова Poly1305.
 
@@ -23694,8 +23084,6 @@ int mbedtls_poly1305_starts ( mbedtls_poly1305_context * ctx , const unsigned ch
 ```lm2
 crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [poly1305.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-242)
 
@@ -23727,15 +23115,13 @@ int mbedtls_poly1305_update ( mbedtls_poly1305_context * ctx , const unsigned ch
 Его можно вызывать неоднократно для обработки stream данных.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_poly1305_update`](../crypto.lm2#L20278):**
 
 ```lm2
 crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [poly1305.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-270)
 
@@ -23781,15 +23167,13 @@ exit:
 #endif
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_psa_crypto_free`](../crypto.lm2#L23403):**
 
 ```lm2
 crypto\mbedtls\mbedtls_psa_crypto_free()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [psa_crypto.c:8403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8403)
 
@@ -23833,8 +23217,6 @@ function внешнего генератора случайных чисел, р
 ```lm2
 crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto_extra.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L461) · [crypto_extra.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L500)
 
@@ -23883,7 +23265,17 @@ function-оболочка, позволяющая классическому API
 crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_dc98c576d164b73a"></a>
+**Пример на LMX · `mbedtls_psa_get_random`**
+
+Проверим, успешно ли завершился вызов `mbedtls_psa_get_random`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [psa_util.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-348)
 
@@ -23916,8 +23308,6 @@ void mbedtls_psa_get_stats ( mbedtls_psa_stats_t * stats )
 ```lm2
 crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto_slot_management.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1097)
 
@@ -23983,8 +23373,6 @@ mbedtls_nv_seed_read и mbedtls_nv_seed_write.
 crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8116)
 
 Источник: [crypto_extra.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L283) · [crypto_extra.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L352)
@@ -24033,8 +23421,6 @@ function платформы для получения местоположени
 crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 Источник: [crypto_extra.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L702) · [crypto_extra.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L746)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
@@ -24076,15 +23462,13 @@ psa_status_t mbedtls_psa_register_se_key ( const psa_key_attributes_t * attribut
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`mbedtls_psa_register_se_key`](../crypto.lm2#L24315):**
 
 ```lm2
 crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2168)
 
@@ -24122,8 +23506,6 @@ int mbedtls_ripemd160 ( const unsigned char * input , size_t ilen , unsigned cha
 crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ripemd160.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-373)
 
 Источник: [ripemd160.c:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L370) · [ripemd160.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L108) · [ripemd160.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L117)
@@ -24154,8 +23536,6 @@ void mbedtls_ripemd160_clone ( mbedtls_ripemd160_context * dst , const mbedtls_r
 ```lm2
 crypto\mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ripemd160.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-42)
 
@@ -24190,8 +23570,6 @@ RIPEMD-160 финальный дайджест
 crypto\mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ripemd160.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-327)
 
 Источник: [ripemd160.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L86) · [ripemd160.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L94)
@@ -24221,8 +23599,6 @@ void mbedtls_ripemd160_free ( mbedtls_ripemd160_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_ripemd160_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ripemd160.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-33)
 
@@ -24258,8 +23634,6 @@ http://ehash.iaik.tugraz.at/wiki/RIPEMD-160.
 crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ripemd160.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-28)
 
 Источник: [ripemd160.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L8) · [ripemd160.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L41) · [ripemd160.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L46)
@@ -24292,8 +23666,6 @@ int mbedtls_ripemd160_self_test ( int verbose )
 crypto\mbedtls\mbedtls_ripemd160_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ripemd160.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-446)
 
 Источник: [ripemd160.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L443) · [ripemd160.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L123) · [ripemd160.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L128)
@@ -24325,8 +23697,6 @@ RIPEMD-160  Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_ripemd160_starts(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ripemd160.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-51)
 
@@ -24361,8 +23731,6 @@ RIPEMD-160 buffer процесса
 ```lm2
 crypto\mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ripemd160.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-266)
 
@@ -24407,8 +23775,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1180)
 
 Источник: [rsa.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1177) · [rsa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L488) · [rsa.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L524)
@@ -24447,8 +23813,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1205)
 
 Источник: [rsa.c:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1202) · [rsa.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L526) · [rsa.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L537)
@@ -24485,8 +23849,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1158)
 
@@ -24534,8 +23896,6 @@ int mbedtls_rsa_complete ( mbedtls_rsa_context * ctx )
 crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-723)
 
 Источник: [rsa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L275) · [rsa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L307)
@@ -24571,8 +23931,6 @@ int mbedtls_rsa_copy ( mbedtls_rsa_context * dst , const mbedtls_rsa_context * s
 ```lm2
 crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2828)
 
@@ -24623,8 +23981,6 @@ int mbedtls_rsa_export ( const mbedtls_rsa_context * ctx , mbedtls_mpi * N , mbe
 crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-873)
 
 Источник: [rsa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L309) · [rsa.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L349)
@@ -24664,8 +24020,6 @@ int mbedtls_rsa_export_crt ( const mbedtls_rsa_context * ctx , mbedtls_mpi * DP 
 ```lm2
 crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-916)
 
@@ -24722,8 +24076,6 @@ int mbedtls_rsa_export_raw ( const mbedtls_rsa_context * ctx , unsigned char * N
 crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-821)
 
 Источник: [rsa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L353) · [rsa.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L400)
@@ -24755,8 +24107,6 @@ void mbedtls_rsa_free ( mbedtls_rsa_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_rsa_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2868)
 
@@ -24797,8 +24147,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1045)
 
 Источник: [rsa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L449) · [rsa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L467)
@@ -24832,8 +24180,6 @@ size_t mbedtls_rsa_get_bitlen ( const mbedtls_rsa_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1024)
 
@@ -24869,7 +24215,17 @@ size_t mbedtls_rsa_get_len ( const mbedtls_rsa_context * ctx )
 crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9276a00f80261aff"></a>
+**Пример на LMX · `mbedtls_rsa_get_len`**
+
+Сверим ответ `mbedtls_rsa_get_len` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [rsa.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1032)
 
@@ -24905,8 +24261,6 @@ int mbedtls_rsa_get_md_alg ( const mbedtls_rsa_context * ctx )
 crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1016)
 
 Источник: [rsa.c:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1013) · [rsa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L189) · [rsa.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L198)
@@ -24940,8 +24294,6 @@ int mbedtls_rsa_get_padding_mode ( const mbedtls_rsa_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1008)
 
@@ -24988,8 +24340,6 @@ int mbedtls_rsa_import ( mbedtls_rsa_context * ctx , const mbedtls_mpi * N , con
 ```lm2
 crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-573)
 
@@ -25042,8 +24392,6 @@ int mbedtls_rsa_import_raw ( mbedtls_rsa_context * ctx , unsigned char const * N
 crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-595)
 
 Источник: [rsa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L234) · [rsa.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L268)
@@ -25078,8 +24426,6 @@ void mbedtls_rsa_init ( mbedtls_rsa_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_rsa_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-954)
 
@@ -25129,8 +24475,6 @@ mbedtls_rsa_rsaes_pkcs1_v15_decrypt() , вызывается опасная func
 crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2139)
 
 Источник: [rsa.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L690) · [rsa.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L727)
@@ -25172,8 +24516,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1942)
 
@@ -25222,8 +24564,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2551)
 
 Источник: [rsa.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L823) · [rsa.h:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L857)
@@ -25269,8 +24609,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2797)
 
 Источник: [rsa.c:2794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2794) · [rsa.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1000) · [rsa.h:1026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1026)
@@ -25315,8 +24653,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1476)
 
 Источник: [rsa.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L563) · [rsa.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L592)
@@ -25357,8 +24693,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1224)
 
@@ -25406,8 +24740,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1971)
 
 Источник: [rsa.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L781) · [rsa.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L814)
@@ -25449,8 +24781,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1816)
 
@@ -25498,8 +24828,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2098)
 
 Источник: [rsa.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L735) · [rsa.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L773)
@@ -25537,8 +24865,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:1888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1888)
 
@@ -25579,8 +24905,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2482)
 
 Источник: [rsa.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L865) · [rsa.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L889)
@@ -25619,8 +24943,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2730)
 
@@ -25665,8 +24987,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2329)
 
@@ -25714,8 +25034,6 @@ step 3. Ограничение состоит в том, что длина хе�
 crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2313)
 
 Источник: [rsa.h:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L898) · [rsa.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L941)
@@ -25756,8 +25074,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 ```lm2
 crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2702)
 
@@ -25804,8 +25120,6 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2585)
 
 Источник: [rsa.c:2582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2582) · [rsa.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1092) · [rsa.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1126)
@@ -25840,8 +25154,6 @@ int mbedtls_rsa_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [rsa.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2972)
 
@@ -25894,8 +25206,6 @@ function mbedtls_rsa_rsaes_xxx или `mbedtls_rsa_rsassa_xxx`.
 crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [rsa.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-972)
 
 Источник: [rsa.c:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L969) · [rsa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L141) · [rsa.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L175)
@@ -25931,8 +25241,6 @@ static void mbedtls_set_key_owner_id ( psa_key_attributes_t * attributes , mbedt
 crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_struct.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357)
 
 Источник: [crypto.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L152) · [crypto.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L166)
@@ -25966,7 +25274,7 @@ function выделяет context, выполняет вычисления и о
 вывод = SHA-1( input buffer)
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
 
@@ -25975,8 +25283,6 @@ function выделяет context, выполняет вычисления и о
 ```lm2
 crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-354)
 
@@ -26011,8 +25317,6 @@ void mbedtls_sha1_clone ( mbedtls_sha1_context * dst , const mbedtls_sha1_contex
 crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha1.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-41)
 
 Источник: [sha1.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L84) · [sha1.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L95)
@@ -26041,7 +25345,7 @@ int mbedtls_sha1_finish ( mbedtls_sha1_context * ctx , unsigned char output [ 20
 SHA-1 финальный дайджест
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
 
@@ -26050,8 +25354,6 @@ SHA-1 финальный дайджест
 ```lm2
 crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-291)
 
@@ -26084,8 +25386,6 @@ void mbedtls_sha1_free ( mbedtls_sha1_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_sha1_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-32)
 
@@ -26122,8 +25422,6 @@ http://www.itl.nist.gov/fipspubs/fip180-1.htm.
 ```lm2
 crypto\mbedtls\mbedtls_sha1_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-27)
 
@@ -26162,7 +25460,18 @@ int mbedtls_sha1_self_test ( int verbose )
 crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_bbefdb203fce0d67"></a>
+**Пример на LMX · `mbedtls_sha1_self_test`**
+
+Проверим `SHA1` без промежуточного вывода.
+
+```lm2
+int: verbose 0
+int: status crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+int: passed status = 0
+```
+
+Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
 **Реализация C:** [sha1.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-409)
 
@@ -26191,7 +25500,7 @@ int mbedtls_sha1_starts ( mbedtls_sha1_context * ctx )
 SHA-1  Настройка context
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
 
@@ -26200,8 +25509,6 @@ SHA-1  Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-50)
 
@@ -26232,7 +25539,7 @@ int mbedtls_sha1_update ( mbedtls_sha1_context * ctx , const unsigned char * inp
 SHA-1 buffer процесса
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
 
@@ -26241,8 +25548,6 @@ SHA-1 buffer процесса
 ```lm2
 crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha1.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-238)
 
@@ -26276,8 +25581,6 @@ int mbedtls_sha224_self_test ( int verbose )
 ```lm2
 crypto\mbedtls\mbedtls_sha224_self_test(input_verbose)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-975)
 
@@ -26313,7 +25616,7 @@ function выделяет context, выполняет вычисления и о
 вывод = SHA-256( input buffer)
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Фрагмент исходного примера:**
 
@@ -26333,15 +25636,13 @@ mbedtls_printf(" ok\n");
 dump_buf("  + Hash: ", hash, sizeof(hash));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`mbedtls_sha256`](../crypto.lm2#L13022):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-776)
 
@@ -26374,8 +25675,6 @@ void mbedtls_sha256_clone ( mbedtls_sha256_context * dst , const mbedtls_sha256_
 crypto\mbedtls\mbedtls_sha256_clone(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha256.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-242)
 
 Источник: [sha256.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L71) · [sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L77)
@@ -26404,15 +25703,13 @@ int mbedtls_sha256_finish ( mbedtls_sha256_context * ctx , unsigned char * outpu
 SHA-256 финальный дайджест
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha256_finish`](../crypto.lm2#L20989):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-703)
 
@@ -26444,8 +25741,6 @@ void mbedtls_sha256_free ( mbedtls_sha256_context * ctx )
 crypto\mbedtls\mbedtls_sha256_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha256.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-233)
 
 Источник: [sha256.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L62) · [sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L69)
@@ -26475,8 +25770,6 @@ void mbedtls_sha256_init ( mbedtls_sha256_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_sha256_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-228)
 
@@ -26511,8 +25804,6 @@ int mbedtls_sha256_self_test ( int verbose )
 crypto\mbedtls\mbedtls_sha256_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha256.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-968)
 
 Источник: [sha256.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L185) · [sha256.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L191)
@@ -26541,7 +25832,7 @@ int mbedtls_sha256_starts ( mbedtls_sha256_context * ctx , int is224 )
 SHA-256  Настройка context
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 примечание: is224 должен быть определен в соответствии с включенными символами MBEDTLS_SHA224_C/MBEDTLS_SHA256_C , иначе function вернет #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
 
@@ -26550,8 +25841,6 @@ SHA-256  Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-251)
 
@@ -26582,15 +25871,13 @@ int mbedtls_sha256_update ( mbedtls_sha256_context * ctx , const unsigned char *
 SHA-256 buffer процесса
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha256_update`](../crypto.lm2#L20947):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha256.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-648)
 
@@ -26627,15 +25914,13 @@ function выделяет context, выполняет вычисления и о
 вывод = SHA-3( input buffer)
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha3`](../crypto.lm2#L13460):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha3.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-379)
 
@@ -26670,8 +25955,6 @@ int mbedtls_sha384_self_test ( int verbose )
 crypto\mbedtls\mbedtls_sha384_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha512.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-1105)
 
 Источник: [sha512.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L183) · [sha512.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L189)
@@ -26703,8 +25986,6 @@ void mbedtls_sha3_clone ( mbedtls_sha3_context * dst , const mbedtls_sha3_contex
 crypto\mbedtls\mbedtls_sha3_clone(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-261)
 
 Источник: [sha3.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L74) · [sha3.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L80)
@@ -26732,15 +26013,13 @@ int mbedtls_sha3_finish ( mbedtls_sha3_context * ctx , uint8_t * output , size_t
 Эта function завершает операцию SHA-3  и записывает результат в output buffer.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha3_finish`](../crypto.lm2#L21048):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha3.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-342)
 
@@ -26772,8 +26051,6 @@ void mbedtls_sha3_free ( mbedtls_sha3_context * ctx )
 crypto\mbedtls\mbedtls_sha3_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha3.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-252)
 
 Источник: [sha3.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L65) · [sha3.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L72)
@@ -26803,8 +26080,6 @@ void mbedtls_sha3_init ( mbedtls_sha3_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_sha3_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha3.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-247)
 
@@ -26838,8 +26113,6 @@ int mbedtls_sha3_self_test ( int verbose )
 crypto\mbedtls\mbedtls_sha3_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha3.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-665)
 
 Источник: [sha3.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L159) · [sha3.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L165)
@@ -26868,15 +26141,13 @@ int mbedtls_sha3_starts ( mbedtls_sha3_context * ctx , mbedtls_sha3_id id )
 SHA-3  Настройка context
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha3_starts`](../crypto.lm2#L21019):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha3.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-270)
 
@@ -26907,15 +26178,13 @@ int mbedtls_sha3_update ( mbedtls_sha3_context * ctx , const uint8_t * input , s
 SHA-3 buffer процесса
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha3_update`](../crypto.lm2#L21005):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha3.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-302)
 
@@ -26953,7 +26222,7 @@ function выделяет context, выполняет вычисления и о
 output = SHA-512( input buffer)
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 примечание: is384 должен быть определен соответствующим образом с помощью поддерживаемых символов в файле конфигурации. Если:
 - is384 — это 0, но `MBEDTLS_SHA384_C` не определен, или
@@ -26965,8 +26234,6 @@ output = SHA-512( input buffer)
 ```lm2
 crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-890)
 
@@ -26999,8 +26266,6 @@ void mbedtls_sha512_clone ( mbedtls_sha512_context * dst , const mbedtls_sha512_
 crypto\mbedtls\mbedtls_sha512_clone(input_dst input_src)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha512.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-238)
 
 Источник: [sha512.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L72) · [sha512.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L78)
@@ -27029,15 +26294,13 @@ int mbedtls_sha512_finish ( mbedtls_sha512_context * ctx , unsigned char * outpu
 SHA-512 финальный дайджест
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha512_finish`](../crypto.lm2#L21124):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-817)
 
@@ -27069,8 +26332,6 @@ void mbedtls_sha512_free ( mbedtls_sha512_context * ctx )
 crypto\mbedtls\mbedtls_sha512_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha512.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-229)
 
 Источник: [sha512.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L62) · [sha512.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L70)
@@ -27100,8 +26361,6 @@ void mbedtls_sha512_init ( mbedtls_sha512_context * ctx )
 ```lm2
 crypto\mbedtls\mbedtls_sha512_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-224)
 
@@ -27136,8 +26395,6 @@ int mbedtls_sha512_self_test ( int verbose )
 crypto\mbedtls\mbedtls_sha512_self_test(input_verbose)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [sha512.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-1098)
 
 Источник: [sha512.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L193) · [sha512.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L199)
@@ -27166,7 +26423,7 @@ int mbedtls_sha512_starts ( mbedtls_sha512_context * ctx , int is384 )
 SHA-512  Настройка context
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 примечание: is384 должен быть определен в соответствии с включенными символами MBEDTLS_SHA384_C/MBEDTLS_SHA512_C , иначе function вернет #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
 
@@ -27175,8 +26432,6 @@ SHA-512  Настройка context
 ```lm2
 crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-247)
 
@@ -27207,15 +26462,13 @@ int mbedtls_sha512_update ( mbedtls_sha512_context * ctx , const unsigned char *
 SHA-512 buffer процесса
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_sha512_update`](../crypto.lm2#L21082):**
 
 ```lm2
 crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [sha512.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-763)
 
@@ -27247,7 +26500,18 @@ void mbedtls_ssl_cache_free ( mbedtls_ssl_cache_context * cache )
 net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_795ffe3e44f5d086"></a>
+**Пример на LMX · `mbedtls_ssl_cache_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_ssl_cache_free`.
 
 **Реализация C:** [ssl_cache.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-390)
 
@@ -27285,8 +26549,6 @@ int mbedtls_ssl_cache_get ( void * data , unsigned char const * session_id , siz
 net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_cache.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-74)
 
 Источник: [ssl_cache.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L83) · [ssl_cache.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L99)
@@ -27321,8 +26583,6 @@ timeout 0 указывает на отсутствие timeout.
 net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl_cache.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-161)
 
 Источник: [ssl_cache.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L152) · [ssl_cache.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L161)
@@ -27355,8 +26615,6 @@ void mbedtls_ssl_cache_init ( mbedtls_ssl_cache_context * cache )
 net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_cache.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-24)
 
 Источник: [ssl_cache.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cache.c#L7) · [ssl_cache.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L76) · [ssl_cache.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L81)
@@ -27384,7 +26642,7 @@ int mbedtls_ssl_cache_remove ( void * data , unsigned char const * session_id , 
 Удалить запись cache сеанса ID (thread-safe, если MBEDTLS_THREADING_C включен)
 
 **Результат:** `0` об успехе. Это указывает на то, что запись cache для сеанса с предоставленным ID удалена или не существует.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ssl_cache_remove`](../net.lm2#L32841):**
 
@@ -27392,7 +26650,17 @@ int mbedtls_ssl_cache_remove ( void * data , unsigned char const * session_id , 
 net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_162ac2f2b9b4b41d"></a>
+**Пример на LMX · `mbedtls_ssl_cache_remove`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_cache_remove`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_cache.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-321)
 
@@ -27422,15 +26690,13 @@ int mbedtls_ssl_cache_set ( void * data , unsigned char const * session_id , siz
 Реализация callback набора cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 **Форма вызова [`mbedtls_ssl_cache_set`](../net.lm2#L32859):**
 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cache.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-246)
 
@@ -27462,8 +26728,6 @@ void mbedtls_ssl_cache_set_max_entries ( mbedtls_ssl_cache_context * cache , int
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cache.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-381)
 
@@ -27497,8 +26761,6 @@ timeout 0 указывает на отсутствие timeout.
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cache.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-371)
 
@@ -27542,7 +26804,17 @@ mbedtls_ssl_read предоставит любые данные; наприме�
 net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8fa7b1f1b08677fa"></a>
+**Пример на LMX · `mbedtls_ssl_check_pending`**
+
+Сверим ответ `mbedtls_ssl_check_pending` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [ssl_msg.c:5593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5593)
 
@@ -27591,8 +26863,6 @@ MBEDTLS_ERR_SSL_UNEXPECTED_RECORD, если проверка завершила�
 net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-320)
 
 Источник: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2596) · [ssl.h:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640)
@@ -27622,8 +26892,6 @@ const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_id ( int ciphersu
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_ciphersuites.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1862)
 
@@ -27655,8 +26923,6 @@ const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_string ( const ch
 net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ciphersuites.c:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1842)
 
 Источник: [ssl_ciphersuites.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L463)
@@ -27687,7 +26953,17 @@ size_t mbedtls_ssl_ciphersuite_get_cipher_key_bitlen ( const mbedtls_ssl_ciphers
 net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c2247abdfd7ddbcf"></a>
+**Пример на LMX · `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`**
+
+Сверим ответ `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [ssl_ciphersuites.c:1903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1903)
 
@@ -27719,8 +26995,6 @@ static inline int mbedtls_ssl_ciphersuite_get_id ( const mbedtls_ssl_ciphersuite
 net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl_ciphersuites.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-471)
 
 Источник: [ssl_ciphersuites.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471)
@@ -27750,8 +27024,6 @@ static inline const char * mbedtls_ssl_ciphersuite_get_name ( const mbedtls_ssl_
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl_ciphersuites.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-466)
 
@@ -27787,8 +27059,6 @@ int mbedtls_ssl_close_notify ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:6394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6394)
 
 Источник: [ssl.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5408) · [ssl.h:5421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421)
@@ -27821,8 +27091,6 @@ int mbedtls_ssl_conf_alpn_protocols ( mbedtls_ssl_config * conf , const char * *
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2895)
 
@@ -27861,8 +27129,6 @@ f_async_sign и `f_async_decrypt` — это NULL.
 net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3121)
 
 Источник: [ssl.h:2976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2976) · [ssl.h:3006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3006)
@@ -27896,8 +27162,6 @@ void mbedtls_ssl_conf_authmode ( mbedtls_ssl_config * conf , int authmode )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1669)
 
@@ -27951,8 +27215,6 @@ void mbedtls_ssl_conf_ca_cb ( mbedtls_ssl_config * conf , mbedtls_x509_crt_ca_cb
 net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1910)
 
 Источник: [ssl.h:3641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3641) · [ssl.h:3692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692)
@@ -27987,8 +27249,6 @@ void mbedtls_ssl_conf_ca_chain ( mbedtls_ssl_config * conf , mbedtls_x509_crt * 
 net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1894)
 
 Источник: [ssl.h:3605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3605) · [ssl.h:3616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3616)
@@ -28021,8 +27281,6 @@ static inline void mbedtls_ssl_conf_cert_cb ( mbedtls_ssl_config * conf , mbedtl
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2680)
 
@@ -28057,8 +27315,6 @@ void mbedtls_ssl_conf_cert_profile ( mbedtls_ssl_config * conf , const mbedtls_x
 net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1832)
 
 Источник: [ssl.h:3592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3592) · [ssl.h:3602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3602)
@@ -28089,8 +27345,6 @@ void mbedtls_ssl_conf_cert_req_ca_list ( mbedtls_ssl_config * conf , char cert_r
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3011)
 
@@ -28132,8 +27386,6 @@ int mbedtls_ssl_conf_cid ( mbedtls_ssl_config * conf , size_t len , int ignore_o
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-82)
 
@@ -28181,8 +27433,6 @@ void mbedtls_ssl_conf_ciphersuites ( mbedtls_ssl_config * conf , const int * cip
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1800)
 
@@ -28241,8 +27491,6 @@ mbedtls_ssl_setup() принимает предоставленный списо
 net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2765)
 
 Источник: [ssl_tls.c:2757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2757) · [ssl.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3954) · [ssl.h:3995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3995)
@@ -28277,8 +27525,6 @@ void * непрозрачный context для callback int уровень от�
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1692)
 
@@ -28316,8 +27562,6 @@ int mbedtls_ssl_conf_dh_param_bin ( mbedtls_ssl_config * conf , const unsigned c
 net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2682)
 
 Источник: [ssl.h:3910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3910) · [ssl.h:3923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3923)
@@ -28350,8 +27594,6 @@ int mbedtls_ssl_conf_dh_param_ctx ( mbedtls_ssl_config * conf , mbedtls_dhm_cont
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2701)
 
@@ -28386,8 +27628,6 @@ void mbedtls_ssl_conf_dhm_min_bitlen ( mbedtls_ssl_config * conf , unsigned int 
 net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2725)
 
 Источник: [ssl_tls.c:2722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2722) · [ssl.h:3940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3940) · [ssl.h:3948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3948)
@@ -28420,8 +27660,6 @@ static inline void mbedtls_ssl_conf_dn_hints ( mbedtls_ssl_config * conf , const
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3633)
 
@@ -28456,8 +27694,6 @@ void mbedtls_ssl_conf_dtls_anti_replay ( mbedtls_ssl_config * conf , char mode )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1642)
 
@@ -28495,8 +27731,6 @@ void mbedtls_ssl_conf_dtls_badmac_limit ( mbedtls_ssl_config * conf , unsigned l
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1648)
 
@@ -28542,8 +27776,6 @@ void mbedtls_ssl_conf_dtls_cookies ( mbedtls_ssl_config * conf , mbedtls_ssl_coo
 net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls12_server.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-68)
 
 Источник: [ssl.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3090) · [ssl.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3118)
@@ -28578,8 +27810,6 @@ int mbedtls_ssl_conf_dtls_srtp_protection_profiles ( mbedtls_ssl_config * conf ,
 net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2952)
 
 Источник: [ssl.h:4362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4362) · [ssl.h:4381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4381)
@@ -28610,8 +27840,6 @@ void mbedtls_ssl_conf_early_data ( mbedtls_ssl_config * conf , int early_data_en
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1814)
 
@@ -28646,8 +27874,6 @@ void mbedtls_ssl_conf_encrypt_then_mac ( mbedtls_ssl_config * conf , char etm )
 net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3019)
 
 Источник: [ssl.h:4524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4524) · [ssl.h:4535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535)
@@ -28680,8 +27906,6 @@ SSL набор аксессуаров
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1631)
 
@@ -28716,8 +27940,6 @@ void mbedtls_ssl_conf_extended_master_secret ( mbedtls_ssl_config * conf , char 
 net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3026)
 
 Источник: [ssl.h:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4539) · [ssl.h:4550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550)
@@ -28750,8 +27972,6 @@ void * mbedtls_ssl_conf_get_async_config_data ( const mbedtls_ssl_config * conf 
 net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3136)
 
 Источник: [ssl.h:3013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3013) · [ssl.h:3021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3021)
@@ -28783,8 +28003,6 @@ static inline int mbedtls_ssl_conf_get_endpoint ( const mbedtls_ssl_config * con
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2124)
 
@@ -28820,8 +28038,6 @@ static inline uintptr_t mbedtls_ssl_conf_get_user_data_n ( mbedtls_ssl_config * 
 net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl.h:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2906)
 
 Источник: [ssl.h:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2896) · [ssl.h:2906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2906)
@@ -28855,8 +28071,6 @@ static inline void * mbedtls_ssl_conf_get_user_data_p ( mbedtls_ssl_config * con
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2890)
 
@@ -28909,8 +28123,6 @@ void mbedtls_ssl_conf_groups ( mbedtls_ssl_config * conf , const uint16_t * grou
 net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2777)
 
 Источник: [ssl_tls.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2774) · [ssl.h:4000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4000) · [ssl.h:4037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4037)
@@ -28953,8 +28165,6 @@ void mbedtls_ssl_conf_handshake_timeout ( mbedtls_ssl_config * conf , uint32_t m
 net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1661)
 
 Источник: [ssl.h:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3225) · [ssl.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256)
@@ -28995,8 +28205,6 @@ MBEDTLS_SSL_LEGACY_BREAK_HANDSHAKE разрывает соединения, ес
 net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3046)
 
 Источник: [ssl.h:4714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4714) · [ssl.h:4741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4741)
@@ -29036,8 +28244,6 @@ void mbedtls_ssl_conf_max_early_data_size ( mbedtls_ssl_config * conf , uint32_t
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1821)
 
@@ -29087,7 +28293,17 @@ mbedtls_ssl_handshake() для получения подробной инфор�
 net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_045f75a2976a6e08"></a>
+**Пример на LMX · `mbedtls_ssl_conf_max_frag_len`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_max_frag_len`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3033)
 
@@ -29121,8 +28337,6 @@ static inline void mbedtls_ssl_conf_max_tls_version ( mbedtls_ssl_config * conf 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:4460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4460)
 
@@ -29166,8 +28380,6 @@ mbedtls_ssl_conf_max_tls_version()..
 net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2999)
 
 Источник: [ssl.h:4427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4427) · [ssl.h:4444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4444)
@@ -29200,8 +28412,6 @@ static inline void mbedtls_ssl_conf_min_tls_version ( mbedtls_ssl_config * conf 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:4517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4517)
 
@@ -29255,8 +28465,6 @@ mbedtls_ssl_conf_min_tls_version().
 net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3004)
 
 Источник: [ssl.h:4467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4467) · [ssl.h:4501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4501)
@@ -29293,8 +28501,6 @@ MBEDTLS_SSL_TLS1_3_DEFAULT_NEW_SESSION_TICKETS.
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3093)
 
@@ -29339,8 +28545,6 @@ int mbedtls_ssl_conf_own_cert ( mbedtls_ssl_config * conf , mbedtls_x509_crt * o
 net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1887)
 
 Источник: [ssl.h:3697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3697) · [ssl.h:3733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3733)
@@ -29371,8 +28575,6 @@ void mbedtls_ssl_conf_preference_order ( mbedtls_ssl_config * conf , int order )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls12_server.c:4306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-4306)
 
@@ -29420,8 +28622,6 @@ int mbedtls_ssl_conf_psk ( mbedtls_ssl_config * conf , const unsigned char * psk
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2196)
 
@@ -29472,8 +28672,6 @@ mbedtls_ssl_conf_psk() или mbedtls_ssl_conf_psk_opaque()).
 net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2362)
 
 Источник: [ssl.h:3864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3864) · [ssl.h:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3902)
@@ -29520,7 +28718,17 @@ int mbedtls_ssl_conf_psk_opaque ( mbedtls_ssl_config * conf , mbedtls_svc_key_id
 net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_86cda8e0f50add2e"></a>
+**Пример на LMX · `mbedtls_ssl_conf_psk_opaque`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_conf_psk_opaque`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2319)
 
@@ -29559,8 +28767,6 @@ f_recv_timeout был установлен с помощью `mbedtls_ssl_set_bi
 net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1719)
 
 Источник: [ssl.h:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2578) · [ssl.h:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2594)
@@ -29595,8 +28801,6 @@ void mbedtls_ssl_conf_renegotiation ( mbedtls_ssl_config * conf , int renegotiat
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3052)
 
@@ -29642,8 +28846,6 @@ void mbedtls_ssl_conf_renegotiation_enforced ( mbedtls_ssl_config * conf , int m
 net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3057)
 
 Источник: [ssl.h:4744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4744) · [ssl.h:4781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4781)
@@ -29683,8 +28885,6 @@ void mbedtls_ssl_conf_renegotiation_period ( mbedtls_ssl_config * conf , const u
 net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3062)
 
 Источник: [ssl.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4783) · [ssl.h:4808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808)
@@ -29718,8 +28918,6 @@ void mbedtls_ssl_conf_rng ( mbedtls_ssl_config * conf , mbedtls_f_rng_t * f_rng 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1684)
 
@@ -29763,8 +28961,6 @@ callback set вызывается один раз во время первона
 net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1738)
 
 Источник: [ssl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3260) · [ssl.h:3297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297)
@@ -29797,8 +28993,6 @@ void mbedtls_ssl_conf_session_tickets ( mbedtls_ssl_config * conf , int use_tick
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3072)
 
@@ -29837,8 +29031,6 @@ void mbedtls_ssl_conf_session_tickets_cb ( mbedtls_ssl_config * conf , mbedtls_s
 net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3100)
 
 Источник: [ssl.h:2742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2742) · [ssl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2756)
@@ -29871,8 +29063,6 @@ static inline void mbedtls_ssl_conf_set_user_data_n ( mbedtls_ssl_config * conf 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2873)
 
@@ -29909,8 +29099,6 @@ static inline void mbedtls_ssl_conf_set_user_data_p ( mbedtls_ssl_config * conf 
 net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl.h:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2859)
 
 Источник: [ssl.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2849) · [ssl.h:2859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2859)
@@ -29945,8 +29133,6 @@ void mbedtls_ssl_conf_sig_algs ( mbedtls_ssl_config * conf , const uint16_t * si
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2745)
 
@@ -29995,8 +29181,6 @@ void MBEDTLS_DEPRECATED mbedtls_ssl_conf_sig_hashes ( mbedtls_ssl_config * conf 
 net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2737)
 
 Источник: [ssl_tls.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2734) · [ssl.h:4042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4042) · [ssl.h:4073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4073)
@@ -30031,8 +29215,6 @@ void mbedtls_ssl_conf_sni ( mbedtls_ssl_config * conf , int ( * f_sni ) ( void *
 net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2884)
 
 Источник: [ssl.h:4232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4232) · [ssl.h:4254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4254)
@@ -30063,8 +29245,6 @@ void mbedtls_ssl_conf_srtp_mki_value_supported ( mbedtls_ssl_config * conf , int
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2929)
 
@@ -30105,8 +29285,6 @@ void mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets ( mbedtls_ssl_conf
 net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3080)
 
 Источник: [ssl.h:4636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4636) · [ssl.h:4661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4661)
@@ -30146,8 +29324,6 @@ void mbedtls_ssl_conf_tls13_key_exchange_modes ( mbedtls_ssl_config * conf , con
 net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1807)
 
 Источник: [ssl.h:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3506) · [ssl.h:3548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548)
@@ -30182,8 +29358,6 @@ mbedtls_ssl_set_bio(). Вам также необходимо предостав
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1636)
 
@@ -30220,8 +29394,6 @@ void mbedtls_ssl_conf_verify ( mbedtls_ssl_config * conf , int ( * f_vrfy ) ( vo
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1675)
 
@@ -30262,8 +29434,6 @@ int mbedtls_ssl_config_defaults ( mbedtls_ssl_config * conf , int endpoint , int
 net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:5927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5927)
 
 Источник: [ssl_tls.c:5924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5924) · [ssl.h:5784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5784) · [ssl.h:5799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5799)
@@ -30295,8 +29465,6 @@ void mbedtls_ssl_config_free ( mbedtls_ssl_config * conf )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:6156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-6156)
 
@@ -30332,8 +29500,6 @@ void mbedtls_ssl_config_init ( mbedtls_ssl_config * conf )
 net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:5691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5691)
 
 Источник: [ssl_tls.c:5688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5688) · [ssl.h:5772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5772) · [ssl.h:5782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5782)
@@ -30367,8 +29533,6 @@ static inline const mbedtls_ssl_config * mbedtls_ssl_context_get_config ( const 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2298)
 
@@ -30431,8 +29595,6 @@ mbedtls_ssl_set_timer_cb(),  и mbedtls_ssl_set_user_data_n() или mbedtls_ssl
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:5599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5599)
 
@@ -30509,8 +29671,6 @@ format сериализованных данных:
 net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:5127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5127)
 
 Источник: [ssl_tls.c:5089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5089) · [ssl.h:5604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5604) · [ssl.h:5673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5673)
@@ -30540,8 +29700,6 @@ void mbedtls_ssl_cookie_free ( mbedtls_ssl_cookie_ctx * ctx )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cookie.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-85)
 
@@ -30575,8 +29733,6 @@ void mbedtls_ssl_cookie_init ( mbedtls_ssl_cookie_ctx * ctx )
 net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_cookie.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-61)
 
 Источник: [ssl_cookie.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cookie.c#L55) · [ssl_cookie.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L64) · [ssl_cookie.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L67)
@@ -30607,8 +29763,6 @@ void mbedtls_ssl_cookie_set_timeout ( mbedtls_ssl_cookie_ctx * ctx , unsigned lo
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cookie.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-80)
 
@@ -30643,8 +29797,6 @@ int mbedtls_ssl_cookie_setup ( mbedtls_ssl_cookie_ctx * ctx , mbedtls_f_rng_t * 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_cookie.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-104)
 
@@ -30685,8 +29837,6 @@ int mbedtls_ssl_dtls_srtp_set_mki_value ( mbedtls_ssl_context * ssl , unsigned c
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2935)
 
@@ -30732,8 +29882,6 @@ MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если рукопожатие еще не за
 net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:10190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-10190)
 
 Источник: [ssl.h:5855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5855) · [ssl.h:5877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5877)
@@ -30766,7 +29914,18 @@ void mbedtls_ssl_free ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_144d5377e6f3d506"></a>
+**Пример на LMX · `mbedtls_ssl_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    net\tls\mbedtls\mbedtls_ssl_free(ssl)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_ssl_free`.
 
 **Реализация C:** [ssl_tls.c:5616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5616)
 
@@ -30799,8 +29958,6 @@ const char * mbedtls_ssl_get_alpn_protocol ( const mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2922)
 
@@ -30838,8 +29995,6 @@ NULL.
 net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3141)
 
 Источник: [ssl.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3023) · [ssl.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037)
@@ -30876,8 +30031,6 @@ SSL получить аксессуары
 net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:5588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5588)
 
 Источник: [ssl_msg.c:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5585) · [ssl.h:4852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4852) · [ssl.h:4867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4867)
@@ -30909,8 +30062,6 @@ const char * mbedtls_ssl_get_ciphersuite ( const mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3184)
 
@@ -30944,8 +30095,6 @@ int mbedtls_ssl_get_ciphersuite_id ( const char * ciphersuite_name )
 net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ciphersuites.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1890)
 
 Источник: [ssl.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2043) · [ssl.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2051)
@@ -30977,8 +30126,6 @@ int mbedtls_ssl_get_ciphersuite_id_from_ssl ( const mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3175)
 
@@ -31012,8 +30159,6 @@ const char * mbedtls_ssl_get_ciphersuite_name ( const int ciphersuite_id )
 net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ciphersuites.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1877)
 
 Источник: [ssl.h:2033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2033) · [ssl.h:2041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2041)
@@ -31046,8 +30191,6 @@ void mbedtls_ssl_get_dtls_srtp_negotiation_result ( const mbedtls_ssl_context * 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2983)
 
@@ -31089,8 +30232,6 @@ int mbedtls_ssl_get_early_data_status ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls13_client.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=ru#line-2347)
 
 Источник: [ssl.h:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5565) · [ssl.h:5591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5591)
@@ -31122,8 +30263,6 @@ static inline const char * mbedtls_ssl_get_hostname ( mbedtls_ssl_context * ssl 
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4142)
 
@@ -31162,8 +30301,6 @@ const unsigned char * mbedtls_ssl_get_hs_sni ( mbedtls_ssl_context * ssl , size_
 net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1926)
 
 Источник: [ssl.h:4149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4149) · [ssl.h:4167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4167)
@@ -31201,8 +30338,6 @@ int mbedtls_ssl_get_max_in_record_payload ( const mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3387)
 
@@ -31244,8 +30379,6 @@ int mbedtls_ssl_get_max_out_record_payload ( const mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3315)
 
 Источник: [ssl.h:4938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4938) · [ssl.h:4963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4963)
@@ -31277,7 +30410,7 @@ NULL на случай, если значение нашего CID не пона
 NULL,  тоже не должно быть.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Если мы запрашиваем пустой CID, эта function устанавливает для `*enabled` значение #MBEDTLS_SSL_CID_DISABLED (обоснование этого заключается в том, что конечный результат такой же, как если бы расширения CID не запрашивались).
 
@@ -31286,8 +30419,6 @@ NULL,  тоже не должно быть.
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-132)
 
@@ -31329,8 +30460,6 @@ const mbedtls_x509_crt * mbedtls_ssl_get_peer_cert ( const mbedtls_ssl_context *
 net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3407)
 
 Источник: [ssl.h:4986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4986) · [ssl.h:5016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016)
@@ -31361,7 +30490,7 @@ int mbedtls_ssl_get_peer_cid ( mbedtls_ssl_context * ssl , int * enabled , unsig
 NULL тоже.
 
 **Результат:** `0` об успехе.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Это относится к состоянию CID, согласованному при последнем полном рукопожатии. Если происходит рукопожатие, эта function сначала попытается завершить рукопожатие.
 
@@ -31372,8 +30501,6 @@ NULL тоже.
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-162)
 
@@ -31406,8 +30533,6 @@ int mbedtls_ssl_get_record_expansion ( const mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_msg.c:5646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5646)
 
@@ -31451,8 +30576,6 @@ int mbedtls_ssl_get_session ( const mbedtls_ssl_context * ssl , mbedtls_ssl_sess
 net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3422)
 
 Источник: [ssl.h:5020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5020) · [ssl.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5047)
@@ -31482,8 +30605,6 @@ static inline const char * mbedtls_ssl_get_srtp_profile_as_string ( mbedtls_ssl_
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4330)
 
@@ -31519,8 +30640,6 @@ static inline uintptr_t mbedtls_ssl_get_user_data_n ( mbedtls_ssl_context * ssl 
 net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl.h:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2969)
 
 Источник: [ssl.h:2959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2959) · [ssl.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969)
@@ -31554,8 +30673,6 @@ static inline void * mbedtls_ssl_get_user_data_p ( mbedtls_ssl_context * ssl )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2953)
 
@@ -31593,8 +30710,6 @@ SSL получить аксессуары
 net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:3162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3162)
 
 Источник: [ssl_tls.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L3159) · [ssl.h:4869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4869) · [ssl.h:4881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4881)
@@ -31627,7 +30742,17 @@ const char * mbedtls_ssl_get_version ( const mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_02859286543d80c9"></a>
+**Пример на LMX · `mbedtls_ssl_get_version`**
+
+Сохраним адрес, возвращённый `mbedtls_ssl_get_version`, и проверим его перед обращением к данным.
+
+```lm2
+const_char_ptr: address net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+int: hasAddress address != 0
+```
+
+Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [ssl_tls.c:3193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3193)
 
@@ -31662,8 +30787,6 @@ static inline mbedtls_ssl_protocol_version mbedtls_ssl_get_version_number ( cons
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:4913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4913)
 
@@ -31733,8 +30856,6 @@ NewSessionTicket. Дополнительную информацию об это�
 net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:4677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4677)
 
 Источник: [ssl_tls.c:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4674) · [ssl.h:5051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5051) · [ssl.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5133)
@@ -31778,8 +30899,6 @@ int mbedtls_ssl_handshake_step ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:4588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4588)
 
 Источник: [ssl.h:5151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5151) · [ssl.h:5186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5186)
@@ -31812,7 +30931,18 @@ void mbedtls_ssl_init ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_3b844e25a57e75b7"></a>
+**Пример на LMX · `mbedtls_ssl_init`**
+
+Вызовем `mbedtls_ssl_init` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    net\tls\mbedtls\mbedtls_ssl_init(ssl)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [ssl_tls.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1316)
 
@@ -31846,7 +30976,19 @@ static inline int mbedtls_ssl_is_handshake_over ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_5287956b5db49442"></a>
+**Пример на LMX · `mbedtls_ssl_is_handshake_over`**
+
+Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
+
+```lm2
+int: matches 0
+int: flag net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+if: flag
+    matches += 1
+```
+
+После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
 **Реализация в заголовке:** [ssl.h:5146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-5146)
 
@@ -31876,13 +31018,9 @@ const int * mbedtls_ssl_list_ciphersuites ( void )
 net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация C — варианты исходников:** [ssl_ciphersuites.c:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1796) · [ssl_ciphersuites.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1814)
 
 Источник: [ssl_ciphersuites.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L461)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -31944,8 +31082,6 @@ mbedtls_ssl_check_pending для проверки оставшихся record.
 net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:5989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5989)
 
 Источник: [ssl_msg.c:5986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5986) · [ssl.h:5215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5215) · [ssl.h:5312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5312)
@@ -32002,8 +31138,6 @@ mbedtls_ssl_read()  и mbedtls_ssl_write() для чтения ранних да
 net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:6163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6163)
 
 Источник: [ssl.h:5426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5426) · [ssl.h:5473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473)
@@ -32043,8 +31177,6 @@ int mbedtls_ssl_renegotiate ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:4788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4788)
 
 Источник: [ssl_tls.c:4784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4784) · [ssl.h:5189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5189) · [ssl.h:5212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5212)
@@ -32081,8 +31213,6 @@ int mbedtls_ssl_send_alert_message ( mbedtls_ssl_context * ssl , unsigned char l
 net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:5344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5344)
 
 Источник: [ssl.h:5389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5389) · [ssl.h:5405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5405)
@@ -32114,8 +31244,6 @@ void mbedtls_ssl_session_free ( mbedtls_ssl_session * session )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:5011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5011)
 
@@ -32149,40 +31277,9 @@ static inline int mbedtls_ssl_session_get_ciphersuite_id ( const mbedtls_ssl_ses
 net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl.h:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2822)
 
 Источник: [ssl.h:2815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2815) · [ssl.h:2822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2822)
-
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
-
-
-<a id="method-capi_217fa96c0d098830"></a>
-<a id="method-capi_ef39bebe2f5835a0"></a>
-## `mbedtls_ssl_session_get_id`
-
-### Аргументы
-
-| Имя | Тип LMX | Назначение |
-|---|---|---|
-| `session` | `@const_mbedtls_ssl_session` | Сеанс SSL. |
-
-**Тип результата LMX:** `const_uchar_array_32_ptr`.
-
-```c
-static inline unsigned const char ( * mbedtls_ssl_session_get_id ( const mbedtls_ssl_session * session ) ) [ 32 ]
-```
-
-Получите buffer идентификатора сеанса.
-
-**Результат:** Адрес buffer идентификатора сеанса.
-
-**Форма вызова `mbedtls_ssl_session_get_id`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
-
-**Реализация в заголовке:** [ssl.h:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2797)
-
-Источник: [ssl.h:2790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2790) · [ssl.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2797)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -32212,7 +31309,17 @@ static inline size_t mbedtls_ssl_session_get_id_len ( const mbedtls_ssl_session 
 net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ef1f92a96f78ef03"></a>
+**Пример на LMX · `mbedtls_ssl_session_get_id_len`**
+
+Сверим ответ `mbedtls_ssl_session_get_id_len` с контрольным значением `expected` того же типа.
+
+```lm2
+size_t: observed net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация в заголовке:** [ssl.h:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2810)
 
@@ -32249,8 +31356,6 @@ static inline int mbedtls_ssl_session_get_ticket_creation_time ( mbedtls_ssl_ses
 net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [ssl.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2775)
 
 Источник: [ssl.h:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2762) · [ssl.h:2775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2775)
@@ -32280,8 +31385,6 @@ void mbedtls_ssl_session_init ( mbedtls_ssl_session * session )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1054)
 
@@ -32337,8 +31440,6 @@ int mbedtls_ssl_session_load ( mbedtls_ssl_session * session , const unsigned ch
 net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:4536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4536)
 
 Источник: [ssl_tls.c:4533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4533) · [ssl.h:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3353) · [ssl.h:3406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3406)
@@ -32373,7 +31474,17 @@ int mbedtls_ssl_session_reset ( mbedtls_ssl_context * ssl )
 net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_947631777c9cecc2"></a>
+**Пример на LMX · `mbedtls_ssl_session_reset`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_session_reset(ssl)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:1623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1623)
 
@@ -32427,8 +31538,6 @@ int mbedtls_ssl_session_save ( const mbedtls_ssl_session * session , unsigned ch
 net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:4459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4459)
 
 Источник: [ssl_tls.c:4456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4456) · [ssl.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3410) · [ssl.h:3456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3456)
@@ -32461,8 +31570,6 @@ void mbedtls_ssl_set_async_operation_data ( mbedtls_ssl_context * ssl , void * c
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3150)
 
@@ -32516,8 +31623,6 @@ callback f_recv_timeout, либо f_recv, который не блокирует
 net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1700)
 
 Источник: [ssl.h:2304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2304) · [ssl.h:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2334)
@@ -32556,7 +31661,7 @@ https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-05
 parameter len передается в mbedtls_ssl_conf_cid() при настройке ::mbedtls_ssl_config, к которому привязан `ssl`.
 
 **Результат:** `0` об успехе. В этом случае конфигурация CID применяется к последующим подтверждениям связи.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 примечание: значение `own_cid_len` должно совпадать со значением
 Примечание. Эта конфигурация CID применяется к последующим подтверждениям связи, выполняемым в context SSL `ssl`, но не запускает их. Вам все равно придется вызвать `mbedtls_ssl_handshake()` (для первоначального подтверждения связи) или `mbedtls_ssl_renegotiate()` (для повторного подтверждения связи) явно после успешного вызова этой function, чтобы запустить подтверждение связи.
@@ -32574,8 +31679,6 @@ parameter len передается в mbedtls_ssl_conf_cid() при настро
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-100)
 
@@ -32616,8 +31719,6 @@ int mbedtls_ssl_set_client_transport_id ( mbedtls_ssl_context * ssl , const unsi
 net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls12_server.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-48)
 
 Источник: [ssl.h:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3123) · [ssl.h:3142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142)
@@ -32655,8 +31756,6 @@ void mbedtls_ssl_set_datagram_packing ( mbedtls_ssl_context * ssl , unsigned all
 net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1655)
 
 Источник: [ssl.h:3194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3194) · [ssl.h:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3222)
@@ -32692,8 +31791,6 @@ void mbedtls_ssl_set_export_keys_cb ( mbedtls_ssl_context * ssl , mbedtls_ssl_ex
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3112)
 
@@ -32737,8 +31834,6 @@ int mbedtls_ssl_set_hostname ( mbedtls_ssl_context * ssl , const char * hostname
 net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2839)
 
 Источник: [ssl.h:4099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4099) · [ssl.h:4130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130)
@@ -32771,8 +31866,6 @@ void mbedtls_ssl_set_hs_authmode ( mbedtls_ssl_context * ssl , int authmode )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1957)
 
@@ -32808,8 +31901,6 @@ void mbedtls_ssl_set_hs_ca_chain ( mbedtls_ssl_context * ssl , mbedtls_x509_crt 
 net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1941)
 
 Источник: [ssl.h:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4189) · [ssl.h:4200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200)
@@ -32842,8 +31933,6 @@ void mbedtls_ssl_set_hs_dn_hints ( mbedtls_ssl_context * ssl , const mbedtls_x50
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1950)
 
@@ -32886,8 +31975,6 @@ mbedtls_ssl_reset() и `mbedtls_ssl_handshake`().
 net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C — варианты исходников:** [ssl_tls.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2034) · [ssl_tls.c:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2093)
 
 Источник: [ssl.h:4261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4261) · [ssl.h:4279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4279)
@@ -32927,7 +32014,17 @@ mbedtls_ssl_reset() и `mbedtls_ssl_handshake`().
 net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_696d0506754a164e"></a>
+**Пример на LMX · `mbedtls_ssl_set_hs_ecjpake_password_opaque`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_ecjpake_password_opaque`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2071)
 
@@ -32966,8 +32063,6 @@ int mbedtls_ssl_set_hs_own_cert ( mbedtls_ssl_context * ssl , mbedtls_x509_crt *
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1933)
 
@@ -33008,8 +32103,6 @@ error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2255)
 
 Источник: [ssl.h:3819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3819) · [ssl.h:3835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3835)
@@ -33048,7 +32141,17 @@ error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_fd684eab918b6822"></a>
+**Пример на LMX · `mbedtls_ssl_set_hs_psk_opaque`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_set_hs_psk_opaque`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2347)
 
@@ -33092,8 +32195,6 @@ void mbedtls_ssl_set_mtu ( mbedtls_ssl_context * ssl , uint16_t mtu )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1713)
 
@@ -33143,7 +32244,17 @@ int mbedtls_ssl_set_session ( mbedtls_ssl_context * ssl , const mbedtls_ssl_sess
 net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b5c6e7cc0487f26a"></a>
+**Пример на LMX · `mbedtls_ssl_set_session`**
+
+Проверим, успешно ли завершился вызов `mbedtls_ssl_set_session`.
+
+```lm2
+int: status net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [ssl_tls.c:1750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1750)
 
@@ -33187,8 +32298,6 @@ https://mbed-tls.readthedocs.io/en/latest/kb/how-to/dtls-tutorial
 net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1724)
 
 Источник: [ssl.h:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2644) · [ssl.h:2664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2664)
@@ -33221,8 +32330,6 @@ static inline void mbedtls_ssl_set_user_data_n ( mbedtls_ssl_context * ssl , uin
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2936)
 
@@ -33258,8 +32365,6 @@ static inline void mbedtls_ssl_set_user_data_p ( mbedtls_ssl_context * ssl , voi
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [ssl.h:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2922)
 
@@ -33297,8 +32402,6 @@ void mbedtls_ssl_set_verify ( mbedtls_ssl_context * ssl , int ( * f_vrfy ) ( voi
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1965)
 
@@ -33348,8 +32451,6 @@ int mbedtls_ssl_setup ( mbedtls_ssl_context * ssl , const mbedtls_ssl_config * c
 net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_tls.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1384)
 
 Источник: [ssl_tls.c:1380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1380) · [ssl.h:2062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2062) · [ssl.h:2094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2094)
@@ -33382,8 +32483,6 @@ void mbedtls_ssl_ticket_free ( mbedtls_ssl_ticket_context * ctx )
 net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ticket.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-535)
 
 Источник: [ssl_ticket.c:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_ticket.c#L532) · [ssl_ticket.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L188) · [ssl_ticket.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L193)
@@ -33415,8 +32514,6 @@ void mbedtls_ssl_ticket_init ( mbedtls_ssl_ticket_context * ctx )
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_ticket.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-36)
 
@@ -33467,8 +32564,6 @@ int mbedtls_ssl_ticket_rotate ( mbedtls_ssl_ticket_context * ctx , const unsigne
 net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ticket.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-154)
 
 Источник: [ssl_ticket.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_ticket.c#L151) · [ssl_ticket.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L131) · [ssl_ticket.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L169)
@@ -33511,8 +32606,6 @@ int mbedtls_ssl_ticket_setup ( mbedtls_ssl_ticket_context * ctx , mbedtls_f_rng_
 net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_ticket.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-214)
 
 Источник: [ssl_ticket.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L96) · [ssl_ticket.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L126)
@@ -33551,8 +32644,6 @@ TLS-PRF function для получения ключей.
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_tls.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-469)
 
@@ -33617,8 +32708,6 @@ buf + ret, len – ret (если ret — return value), пока не верне
 ```lm2
 net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [ssl_msg.c:6255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6255)
 
@@ -33688,8 +32777,6 @@ SSL.
 net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [ssl_msg.c:6287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6287)
 
 Источник: [ssl.h:5478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5478) · [ssl.h:5562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5562)
@@ -33724,8 +32811,6 @@ void mbedtls_strerror ( int errnum , char * buffer , size_t buflen )
 crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C — варианты исходников:** [error.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-792) · [error.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-867)
 
 Источник: [error.c:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/error.c#L864) · [error.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L156) · [error.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L165)
@@ -33759,8 +32844,6 @@ static inline int mbedtls_svc_key_id_equal ( mbedtls_svc_key_id_t id1 , mbedtls_
 crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке — варианты исходников:** [crypto_values.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [crypto_values.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2503)
 
 Источник: [crypto_values.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_values.h#L2454) · [crypto_values.h:2461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_values.h#L2461)
@@ -33792,8 +32875,6 @@ static inline int mbedtls_svc_key_id_is_null ( mbedtls_svc_key_id_t key )
 ```lm2
 crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке — варианты исходников:** [crypto_values.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [crypto_values.h:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2516)
 
@@ -33828,8 +32909,6 @@ static inline mbedtls_svc_key_id_t mbedtls_svc_key_id_make ( unsigned int unused
 crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке — варианты исходников:** [crypto_values.h:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [crypto_values.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2489)
 
 Источник: [crypto_values.h:2441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_values.h#L2441) · [crypto_values.h:2446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_values.h#L2446)
@@ -33859,8 +32938,6 @@ void mbedtls_threading_free_alt ( void )
 ```lm2
 crypto\mbedtls\mbedtls_threading_free_alt()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [threading.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=ru#line-159)
 
@@ -33905,8 +32982,6 @@ mutex_init уже вызывался, но mutex_free еще не вызывал
 crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [threading.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=ru#line-133)
 
 Источник: [threading.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/threading.c#L130) · [threading.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/threading.h#L46) · [threading.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/threading.h#L94)
@@ -33942,8 +33017,6 @@ int mbedtls_timing_get_delay ( void * data )
 crypto\mbedtls\mbedtls_timing_get_delay(input_data)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [timing.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-121)
 
 Источник: [timing.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L118) · [timing.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L65) · [timing.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L77)
@@ -33977,8 +33050,6 @@ uint32_t mbedtls_timing_get_final_delay ( const mbedtls_timing_delay_context * d
 ```lm2
 crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [timing.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-146)
 
@@ -34021,8 +33092,6 @@ unsigned long mbedtls_timing_get_timer ( struct mbedtls_timing_hr_time * val , i
 crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C — варианты исходников:** [timing.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-64) · [timing.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-84)
 
 Источник: [timing.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L43) · [timing.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L46) · [timing.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L47)
@@ -34059,8 +33128,6 @@ void mbedtls_timing_set_delay ( void * data , uint32_t int_ms , uint32_t fin_ms 
 crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [timing.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-106)
 
 Источник: [timing.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L103) · [timing.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L49) · [timing.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L63)
@@ -34095,7 +33162,18 @@ int mbedtls_version_check_feature ( const char * feature )
 crypto\mbedtls\mbedtls_version_check_feature(input_feature)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_13985606d745bab4"></a>
+**Пример на LMX · `mbedtls_version_check_feature`**
+
+Узнаем, включена ли в сборку возможность, имя которой передано в `feature`, например `MBEDTLS_AES_C`.
+
+```lm2
+int: status crypto\mbedtls\mbedtls_version_check_feature(feature)
+int: present status = 0
+int: checkUnavailable status = -2
+```
+
+Ноль подтверждает наличие возможности. Код −1 означает, что её нет. При −2 сама проверка не входит в сборку.
 
 **Реализация C:** [version_features.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion_features.c&lang=ru#line-829)
 
@@ -34127,15 +33205,13 @@ unsigned int mbedtls_version_get_number ( void )
 crypto\mbedtls\mbedtls_version_get_number()
 ```
 
-Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 50726656. Пример не запускался (NOT_RUN).
+Ожидаемый результат — `50726656`.
 
 **Форма вызова [`mbedtls_version_get_number`](../crypto.lm2#L23363):**
 
 ```lm2
 crypto\mbedtls\mbedtls_version_get_number()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [version.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-15)
 
@@ -34167,8 +33243,6 @@ void mbedtls_version_get_string ( char * string )
 crypto\mbedtls\mbedtls_version_get_string(input_string)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [version.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-20)
 
 Источник: [version.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L34) · [version.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L40)
@@ -34199,8 +33273,6 @@ void mbedtls_version_get_string_full ( char * string )
 crypto\mbedtls\mbedtls_version_get_string_full(input_string)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [version.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-26)
 
 Источник: [version.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L42) · [version.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h#L51)
@@ -34230,8 +33302,6 @@ void mbedtls_x509_crl_free ( mbedtls_x509_crl * crl )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crl.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-672)
 
@@ -34270,8 +33340,6 @@ int mbedtls_x509_crl_info ( char * buf , size_t size , const char * prefix , con
 crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crl.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-589)
 
 Источник: [x509_crl.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L586) · [x509_crl.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L148) · [x509_crl.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L159)
@@ -34303,8 +33371,6 @@ void mbedtls_x509_crl_init ( mbedtls_x509_crl * crl )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crl.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-664)
 
@@ -34346,8 +33412,6 @@ int mbedtls_x509_crl_parse ( mbedtls_x509_crl * chain , const unsigned char * bu
 crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crl.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-505)
 
 Источник: [x509_crl.c:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L502) · [x509_crl.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L111) · [x509_crl.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L127)
@@ -34385,8 +33449,6 @@ int mbedtls_x509_crl_parse_der ( mbedtls_x509_crl * chain , const unsigned char 
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crl.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-283)
 
@@ -34427,7 +33489,17 @@ int mbedtls_x509_crl_parse_file ( mbedtls_x509_crl * chain , const char * path )
 crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f0c7221f1541f815"></a>
+**Пример на LMX · `mbedtls_x509_crl_parse_file`**
+
+Проверим, успешно ли завершился вызов `mbedtls_x509_crl_parse_file`.
+
+```lm2
+int: status crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [x509_crl.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-567)
 
@@ -34464,8 +33536,6 @@ int mbedtls_x509_crt_check_extended_key_usage ( const mbedtls_x509_crt * crt , c
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1961)
 
@@ -34504,8 +33574,6 @@ int mbedtls_x509_crt_check_key_usage ( const mbedtls_x509_crt * crt , unsigned i
 crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:1935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1935)
 
 Источник: [x509_crt.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L821) · [x509_crt.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L842)
@@ -34535,8 +33603,6 @@ void mbedtls_x509_crt_free ( mbedtls_x509_crt * crt )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3237)
 
@@ -34571,8 +33637,6 @@ MBEDTLS_ERR_X509_INVALID_EXTENSIONS, если сертификат не соде
 crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3303)
 
 Источник: [x509_crt.h:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L919) · [x509_crt.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L929)
@@ -34605,8 +33669,6 @@ static inline int mbedtls_x509_crt_has_ext_type ( const mbedtls_x509_crt * ctx ,
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [x509_crt.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-913)
 
@@ -34645,8 +33707,6 @@ int mbedtls_x509_crt_info ( char * buf , size_t size , const char * prefix , con
 crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1756)
 
 Источник: [x509_crt.c:1751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1751) · [x509_crt.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L569) · [x509_crt.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L581)
@@ -34678,8 +33738,6 @@ void mbedtls_x509_crt_init ( mbedtls_x509_crt * crt )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3229)
 
@@ -34716,7 +33774,19 @@ int mbedtls_x509_crt_is_revoked ( const mbedtls_x509_crt * crt , const mbedtls_x
 crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_5eb58b4ce8e2f6d4"></a>
+**Пример на LMX · `mbedtls_x509_crt_is_revoked`**
+
+Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
+
+```lm2
+int: matches 0
+int: flag crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+if: flag
+    matches += 1
+```
+
+После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
 **Реализация C:** [x509_crt.c:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1995)
 
@@ -34764,8 +33834,6 @@ int mbedtls_x509_crt_parse ( mbedtls_x509_crt * chain , const unsigned char * bu
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1399)
 
 Источник: [x509_crt.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1395) · [x509_crt.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L495) · [x509_crt.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L529)
@@ -34802,8 +33870,6 @@ size_t mbedtls_x509_crt_parse_cn_inet_pton ( const char * cn , void * dst )
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:2885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-2885)
 
 Источник: [x509.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L470) · [x509.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L485)
@@ -34833,7 +33899,7 @@ int mbedtls_x509_crt_parse_der ( mbedtls_x509_crt * chain , const unsigned char 
 буф. В частности, `buf` может быть уничтожен или повторно использован после возврата этого вызова. Чтобы избежать дублирования buffer CRT (за счет более строгих ограничений срока службы), используйте вместо него mbedtls_x509_crt_parse_der_nocopy().
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
 
@@ -34844,8 +33910,6 @@ int mbedtls_x509_crt_parse_der ( mbedtls_x509_crt * chain , const unsigned char 
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1388)
 
@@ -34874,7 +33938,7 @@ int mbedtls_x509_crt_parse_der_nocopy ( mbedtls_x509_crt * chain , const unsigne
 Проанализируйте один сертификат в формате DER и добавьте его в конец предоставленного связанного списка. Это вариант mbedtls_x509_crt_parse_der(), который временно владеет buffer CRT до тех пор, пока CRT не будет уничтожен.
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
 
@@ -34885,8 +33949,6 @@ int mbedtls_x509_crt_parse_der_nocopy ( mbedtls_x509_crt * chain , const unsigne
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1371)
 
@@ -34918,7 +33980,7 @@ int mbedtls_x509_crt_parse_der_with_ext_cb ( mbedtls_x509_crt * chain , const un
 Проанализируйте один сертификат в формате DER и добавьте его в конец предоставленного связанного списка.
 
 **Результат:** `0` в случае успеха.
-Отрицательный error code в случае сбоя.
+При ошибке возвращает отрицательный код.
 
 Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
 
@@ -34933,8 +33995,6 @@ callback должен вернуть отрицательный error code, ес
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1378)
 
@@ -34973,8 +34033,6 @@ int mbedtls_x509_crt_parse_file ( mbedtls_x509_crt * chain , const char * path )
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1513)
 
 Источник: [x509_crt.c:1510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1510) · [x509_crt.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L532) · [x509_crt.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L549)
@@ -35008,8 +34066,6 @@ int mbedtls_x509_crt_parse_path ( mbedtls_x509_crt * chain , const char * path )
 crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:1530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1530)
 
 Источник: [x509_crt.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L551) · [x509_crt.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L564)
@@ -35040,8 +34096,6 @@ void mbedtls_x509_crt_restart_free ( mbedtls_x509_crt_restart_ctx * ctx )
 crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3292)
 
 Источник: [x509_crt.c:3289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L3289) · [x509_crt.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L895) · [x509_crt.h:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L898)
@@ -35071,8 +34125,6 @@ void mbedtls_x509_crt_restart_init ( mbedtls_x509_crt_restart_ctx * ctx )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:3274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3274)
 
@@ -35132,8 +34184,6 @@ int *flag). flag представляют текущие flag для этого 
 crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:3159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3159)
 
 Источник: [x509_crt.c:3156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L3156) · [x509_crt.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L600) · [x509_crt.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L670)
@@ -35168,8 +34218,6 @@ int mbedtls_x509_crt_verify_info ( char * buf , size_t size , const char * prefi
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:1907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1907)
 
@@ -35214,8 +34262,6 @@ int mbedtls_x509_crt_verify_restartable ( mbedtls_x509_crt * crt , mbedtls_x509_
 crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3210)
 
 Источник: [x509_crt.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L719) · [x509_crt.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L745)
@@ -35256,8 +34302,6 @@ int mbedtls_x509_crt_verify_with_ca_cb ( mbedtls_x509_crt * crt , mbedtls_x509_c
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_crt.c:3195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3195)
 
@@ -35307,8 +34351,6 @@ int mbedtls_x509_crt_verify_with_profile ( mbedtls_x509_crt * crt , mbedtls_x509
 crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_crt.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3176)
 
 Источник: [x509_crt.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L3173) · [x509_crt.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L677) · [x509_crt.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L711)
@@ -35339,7 +34381,18 @@ void mbedtls_x509_csr_free ( mbedtls_x509_csr * csr )
 crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_51658d764a5b20e8"></a>
+**Пример на LMX · `mbedtls_x509_csr_free`**
+
+Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+```lm2
+if: releasePending
+    crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr)
+    releasePending := 0
+```
+
+Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_x509_csr_free`.
 
 **Реализация C:** [x509_csr.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-626)
 
@@ -35378,7 +34431,17 @@ int mbedtls_x509_csr_info ( char * buf , size_t size , const char * prefix , con
 crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_9f6b08930795f386"></a>
+**Пример на LMX · `mbedtls_x509_csr_info`**
+
+Сверим ответ `mbedtls_x509_csr_info` с контрольным значением `expected` того же типа.
+
+```lm2
+int: observed crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+int: matches observed = expected
+```
+
+Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
 **Реализация C:** [x509_csr.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-537)
 
@@ -35410,7 +34473,18 @@ void mbedtls_x509_csr_init ( mbedtls_x509_csr * csr )
 crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_29b7bbdb871e3583"></a>
+**Пример на LMX · `mbedtls_x509_csr_init`**
+
+Вызовем `mbedtls_x509_csr_init` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [x509_csr.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-618)
 
@@ -35452,8 +34526,6 @@ int mbedtls_x509_csr_parse ( mbedtls_x509_csr * csr , const unsigned char * buf 
 crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_csr.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-463)
 
 Источник: [x509_csr.c:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L460) · [x509_csr.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L156) · [x509_csr.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L172)
@@ -35493,8 +34565,6 @@ int mbedtls_x509_csr_parse_der ( mbedtls_x509_csr * csr , const unsigned char * 
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509_csr.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-443)
 
@@ -35538,8 +34608,6 @@ int mbedtls_x509_csr_parse_der_with_ext_cb ( mbedtls_x509_csr * csr , const unsi
 crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_csr.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-452)
 
 Источник: [x509_csr.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L449) · [x509_csr.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L130) · [x509_csr.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L151)
@@ -35577,8 +34645,6 @@ int mbedtls_x509_csr_parse_file ( mbedtls_x509_csr * csr , const char * path )
 crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_csr.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-513)
 
 Источник: [x509_csr.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L510) · [x509_csr.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L175) · [x509_csr.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L185)
@@ -35612,8 +34678,6 @@ static inline mbedtls_x509_name * mbedtls_x509_dn_get_next ( mbedtls_x509_name *
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [x509.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-354)
 
@@ -35651,8 +34715,6 @@ int mbedtls_x509_dn_gets ( char * buf , size_t size , const mbedtls_x509_name * 
 crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-812)
 
 Источник: [x509.c:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509.c#L808) · [x509.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L312) · [x509.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L323)
@@ -35682,8 +34744,6 @@ void mbedtls_x509_free_subject_alt_name ( mbedtls_x509_subject_alternative_name 
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1503)
 
@@ -35729,7 +34789,17 @@ crt->subject_alt_names и передайте его этой function.
 crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f6819595785594db"></a>
+**Пример на LMX · `mbedtls_x509_parse_subject_alt_name`**
+
+Проверим, успешно ли завершился вызов `mbedtls_x509_parse_subject_alt_name`.
+
+```lm2
+int: status crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [x509.c:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1394)
 
@@ -35767,8 +34837,6 @@ int mbedtls_x509_serial_gets ( char * buf , size_t size , const mbedtls_x509_buf
 crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-945)
 
 Источник: [x509.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509.c#L941) · [x509.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L363) · [x509.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L374)
@@ -35804,8 +34872,6 @@ int mbedtls_x509_string_to_names ( mbedtls_asn1_named_data * * head , const char
 crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509_create.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_create.c&lang=ru#line-281)
 
 Источник: [x509.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L325) · [x509.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L341)
@@ -35840,8 +34906,6 @@ int mbedtls_x509_time_cmp ( const mbedtls_x509_time * t1 , const mbedtls_x509_ti
 crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1036)
 
 Источник: [x509.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L376) · [x509.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L386)
@@ -35874,8 +34938,6 @@ int mbedtls_x509_time_gmtime ( mbedtls_time_t tt , mbedtls_x509_time * now )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1053)
 
@@ -35912,8 +34974,6 @@ int mbedtls_x509_time_is_future ( const mbedtls_x509_time * from )
 crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C — варианты исходников:** [x509.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1086) · [x509.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1105)
 
 Источник: [x509.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L415) · [x509.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L427)
@@ -35949,7 +35009,19 @@ int mbedtls_x509_time_is_past ( const mbedtls_x509_time * to )
 crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_101ccdbd31d66311"></a>
+**Пример на LMX · `mbedtls_x509_time_is_past`**
+
+Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
+
+```lm2
+int: matches 0
+int: flag crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+if: flag
+    matches += 1
+```
+
+После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
 **Реализация C — варианты исходников:** [x509.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1075) · [x509.c:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1099)
 
@@ -35989,8 +35061,6 @@ int mbedtls_x509write_crt_der ( mbedtls_x509write_cert * ctx , unsigned char * b
 crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-421)
 
 Источник: [x509_crt.h:1161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1161) · [x509_crt.h:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1178)
@@ -36020,8 +35090,6 @@ void mbedtls_x509write_crt_free ( mbedtls_x509write_cert * ctx )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-47)
 
@@ -36057,8 +35125,6 @@ void mbedtls_x509write_crt_init ( mbedtls_x509write_cert * ctx )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-40)
 
@@ -36098,8 +35164,6 @@ int mbedtls_x509write_crt_pem ( mbedtls_x509write_cert * ctx , unsigned char * b
 crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-665)
 
 Источник: [x509_crt.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1183) · [x509_crt.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1196)
@@ -36131,8 +35195,6 @@ int mbedtls_x509write_crt_set_authority_key_identifier ( mbedtls_x509write_cert 
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-279)
 
@@ -36168,8 +35230,6 @@ int mbedtls_x509write_crt_set_basic_constraints ( mbedtls_x509write_cert * ctx ,
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-167)
 
 Источник: [x509_crt.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1079) · [x509_crt.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1090)
@@ -36202,8 +35262,6 @@ int mbedtls_x509write_crt_set_ext_key_usage ( mbedtls_x509write_cert * ctx , con
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-328)
 
@@ -36242,8 +35300,6 @@ int mbedtls_x509write_crt_set_extension ( mbedtls_x509write_cert * ctx , const c
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-158)
 
 Источник: [x509_crt.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1061) · [x509_crt.h:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1074)
@@ -36274,8 +35330,6 @@ void mbedtls_x509write_crt_set_issuer_key ( mbedtls_x509write_cert * ctx , mbedt
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-78)
 
@@ -36310,8 +35364,6 @@ int mbedtls_x509write_crt_set_issuer_name ( mbedtls_x509write_cert * ctx , const
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-91)
 
 Источник: [x509_crt.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1006) · [x509_crt.h:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1018)
@@ -36345,8 +35397,6 @@ int mbedtls_x509write_crt_set_key_usage ( mbedtls_x509write_cert * ctx , unsigne
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-287)
 
 Источник: [x509_crt.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1117) · [x509_crt.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1126)
@@ -36377,8 +35427,6 @@ void mbedtls_x509write_crt_set_md_alg ( mbedtls_x509write_cert * ctx , mbedtls_m
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-66)
 
@@ -36412,8 +35460,6 @@ int mbedtls_x509write_crt_set_ns_cert_type ( mbedtls_x509write_cert * ctx , unsi
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-369)
 
@@ -36452,8 +35498,6 @@ int MBEDTLS_DEPRECATED mbedtls_x509write_crt_set_serial ( mbedtls_x509write_cert
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-99)
 
 Источник: [x509_crt.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L952) · [x509_crt.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L969)
@@ -36487,8 +35531,6 @@ int mbedtls_x509write_crt_set_serial_raw ( mbedtls_x509write_cert * ctx , unsign
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-122)
 
@@ -36527,8 +35569,6 @@ a, поддерживаются.
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-151)
 
 Источник: [x509_crt.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L232) · [x509_crt.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L244)
@@ -36559,8 +35599,6 @@ void mbedtls_x509write_crt_set_subject_key ( mbedtls_x509write_cert * ctx , mbed
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-72)
 
@@ -36594,7 +35632,17 @@ int mbedtls_x509write_crt_set_subject_key_identifier ( mbedtls_x509write_cert * 
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_ddab7ee83b58725f"></a>
+**Пример на LMX · `mbedtls_x509write_crt_set_subject_key_identifier`**
+
+Проверим, успешно ли завершился вызов `mbedtls_x509write_crt_set_subject_key_identifier`.
+
+```lm2
+int: status crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+int: succeeded status = 0
+```
+
+При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
 **Реализация C:** [x509write_crt.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-272)
 
@@ -36628,8 +35676,6 @@ int mbedtls_x509write_crt_set_subject_name ( mbedtls_x509write_cert * ctx , cons
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_crt.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-84)
 
@@ -36665,8 +35711,6 @@ int mbedtls_x509write_crt_set_validity ( mbedtls_x509write_cert * ctx , const ch
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_crt.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-135)
 
 Источник: [x509_crt.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L989) · [x509_crt.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1003)
@@ -36698,7 +35742,18 @@ void mbedtls_x509write_crt_set_version ( mbedtls_x509write_cert * ctx , int vers
 crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_b62a65e226a8b98a"></a>
+**Пример на LMX · `mbedtls_x509write_crt_set_version`**
+
+Вызовем `mbedtls_x509write_crt_set_version` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация C:** [x509write_crt.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-60)
 
@@ -36738,8 +35793,6 @@ int mbedtls_x509write_csr_der ( mbedtls_x509write_csr * ctx , unsigned char * bu
 crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_csr.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-289)
 
 Источник: [x509_csr.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L333) · [x509_csr.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L351)
@@ -36769,8 +35822,6 @@ void mbedtls_x509write_csr_free ( mbedtls_x509write_csr * ctx )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-44)
 
@@ -36805,8 +35856,6 @@ void mbedtls_x509write_csr_init ( mbedtls_x509write_csr * ctx )
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-39)
 
@@ -36846,8 +35895,6 @@ int mbedtls_x509write_csr_pem ( mbedtls_x509write_csr * ctx , unsigned char * bu
 crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_csr.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-314)
 
 Источник: [x509_csr.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L356) · [x509_csr.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L370)
@@ -36885,8 +35932,6 @@ int mbedtls_x509write_csr_set_extension ( mbedtls_x509write_csr * ctx , const ch
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_csr.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-73)
 
 Источник: [x509_csr.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L308) · [x509_csr.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L321)
@@ -36917,8 +35962,6 @@ void mbedtls_x509write_csr_set_key ( mbedtls_x509write_csr * ctx , mbedtls_pk_co
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-61)
 
@@ -36957,8 +36000,6 @@ int mbedtls_x509write_csr_set_key_usage ( mbedtls_x509write_csr * ctx , unsigned
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_csr.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-88)
 
 Источник: [x509_csr.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L263) · [x509_csr.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L280)
@@ -36989,8 +36030,6 @@ void mbedtls_x509write_csr_set_md_alg ( mbedtls_x509write_csr * ctx , mbedtls_md
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-56)
 
@@ -37024,8 +36063,6 @@ int mbedtls_x509write_csr_set_ns_cert_type ( mbedtls_x509write_csr * ctx , unsig
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-111)
 
@@ -37062,8 +36099,6 @@ int mbedtls_x509write_csr_set_subject_alternative_name ( mbedtls_x509write_csr *
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [x509write_csr.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-82)
 
 Источник: [x509_csr.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L282) · [x509_csr.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L293)
@@ -37096,8 +36131,6 @@ int mbedtls_x509write_csr_set_subject_name ( mbedtls_x509write_csr * ctx , const
 ```lm2
 crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [x509write_csr.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-66)
 
@@ -37136,7 +36169,7 @@ psa_status_t psa_aead_abort ( psa_aead_operation_t * operation )
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -37156,15 +36189,13 @@ exit:
 static psa_status_t aead_demo(const char *info)
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_abort`](../crypto.lm2#L25272):**
 
 ```lm2
 crypto\mbedtls\psa_aead_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5634)
 
@@ -37221,15 +36252,13 @@ ciphertext_length) or
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_aead_decrypt`](../crypto.lm2#L13571):**
 
 ```lm2
 crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4997)
 
@@ -37290,15 +36319,13 @@ psa_status_t psa_aead_decrypt_setup ( psa_aead_operation_t * operation , mbedtls
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_aead_decrypt_setup`](../crypto.lm2#L21226):**
 
 ```lm2
 crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5195)
 
@@ -37354,15 +36381,13 @@ plaintext_length) or
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_aead_encrypt`](../crypto.lm2#L13614):**
 
 ```lm2
 crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4931)
 
@@ -37423,7 +36448,7 @@ psa_status_t psa_aead_encrypt_setup ( psa_aead_operation_t * operation , mbedtls
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -37443,15 +36468,13 @@ PSA_CHECK(psa_aead_update(&op, part2, part2_len, p, end - p, &olen));
 p += olen;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_encrypt_setup`](../crypto.lm2#L21244):**
 
 ```lm2
 crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5187)
 
@@ -37518,7 +36541,7 @@ key_bits, `alg`) или #PSA_AEAD_TAG_MAX_SIZE можно использоват
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция шифрования с установленным одноразовым номером), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -37538,15 +36561,13 @@ olen = p - out;
 print_buf("out", out, olen);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_finish`](../crypto.lm2#L21338):**
 
 ```lm2
 crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5538)
 
@@ -37591,15 +36612,13 @@ psa_status_t psa_aead_generate_nonce ( psa_aead_operation_t * operation , uint8_
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция шифрования aead без установленного значения nonce), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_aead_generate_nonce`](../crypto.lm2#L21267):**
 
 ```lm2
 crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5238)
 
@@ -37630,8 +36649,6 @@ static psa_aead_operation_t psa_aead_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_aead_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_struct.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-192)
 
@@ -37679,7 +36696,7 @@ psa_status_t psa_aead_set_lengths ( psa_aead_operation_t * operation , size_t ad
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным, а psa_aead_update_ad() и psa_aead_update() еще не должны быть вызваны), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_aead_set_lengths`](../crypto.lm2#L21359):**
 
@@ -37687,7 +36704,17 @@ psa_status_t psa_aead_set_lengths ( psa_aead_operation_t * operation , size_t ad
 crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_1f24662b2c8e3974"></a>
+**Пример на LMX · `psa_aead_set_lengths`**
+
+Вызовем `psa_aead_set_lengths` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto.c:5323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5323)
 
@@ -37731,7 +36758,7 @@ psa_status_t psa_aead_set_nonce ( psa_aead_operation_t * operation , const uint8
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным, без установленного значения nonce), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. При шифровании приложения должны использовать psa_aead_generate_nonce() вместо этой function, если только не реализован протокол, требующий неслучайного IV.
 
@@ -37753,15 +36780,13 @@ PSA_CHECK(psa_aead_finish(&op, p, end - p, &olen,
                           tag, sizeof(tag), &olen_tag));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_set_nonce`](../crypto.lm2#L21167):**
 
 ```lm2
 crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5301)
 
@@ -37816,7 +36841,7 @@ alg, `input_length`), где key_type — type ключа, а `alg` — алго
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным, иметь установленный одноразовый номер и длину, если это требуется алгоритмом), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: при расшифровке, пока psa_aead_verify() не вернет #PSA_SUCCESS, нет гарантии, что введенные данные действительны. Поэтому, пока вы не вызовете psa_aead_verify() и она не вернет #PSA_SUCCESS:
 - Не используйте выходные данные каким-либо иным образом, кроме как сохраните их в конфиденциальном месте. Если вы предпримете какое-либо действие, зависящее от предварительных расшифрованных данных, это действие необходимо будет отменить, если введенные данные окажутся недействительными. Более того, если злоумышленник сможет заметить, что это действие имело место (например, по времени), он сможет использовать этот факт как оракул для расшифровки любого сообщения, зашифрованного тем же ключом.
@@ -37842,15 +36867,13 @@ p += olen;
 memcpy(p, tag, olen_tag);
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_update`](../crypto.lm2#L21201):**
 
 ```lm2
 crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5451)
 
@@ -37898,7 +36921,7 @@ psa_status_t psa_aead_update_ad ( psa_aead_operation_t * operation , const uint8
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным, иметь установленный одноразовый номер, иметь установленную длину, если это требуется алгоритмом, а psa_aead_update() еще не должен быть вызван), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: при расшифровке, пока psa_aead_verify() не вернет #PSA_SUCCESS, нет гарантии, что введенные данные действительны. Поэтому, пока вы не вызвали psa_aead_verify() и он не вернул #PSA_SUCCESS, рассматривайте входные данные как недоверенные и приготовьтесь отменить любое действие, которое зависит от входных данных, если psa_aead_verify() возвращает статус ошибки.
 
@@ -37920,15 +36943,13 @@ PSA_CHECK(psa_aead_finish(&op, p, end - p, &olen,
 p += olen;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_aead_update_ad`](../crypto.lm2#L21147):**
 
 ```lm2
 crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5394)
 
@@ -37992,7 +37013,7 @@ alg), где `key_type` — type ключа, а `alg` — алгоритм, ко
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция расшифровки с установленным одноразовым номером), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение фактического тега и ожидаемого тега выполняется за постоянное время.
 
@@ -38001,8 +37022,6 @@ alg), где `key_type` — type ключа, а `alg` — алгоритм, ко
 ```lm2
 crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5592)
 
@@ -38052,7 +37071,7 @@ psa_status_t psa_asymmetric_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t
 #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
 #PSA_ERROR_INVALID_PADDING \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: если `alg` имеет значение #PSA_ALG_RSA_PKCS1V15_CRYPT, это опасная по своей сути function (CWE-242): , если только она не используется в свободном и безопасном побочном канале, вызывающий код уязвим.
 В частности, вызывающие программы должны гарантировать, что злоумышленник не сможет различить успех, #PSA_ERROR_INVALID_PADDING и
@@ -38063,8 +37082,6 @@ psa_status_t psa_asymmetric_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t
 ```lm2
 crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3515)
 
@@ -38113,15 +37130,13 @@ psa_status_t psa_asymmetric_encrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_asymmetric_encrypt`](../crypto.lm2#L13527):**
 
 ```lm2
 crypto\mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3456)
 
@@ -38159,8 +37174,6 @@ int psa_can_do_cipher ( psa_key_type_t key_type , psa_algorithm_t cipher_alg )
 ```lm2
 crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-293)
 
@@ -38200,8 +37213,6 @@ int psa_can_do_hash ( psa_algorithm_t hash_alg )
 crypto\mbedtls\psa_can_do_hash(input_hash_alg)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-287)
 
 Источник: [crypto_extra.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L766) · [crypto_extra.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L780)
@@ -38237,15 +37248,13 @@ psa_status_t psa_cipher_abort ( psa_cipher_operation_t * operation )
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_abort`](../crypto.lm2#L25287):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4712)
 
@@ -38293,15 +37302,13 @@ psa_status_t psa_cipher_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t alg
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_decrypt`](../crypto.lm2#L13804):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4807)
 
@@ -38358,15 +37365,13 @@ psa_status_t psa_cipher_decrypt_setup ( psa_cipher_operation_t * operation , mbe
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_decrypt_setup`](../crypto.lm2#L21433):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4511)
 
@@ -38415,15 +37420,13 @@ object #psa_cipher_operation_t для предоставления других 
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_encrypt`](../crypto.lm2#L13826):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4730)
 
@@ -38480,15 +37483,13 @@ psa_status_t psa_cipher_encrypt_setup ( psa_cipher_operation_t * operation , mbe
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_encrypt_setup`](../crypto.lm2#L21451):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4504)
 
@@ -38534,15 +37535,13 @@ psa_status_t psa_cipher_finish ( psa_cipher_operation_t * operation , uint8_t * 
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным с установленным IV, если это необходимо для алгоритма), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_finish`](../crypto.lm2#L21500):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4659)
 
@@ -38585,15 +37584,13 @@ psa_status_t psa_cipher_generate_iv ( psa_cipher_operation_t * operation , uint8
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным, без установленного IV), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_generate_iv`](../crypto.lm2#L21474):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4518)
 
@@ -38624,8 +37621,6 @@ static psa_cipher_operation_t psa_cipher_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_cipher_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_struct.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-121)
 
@@ -38667,7 +37662,7 @@ psa_status_t psa_cipher_set_iv ( psa_cipher_operation_t * operation , const uint
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция шифрования без установленного IV), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. При шифровании приложения должны использовать psa_cipher_generate_iv() вместо этой function, если только не реализован протокол, требующий неслучайного IV.
 
@@ -38676,8 +37671,6 @@ psa_status_t psa_cipher_set_iv ( psa_cipher_operation_t * operation , const uint
 ```lm2
 crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4575)
 
@@ -38723,15 +37716,13 @@ psa_status_t psa_cipher_update ( psa_cipher_operation_t * operation , const uint
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным с установленным IV, если это необходимо для алгоритма), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_cipher_update`](../crypto.lm2#L21408):**
 
 ```lm2
 crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:4616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4616)
 
@@ -38764,8 +37755,6 @@ static inline void psa_clear_key_slot_number ( psa_key_attributes_t * attributes
 ```lm2
 crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171)
 
@@ -38805,7 +37794,7 @@ handle не является допустимым handle или `0.`
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Этот API не является частью спецификации PSA Cryptography API Release 1.0.0
 . Он был определен в бета-версии спецификации 1.0 3, но был удален в выпущенной версии 1.0.0 . Этот API пока сохраняется, чтобы не нарушать работу приложений, использующих его. Он еще не устарел, но будет в ближайшем будущем.
@@ -38818,7 +37807,17 @@ handle не является допустимым handle или `0.`
 crypto\mbedtls\psa_close_key(input_handle)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_dfd2c111724eb6f1"></a>
+**Пример на LMX · `psa_close_key`**
+
+Вызовем `psa_close_key` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_close_key(handle)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto_slot_management.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1021)
 
@@ -38886,15 +37885,13 @@ source_key недействителен.
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_copy_key`](../crypto.lm2#L13897):**
 
 ```lm2
 crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2214)
 
@@ -38930,8 +37927,6 @@ Cipher_suite  еще не установлен.
 ```lm2
 crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8747)
 
@@ -38969,8 +37964,6 @@ psa_status_t psa_crypto_driver_pake_get_password ( const psa_crypto_driver_pake_
 crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8667)
 
 Источник: [crypto_extra.h:1517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1517) · [crypto_extra.h:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1529)
@@ -39004,8 +37997,6 @@ psa_status_t psa_crypto_driver_pake_get_password_len ( const psa_crypto_driver_p
 ```lm2
 crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8654)
 
@@ -39044,8 +38035,6 @@ psa_status_t psa_crypto_driver_pake_get_peer ( const psa_crypto_driver_pake_inpu
 crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8729)
 
 Источник: [crypto_extra.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1579) · [crypto_extra.h:1593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1593)
@@ -39080,7 +38069,17 @@ psa_status_t psa_crypto_driver_pake_get_peer_len ( const psa_crypto_driver_pake_
 crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_5a1d0cfd383b2367"></a>
+**Пример на LMX · `psa_crypto_driver_pake_get_peer_len`**
+
+Вызовем `psa_crypto_driver_pake_get_peer_len` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto.c:8716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8716)
 
@@ -39119,8 +38118,6 @@ psa_status_t psa_crypto_driver_pake_get_user ( const psa_crypto_driver_pake_inpu
 crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8698)
 
 Источник: [crypto_extra.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1561) · [crypto_extra.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1575)
@@ -39154,8 +38151,6 @@ psa_status_t psa_crypto_driver_pake_get_user_len ( const psa_crypto_driver_pake_
 ```lm2
 crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8685)
 
@@ -39215,15 +38210,13 @@ int main(void)
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_crypto_init`](../crypto.lm2#L23299):**
 
 ```lm2
 crypto\mbedtls\psa_crypto_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [psa_crypto.c:8611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8611)
 
@@ -39266,7 +38259,7 @@ psa_status_t psa_destroy_key ( mbedtls_svc_key_id_t key )
 #PSA_ERROR_STORAGE_FAILURE storage повреждено. Реализации должны приложить все усилия, чтобы стереть ключевой материал даже на этом этапе, однако приложения должны осознавать, что в таких случаях может быть невозможно гарантировать, что ключевой материал не будет восстановлен.
 #PSA_ERROR_CORRUPTION_DETECTED Возникла непредвиденная ситуация, которая не является повреждением storage или сбоем связи. Возможно, криптопроцессор был скомпрометирован.
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: мы можем только гарантировать, что ключевой материал в конечном итоге будет стерт из memory. При включенной многопоточности и во время одновременного выполнения копии материала ключа могут существовать до тех пор, пока все thread не завершат использование ключа.
 
@@ -39288,15 +38281,13 @@ int main(void)
 {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_destroy_key`](../crypto.lm2#L12824):**
 
 ```lm2
 crypto\mbedtls\psa_destroy_key(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1280)
 
@@ -39377,15 +38368,13 @@ coefficient         INTEGER,  -- (inverse of q) mod p
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_export_key`](../crypto.lm2#L14016):**
 
 ```lm2
 crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1507)
 
@@ -39457,15 +38446,13 @@ publicExponent     INTEGER  }  -- e
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_export_public_key`](../crypto.lm2#L14034):**
 
 ```lm2
 crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1622)
 
@@ -39494,8 +38481,6 @@ static inline void psa_extend_key_usage_flags ( psa_key_usage_t * usage_flags )
 ```lm2
 crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383)
 
@@ -39548,7 +38533,7 @@ psa_status_t psa_generate_key ( const psa_key_attributes_t * attributes , mbedtl
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Эта function эквивалентна вызову psa_generate_key_custom() с пользовательскими производственными parameter #PSA_CUSTOM_KEY_PARAMETERS_INIT и `custom_data_length == 0` (т. е. `custom_data` пуст).
 
@@ -39558,7 +38543,17 @@ psa_status_t psa_generate_key ( const psa_key_attributes_t * attributes , mbedtl
 crypto\mbedtls\psa_generate_key(input_attributes input_key)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_5eab350cca19aac6"></a>
+**Пример на LMX · `psa_generate_key`**
+
+Вызовем `psa_generate_key` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_key(attributes key)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto.c:8361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8361)
 
@@ -39609,7 +38604,7 @@ psa_status_t psa_generate_key_custom ( const psa_key_attributes_t * attributes ,
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Эта function является экспериментальной и может измениться в будущих младших версиях Mbed TLS.
 
@@ -39618,8 +38613,6 @@ psa_status_t psa_generate_key_custom ( const psa_key_attributes_t * attributes ,
 ```lm2
 crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8258)
 
@@ -39665,7 +38658,7 @@ psa_status_t psa_generate_key_ext ( const psa_key_attributes_t * attributes , co
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 примечание:
 Это устаревший вариант psa_key_derivation_output_key_custom().
@@ -39677,8 +38670,6 @@ psa_status_t psa_generate_key_ext ( const psa_key_attributes_t * attributes , co
 ```lm2
 crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8349)
 
@@ -39713,7 +38704,7 @@ psa_status_t psa_generate_random ( uint8_t * output , size_t output_size )
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: эта function **может** выйти из строя! Вызывающая сторона должна проверить статус возврата и не должна использовать содержимое output buffer, если статус возврата не #PSA_SUCCESS.
 
@@ -39725,7 +38716,17 @@ psa_status_t psa_generate_random ( uint8_t * output , size_t output_size )
 crypto\mbedtls\psa_generate_random(input_output input_output_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_f1c3ad50ee95cf3c"></a>
+**Пример на LMX · `psa_generate_random`**
+
+Вызовем `psa_generate_random` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_generate_random(output output_size)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto.c:8098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8098)
 
@@ -39760,8 +38761,6 @@ static psa_algorithm_t psa_get_key_algorithm ( const psa_key_attributes_t * attr
 ```lm2
 crypto\mbedtls\psa_get_key_algorithm(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413)
 
@@ -39801,7 +38800,7 @@ psa_status_t psa_get_key_attributes ( mbedtls_svc_key_id_t key , psa_key_attribu
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Эта function может выделять memory или другие ресурсы.
 После того как вы вызвали эту function для structure атрибутов, вы должны вызвать psa_reset_key_attributes(), чтобы освободить эти ресурсы.
@@ -39824,15 +38823,13 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
                          : key_type == PSA_KEY_TYPE_CHACHA20 ? "Chacha"
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_get_key_attributes`](../crypto.lm2#L13940):**
 
 ```lm2
 crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1430)
 
@@ -39880,15 +38877,13 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
     const char *base_str = base_alg == PSA_ALG_GCM ? "GCM"
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_get_key_bits`](../crypto.lm2#L24326):**
 
 ```lm2
 crypto\mbedtls\psa_get_key_bits(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441)
 
@@ -39928,8 +38923,6 @@ static inline psa_status_t MBEDTLS_DEPRECATED psa_get_key_domain_parameters ( co
 crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_compat.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206)
 
 Источник: [crypto_compat.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L192) · [crypto_compat.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L206)
@@ -39961,8 +38954,6 @@ static inline psa_algorithm_t psa_get_key_enrollment_algorithm ( const psa_key_a
 ```lm2
 crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100)
 
@@ -39999,8 +38990,6 @@ static mbedtls_svc_key_id_t psa_get_key_id ( const psa_key_attributes_t * attrib
 crypto\mbedtls\psa_get_key_id(input_attributes)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_struct.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350)
 
 Источник: [crypto.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L199) · [crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L211)
@@ -40034,8 +39023,6 @@ static psa_key_lifetime_t psa_get_key_lifetime ( const psa_key_attributes_t * at
 ```lm2
 crypto\mbedtls\psa_get_key_lifetime(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377)
 
@@ -40076,8 +39063,6 @@ Mbed TLS в настоящее время не возвращает эту ош�
 ```lm2
 crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1456)
 
@@ -40125,15 +39110,13 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
                          : "???";
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_get_key_type`](../crypto.lm2#L24280):**
 
 ```lm2
 crypto\mbedtls\psa_get_key_type(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425)
 
@@ -40168,8 +39151,6 @@ static psa_key_usage_t psa_get_key_usage_flags ( const psa_key_attributes_t * at
 ```lm2
 crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401)
 
@@ -40206,15 +39187,13 @@ psa_status_t psa_hash_abort ( psa_hash_operation_t * operation )
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_hash_abort`](../crypto.lm2#L25302):**
 
 ```lm2
 crypto\mbedtls\psa_hash_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2377)
 
@@ -40249,15 +39228,13 @@ psa_status_t psa_hash_clone ( const psa_hash_operation_t * source_operation , ps
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_INSUFFICIENT_MEMORY \emptydescription
 #PSA_ERROR_BAD_STATE Состояние `source_operation` недопустимо (оно должно быть активно), либо состояние `target_operation` недопустимо (оно должно быть неактивно), либо библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_hash_clone`](../crypto.lm2#L15612):**
 
 ```lm2
 crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2597)
 
@@ -40299,15 +39276,13 @@ input_length или `hash_length` не соответствуют размеру
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_hash_compare`](../crypto.lm2#L14089):**
 
 ```lm2
 crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2554)
 
@@ -40350,7 +39325,7 @@ hash_size слишком мал.
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Чтобы проверить хэш сообщения на соответствие ожидаемому значению, вместо этого используйте psa_hash_compare().
 
@@ -40359,8 +39334,6 @@ hash_size слишком мал.
 ```lm2
 crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2527)
 
@@ -40403,7 +39376,7 @@ psa_status_t psa_hash_finish ( psa_hash_operation_t * operation , uint8_t * hash
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: приложения не должны вызывать эту function, если они ожидают определенного значения хеша. Вместо этого вызовите psa_hash_verify().
 Помните, что сравнение данных целостности или подлинности, таких как хеш-значения, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о хешированных данных, что может позволить злоумышленнику угадать действительный хэш и тем самым обойти меры безопасности.
@@ -40413,8 +39386,6 @@ psa_status_t psa_hash_finish ( psa_hash_operation_t * operation , uint8_t * hash
 ```lm2
 crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2472)
 
@@ -40445,8 +39416,6 @@ static psa_hash_operation_t psa_hash_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_hash_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_struct.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-89)
 
@@ -40499,15 +39468,13 @@ alg не является алгоритмом хеширования.
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_hash_setup`](../crypto.lm2#L21562):**
 
 ```lm2
 crypto\mbedtls\psa_hash_setup(input_operation input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2390)
 
@@ -40545,15 +39512,13 @@ psa_status_t psa_hash_update ( psa_hash_operation_t * operation , const uint8_t 
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_hash_update`](../crypto.lm2#L21541):**
 
 ```lm2
 crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2423)
 
@@ -40594,7 +39559,7 @@ psa_status_t psa_hash_verify ( psa_hash_operation_t * operation , const uint8_t 
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение фактического хэша и ожидаемого хэша выполняется за постоянное время.
 
@@ -40603,8 +39568,6 @@ psa_status_t psa_hash_verify ( psa_hash_operation_t * operation , const uint8_t 
 ```lm2
 crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2490)
 
@@ -40660,7 +39623,7 @@ buffer данных.
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -40680,15 +39643,13 @@ if (status != PSA_SUCCESS) {
 psa_mac_operation_t op = PSA_MAC_OPERATION_INIT;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_import_key`](../crypto.lm2#L15647):**
 
 ```lm2
 crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2077)
 
@@ -40721,8 +39682,6 @@ uint32_t psa_interruptible_get_max_ops ( void )
 ```lm2
 crypto\mbedtls\psa_interruptible_get_max_ops()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [psa_crypto.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3590)
 
@@ -40774,8 +39733,6 @@ psa_sign_interruptible_get_num_ops() и psa_verify_interruptible_get_num_ops() �
 crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3585)
 
 Источник: [crypto.h:4435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4435) · [crypto.h:4507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4507)
@@ -40806,7 +39763,19 @@ static psa_key_attributes_t psa_key_attributes_init ( void )
 crypto\mbedtls\psa_key_attributes_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+<a id="worked-capi_25848a56a473e3c9"></a>
+**Пример на LMX · `psa_key_attributes_init`**
+
+Соберём входные данные для `psa_key_attributes_init` в одном описании метода.
+
+```lm2
+ReadPsaKeyAttributesInit:
+    return: crypto\mbedtls\psa_key_attributes_t
+    run:
+        return: crypto\mbedtls\psa_key_attributes_init()
+```
+
+При вызове `run` получим значение типа `psa_key_attributes_t`. Его можно передать следующему методу с таким же типом входа.
 
 **Реализация в заголовке:** [crypto_struct.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-329)
 
@@ -40843,15 +39812,13 @@ psa_status_t psa_key_derivation_abort ( psa_key_derivation_operation_t * operati
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_abort`](../crypto.lm2#L25333):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5726)
 
@@ -40885,7 +39852,7 @@ psa_status_t psa_key_derivation_get_capacity ( const psa_key_derivation_operatio
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_get_capacity`](../crypto.lm2#L15899):**
 
@@ -40893,7 +39860,17 @@ psa_status_t psa_key_derivation_get_capacity ( const psa_key_derivation_operatio
 crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_bac40cc3f1cab66d"></a>
+**Пример на LMX · `psa_key_derivation_get_capacity`**
+
+Вызовем `psa_key_derivation_get_capacity` один раз и сравним код с ожидаемым для этого случая.
+
+```lm2
+crypto\mbedtls\psa_status_t: observed crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+int: matched observed = expectedStatus
+```
+
+Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
 **Реализация C:** [psa_crypto.c:5796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5796)
 
@@ -40940,15 +39917,13 @@ psa_status_t psa_key_derivation_input_bytes ( psa_key_derivation_operation_t * o
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_input_bytes`](../crypto.lm2#L21784):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:7676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7676)
 
@@ -40994,15 +39969,13 @@ psa_status_t psa_key_derivation_input_integer ( psa_key_derivation_operation_t *
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_input_integer`](../crypto.lm2#L21864):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:7697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7697)
 
@@ -41051,7 +40024,7 @@ psa_status_t psa_key_derivation_input_key ( psa_key_derivation_operation_t * ope
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого входа `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. После завершения всех этапов ввода операции позволят:
 - psa_key_derivation_output_bytes(), если каждый ввод был либо прямым вводом, либо ключом с установленным #PSA_KEY_USAGE_DERIVE;
@@ -41066,8 +40039,6 @@ psa_key_derivation_verify_bytes().
 ```lm2
 crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:7705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7705)
 
@@ -41120,15 +40091,13 @@ alg не поддерживается или не является алгори�
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Состояние операции недопустимо для этого соглашения о ключах `step`, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_key_agreement`](../crypto.lm2#L21817):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:7855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7855)
 
@@ -41159,8 +40128,6 @@ static psa_key_derivation_operation_t psa_key_derivation_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_key_derivation_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_struct.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219)
 
@@ -41208,15 +40175,13 @@ output_length bytes. Обратите внимание, что в этом сл�
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_output_bytes`](../crypto.lm2#L21914):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:6260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6260)
 
@@ -41318,7 +40283,7 @@ string byte, полученная в результате операции, ин
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Эта function эквивалентна вызову psa_key_derivation_output_key_custom() с пользовательскими производственными parameter #PSA_CUSTOM_KEY_PARAMETERS_INIT и `custom_data_length == 0` (т. е. `custom_data` пуст).
 
@@ -41327,8 +40292,6 @@ string byte, полученная в результате операции, ин
 ```lm2
 crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:6748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6748)
 
@@ -41384,7 +40347,7 @@ Mbed TLS в настоящее время не поддерживает каки
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Эта function является экспериментальной и может измениться в будущих младших версиях Mbed TLS.
 
@@ -41393,8 +40356,6 @@ Mbed TLS в настоящее время не поддерживает каки
 ```lm2
 crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:6678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6678)
 
@@ -41446,7 +40407,7 @@ psa_status_t psa_key_derivation_output_key_ext ( const psa_key_attributes_t * at
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 примечание:
 Это устаревший вариант psa_key_derivation_output_key_custom().
@@ -41458,8 +40419,6 @@ psa_status_t psa_key_derivation_output_key_ext ( const psa_key_attributes_t * at
 ```lm2
 crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:6734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6734)
 
@@ -41497,15 +40456,13 @@ psa_status_t psa_key_derivation_set_capacity ( psa_key_derivation_operation_t * 
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_set_capacity`](../crypto.lm2#L21933):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:5808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5808)
 
@@ -41563,15 +40520,13 @@ alg не поддерживается или не является алгори�
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_setup`](../crypto.lm2#L21760):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:6950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6950)
 
@@ -41622,7 +40577,7 @@ output_length bytes. Обратите внимание, что в этом сл�
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Пример из документации:**
 
@@ -41632,15 +40587,11 @@ if (memcmp(output, tmp, output_length) != 0)
     return PSA_ERROR_INVALID_SIGNATURE;
 ```
 
-Пример из документации закреплённой версии исходников; здесь не запускался.
-
 **Форма вызова [`psa_key_derivation_verify_bytes`](../crypto.lm2#L21739):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto.h:3960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3960) · [crypto.h:4013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4013)
 
@@ -41687,15 +40638,13 @@ psa_status_t psa_key_derivation_verify_key ( psa_key_derivation_operation_t * op
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и выполнить все необходимые шаги ввода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_key_derivation_verify_key`](../crypto.lm2#L21892):**
 
 ```lm2
 crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [crypto.h:4018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4018) · [crypto.h:4078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4078)
 
@@ -41726,8 +40675,6 @@ static inline int psa_key_handle_is_null ( psa_key_handle_t handle )
 ```lm2
 crypto\mbedtls\psa_key_handle_is_null(input_handle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_compat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41)
 
@@ -41762,7 +40709,19 @@ static inline int psa_key_id_is_builtin ( psa_key_id_t key_id )
 crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_6d432b0170e1b2c7"></a>
+**Пример на LMX · `psa_key_id_is_builtin`**
+
+Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
+
+```lm2
+int: matches 0
+int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+if: flag
+    matches += 1
+```
+
+После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
 **Реализация в заголовке:** [crypto_extra.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696)
 
@@ -41792,13 +40751,9 @@ static inline struct psa_key_policy_s psa_key_policy_init ( void )
 crypto\mbedtls\psa_key_policy_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [crypto_struct.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276)
 
 Источник: [crypto_struct.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L276)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -41831,7 +40786,7 @@ psa_status_t psa_mac_abort ( psa_mac_operation_t * operation )
 #PSA_ERROR_HARDWARE_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -41851,15 +40806,13 @@ exit:
 int main(void)
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_mac_abort`](../crypto.lm2#L25357):**
 
 ```lm2
 crypto\mbedtls\psa_mac_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2626)
 
@@ -41906,7 +40859,7 @@ mac_size слишком мал.
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE Не удалось получить ключ из storage.
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Чтобы проверить MAC сообщения на соответствие ожидаемому значению, вместо этого используйте psa_mac_verify().
 Помните, что сравнение данных целостности или подлинности, таких как значения MAC, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о значении MAC, что может позволить злоумышленнику угадать действительный MAC и тем самым обойти меры безопасности.
@@ -41916,8 +40869,6 @@ mac_size слишком мал.
 ```lm2
 crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2958)
 
@@ -41948,8 +40899,6 @@ static psa_mac_operation_t psa_mac_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_mac_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_struct.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153)
 
@@ -41992,7 +40941,7 @@ psa_status_t psa_mac_sign_finish ( psa_mac_operation_t * operation , uint8_t * m
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция подписи Mac), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: приложения не должны вызывать эту function, если они ожидают определенного значения для MAC. Вместо этого вызовите psa_mac_verify_finish().
 Помните, что сравнение данных целостности или подлинности, таких как значения MAC, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о значении MAC, что может позволить злоумышленнику угадать действительный MAC и тем самым обойти меры безопасности.
@@ -42015,15 +40964,13 @@ PSA_CHECK(psa_mac_update(&op, msg2_part2, sizeof(msg2_part2)));
 PSA_CHECK(psa_mac_sign_finish(&op, out, sizeof(out), &out_len));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_mac_sign_finish`](../crypto.lm2#L22043):**
 
 ```lm2
 crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2805)
 
@@ -42080,7 +41027,7 @@ psa_status_t psa_mac_sign_setup ( psa_mac_operation_t * operation , mbedtls_svc_
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE Не удалось получить ключ из storage.
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -42100,15 +41047,13 @@ print_buf("msg1", out, out_len);
 PSA_CHECK(psa_mac_sign_setup(&op, key, alg));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_mac_sign_setup`](../crypto.lm2#L21999):**
 
 ```lm2
 crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2757)
 
@@ -42147,7 +41092,7 @@ psa_status_t psa_mac_update ( psa_mac_operation_t * operation , const uint8_t * 
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Фрагмент исходного примера:**
 
@@ -42167,15 +41112,13 @@ PSA_CHECK(psa_mac_sign_setup(&op, key, alg));
 PSA_CHECK(psa_mac_update(&op, msg2_part1, sizeof(msg2_part1)));
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_mac_update`](../crypto.lm2#L21953):**
 
 ```lm2
 crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2771)
 
@@ -42220,15 +41163,13 @@ psa_status_t psa_mac_verify ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , c
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE Не удалось получить ключ из storage.
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_mac_verify`](../crypto.lm2#L13675):**
 
 ```lm2
 crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2985)
 
@@ -42270,7 +41211,7 @@ psa_status_t psa_mac_verify_finish ( psa_mac_operation_t * operation , const uin
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (это должна быть активная операция проверки Mac), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение между фактическим MAC и ожидаемым MAC выполняется за постоянное время.
 
@@ -42279,8 +41220,6 @@ psa_status_t psa_mac_verify_finish ( psa_mac_operation_t * operation , const uin
 ```lm2
 crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2864)
 
@@ -42336,15 +41275,13 @@ psa_status_t psa_mac_verify_setup ( psa_mac_operation_t * operation , mbedtls_sv
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE Не удалось получить ключ из storage.
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_mac_verify_setup`](../crypto.lm2#L22017):**
 
 ```lm2
 crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2764)
 
@@ -42391,7 +41328,7 @@ key не является допустимым идентификатором п
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Этот API не является частью спецификации PSA Cryptography API Release 1.0.0
 . Он был определен в бета-версии спецификации 1.0 3, но был удален в выпущенной версии 1.0.0 . Этот API пока сохраняется, чтобы не нарушать работу приложений, использующих его. Он еще не устарел, но будет в ближайшем будущем.
@@ -42403,8 +41340,6 @@ key не является допустимым идентификатором п
 ```lm2
 crypto\mbedtls\psa_open_key(input_key input_handle)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto_slot_management.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-993)
 
@@ -42440,15 +41375,13 @@ psa_status_t psa_pake_abort ( psa_pake_operation_t * operation )
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_abort`](../crypto.lm2#L25371):**
 
 ```lm2
 crypto\mbedtls\psa_pake_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:9327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9327)
 
@@ -42479,8 +41412,6 @@ static psa_pake_cipher_suite_t psa_pake_cipher_suite_init ( void )
 ```lm2
 crypto\mbedtls\psa_pake_cipher_suite_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_extra.h:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129)
 
@@ -42514,8 +41445,6 @@ static psa_algorithm_t psa_pake_cs_get_algorithm ( const psa_pake_cipher_suite_t
 crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_extra.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068)
 
 Источник: [crypto_extra.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1364) · [crypto_extra.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1370)
@@ -42547,8 +41476,6 @@ static uint16_t psa_pake_cs_get_bits ( const psa_pake_cipher_suite_t * cipher_su
 ```lm2
 crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107)
 
@@ -42582,8 +41509,6 @@ static psa_pake_family_t psa_pake_cs_get_family ( const psa_pake_cipher_suite_t 
 crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_extra.h:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101)
 
 Источник: [crypto_extra.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1415) · [crypto_extra.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1421)
@@ -42616,8 +41541,6 @@ static psa_algorithm_t psa_pake_cs_get_hash ( const psa_pake_cipher_suite_t * ci
 crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_extra.h:2113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113)
 
 Источник: [crypto_extra.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1433) · [crypto_extra.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1441)
@@ -42649,8 +41572,6 @@ static psa_pake_primitive_t psa_pake_cs_get_primitive ( const psa_pake_cipher_su
 ```lm2
 crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:2085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085)
 
@@ -42689,8 +41610,6 @@ cipher_suite , становится неопределенным.
 crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_extra.h:2074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074)
 
 Источник: [crypto_extra.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1373) · [crypto_extra.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1387)
@@ -42728,8 +41647,6 @@ cipher_suite становится неопределенным.
 crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_extra.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119)
 
 Источник: [crypto_extra.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1444) · [crypto_extra.h:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1460)
@@ -42765,8 +41682,6 @@ PSA_ECC_FAMILY_SECP_R1, 256)`.
 ```lm2
 crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:2092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092)
 
@@ -42816,15 +41731,13 @@ psa_status_t psa_pake_get_implicit_key ( psa_pake_operation_t * operation , psa_
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Состояние операции PAKE недопустимо (оно должно быть активным, но помимо этого допустимость зависит от алгоритма), или библиотека не была ранее инициализирована с помощью psa_crypto_init(), или состояние `output` недопустимо для шага #PSA_KEY_DERIVATION_INPUT_SECRET. Это может произойти, если шаг не по порядку или приложение уже выполнило этот шаг и его нельзя повторить.
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_get_implicit_key`](../crypto.lm2#L22278):**
 
 ```lm2
 crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:9278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9278)
 
@@ -42873,15 +41786,13 @@ input_length несовместим с алгоритмом `operation`, или 
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_input`](../crypto.lm2#L22202):**
 
 ```lm2
 crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:9201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9201)
 
@@ -42912,8 +41823,6 @@ static psa_pake_operation_t psa_pake_operation_init ( void )
 ```lm2
 crypto\mbedtls\psa_pake_operation_init()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация в заголовке:** [crypto_extra.h:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135)
 
@@ -42967,15 +41876,13 @@ PSA_PAKE_STEP_XXX constants для получения дополнительно
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным и полностью настроенным, и этот вызов должен соответствовать требованиям алгоритма для порядка шагов ввода и вывода), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_output`](../crypto.lm2#L22231):**
 
 ```lm2
 crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:9124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9124)
 
@@ -43019,15 +41926,13 @@ psa_status_t psa_pake_set_password_key ( psa_pake_operation_t * operation , mbed
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть установлено), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_set_password_key`](../crypto.lm2#L22154):**
 
 ```lm2
 crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8810)
 
@@ -43068,7 +41973,7 @@ peer_id недействителен для алгоритма и набора �
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Вызов psa_pake_set_peer() недопустим для алгоритма `operation`, состояние операции недопустимо или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. При использовании встроенной реализации #PSA_ALG_JPAKE партнер ID должен быть string `"client"` (6-byte) или string `"server"` (6-byte).
 Сторонние драйверы могут иметь или не иметь это ограничение.
@@ -43078,8 +41983,6 @@ peer_id недействителен для алгоритма и набора �
 ```lm2
 crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8901)
 
@@ -43117,15 +42020,13 @@ psa_status_t psa_pake_set_role ( psa_pake_operation_t * operation , psa_pake_rol
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_set_role`](../crypto.lm2#L22176):**
 
 ```lm2
 crypto\mbedtls\psa_pake_set_role(input_operation input_role)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8945)
 
@@ -43166,7 +42067,7 @@ user_id недействителен для алгоритма и набора �
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. При использовании встроенной реализации #PSA_ALG_JPAKE пользователь ID должен иметь string `"client"` (6-byte) или string `"server"` (6-byte).
 Сторонние драйверы могут иметь или не иметь это ограничение.
@@ -43176,8 +42077,6 @@ user_id недействителен для алгоритма и набора �
 ```lm2
 crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8857)
 
@@ -43237,15 +42136,13 @@ cipher_suite  не поддерживается или несовместим с
 #PSA_ERROR_COMMUNICATION_FAILURE \emptydescription
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_BAD_STATE Недопустимое состояние операции, или библиотека не была ранее инициализирована с помощью psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_pake_setup`](../crypto.lm2#L22254):**
 
 ```lm2
 crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:8760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8760)
 
@@ -43280,15 +42177,13 @@ psa_status_t psa_purge_key ( mbedtls_svc_key_id_t key )
 **Результат:** #PSA_SUCCESS Материал ключа будет удален из memory, если он в данный момент не требуется.
 #PSA_ERROR_INVALID_ARGUMENT
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_purge_key`](../crypto.lm2#L12833):**
 
 ```lm2
 crypto\mbedtls\psa_purge_key(input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto_slot_management.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1062)
 
@@ -43333,8 +42228,6 @@ PSA использует внешний генератор случайных ч
 ```lm2
 crypto\mbedtls\psa_random_deplete()
 ```
-
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 **Реализация C:** [psa_crypto.c:8043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8043)
 
@@ -43396,8 +42289,6 @@ PSA использует внешний генератор случайных ч
 crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8021)
 
 Источник: [crypto_extra.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L505) · [crypto_extra.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L575)
@@ -43453,8 +42344,6 @@ PSA использует внешний генератор случайных ч
 crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:8062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8062)
 
 Источник: [crypto_extra.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L609) · [crypto_extra.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L652)
@@ -43500,7 +42389,7 @@ output_size . Слишком маленький алгоритм alg не под
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: необработанный результат алгоритма согласования ключей, такого как алгоритм Диффи-Хеллмана с конечным field или эллиптическая кривая Диффи-Хеллмана, имеет отклонения и не должен использоваться непосредственно в качестве ключевого материала. Вместо этого его следует передать в качестве входных данных для алгоритма получения ключа. Чтобы связать соглашение о ключах с key derivation, используйте psa_key_derivation_key_agreement() и другие function из интерфейса key derivation.
 
@@ -43509,8 +42398,6 @@ output_size . Слишком маленький алгоритм alg не под
 ```lm2
 crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:7899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7899)
 
@@ -43562,8 +42449,6 @@ location — зарезервированное значение.
 crypto\mbedtls\psa_register_se_driver(input_location input_methods)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto_se.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_se.c&lang=ru#line-291)
 
 Источник: [crypto_se_driver.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_se_driver.h#L1321) · [crypto_se_driver.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_se_driver.h#L1373)
@@ -43597,8 +42482,6 @@ void psa_reset_key_attributes ( psa_key_attributes_t * attributes )
 ```lm2
 crypto\mbedtls\psa_reset_key_attributes(input_attributes)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto_client.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_client.c&lang=ru#line-17)
 
@@ -43654,15 +42537,13 @@ if (status != PSA_SUCCESS) {
     return status;
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_set_key_algorithm`](../crypto.lm2#L21636):**
 
 ```lm2
 crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407)
 
@@ -43711,15 +42592,13 @@ if (status != PSA_SUCCESS) {
 
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_set_key_bits`](../crypto.lm2#L21716):**
 
 ```lm2
 crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431)
 
@@ -43760,8 +42639,6 @@ static inline psa_status_t MBEDTLS_DEPRECATED psa_set_key_domain_parameters ( ps
 crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_compat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180)
 
 Источник: [crypto_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L164) · [crypto_compat.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L180)
@@ -43796,8 +42673,6 @@ static inline void psa_set_key_enrollment_algorithm ( psa_key_attributes_t * att
 ```lm2
 crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_extra.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87)
 
@@ -43838,8 +42713,6 @@ psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
 ```lm2
 crypto\mbedtls\psa_set_key_id(input_attributes input_key)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335)
 
@@ -43882,8 +42755,6 @@ psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
 crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация в заголовке:** [crypto_struct.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364)
 
 Источник: [crypto.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L170) · [crypto.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L196)
@@ -43925,7 +42796,18 @@ static inline void psa_set_key_slot_number ( psa_key_attributes_t * attributes ,
 crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_8f3143edf734a7dc"></a>
+**Пример на LMX · `psa_set_key_slot_number`**
+
+Вызовем `psa_set_key_slot_number` только при изменении настроек.
+
+```lm2
+if: settingsChanged
+    crypto\mbedtls\psa_set_key_slot_number(attributes slot_number)
+    settingsChanged := 0
+```
+
+При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
 **Реализация в заголовке:** [crypto_extra.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157)
 
@@ -43974,15 +42856,13 @@ if (status != PSA_SUCCESS) {
 }
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_set_key_type`](../crypto.lm2#L21673):**
 
 ```lm2
 crypto\mbedtls\psa_set_key_type(input_attributes input_type)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419)
 
@@ -44033,15 +42913,13 @@ status = psa_import_key(&attributes,
 if (status != PSA_SUCCESS) {
 ```
 
-Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+Лицензия примера — Apache-2.0.
 
 **Форма вызова [`psa_set_key_usage_flags`](../crypto.lm2#L21703):**
 
 ```lm2
 crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация в заголовке:** [crypto_struct.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394)
 
@@ -44093,15 +42971,13 @@ psa_status_t psa_sign_hash ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , co
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_sign_hash`](../crypto.lm2#L13741):**
 
 ```lm2
 crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3358)
 
@@ -44133,7 +43009,7 @@ psa_sign_hash_get_num_ops(), если требуется перед вызово
 
 #PSA_ERROR_NOT_SUPPORTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
 
@@ -44147,8 +43023,6 @@ psa_sign_hash_get_num_ops(), если требуется перед вызово
 ```lm2
 crypto\mbedtls\psa_sign_hash_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3755)
 
@@ -44222,8 +43096,6 @@ psa_sign_hash_start().
 crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:3701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3701)
 
 Источник: [crypto.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4660) · [crypto.h:4748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4748)
@@ -44262,7 +43134,17 @@ uint32_t psa_sign_hash_get_num_ops ( const psa_sign_hash_interruptible_operation
 crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+<a id="worked-capi_c39097a504378de3"></a>
+**Пример на LMX · `psa_sign_hash_get_num_ops`**
+
+Сравним результат `psa_sign_hash_get_num_ops` с порогом 16, включая саму границу.
+
+```lm2
+uint32_t: measured crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+int: atLeast16 measured >= 16
+```
+
+При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
 **Реализация C:** [psa_crypto.c:3595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3595)
 
@@ -44292,13 +43174,9 @@ static inline struct psa_sign_hash_interruptible_operation_s psa_sign_hash_inter
 crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [crypto_struct.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-477)
 
 Источник: [crypto_struct.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L477)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -44344,7 +43222,7 @@ psa_sign_hash_abort() в любой момент, если им больше н�
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 см.: `psa_sign_hash_complete`()
 
@@ -44360,8 +43238,6 @@ psa_sign_hash_abort() в любой момент, если им больше н�
 ```lm2
 crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3630)
 
@@ -44412,7 +43288,7 @@ psa_status_t psa_sign_message ( mbedtls_svc_key_id_t key , psa_algorithm_t alg ,
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_INSUFFICIENT_ENTROPY \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Чтобы выполнить алгоритм подписи, состоящий из нескольких частей хеширования и знака, сначала используйте операцию многочастного хэширования, а затем передайте полученный хеш в psa_sign_hash(). PSA_ALG_GET_HASH(`alg`) , который можно использовать для определения используемого алгоритма хеширования.
 
@@ -44421,8 +43297,6 @@ psa_status_t psa_sign_message ( mbedtls_svc_key_id_t key , psa_algorithm_t alg ,
 ```lm2
 crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3226)
 
@@ -44470,15 +43344,13 @@ psa_status_t psa_verify_hash ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , 
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 **Форма вызова [`psa_verify_hash`](../crypto.lm2#L13645):**
 
 ```lm2
 crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3431)
 
@@ -44510,7 +43382,7 @@ psa_verify_hash_get_num_ops(), если требуется перед вызов
 
 #PSA_ERROR_NOT_SUPPORTED \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
 
@@ -44526,8 +43398,6 @@ psa_verify_hash_get_num_ops(), если требуется перед вызов
 ```lm2
 crypto\mbedtls\psa_verify_hash_abort(input_operation)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3899)
 
@@ -44596,8 +43466,6 @@ psa_verify_hash_start().
 crypto\mbedtls\psa_verify_hash_complete(input_operation)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3868)
 
 Источник: [crypto.h:4873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4873) · [crypto.h:4944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4944)
@@ -44634,8 +43502,6 @@ uint32_t psa_verify_hash_get_num_ops ( const psa_verify_hash_interruptible_opera
 crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:3601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3601)
 
 Источник: [crypto.h:4557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4557) · [crypto.h:4581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4581)
@@ -44664,13 +43530,9 @@ static inline struct psa_verify_hash_interruptible_operation_s psa_verify_hash_i
 crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
 ```
 
-У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
-
 **Реализация в заголовке:** [crypto_struct.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-515)
 
 Источник: [crypto_struct.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_struct.h#L515)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
@@ -44716,7 +43578,7 @@ psa_verify_hash_abort() в любой момент, если им больше �
 #PSA_ERROR_CORRUPTION_DETECTED \emptydescription
 #PSA_ERROR_STORAGE_FAILURE \emptydescription PSA_ERROR_DATA_CORRUPT \emptydescription PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 см.: `psa_verify_hash_complete`()
 
@@ -44731,8 +43593,6 @@ psa_verify_hash_abort() в любой момент, если им больше �
 ```lm2
 crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [psa_crypto.c:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3795)
 
@@ -44779,7 +43639,7 @@ psa_status_t psa_verify_message ( mbedtls_svc_key_id_t key , psa_algorithm_t alg
 #PSA_ERROR_DATA_CORRUPT \emptydescription
 #PSA_ERROR_DATA_INVALID \emptydescription
 #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
-Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
+Наличие этого кода при ошибке инициализации зависит от реализации.
 
 Примечание. Чтобы выполнить алгоритм проверки подписи, состоящий из нескольких частей хэша и знака, сначала используйте операцию хеширования из нескольких частей для хеширования сообщения, а затем передайте полученный хэш в psa_verify_hash().
 PSA_ALG_GET_HASH(`alg`)  может использоваться для определения используемого алгоритма хеширования.
@@ -44790,10 +43650,50 @@ PSA_ALG_GET_HASH(`alg`)  может использоваться для опре
 crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
 ```
 
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
 **Реализация C:** [psa_crypto.c:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3285)
 
 Источник: [crypto.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2920) · [crypto.h:2964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2964)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
+
+<a id="method-capi_217fa96c0d098830"></a>
+<a id="method-capi_ef39bebe2f5835a0"></a>
+## `session_id_bytes`
+
+Возвращает адрес первого байта идентификатора сеанса TLS. Буфер принадлежит сеансу. Копируйте только байты в пределах длины, которую вернул `mbedtls_ssl_session_get_id_len`.
+
+### Аргументы
+
+| Имя | Тип LMX | Назначение |
+|---|---|---|
+| `session` | `@const_mbedtls_ssl_session` | Сеанс TLS, которому принадлежит идентификатор. |
+
+**Тип результата LMX:** `const_uchar_ptr`.
+
+```c
+lmx_session_id_bytes(session);
+```
+
+**Форма вызова [`session_id_bytes`](../typed/session.lm2#L20):**
+
+```lm2
+crypto\mbedtls\session_id_bytes(input_session)
+```
+
+<a id="worked-capi_217fa96c0d098830"></a>
+**Пример на LMX · `session_id_bytes`**
+
+Узнаем, сколько символов займёт идентификатор сеанса в шестнадцатеричной записи.
+
+```lm2
+const_uchar_ptr: data crypto\mbedtls\session_id_bytes(session)
+size_t: used net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+size_t: digits used * 2
+```
+
+В буфере 32 байта, но длина может быть меньше. При длине 12 достаточно 24 знаков. При нулевой длине читать `data` не нужно.
+
+**Реализация C** [session_id.h:8 (lmx_session_id_bytes)](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=ru#line-8)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)

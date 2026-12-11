@@ -1,14 +1,14 @@
 # 027. Service Layer
 
-Одинаковая прикладная операция доступна разным интерфейсам через одну границу.
+Слой служб предоставляет одну и ту же прикладную операцию разным интерфейсам. Каждый интерфейс решает только, как принять запрос и показать ответ.
 
-## Общий сценарий
+## Пример
 
 CLI и HTTP-обработчик вызывают checkout(accountId=7,amount=30). Сервис загружает свежую доменную копию, выполняет debit и сохраняет её в транзакции.
 
-**Ожидаемое наблюдение:** Оба входа выполняют одинаковую цепочку load → debit → save. При недостатке средств save не вызывается и транзакция откатывается.
+**Результат** — оба входа выполняют одинаковую цепочку load → debit → save. При недостатке средств save не вызывается и транзакция откатывается.
 
-**Граница сравнения:** Ядро сценария. Листинг показывает сервис, а не маршрутизатор и SQL backend. Транзакция не откатывает внешние уведомления; для них нужен outbox.
+Листинг показывает сервис, а не маршрутизатор и SQL backend. Транзакция не откатывает внешние уведомления; для них нужен outbox.
 
 ## LMX
 
@@ -42,8 +42,6 @@ def checkout(db, repository, account_id, amount):
     db.atomic(body)
 ```
 
-Листинг показывает сервис, а не маршрутизатор и SQL backend. Транзакция не откатывает внешние уведомления; для них нужен outbox.
-
 [Отдельный листинг](examples/python/027_service_layer.py)
 
 ## C#
@@ -67,19 +65,13 @@ public static class Checkout {
 }
 ```
 
-Листинг показывает сервис, а не маршрутизатор и SQL backend. Транзакция не откатывает внешние уведомления; для них нужен outbox.
-
 [Отдельный листинг](examples/csharp/027_service_layer.cs)
-
-## Разбор LMX
-
-db.atomic, repository.load/save и доменный account.debit заданы портами. load даёт свежую копию; поэтому неуспешный запрос не портит общий identity map. Для HTTP используются существующий профиль и Message intake перед сервисом. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 ## Сопоставление
 
 Транспортные интерфейсы тонкие; сервис координирует домен и инфраструктуру. В отличие от Transaction Script, бизнес-правило debit вынесено в доменный объект.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -87,36 +79,10 @@ db.atomic, repository.load/save и доменный account.debit заданы �
 | Python | 150 | 6 |
 | C# | 387 | 16 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Expose the same application operation to multiple interfaces.
-
-**Scenario.** CLI and HTTP both invoke checkout(7,30). Load a fresh domain copy, debit it, then save in one transaction.
-
-**Expected observation.** Both entrances use load → debit → save. Insufficient funds skip save and roll back the database.
-
-**LMX.** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
-
-**Comparison.** Transport adapters stay thin. The service coordinates the domain and infrastructure; unlike Transaction Script, debit rules live in the domain object.
-
-**Scope and limitations.** The listing excludes HTTP routing and the SQL backend. External notifications require an outbox rather than assuming transaction rollback covers them.
-
-### Dependencies and execution boundaries
-
-- **LMX:** db.atomic, repository and account.debit are explicit ports. load returns a fresh copy. LMX HTTP uses its documented profile and Message intake before the service. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
-- **Python:** The listing excludes HTTP routing and the SQL backend. External notifications require an outbox rather than assuming transaction rollback covers them.
-- **C#:** The listing excludes HTTP routing and the SQL backend. External notifications require an outbox rather than assuming transaction rollback covers them.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

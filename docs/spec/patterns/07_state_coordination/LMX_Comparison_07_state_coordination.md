@@ -1,26 +1,18 @@
 # Координация состояния: Message и общая память
 
-Редакция 7 декабря 2026 года. Полные размеры листингов.
-
-## Координация состояния: Message и общая память
-
-### Сравнения
+Числа в таблице показывают, сколько символов занимает каждое решение без учёта пробелов и переносов строк. В одной строке сравниваются решения одной задачи. Минимум выделен зелёным и подчёркнут.
 
 | ID | Сценарий | LMX | Java | Rust | Слой |
 | --- | --- | --- | --- | --- | --- |
-| 065 | Read-Write Lock | <span style="color:#176233"><u>107</u></span> | 348 | 239 | Сценарий |
-| 066 | Double-Checked Locking | <span style="color:#176233"><u>117</u></span> | 292 | 179 | Сценарий |
-| 067 | Guarded Suspension | 252 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
-| 068 | Balking | <span style="color:#176233"><u>106</u></span> | 211 | 296 | Сценарий |
-| 069 | Thread-Local Storage | <span style="color:#176233"><u>70</u></span> | 202 | 157 | Сценарий |
-| 070 | Monitor Object | <span style="color:#176233"><u>143</u></span> | 184 | 299 | Сценарий |
+| 065 | [Read-Write Lock](065_read_write_lock_comparision.md) | <span style="color:#176233"><u>107</u></span> | 348 | 239 | Сценарий |
+| 066 | [Double-Checked Locking](066_double_checked_locking_comparision.md) | <span style="color:#176233"><u>117</u></span> | 292 | 179 | Сценарий |
+| 067 | [Guarded Suspension](067_guarded_suspension_comparision.md) | 252 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
+| 068 | [Balking](068_balking_comparision.md) | <span style="color:#176233"><u>106</u></span> | 211 | 296 | Сценарий |
+| 069 | [Thread-Local Storage](069_thread_local_storage_comparision.md) | <span style="color:#176233"><u>70</u></span> | 202 | 157 | Сценарий |
+| 070 | [Monitor Object](070_monitor_object_comparision.md) | <span style="color:#176233"><u>143</u></span> | 184 | 299 | Сценарий |
 
 Java показывает мониторы, volatile и TLS; Rust — Mutex/RwLock, OnceLock и безопасные области доступа. Они делают видимыми свойства, которые у LMX заменяются владением Message, а не исчезают бесплатно.
 
 Все шесть исходных паттернов сохранены отдельно. LMX-альтернатива через Message обеспечивает выбранные наблюдения, но не притворяется shared-memory RW lock, DCL fast path или OS-thread-local storage. Различия параллелизма, affinity и latency указаны по каждому примеру.
 
-Считаются все непробельные Unicode-символы полного показанного листинга, включая объявления, локальные вспомогательные методы, комментарии и Throws. Списки ошибок копируются из вызываемых методов там, где это сохраняет контракт; текст copy и всех дополнительных отказов входит в размер. Зелёным подчёркивается минимальное число в сопоставимой строке; при равенстве — все победители.
-
-LMX parser/runtime: NOT_RUN для изменённых листингов. Проверки исходников и публикации не являются исполнением языка. Размер кода не измеряет скорость или расход памяти.
-
-Одинаковые числовые данные используются в Markdown, PDF и XLSX. Машинный источник — PUBLICATION_DATA.json в корне каталога patterns; генератор — tools/build_publication_data.py.
+[Как сравнивать примеры](../COMPARISON_METHODOLOGY.ru.md).

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag io\input\sdl\HasEvent(givenType)
+if: flag
+    matches += 1

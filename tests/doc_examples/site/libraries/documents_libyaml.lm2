@@ -1,0 +1,5 @@
+DepthWithinLimit:
+    return: int
+    run:
+        int: limit document\config\libyaml\yaml_get_max_nest_level()
+        return: limit >= 20

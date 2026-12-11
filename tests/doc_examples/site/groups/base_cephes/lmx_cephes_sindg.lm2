@@ -1,0 +1,5 @@
+LadderHeight:
+    return: double
+    run:
+        double: degrees 30.0
+        return: math\cephes\sindg(degrees) * 6.0

@@ -1,0 +1,3 @@
+if: hasItem
+    net\event\libevent\evutil_secure_rng_get_bytes(buf n)
+    calls += 1

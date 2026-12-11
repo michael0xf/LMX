@@ -1,0 +1,2 @@
+@net\event\libevent\struct_evconnlistener: address net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+int: hasAddress address != 0

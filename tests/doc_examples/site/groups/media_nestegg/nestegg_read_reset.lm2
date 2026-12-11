@@ -1,0 +1,2 @@
+int: observed video\nestegg\nestegg_read_reset(context)
+int: matches observed = expected

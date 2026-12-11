@@ -446,8 +446,6 @@ end
 | LMX | 5049 | 7989 | 279 |
 | Julia | <span style="color:#176233"><u>2758</u></span> | 3610 | 125 |
 
-Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.
-
 ## Исходники LMX
 
 - `FxMap` — [../../LMX_Fn_Receivers/src/collections.lmx](../../../LMX_Fn_Receivers/src/collections.lmx)

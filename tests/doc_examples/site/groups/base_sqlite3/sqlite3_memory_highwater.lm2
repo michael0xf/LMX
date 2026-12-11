@@ -1,0 +1,5 @@
+ReadMemoryHighwater:
+    int: resetFlag
+    return: db\sql\sqlite3\sqlite3_int64
+    run:
+        return: db\sql\sqlite3\memory_highwater(resetFlag)

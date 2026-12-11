@@ -662,10 +662,18 @@ def prose_without_fences(text):
     return "".join(prose)
 
 
+def reader_bindings(catalogue, index):
+    """Resolve handwritten LM2 bodies while retaining the native admission ledger."""
+    sys.path.insert(0, str(catalogue / "tools"))
+    from typed_adapters import load_adapters, site_index
+    return site_index(index, load_adapters(catalogue))
+
+
 def adapter_source_links(base, refresh=False):
     """Open the first real declaration, or the source card of an unavailable API."""
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
+    index = reader_bindings(catalogue, index)
     records, routes = adapter_index_routes(index)
     migrated_ids = {canonical_method_id(index, eid) for eid in index.get("legacy_ids", {})}
     named, libraries, source_only_libraries, sources, help_sources = {}, defaultdict(dict), {}, {}, {}
@@ -782,7 +790,7 @@ def adapter_source_links(base, refresh=False):
             current = href + "#" + old_anchor
             wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
             display_label = match[1]
-            if eid in migrated_ids and label in row.get("old_routes", ()):
+            if eid and (eid in migrated_ids or row.get("typed")) and label in row.get("old_routes", ()):
                 display_label = "`" + row["public_path"] + "`"
             if current != wanted or display_label != match[1]:
                 if refresh:
@@ -803,126 +811,25 @@ def adapter_source_links(base, refresh=False):
     return result
 
 
-def example_expectation(record):
-    """Describe an assertion without presenting an observation as a C return."""
-    kind = record.get("kind", record.get("test_kind", "equal"))
-    if kind == "bytes":
-        return "`" + str(record["expected_bytes"]) + "`"
-    if kind == "one_of":
-        return " / ".join("`" + value + "`" for value in record["expected_options_lmx"])
-    if kind == "approx":
-        return "`" + record["expected_lmx"] + " ± " + record["tolerance_lmx"] + "`"
-    if kind == "range":
-        return "`[" + record["minimum_lmx"] + ", " + record["maximum_lmx"] + "]`"
-    if kind == "pointer_null":
-        return "`NULL`"
-    if kind == "pointer_nonnull":
-        return "`!= NULL`"
-    return "`" + str(record.get("expected_lmx", "")) + "`"
+def selected_example(example, record, level, language):
+    """Use the same lesson as the library reference, with links to native fixtures."""
+    from method_help import library_example
 
-
-def selected_example(topic, level, language, cache):
-    """Copy the reviewed component example and its actual source anchors."""
-    from build_library_help import native_cases, observations
-    from call_syntax import format_actuals
-
-    ru = language == "ru"
-    selected = topic["selected_candidate"]
-    component = re.sub(r"[^A-Za-z0-9_]", "_", topic["component"])
+    lines = library_example(example, record, language, level, compact=True)
+    component = re.sub(r"[^A-Za-z0-9_]", "_", record["component"])
     source = ROOT / "docs/core_catalog/bindings" / (component + ".help.lm2")
-    if source not in cache:
-        cache[source] = source.read_text(encoding="utf-8").splitlines()
-    source_lines = cache[source]
-    start = source_lines.index("    Examples:")
-    stop = next((i for i in range(start + 1, len(source_lines))
-                 if source_lines[i].startswith("    ") and not source_lines[i].startswith("     ")
-                 and source_lines[i].strip()), len(source_lines))
-    example = [line[4:] if line.startswith("    ") else line for line in source_lines[start:stop]]
-    code = "\n".join(example).rstrip()
-    if "BridgeData\\CallRequest" in code or "\\prepared\\" in code:
-        raise ValueError(f"Regenerate direct native help before refreshing the site: {source.relative_to(ROOT)}")
-    formals = selected["actual_data_header"]["formals"]
-    cases = native_cases(topic, formals)
-    available = selected.get("available", True)
-    initialized = available and (bool(cases) or not formals)
-    translation = topic.get("brief_translations", {}).get(language, {})
-    title = ("Пример" if initialized else "Шаблон вызова") if ru else ("Example" if initialized else "Call template")
-    if not available:
-        title = "Требование к примеру" if ru else "Example requirement"
-    lines = [f'<a id="example-{selected["id"]}"></a>',
-             "#" * level + f' {title}: `{selected["public_path"]}`', "",
-             translation.get("operation", topic["operation"]), ""]
-    if available and not initialized:
-        lines += [("Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. "
-                   "Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов."
-                   if ru else
-                   "The caller supplies the initialized DATA described below. This template uses existing native "
-                   "resources and buffers, kept alive for the call."), ""]
-    if available:
-        lines += ["```lm2", code, "```", ""]
+    source_lines = source.read_text(encoding="utf-8").splitlines()
+    run = source_lines.index("            run:", source_lines.index("    Examples:")) + 1
+    check = source_lines.index("            check:", source_lines.index("    Tests:")) + 1
+    href = "../../docs/core_catalog/bindings/" + source.name
+    if language == "ru":
+        lines[-1] += f" · [Исходные данные]({href}#L{run}) · [Проверка вызова]({href}#L{check})"
     else:
-        lines += [("**Статус нативного адаптера:** " if ru else "**Native adapter status:** ")
-                  + "; ".join(selected.get("excluded_reason", ())) + ".", "",
-                  "```c", selected["signature"], "```", ""]
-    if initialized:
-        entry_field = "        []char: exampleEntry "
-        entry_line = next(line for line in source_lines if line.startswith(entry_field))
-        entry = json.loads(entry_line[len(entry_field):])
-        lines += [("С этими начальными значениями вызов в CODE:" if ru else "With these initialized values, the call in CODE is:"),
-                  "", "```lm2", entry + "()", "```", ""]
-    if topic.get("fixture_arguments"):
-        inputs_title = ("Нативные входы этого примера:" if ru else "Native inputs of this example:") if available else ("Входы требуемого сценария:" if ru else "Inputs for the required scenario:")
-        lines += [inputs_title, "",
-                  ("| Аргумент | Значение и смысл |" if ru else "| Argument | Value and meaning |"),
-                  "| --- | --- |"]
-        for item in topic["fixture_arguments"]:
-            value = "`" + item["value_lmx"] + "` — " if "value_lmx" in item else ""
-            meaning = (value + item["meaning"]).replace("|", "\\|").replace("\n", " ")
-            lines.append("| `" + item["name"] + "` | " + meaning + " |")
-        lines.append("")
-    if topic.get("prerequisites"):
-        lines += [("Условия этого примера:" if ru else "Conditions of this example:"), ""]
-        lines += ["- " + item for item in topic["prerequisites"]]
-        lines.append("")
-    observer_entries = observations(topic)
-    result_type = selected["actual_data_header"].get("return_type") or "void"
-    if available and result_type != "void" and not topic.get("needs_typed_oracle"):
-        lines += [("Проверка ожидает нативный результат: " if ru else "The check expects the native result: ")
-                  + example_expectation(topic) + ".", ""]
-    if topic.get("fixture_expected"):
-        fixture = topic["fixture_expected"]
-        lines += ["`" + fixture["name"] + "`: " + fixture["meaning"], ""]
-    if available and observer_entries:
-        lines += [("Проверка наблюдает результат и выходные данные:" if ru else "The check observes the result and output data:"), "",
-                  ("| Наблюдение | Ожидается |" if ru else "| Observation | Expected |"), "| --- | --- |"]
-        for item in observer_entries:
-            meaning = item["meaning"].replace("|", "\\|").replace("\n", " ")
-            lines.append("| " + meaning + " | " + example_expectation(item) + " |")
-        lines.append("")
-    if available:
-        example_line = source_lines.index("            run:", start) + 1
-        test_start = source_lines.index("    Tests:")
-        test_line = source_lines.index("            check:", test_start) + 1
-        href = "../../docs/core_catalog/bindings/" + source.name
-        lines += [(f"[Пример LMX]({href}#L{example_line}) · [Проверка LMX]({href}#L{test_line})"
-                   if ru else f"[LMX example]({href}#L{example_line}) · [LMX test]({href}#L{test_line})"), "",
-                  ("Статус исполнения проверок: `NOT_RUN`." if ru else "Test execution status: `NOT_RUN`."), ""]
-    else:
-        href = "../../docs/core_catalog/bindings/" + source.name
-        lines += [(f"[Требование и источники]({href}#L{start + 2}). Исполняемая проверка для этой декларации ещё не создана."
-                   if ru else f"[Requirement and sources]({href}#L{start + 2}). No executable check has been generated for this declaration."), ""]
-    if available and len(cases) > 1:
-        lines += [("В исходниках проверок заданы следующие варианты:" if ru else "The source checks cover these cases:"), "",
-                  ("| Аргументы | Результат |" if ru else "| Arguments | Result |"), "| --- | --- |"]
-        for case in cases:
-            values = format_actuals(case["args_lmx"])
-            expectation = dict(topic, **case)
-            lines.append("| `" + values.replace("|", "\\|") + "` | " + example_expectation(expectation) + " |")
-        lines.append("")
-    return "\n".join(lines).rstrip() + "\n\n"
+        lines[-1] += f" · [Reference inputs]({href}#L{run}) · [Call check]({href}#L{check})"
+    return "\n".join(lines) + "\n\n"
 
 
-def refresh_selected_examples(text, topics, language, cache):
+def refresh_selected_examples(text, examples, language, records):
     """Replace selected example sections, stopping before the next prose block."""
     lines, replacements = text.splitlines(keepends=True), []
     marker = re.compile(r'^<a id="example-(capi_[^"]+)"></a>\s*$')
@@ -930,7 +837,7 @@ def refresh_selected_examples(text, topics, language, cache):
         match = marker.fullmatch(line)
         if not match:
             continue
-        if match[1] not in topics:
+        if match[1] not in examples:
             raise ValueError(f"Selected HTML example has no reviewed topic: {match[1]}")
         heading = re.match(r"^(#+) ", lines[i + 1])
         if not heading:
@@ -950,7 +857,7 @@ def refresh_selected_examples(text, topics, language, cache):
             if current.startswith('<a id="') or next_heading and len(next_heading[1]) <= level:
                 end = j
                 break
-        replacements.append((i, end, selected_example(topics[match[1]], level, language, cache)))
+        replacements.append((i, end, selected_example(examples[match[1]], records[match[1]], level, language)))
     for start, end, replacement in reversed(replacements):
         lines[start:end] = [replacement]
     return "".join(lines), len(replacements)
@@ -1028,7 +935,9 @@ def current_method_help(catalogue, index, help_index):
             locations[name] = source_locations(content.decode("utf-8"))
         if locations[name].get(source["body_path"]) != source["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
-    return enrich_records(records, load_index(catalogue, records, required=True))
+    from typed_adapters import load_adapters, project_help
+    records = enrich_records(records, load_index(catalogue, records, required=True))
+    return project_help(records, load_adapters(catalogue))
 
 
 def refresh_adapter_help(base):
@@ -1036,18 +945,26 @@ def refresh_adapter_help(base):
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
     help_index = json.loads(gzip.decompress((catalogue / "bindings/help/index.json.gz").read_bytes()))
-    records, routes = adapter_index_routes(index)
     help_records = current_method_help(catalogue, index, help_index)
-    from method_help import render_markdown
-    topics = json.loads((catalogue / "help/library_topics.json").read_text(encoding="utf-8"))["topics"]
-    topics = {topic["selected_candidate"]["id"]: topic for topic in topics}
+    index = reader_bindings(catalogue, index)
+    records, routes = adapter_index_routes(index)
+    from method_help import READER_INPUTS, reader_material, render_markdown
+    inputs = {key: (catalogue / key).read_bytes() for key in READER_INPUTS if (catalogue / key).is_file()}
+    examples, conditions, group_examples = reader_material(inputs, help_records)
+    selected = {example["method"]: example for example in examples.values()}
+    help_link = re.compile(r"(?m)^(\|[^|]*\| \[(?:Help|Справка)\]\(../../docs/core_catalog/bindings/"
+                           r"([a-zA-Z0-9_]+)\.help\.lm2\))(?= \|)")
     method_link = re.compile(r"^- \[`([^`]+)`\]\(([^)]+)\)(.*)$")
     result = {"method_occurrences": 0, "methods": set(), "selected_examples": 0, "changed_pages": 0}
-    outputs, errors, example_sources, display_sources = {}, [], {}, {}
+    outputs, errors, display_sources = {}, [], {}
     for path in sorted((ROOT / "html/operators").glob("*.md")):
         original = path.read_text(encoding="utf-8")
         language = "ru" if path.name.endswith(".ru.md") else "en"
-        with_examples, count = refresh_selected_examples(original, topics, language, example_sources)
+        with_examples, count = refresh_selected_examples(original, selected, language, help_records)
+        label, suffix = ("Пример", ".ru.md") if language == "ru" else ("Example", ".md")
+        with_examples = help_link.sub(
+            lambda m: f"{m[1]} · [{label}](../../docs/core_catalog/bindings/help/{m[2]}{suffix}#example)",
+            with_examples)
         result["selected_examples"] += count
         lines, updated, i = with_examples.splitlines(), [], 0
         while i < len(lines):
@@ -1067,8 +984,14 @@ def refresh_adapter_help(base):
             if record is None:
                 errors.append(f"{path.relative_to(ROOT)}: missing help for {eid}")
                 updated.append(lines[i]); i += 1; continue
+            if record.get("typed_adapter"):
+                label = record["binding_path"]
+                location = record["adapter_source"]
+                href = "../../docs/core_catalog/" + location["path"] + "#L" + str(location["line"])
             updated.append(f"- [`{label}`]({href})")
-            notes = render_markdown(method_display_record(record, display_sources), language, compact=True).strip()
+            notes = render_markdown(method_display_record(record, display_sources), language,
+                                    compact=True, conditions=conditions,
+                                    group_example=group_examples.get(eid)).strip()
             updated.append("")
             updated.extend("  " + line if line else "" for line in notes.splitlines())
             updated.append("")

@@ -1,0 +1,5 @@
+ReadGetStorageSpaceRemaining:
+    @fs\sdl\SDL_Storage: storage
+    return: fs\sdl\Uint64
+    run:
+        return: fs\sdl\GetStorageSpaceRemaining(storage)

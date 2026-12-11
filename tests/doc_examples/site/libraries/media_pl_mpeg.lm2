@@ -1,0 +1,6 @@
+CanReadStartCode:
+    @video\pl_mpeg\plm_buffer_t: buffer
+    return: int
+    run:
+        size_t: remaining video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        return: remaining >= 4

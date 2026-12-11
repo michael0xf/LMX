@@ -1,0 +1,5 @@
+TensorElements:
+    @tensor\mint\mt_tensor: samples
+    return: int
+    run:
+        return: tensor\mint\mt_tensor_count_element(samples)

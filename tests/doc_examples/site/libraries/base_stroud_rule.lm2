@@ -1,0 +1,5 @@
+BallOfRadiusTwo:
+    return: double
+    run:
+        double: unitVolume math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        return: unitVolume * 8.0

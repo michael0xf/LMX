@@ -1,0 +1,2 @@
+@hash\xxhash_modern\XXH_MALLOCF_XXH64_state_t: address hash\xxhash_modern\XXH64_createState()
+int: hasAddress address != 0

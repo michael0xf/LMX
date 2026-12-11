@@ -1,0 +1,10 @@
+PathBufferSize:
+    @char: destination
+    @int: directoryLength
+    return: int
+    run:
+        int: capacity 0
+        int: length os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
+        if: length < 0
+            return: length
+        return: length + 1

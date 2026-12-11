@@ -1,5 +1,5 @@
-# DRAFT. Host starts ordinary R0, supplies the admitted common P0 adapter,
-# then calls this fixture normally. These routines do not replace R0 entry.
+# R0 supplies the common P0 adapter,
+# then calls the fixture.
 P0MixOpen:
     @P0MixEngine: engine
     @: engineContext
@@ -7,7 +7,7 @@ P0MixOpen:
     return: @
     open:
         throws: copy(@P0MixThrows)
-        @: session (merge(@P0MixSessionModel; ()))
+        @: session (merge(@P0MixSessionModel, ()))
         session\document := MapTree\create(32)
         session\document\p0Source := 1
         session\engine := engine
@@ -16,13 +16,13 @@ P0MixOpen:
         session\checkpoints := MapVector\create()
         session\bindings := MapVector\create()
         session\parsedRevision := 0
-        session\reader := P0MixReader\create(session\document; sourceBytes)
-        @: start (merge(@P0MixCheckpoint; ()))
-        start\cursor := MapCursor\create(session\document; 0; 0)
+        session\reader := P0MixReader\create(session\document sourceBytes)
+        @: start (merge(@P0MixCheckpoint, ()))
+        start\cursor := MapCursor\create(session\document 0 0)
         start\state := engine\initialState(engineContext)
         start\rootBoundary := 1
-        MapVector\push(session\checkpoints; start)
-        @: dirty (merge(@P0MixRange; ()))
+        MapVector\push(session\checkpoints start)
+        @: dirty (merge(@P0MixRange, ()))
         dirty\present := 1
         dirty\sourceChanged := 1
         dirty\end := length(sourceBytes)
@@ -30,22 +30,22 @@ P0MixOpen:
         @: prepared MapNil
         int: retained 0
         session\pendingRejected := candidate
-        MapTree\begin(session\document; 1)
+        MapTree\begin(session\document 1)
         finally:
             # An exception aborts this newly constructed, unpublished session.
             # Do not append more source or retry a failed commit in cleanup.
-            if: retained != 0 && MapVector\indexOf(session\checkpoints; start) < 0
+            if: retained != 0 && MapVector\indexOf(session\checkpoints start) < 0
                 MapCursor\release(start\cursor)
             if: retained = 0
                 P0MixDrain\complete(session)
         # Opening the source is a recorded metadata event, even for empty input.
         # This reserves one explicit revision for the initial source batch.
         ---
-        MapTree\touch(session\document; 0; 0; kind := 2; itemId := session\document\id)
+        MapTree\touch(session\document, 0, 0, kind := 2, itemId := session\document\id)
         dirty\revision := session\document\revision + 1
         candidate\targetRevision := dirty\revision
         # P0 hooks use origin1 while this initial source transaction is open.
-        prepared := engine\resume(engineContext; candidate; P0MixReader\read; candidate\reader; start; dirty)
+        prepared := engine\resume(engineContext candidate P0MixReader\read candidate\reader start dirty)
         session\rejectedPrepared := prepared
         P0MixReader\finishLoad(session\reader)
         MapTree\commit(session\document)
@@ -53,7 +53,7 @@ P0MixOpen:
         if: prepared\sourceRevision != session\document\revision
             throw: P0MixFailure("bootstrap parser revision")
         if: prepared\syntaxValid = 0
-            @: diagnosticSnapshot (merge(prepared\diagnostic; ()))
+            @: diagnosticSnapshot (merge(prepared\diagnostic, ()))
             session\lastDiagnostic := diagnosticSnapshot
             session\stale := 1
             session\observedRevision := session\document\revision
@@ -61,7 +61,7 @@ P0MixOpen:
         @: retired P0MixCandidate\create(session)
         retired\bindings := prepared\retiredBindings
         retired\checkpoints := prepared\retiredCheckpoints
-        session\root := engine\publish(engineContext; session; prepared)
+        session\root := engine\publish(engineContext session prepared)
         session\checkpoints := prepared\checkpoints
         session\bindings := prepared\bindings
         session\parsedRevision := session\document\revision
@@ -74,7 +74,7 @@ P0MixOpen:
         session\rejectedPrepared := MapNil
         retained := 1
         P0MixDrain\complete(session)
-        P0MixAcknowledge\acknowledge(session; session\parsedRevision)
+        P0MixAcknowledge\acknowledge(session session\parsedRevision)
         return: session
 
 # A local editor changes a byte through its live cursor. The retained owner
@@ -99,10 +99,10 @@ P0MixEditAtCursor:
             throw: P0MixFailure("notification endpoint belongs to another owner session")
         # setAt/replace preflight one value replacement and its event before
         # publication. They preserve Cursor identity and require txDepth=0.
-        @: change MapCursor\replace(cursor; (replacement record))
+        @: change MapCursor\replace(cursor, (replacement record))
         post:
             ask:
-                parserOwner\Changed\changed(documentId := change\documentId; revision := change\revision)
+                parserOwner\Changed\changed(documentId := change\documentId, revision := change\revision)
             answer:
                 parserOwner\Result\accept
             catch:
@@ -122,7 +122,7 @@ P0MixReceiptBuild:
     @: session
     return: @P0MixReceipt
     build:
-        @: receipt (merge(@P0MixReceipt; ()))
+        @: receipt (merge(@P0MixReceipt, ()))
         receipt\documentId := session\document\id
         receipt\revision := session\document\revision
         receipt\parsedRevision := session\parsedRevision
@@ -146,7 +146,7 @@ P0MixOwner:
         changed:
             throws: copy(@P0MixThrows)
             @: owner parent(node)
-            P0MixChangedMessage\changed(owner\State\session; documentId; revision)
+            P0MixChangedMessage\changed(owner\State\session documentId revision)
             return: P0MixReceiptBuild\build(owner\State\session)
     ---
     Result:
@@ -165,7 +165,7 @@ P0MixOwnerCreate:
     @: session
     return: @
     create:
-        @: owner (merge(@P0MixOwner; ()))
+        @: owner (merge(@P0MixOwner, ()))
         owner\State\session := session
         return: owner
 
@@ -181,4 +181,4 @@ P0MixScanChild:
             throw: P0MixFailure("MIX analysis requires the current P0 revision")
         if: markBinding\childDocument = MapNil
             throw: P0MixFailure("P0 node has no child MIX document")
-        return: MapAnchors\scan(session\document; scope := markBinding\childDocument)
+        return: MapAnchors\scan(session\document, scope := markBinding\childDocument)

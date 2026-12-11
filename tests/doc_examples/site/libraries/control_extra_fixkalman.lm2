@@ -1,0 +1,5 @@
+CurrentEstimate:
+    @math\filter\fixkalman\kalman16_t: filter
+    return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+    run:
+        return: math\filter\fixkalman\kalman_get_state_vector(filter)

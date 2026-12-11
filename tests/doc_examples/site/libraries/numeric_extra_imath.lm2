@@ -1,0 +1,6 @@
+PositiveInteger:
+    number\bigint\imath\mp_int: integerValue
+    return: int
+    run:
+        int: sign number\bigint\imath\mp_int_compare_zero(integerValue)
+        return: sign > 0

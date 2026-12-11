@@ -2,9 +2,9 @@
 
 [All operator groups](../operators.en.md)
 
-This page lists symbolic operations, common methods and structural forms in Lingvamyxa (LMX). The graph retains them as data. Their effect follows from consuming that form as an Expression, CODE, TYPE or another method input.
+A form can describe data or specify an action. For instance, `int: x 5` creates a place for a number, `x := 7` changes its contents, and `f(x)` passes the value to a method expecting a number.
 
-Start with data types and place selection, then move to computation, assignment and control flow. The tables below show the language’s common forms; the links lead to groups with their detailed rules and examples.
+Look up a sign in the tables. The links below them lead to its rules and examples.
 
 ## 1. Expressions and numeric operations
 
@@ -121,7 +121,7 @@ These forms describe the graph's structure. In Expression, parentheses, short fo
 | `head(...)`, `head: values`, `head:` with a nested body | Parenthesized, short and block forms of a Structure. |
 | `[...]` | A square structural form containing the common LMX forms. |
 | `(...)` | An anonymous round group. |
-| `,` | An element boundary in the current structural sequence. |
+| `,` | Ends the current expression. Multiple fields in that expression form one Structure. |
 | `;` | Close a short form; in block and parenthesized forms, form anonymous Structures. |
 | `---` | Close blocks down to the specified level. |
 | An empty physical line | Close all blocks and return the level to zero. |

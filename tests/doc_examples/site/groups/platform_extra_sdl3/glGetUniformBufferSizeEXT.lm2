@@ -1,0 +1,6 @@
+ReadGlGetUniformBufferSizeEXT:
+    image\gpu\sdl\GLuint: program
+    image\gpu\sdl\GLint: location
+    return: image\gpu\sdl\GLAPI_GLint_APIENTRY
+    run:
+        return: image\gpu\sdl\glGetUniformBufferSizeEXT(program location)

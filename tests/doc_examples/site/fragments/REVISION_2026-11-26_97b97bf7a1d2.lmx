@@ -1,0 +1,2 @@
+@: result a + b + [10 20] + d
+@: grouped arr0 .+ arr1 .+ [arr2]

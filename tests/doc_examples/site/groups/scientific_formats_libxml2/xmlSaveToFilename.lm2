@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlSaveCtxt: address document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+int: hasAddress address != 0

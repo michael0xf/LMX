@@ -1,0 +1,8 @@
+BlockWithHeader:
+    return: int
+    run:
+        int: sourceBytes 10
+        int: capacity archive\lz4\compressBound(sourceBytes)
+        if: capacity = 0
+            return: 0
+        return: capacity + 4

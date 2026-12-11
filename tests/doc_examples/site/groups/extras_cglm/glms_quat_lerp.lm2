@@ -1,0 +1,7 @@
+ReadGlmsQuatLerp:
+    math\linear\cglm\versors: from
+    math\linear\cglm\versors: to
+    float: t
+    return: math\linear\cglm\versors
+    run:
+        return: math\linear\cglm\glms_quat_lerp(from to t)

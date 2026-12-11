@@ -1,0 +1,2 @@
+uint32_t: measured document\dom\libdom\dom_string_length(str)
+int: atLeast16 measured >= 16

@@ -1,0 +1,2 @@
+uint: measured audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
+int: atLeast16 measured >= 16

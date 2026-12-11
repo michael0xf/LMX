@@ -1,0 +1,5 @@
+EquatorLatitude:
+    return: double
+    run:
+        double: degrees 0.0
+        return: geo\h3\degsToRads(degrees)

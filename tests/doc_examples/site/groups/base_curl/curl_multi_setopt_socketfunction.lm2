@@ -1,0 +1,2 @@
+net\curl\CURLMcode: status net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+int: watcherReady status = 0

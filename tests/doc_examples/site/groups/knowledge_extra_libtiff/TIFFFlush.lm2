@@ -1,0 +1,2 @@
+int: observed image\tiff\libtiff\TIFFFlush(tif)
+int: matches observed = expected

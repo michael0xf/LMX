@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+if: flag
+    matches += 1

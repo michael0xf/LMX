@@ -2,13 +2,13 @@
 
 A single function selects and creates a concrete product based on an input discriminator.
 
-## Common scenario
+## Example
 
 Create two products, kind=0 and kind=1, with costs 5 and 9.
 
-**Expected observation:** The sum is 14; each call creates a separate product.
+**Result** — The sum is 14; each call creates a separate product.
 
-**Comparison boundary:** Scenario core. kind is limited to 0 and 1; other kind values use the second variant in this fixture. Memory/construction differs; only the task shown is measured.
+kind is limited to 0 and 1; other kind values use the second variant in this fixture. Memory/construction differs; only the task shown is measured.
 
 ## LMX
 
@@ -35,7 +35,7 @@ Demo:
         return: a\cost + b\cost
 ```
 
-Call Demo\run(). An explicit group assembles the copy fields into one new product. The product has no method, so the grouping container's separate slots do not create ambiguity about state ownership.
+Call `Demo\run()`. An explicit group assembles the copy fields into one new product. The product has no method, so the grouping container's separate slots do not create ambiguity about state ownership.
 
 [Standalone listing](examples/lmx/076_simple_factory.lm3)
 
@@ -71,15 +71,11 @@ External call: demo(); all classes and functions shown are included in the measu
 
 [Standalone listing](examples/python/076_simple_factory.py)
 
-## LMX analysis
-
-Call Demo\run(). An explicit group assembles the copy fields into one new product. The product has no method, so the grouping container's separate slots do not create ambiguity about state ownership.
-
 ## Comparison
 
 Product-type selection is encapsulated in a function. This is Simple Factory, without a virtual factory method or an Abstract Factory family.
 
-## Size of the source shown
+## Source size
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
@@ -87,36 +83,10 @@ Product-type selection is encapsulated in a function. This is Simple Factory, wi
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 
-The count includes all code and comments shown; only whitespace characters are excluded. This measures listing size, not speed or the size of the complete system. [Methodology](../COMPARISON_METHODOLOGY.ru.md).
-
-The author considers explicit finite lists of failures and the shared Throws/copy(@Throws) an advantage of LMX: they make it clear which method produces which outcomes. The main sizes and ratios retain the entire text. All declarations, arguments, and references to the shared error bank are counted in full.
-
-## English explanation
-
-One function selects and creates a concrete product from an input discriminator.
-
-**Scenario.** Create products of kinds 0 and 1 with costs 5 and 9.
-
-**Expected observation.** Sum 14; each call creates a separate product.
-
-**LMX.** Call Demo\run(). The explicit group collects copy’s fields into one new product. The product has no method, so grouping slots introduce no method-owner ambiguity.
-
-**Comparison.** Product selection is encapsulated in a function. This is Simple Factory, without a virtual factory method or Abstract Factory family.
-
-**Scope and limitations.** The fixture uses kinds 0 and 1; other kinds take the second branch. Allocation/construction differs; only the shown task is measured.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). The explicit group collects copy’s fields into one new product. The product has no method, so grouping slots introduce no method-owner ambiguity.
-- **Java:** Call Example.demo(); main and printing are excluded.
-- **Python:** Call demo(); all shown classes and functions are counted.
+Each count includes all non-whitespace characters, including comments. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Sources
 
 - [Java Design Patterns — Factory programmatic example](https://java-design-patterns.com/patterns/factory/) — The original catalog with a static product-selection function; specifically the simple-factory form of the example is used.
 
-**LMX specification:** [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Validation
-
-The documentation archive does not contain the LMX runtime; execution is not claimed. Applicable standalone checks of the reference languages and source files are recorded in the [overall report](../VALIDATION.md).
+[Calls and binding](../../LMX_semantics.en.md#binding-places) · [Examples of LMX semantics](../../LMX_semantics_guide.en.md)

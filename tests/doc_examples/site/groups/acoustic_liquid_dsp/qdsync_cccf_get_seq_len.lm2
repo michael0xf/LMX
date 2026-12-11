@@ -1,0 +1,2 @@
+uint: measured audio\dsp\liquid_dsp\qdsync_cccf_get_seq_len(_q)
+int: atLeast16 measured >= 16

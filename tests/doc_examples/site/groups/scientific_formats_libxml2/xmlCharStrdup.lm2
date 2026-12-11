@@ -1,0 +1,2 @@
+@document\xml\libxml2\xmlChar: address document\xml\libxml2\xmlCharStrdup(cur)
+int: hasAddress address != 0

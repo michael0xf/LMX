@@ -8,7 +8,7 @@
 
 Итог после конечного budget; повтор допускает только retryOn. Timeout/cancel завершают policy один раз; поздняя работа может завершиться позже и удерживает необходимые ресурсы.
 
-Полная конечная retry-policy, не весь Polly/backoff: без jitter/Retry-After/circuit breaker/durable log. Типы общие. LMX worker/clock используют существующие Thread launcher и OS delay provider; алгоритм retry выписан. Отказ доставки отличен от application failure. Cancel прекращает планирование; некооперативная работа удерживает Settled. LMX runtime не запускался.
+Полная конечная retry-policy, не весь Polly/backoff: без jitter/Retry-After/circuit breaker/durable log. Типы общие. LMX worker/clock используют существующие Thread launcher и OS delay provider; алгоритм retry выписан. Отказ доставки отличен от application failure. Cancel прекращает планирование; некооперативная работа удерживает Settled.
 
 ## LMX
 
@@ -244,7 +244,7 @@ FxRetryDelayMessage:
 
 [Исходник](source/lmx/097_retry_library_implementation_generalized.lm3)
 
-Точные общие определения FxRetryEmptyFailure, FxRetryPostResult, FxRetryPostJob, FxRetryPost, FxRetryOperationMessage, FxRetryDelayMessage из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы. Копия обновляется из единственного исходника; runtime LMX — NOT_RUN. В каждом из двух мест выбора соседние обработчики объединены в один catch с общим DATA. Поле failure без required читает только FxCallFailure; остальные обработчики допускают его пропуск и не обращаются к нему.
+Точные общие определения FxRetryEmptyFailure, FxRetryPostResult, FxRetryPostJob, FxRetryPost, FxRetryOperationMessage, FxRetryDelayMessage из текущего ядра. Общий договор сохраняет явно указанные типы, контекст вызова и отказы.  В каждом из двух мест выбора соседние обработчики объединены в один catch с общим DATA. Поле failure без required читает только FxCallFailure; остальные обработчики допускают его пропуск и не обращаются к нему.
 
 ## Go
 

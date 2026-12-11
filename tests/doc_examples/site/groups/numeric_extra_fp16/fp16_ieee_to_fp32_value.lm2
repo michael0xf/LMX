@@ -1,0 +1,2 @@
+uint16_t: bits 0x3800
+float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)

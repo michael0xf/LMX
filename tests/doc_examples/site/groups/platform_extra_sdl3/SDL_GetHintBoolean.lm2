@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag os\sdl\GetHintBoolean(name default_value)
+if: flag
+    matches += 1

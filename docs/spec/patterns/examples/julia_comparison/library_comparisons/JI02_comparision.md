@@ -327,8 +327,6 @@ end
 | LMX | 3624 | 5906 | 182 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
-Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.
-
 ## Исходники LMX
 
 - `FxSeqRange` — [../../LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx)

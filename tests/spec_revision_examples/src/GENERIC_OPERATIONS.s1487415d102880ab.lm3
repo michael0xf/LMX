@@ -1,0 +1,2 @@
+StandardForms:
+    const: @: unique FxForms\make(@FxUnique\unique, sys\priority("+"))

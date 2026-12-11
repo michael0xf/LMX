@@ -1,0 +1,4 @@
+int: matches 0
+int: flag crypto\mbedtls\psa_key_id_is_builtin(key_id)
+if: flag
+    matches += 1

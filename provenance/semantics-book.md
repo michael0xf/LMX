@@ -1006,8 +1006,7 @@ TypeRef находится непосредственно перед нагру�
 индивидуальных тегов не получают: тип даёт прежний договор контейнера/места.
 Ссылки в одном контексте сохраняют владение и время жизни; восстановление в другом
 контексте интернирует описания и перемещает ссылки. Нативные модули обязаны
-соблюдать этот ABI TypeRef. Прежние листинги и квитанции runtime с четырёхбайтными
-кодами исторические до миграции; производственное исполнение изменения — **NOT_RUN**.
+соблюдать этот ABI TypeRef.
 
 Обычные отступы и явные хвосты закрывают формы в соответствии с [грамматикой](LMX_grammar.ru.md#levels). Пустая физическая строка вне экранированного содержимого закрывает **все** открытые вертикальные и короткие формы до корня текущего документа как терминатор на виртуальном уровне −1. Её отступ не имеет значения; одиночный перевод строки между непустыми строками не является этим событием. Корень сохраняется, и последующие формы начинаются от него. Пустая строка не создаёт поля, пустой Structure, исполняемой инструкции или return; она не синтезирует недостающие парные разделители. Внутри Mix она закрывает блок локального документа Mix, а не окружающий документ или его `}`. EOF по-прежнему закрывает завершённый обычный блок. Генерируемый исходный код должен ставить пустые строки только на предназначенных полных границах.
 
@@ -1518,8 +1517,7 @@ step back from. Dense Array<T> elements and arbitrary native locals do not gain
 individual tags; their existing container/place contract supplies the type.
 Same-context references retain ownership and lifetime; cross-context restoration
 interns descriptions and relocates references. Native modules must use this
-TypeRef ABI. Earlier four-byte-code runtime listings and acceptance receipts are
-historical until migrated; production implementation of this change is **NOT_RUN**.
+TypeRef ABI.
 
 Ordinary indentation and explicit structural boundaries close forms according to the [grammar](LMX_grammar.en.md#levels). A blank physical line outside escaped content closes **all** open vertical and short forms to the current document root, as a terminator at virtual level −1. Its indentation is irrelevant; a single newline between nonblank lines is not this event. The root survives and subsequent forms begin there. A blank line creates no field, empty Structure, executable instruction or return; it does not synthesize missing paired delimiters. Within Mix it closes the local Mix document's block, not the surrounding document or its `}`. EOF still closes a completed ordinary block. Generated source must put blank lines only at intended full boundaries.
 
@@ -2418,7 +2416,7 @@ Reordered:
 ```lmx
 @size_t: place reserve_query\find(arena item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
@@ -2995,7 +2993,7 @@ In CODE, a return at the same body level as `if` and `else` is the next statemen
 ```lmx
 @size_t: place reserve_query\find(arena item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
@@ -4181,7 +4179,7 @@ without compilation, endturn alone promises no native refresh. [Full contract](#
 
 При **доставке отказа** сохраняется контракт точки обработки: имя выбирает один CODE внутри подходящего `catch`, все остальные тела пропускаются, а продолжение находится после всего контейнера. Этот вход сохраняет прежние цели `return`, `break` и `continue` в исполняющем контексте и сам по себе не добавляет обычной активации вызова. При **явном обычном вызове** действуют обычная граница вызова и её правила выходов. Оба способа используют общий механизм связывания и исполнения. Область доставки не переносится внутрь дочернего CODE; вложенные и соседние области различаются, и два одноимённых обработчика не могут конкурировать в одном блоке, независимо от числа контейнеров `catch`. Договоры `throws`, распространения отказов и очистки сохраняются.
 
-Соседние `catch` можно объединять, если сохраняются область обработки, смысл общего DATA, сопоставление payload и продолжение. Обработчики без payload могут разделять DATA с обработчиком, которому передаётся поле, если первые это поле не требуют и не читают без инициализации. Объединение через исполняемые инструкции либо между разными блоками не является механическим сокращением: оно может изменить продолжение или область доставки. [Полный пример общего DATA и обычных вызовов](examples/catch_shared_handlers.lmx). Уточнение автора от 01.12.2026; приёмка реализации имеет статус **NOT_RUN**.
+Соседние `catch` можно объединять, если сохраняются область обработки, смысл общего DATA, сопоставление payload и продолжение. Обработчики без payload могут разделять DATA с обработчиком, которому передаётся поле, если первые это поле не требуют и не читают без инициализации. Объединение через исполняемые инструкции либо между разными блоками не является механическим сокращением: оно может изменить продолжение или область доставки. [Полный пример общего DATA и обычных вызовов](examples/catch_shared_handlers.lmx).
 
 Следующий пример изолирует размещение catch. Каждый анонимный блок имеет собственный обработчик RetryGreeting перед своим вызовом, а внешний блок run имеет обработчик SkipGreeting после блоков. Два обработчика RetryGreeting находятся в разных областях и не конкурируют.
 
@@ -4264,7 +4262,7 @@ The payload of `throw: Name(arguments)` and the actual arguments of an ordinary 
 
 On **failure delivery**, the handler-point contract remains: the name selects one CODE in the applicable `catch`, all other bodies are skipped, and continuation is after the entire container. This entry preserves the existing `return`, `break`, and `continue` targets in the executing context and does not itself add an ordinary call activation. An **explicit ordinary call** has the ordinary call boundary and its exit rules. Both entries use the common binding and execution mechanism. The delivery scope is not moved into the CODE child; nested and sibling scopes remain distinct, and two handlers with the same name cannot compete in one block, regardless of the number of `catch` containers. The contracts of `throws`, propagation and cleanup remain unchanged.
 
-Adjacent `catch` containers may be combined when handler scope, shared DATA meaning, payload mapping, and continuation are preserved. Handlers without payload may share DATA with a handler that receives a field when they neither require that field nor read it without initialization. Combining handlers across executable statements or different blocks is not a mechanical shortening: it may change continuation or delivery scope. [Complete shared-DATA and ordinary-call example](examples/catch_shared_handlers.lmx). Author clarification dated 2026-12-01; implementation acceptance is **NOT_RUN**.
+Adjacent `catch` containers may be combined when handler scope, shared DATA meaning, payload mapping, and continuation are preserved. Handlers without payload may share DATA with a handler that receives a field when they neither require that field nor read it without initialization. Combining handlers across executable statements or different blocks is not a mechanical shortening: it may change continuation or delivery scope. [Complete shared-DATA and ordinary-call example](examples/catch_shared_handlers.lmx).
 
 The following example isolates catch placement. Each anonymous block has its own RetryGreeting handler before its call, and the outer run block has a SkipGreeting handler after the blocks. The two RetryGreeting handlers are in different scopes and do not compete.
 
@@ -4452,8 +4450,7 @@ Array или объявления var здесь нет. Атомарный оп
 и [префиксных требованиях](TYPE_DECLARATION_FORMS.md#sized-postfix).
 Статически установленное нарушение диагностирует транслятор, достигнутое
 динамическое — интерпретатор по существующим договорам, без новой категории
-перехватываемых исключений. Для этого дополнения документации production
-P0/транслятор/runtime: **NOT_RUN**.
+перехватываемых исключений.
 
 <a id="array-void-element-type"></a>
 ### Требования массива void и присваивание
@@ -4506,7 +4503,7 @@ Capacity относится только к dynamic-экземплярам. По
 
 Описания типов и ссылки на них устойчивы, пока на них ссылаются. Тип создаётся/интернируется при упоминании, также как цель Array в typed pointer; запрос не создаёт впервые прежде не существовавший тип. Присоединение в том же контексте сохраняет допустимые ссылки. Восстановление в другом контексте интернирует эквивалентные описания и переносит TypeRef. Восстановленный fixed Array по-прежнему не имеет capacity; dynamic допускает capacity=length или разрешённый больший резерв. Экземпляр Array не представлен uninit:Array, а отсутствие указателя не устраняет реальную цель описания его типа. Первичное построение экземпляра отделено от копирования в существующий экземпляр.
 См. [канонические типы](ARRAY_STORAGE.ru.md#array-profiles) и
-[представление](ARRAY_STORAGE.ru.md#side-metadata). Production parser/translator/runtime: **NOT_RUN**; исторические receipts не подтверждают эти правила.
+[представление](ARRAY_STORAGE.ru.md#side-metadata).
 
 <a id="l3-array-reference"></a>
 L3-указатель на элемент массива имеет отличный от сырого L2-указателя тип и хранит ссылку на сам
@@ -4754,8 +4751,7 @@ contracts are specified in [the grammar](LMX_grammar.en.md#sized-array-postfix)
 and [prefix requirements](TYPE_DECLARATION_FORMS.md#sized-postfix).
 Statically established violations are translator diagnostics; reached dynamic
 violations are interpreter diagnostics under the existing contracts, without a
-new catchable exception family. This documentation addition has production
-P0/translator/runtime status **NOT_RUN**.
+new catchable exception family.
 
 <a id="array-void-element-type"></a>
 ### Void Array requirements and assignment
@@ -4808,7 +4804,7 @@ Flat access uses current length/storage; coordinate access additionally needs kn
 
 Type descriptions and their references remain stable while referenced. A type is materialized/interned when mentioned, including as a typed pointer's Array target; querying it does not first create a previously nonexistent type. Same-context attach preserves permitted references. Cross-context restoration interns equivalent descriptions and relocates TypeRefs. A restored fixed Array still has no capacity; dynamic restoration can use capacity=length or a permitted larger reserve. No Array instance is represented by uninit:Array, and pointer absence does not remove the pointer type's real target description. The initial construction of an instance remains separate from copying into an existing instance.
 See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
-[representation](ARRAY_STORAGE.en.md#side-metadata). Production parser/translator/runtime acceptance is **NOT_RUN**; historical receipts do not validate these rules.
+[representation](ARRAY_STORAGE.en.md#side-metadata).
 
 <a id="l3-array-reference"></a>
 An L3 pointer to an Array element has a type distinct from a raw L2 pointer and stores a reference to the
@@ -6499,7 +6495,7 @@ f0 :: (return: int)
 
 Первые две сигнатуры имеют два int-входа и результат int; f3 имеет три int-входа.
 У fNested один int-вход и callable-результат, у f0 входов нет. Это независимые
-объявления; исполнение парсером/транслятором/runtime — **NOT_RUN**. Более слабый
+объявления. Более слабый
 приоритет присваивания у `::` и приоритет сложения у `->` дают тот же результат
 без внешних скобок. `::` по-прежнему потребляет DATA и не исполняет
 инициализаторы формалов. Обычный потребитель `->` строит описание типа из
@@ -6538,10 +6534,7 @@ List — обычная последовательность ссылок, оп�
 
 Следующая таблица фиксирует установленные семейства ядра; связанный каталог — полный текущий перечень. Исходные объявления и [публичный API](patterns/LMX_Fn_Receivers/API.md) задают порядок аргументов, политику отказов и документированные границы каждой операции.
 
-Контракты ниже используют TypeRef. Связанные листинги реализации, которые ещё
-хранят TYPE в int или читают четырёхбайтный код, относятся к прежнему ABI и
-требуют миграции; они не подтверждают исполнение изменения TypeRef.
-Производственная приёмка этой миграции — **NOT_RUN**.
+Далее `TypeRef` обозначает прямую ссылку на описание типа. Записи с целочисленным кодом типа требуют преобразования перед чтением.
 
 | Метод | Контракт | Исходник |
 | --- | --- | --- |
@@ -7008,7 +7001,7 @@ f0 :: (return: int)
 
 The first two have two int inputs and an int result; f3 has three int inputs.
 fNested has one int input and a callable result; f0 has no inputs. These are
-independent declarations, with parser/translator/runtime execution **NOT_RUN**.
+independent declarations.
 The weaker assignment priority of `::` and addition priority of `->` allow the
 same result without the outermost parentheses. `::` still consumes DATA and
 does not execute the formal initializers. The ordinary `->` consumer builds its
@@ -7072,10 +7065,7 @@ The following table records the established core families; the linked catalog is
 the [public API](patterns/LMX_Fn_Receivers/API.md) specify argument order,
 failure policy and the documented boundaries of each operation.
 
-The contracts below use TypeRef.
-Linked implementation listings that still store TYPE in int or read a four-byte
-code use the previous ABI and require migration; they are not evidence that this
-TypeRef change has executed. Production acceptance for that migration is **NOT_RUN**.
+In this section `TypeRef` denotes a direct reference to a type description. Convert records containing integer type codes before reading them.
 
 | Method | Contract | Source |
 | --- | --- | --- |

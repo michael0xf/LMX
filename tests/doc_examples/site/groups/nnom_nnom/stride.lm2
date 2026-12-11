@@ -1,0 +1,6 @@
+ReadStride:
+    size_t: h
+    size_t: w
+    return: ml\nnom\nnom_3d_shape_t
+    run:
+        return: ml\nnom\stride(h w)

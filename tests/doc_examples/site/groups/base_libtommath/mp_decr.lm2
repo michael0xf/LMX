@@ -1,0 +1,5 @@
+ReadDecr:
+    @number\bigint\libtommath\mp_int: a
+    return: number\bigint\libtommath\mp_err
+    run:
+        return: number\bigint\libtommath\decr(a)

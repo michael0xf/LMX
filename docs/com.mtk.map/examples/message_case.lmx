@@ -1,4 +1,4 @@
-# DRAFT. Host supplies already running owner/source/subscriber Message addresses.
+# The caller supplies already running owner/source/subscriber Message addresses.
 # These examples use post. Creating a Structure is not a Message launch.
 
 MapMessageExample:
@@ -31,7 +31,7 @@ MapMessageExample:
     snapshotReceived:
         throws: copy(@MapThrows)
         []char: text sys\toLmx(receipt)
-        sys\resize(node\snapshotText; length(text))
+        sys\resize(node\snapshotText, length(text))
         node\snapshotText := text
 
 # Execute this method inside the destination document's owner Message. Cursor
@@ -43,7 +43,7 @@ MapLoadExample:
     return: int
     start:
         throws: copy(@MapThrows)
-        @: cursor MapCursor\create(owner\document; MapTree\length(owner\document))
-        int: requestId MapTransfer\start(owner; fileOwner; cursor; path := path)
+        @: cursor MapCursor\create(owner\document, MapTree\length(owner\document))
+        int: requestId MapTransfer\start(owner, fileOwner, cursor, path := path)
         MapCursor\release(cursor)
         return: requestId

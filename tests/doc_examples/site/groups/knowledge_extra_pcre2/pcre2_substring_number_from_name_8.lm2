@@ -1,0 +1,2 @@
+int: groupNumber text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+int: found groupNumber > 0

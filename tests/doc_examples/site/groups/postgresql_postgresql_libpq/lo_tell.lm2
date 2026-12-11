@@ -1,0 +1,2 @@
+int: observed db\sql\postgresql_libpq\lo_tell(conn fd)
+int: matches observed = expected

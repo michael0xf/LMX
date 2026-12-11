@@ -1,0 +1,6 @@
+CaptureCapacity:
+    @text\regex\pcre2\pcre2_match_data_8: matchData
+    return: uint32_t
+    run:
+        uint32_t: pairs text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        return: pairs - 1

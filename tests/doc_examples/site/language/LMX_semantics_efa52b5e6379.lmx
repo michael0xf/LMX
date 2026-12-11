@@ -1,0 +1,7 @@
+int: seen 0
+int: x 5
+C:
+    node\seen := x
+Main:
+    x := 9
+    C()

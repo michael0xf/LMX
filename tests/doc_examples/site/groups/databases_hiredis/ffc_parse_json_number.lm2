@@ -1,0 +1,7 @@
+ReadFfcParseJsonNumber:
+    const_char_ptr: start
+    const_char_ptr: end
+    @db\redis\hiredis\ffc_json_number: givenOut
+    return: db\redis\hiredis\ffc_result
+    run:
+        return: db\redis\hiredis\ffc_parse_json_number(start end givenOut)

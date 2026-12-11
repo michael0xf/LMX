@@ -1,0 +1,2 @@
+net\event\apr\apr_status_t: observed net\event\apr\pollcb_wakeup(pollcb)
+int: matched observed = expectedStatus

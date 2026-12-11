@@ -1,0 +1,5 @@
+ReadDotprodCccfCopy:
+    audio\dsp\liquid_dsp\dotprod_cccf: _q
+    return: audio\dsp\liquid_dsp\dotprod_cccf
+    run:
+        return: audio\dsp\liquid_dsp\dotprod_cccf_copy(_q)

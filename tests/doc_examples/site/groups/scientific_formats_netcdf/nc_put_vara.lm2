@@ -1,0 +1,2 @@
+int: status document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+int: succeeded status = 0

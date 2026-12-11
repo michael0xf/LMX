@@ -1,0 +1,5 @@
+Incline:
+    return: double
+    run:
+        double: gradient 1.0
+        return: math\sdl\atan(gradient)

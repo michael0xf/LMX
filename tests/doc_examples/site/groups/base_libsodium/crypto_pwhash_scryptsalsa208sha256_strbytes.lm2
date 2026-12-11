@@ -1,0 +1,2 @@
+size_t: measured crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+int: atLeast16 measured >= 16

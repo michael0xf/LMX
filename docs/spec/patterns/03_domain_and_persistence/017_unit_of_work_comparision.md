@@ -1,14 +1,14 @@
 # 017. Unit of Work
 
-Накопить изменения и записать их одной транзакцией.
+Одна деловая операция может изменить сразу несколько объектов. Единица работы собирает изменения и записывает их вместе в одной транзакции.
 
-## Общий сценарий
+## Пример
 
 Пометить id=7 значениями 120, затем 130, и id=9 значением 200; выполнить flush. Повторная пометка одного id заменяет предыдущее изменение.
 
-**Ожидаемое наблюдение:** До flush записей в БД нет. Успешный flush записывает (7,130),(9,200) в одной транзакции и очищает dirty. При исключении dirty сохраняется, БД откатывается.
+**Результат** — до flush записей в БД нет. Успешный flush записывает (7,130),(9,200) в одной транзакции и очищает dirty. При исключении dirty сохраняется, БД откатывается.
 
-**Граница сравнения:** Ядро сценария. Карта сохраняет порядок первой вставки. Порт atomic гарантирует commit при нормальном возврате и rollback при исключении; nested transactions и обнаружение изменений по перехвату setters не показаны.
+Карта сохраняет порядок первой вставки. Порт atomic гарантирует commit при нормальном возврате и rollback при исключении; nested transactions и обнаружение изменений по перехвату setters не показаны.
 
 ## LMX
 
@@ -53,8 +53,6 @@ class UnitOfWork:
         self.dirty.clear()
 ```
 
-Карта сохраняет порядок первой вставки. Порт atomic гарантирует commit при нормальном возврате и rollback при исключении; nested transactions и обнаружение изменений по перехвату setters не показаны.
-
 [Отдельный листинг](examples/python/017_unit_of_work.py)
 
 ## C#
@@ -76,19 +74,13 @@ public sealed class UnitOfWork(IDb db) {
 }
 ```
 
-Карта сохраняет порядок первой вставки. Порт atomic гарантирует commit при нормальном возврате и rollback при исключении; nested transactions и обнаружение изменений по перехвату setters не показаны.
-
 [Отдельный листинг](examples/csharp/017_unit_of_work.cs)
-
-## Разбор LMX
-
-dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 ## Сопоставление
 
 Python использует dict, C# Dictionary, LMX — переданную карту. Атомарность во всех трёх версиях принадлежит одному и тому же db.atomic контракту.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -96,36 +88,10 @@ Python использует dict, C# Dictionary, LMX — переданную к
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-Accumulate changes and flush them in one transaction.
-
-**Scenario.** Mark account 7 as 120 then 130, mark account 9 as 200, then flush. Repeated IDs replace their pending value.
-
-**Expected observation.** No writes before flush. A successful transaction writes (7,130),(9,200) and clears dirty; failure rolls back and retains dirty.
-
-**LMX.** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
-
-**Comparison.** Python dict, C# Dictionary and an LMX map serve the same job. All three depend on the same transaction contract.
-
-**Scope and limitations.** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
-
-### Dependencies and execution boundaries
-
-- **LMX:** dirty is an explicitly supplied map with set/entries/clear; db supplies upsert/atomic. atomic invokes the callback once and owns commit/rollback. node selects this unit of work state. Relevant port formal names are fixed by this example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), and consume(payload: @), as applicable. Explicit `@Struct` passes a structure or method whole; a named actual selects an existing DATA place and does not change lmx expansion.
-- **Python:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
-- **C#:** Insertion order is preserved. atomic commits normal completion and rolls back exceptions. Nested transactions and automatic setter tracking are outside scope.
-
-## Источники / Sources
+## Источники
 
 - [Martin Fowler — Unit of Work](https://martinfowler.com/eaaCatalog/unitOfWork.html) — Определение и границы паттерна.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

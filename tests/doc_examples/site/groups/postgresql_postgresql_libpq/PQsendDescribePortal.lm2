@@ -1,0 +1,2 @@
+int: observed db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+int: matches observed = expected

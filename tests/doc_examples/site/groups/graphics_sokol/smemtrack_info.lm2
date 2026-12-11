@@ -1,0 +1,4 @@
+ReadSmemtrackInfo:
+    return: image\gpu\sokol\smemtrack_info_t
+    run:
+        return: image\gpu\sokol\smemtrack_info()

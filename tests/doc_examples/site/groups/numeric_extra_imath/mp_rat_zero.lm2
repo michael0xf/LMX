@@ -1,0 +1,3 @@
+if: hasItem
+    number\bigint\imath\mp_rat_zero(r)
+    calls += 1

@@ -1,0 +1,5 @@
+ReadGlUnmapBuffer:
+    image\gpu\sdl\GLenum: target
+    return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+    run:
+        return: image\gpu\sdl\glUnmapBuffer(target)

@@ -1,41 +1,12 @@
 # 20. Abstract Factory: LMX and seven other languages
 
-November 20, 2026. Updated November 21, 2026. Series continuation: patterns 19–23.
+Abstract Factory creates a family of objects designed to work together.
 
-## Task
+## How the example works
 
-Light creates a Button with value 1 and a Frame with value 10; Dark creates Button(2) and Frame(20). The consumer calls both factory methods and passes the button to the frame. Frame.render(button) adds its own value to button.render(). The two families produce 11 and 22; demo returns 33.
+Each theme needs a button and a frame. `Light` gives them values 1 and 10, while `Dark` gives them 2 and 20. `render` passes the button to the frame from the same theme. The results are 11 and 22.
 
-**External LMX invocation:** `Client\demo()`. **Expected result: 33.**
-
-Two configuration families and two product kinds; family compatibility is ensured by the selected factory and the consumer's sequence of actions. Products share a format and differ in configuration: separate LightButton/DarkButton subclasses are unnecessary for this scenario. No language here prevents manually mixing products from the two families. This is not a comparison of GUI libraries or automatic proof of compatibility. C++ expresses the factory interface through two function pointers, preserving the same runtime family selection.
-
-## LMX architecture
-
-Light defines the factory methods once and stores theme=1. Dark copies the fields and methods through merge, changing only theme to 2. button()/frame() compute theme and theme*10; the copy retains the correct lexical owner. Both families, independent products, and explicit passing of button to Frame remain part of the contract.
-
-Button and Frame have different roles and separate DATA. Light and Dark are ordinary structures with two factory methods; each method combines the model and configuration through `merge` and explicitly groups the stream into one returned product. The factory's current DATA is not among the `merge` sources. [Field streams and grouping][S] Client knows only button(), frame(), and render(): its algorithm contains no concrete family name. In frame\render(), the button field without an initializer obtains a reference from the caller's local context; the frame's prepared value is retained. demo passes the factory itself using an explicit `@Light` or `@Dark` pointer, preserving it as one argument. Python expresses the same roles through small classes without an unnecessary base-class hierarchy.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 428 | 626 | 32 | 1.00× |
-| Python | 468 | 652 | 35 | 1.09× |
-| Java | 591 | 859 | 34 | 1.38× |
-| C++ | 470 | 624 | 34 | 1.10× |
-| C# | 572 | 834 | 34 | 1.34× |
-| TypeScript | 636 | 818 | 36 | 1.49× |
-| Go | 582 | 728 | 36 | 1.36× |
-| Rust | 598 | 793 | 40 | 1.40× |
-
-The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
+The call `Client\demo()` returns **33**.
 
 ## 1. LMX
 
@@ -74,15 +45,12 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
-External invocation: `Client\demo()`. It is excluded from the measurement.
 
-Client\render(factory := @Light) obtains button 1 and frame 10, then Frame.render calls Button.render and returns 11. The same Client\render(factory := @Dark) obtains 2 and 20 and returns 22. The family is selected by one factory argument, and both products are created through it. Repeated factory-method calls create separate products.
+`derive` creates an object from a model and replaces the specified fields. You can also write this operation as `(merge(base overlay))`. The parentheses collect the resulting fields into one object.
 
-### Direct receiver in the current core
+### How `derive` works
 
-`derive(base overlay)` performs the same general composition as the previous grouped merge. All Button/Frame fields, both families, the retained button reference, and both render methods remain in the program. This is LMX's architectural expression of the operation; the receiver contains no additional application logic. Constructors and ordinary fields in the comparison languages perform comparable object creation/initialization. No core import is required.
-
-[The full RxDerive definition](LMX_Fn_Receivers/src/structures.lmx) contains an ordinary merge and is shown here to make the boundary verifiable. Its text is excluded from the client size, as is the code of other languages' runtime/constructor mechanisms.
+This excerpt comes from the [library](LMX_Fn_Receivers/src/structures.lmx). The table counts only the call in the main example.
 
 <!-- uncounted-lmx: core-implementation -->
 ```lmx
@@ -93,12 +61,10 @@ RxDerive:
     derive:
         return: (merge(base extension))
 ```
-### A small variation without repeating the listing
-
-The two shared `derive(model overlay)` calls can be written as `(merge(model overlay))`. This is the same composition, so a full duplicate listing is omitted.
-
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class Button:
@@ -137,9 +103,10 @@ def render(factory):
 def demo():
     return render(Light()) + render(Dark())
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -177,9 +144,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Button {
@@ -217,9 +185,10 @@ int demo() {
     return render(light) + render(dark);
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -257,9 +226,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 class Button {
@@ -299,9 +269,10 @@ function demo(): number {
     return render(new Light()) + render(new Dark());
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -341,9 +312,10 @@ func demo() int {
     return render(Light{}) + render(Dark{})
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 struct Button { value: i32 }
@@ -387,20 +359,33 @@ pub fn demo() -> i32 {
     render(&Light) + render(&Dark)
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Verification
+## What the example shows
 
-This revision checks the LMX listing's consistency with the documents in `docs`, explicit grouping of copy/composition results wherever a single object is required, and links to the language rules. The expected LMX result follows from the scenario shown; the core was not run.
+One choice of factory determines both elements. That keeps the theme consistent when the client switches the appearance.
 
-The Python, Java, C++, C#, TypeScript, Go, and Rust listings are retained from the original comparison. The original revision's execution reports refer to that verification; this documentation update does not present them as new runs. Sizes are recalculated from the listings in the current file.
+## Source measurements
+
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
+
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 428 | 626 | 32 | 1.00× |
+| Python | 468 | 652 | 35 | 1.09× |
+| Java | 591 | 859 | 34 | 1.38× |
+| C++ | 470 | 624 | 34 | 1.10× |
+| C# | 572 | 834 | 34 | 1.34× |
+| TypeScript | 636 | 818 | 36 | 1.49× |
+| Go | 582 | 728 | 36 | 1.36× |
+| Rust | 598 | 793 | 40 | 1.40× |
+
+The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
+
+[Collecting fields into a single object](../LMX_semantics.en.md#merge-two-forms)
 
 - [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
 - [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
-
-
-[S]: ../LMX_semantics.en.md#merge-two-forms

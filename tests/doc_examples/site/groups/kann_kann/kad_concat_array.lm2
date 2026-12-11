@@ -1,0 +1,2 @@
+@ml\kann\kad_node_t: address ml\kann\kad_concat_array(axis n p)
+int: hasAddress address != 0

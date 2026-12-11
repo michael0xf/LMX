@@ -1,0 +1,4 @@
+values[:] := 0
+values[1:5] := 7
+values[::-1] := values
+(a b c) := (b c a)

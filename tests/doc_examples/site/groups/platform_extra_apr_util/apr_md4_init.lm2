@@ -1,0 +1,2 @@
+hash\apr_util\apr_status_t: observed hash\apr_util\md4_init(context)
+int: matched observed = expectedStatus

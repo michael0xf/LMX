@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80350) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80350) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -36,7 +36,17 @@
   image\svg\libsvgtiny\svgtiny_create()
   ```
 
-  У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
+  <a id="worked-capi_6cf4d2e35be6982c"></a>
+  **Пример на LMX · `svgtiny_create`**
+
+  Сохраним адрес, возвращённый `svgtiny_create`, и проверим его перед обращением к данным.
+
+  ```lm2
+  @image\svg\libsvgtiny\struct_svgtiny_diagram: address image\svg\libsvgtiny\svgtiny_create()
+  int: hasAddress address != 0
+  ```
+
+  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [svgtiny.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1300)
 
@@ -56,8 +66,6 @@
   image\svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1356)
 
   Источник: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
@@ -76,8 +84,6 @@
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
-
   **Реализация C:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313)
 
   Источник: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
@@ -87,51 +93,23 @@
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
-### Шаблон вызова: `image\svg\svgtiny_parse`
+### Пример на LMX · `svgtiny_parse`
 
-Разбор одного прямоугольника SVG 16 × 8 с получением одной фигуры.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Подготовим пустой рисунок через `svgtiny_create`. Передадим имя `lmx-test.svg` и 108 байтов текста `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg>`.
 
 ```lm2
-Examples:
-    usage:
-        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-        const_char_ptr: buffer
-        size_t: size
-        const_char_ptr: url
-        int: width
-        int: height
-        return: image\svg\libsvgtiny\svgtiny_code
-        run:
-            return: image\svg\svgtiny_parse(diagram buffer size url width height)
+ReadRectangle:
+    @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
+    const_char_ptr: svg
+    const_char_ptr: url
+    return: image\svg\libsvgtiny\svgtiny_code
+    run:
+        size_t: length 108
+        int: width 16
+        int: height 8
+        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
-Нативные входы этого примера:
+При коде 0 рисунок размером 16 × 8 содержит один прямоугольник 4 × 2. После работы освободите рисунок через `svgtiny_free`.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `diagram` | Fresh diagram from svgtiny_create; require non-null before parsing. |
-| `buffer` | Exactly the 108 ASCII bytes: <svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><rect x="0" y="0" width="4" height="2"/></svg> |
-| `size` | `108` — Actual SVG byte count, excluding any NUL. |
-| `url` | NUL-terminated fixture identifier "lmx-test.svg"; the retained implementation does not fetch this URL. |
-| `width` | `16` — Viewport fallback width. |
-| `height` | `8` — Viewport fallback height. |
-
-Условия этого примера:
-
-- Admit the svgtiny_code enum projection and release the diagram with svgtiny_free after observing its shapes.
-
-Проверка ожидает нативный результат: `0`.
-
-Проверка наблюдает результат и выходные данные:
-
-| Наблюдение | Ожидается |
-| --- | --- |
-| Observe diagram.shape_count after successful parsing. | `1` |
-| Observe diagram.width. | `16` |
-| Observe diagram.height. | `8` |
-
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`svgtiny_parse`](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_58bd4a7e8160fa7a) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)

@@ -10,8 +10,8 @@ Group: `text\search`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9006) | Additional APR services: encoding, containers, XML and data access. |
-| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9073) | Suffix-array construction and search expose exact index arrays for byte strings. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9006) | Additional APR services: encoding, containers, XML and data access. |
+| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9073) | Suffix-array construction and search expose exact index arrays for byte strings. |
 
 ## Contents
 
@@ -40,7 +40,17 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
   text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3e7359a2f60634b1"></a>
+  **LMX example · `apr_strmatch_precompile`**
+
+  Save the address returned by `strmatch_precompile` and check it before accessing the data.
+
+  ```lm2
+  @text\search\apr_util\const_apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [apr_strmatch.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fstrmatch%2Fapr_strmatch.c&lang=en#line-82)
 
@@ -72,7 +82,17 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   text\search\apr_util\strmatch(input_pattern input_s input_slen)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_43bcca599d1a80e1"></a>
+  **LMX example · `apr_strmatch`**
+
+  Save the address returned by `strmatch` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address text\search\apr_util\strmatch(pattern s slen)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   Source: [apr_strmatch.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_strmatch.h#L53) · [apr_strmatch.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_strmatch.h#L61)
 
@@ -91,8 +111,6 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   ```lm2
   text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
@@ -114,8 +132,6 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utils.c:259 (sa_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259)
 
   Source: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L143) · [divsufsort64.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L156)
@@ -135,8 +151,6 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   ```lm2
   text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
@@ -158,8 +172,6 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utils.c:329 (sa_simplesearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-329)
 
   Source: [divsufsort64.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L161) · [divsufsort64.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L173)
@@ -169,55 +181,27 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
 <a id="example-capi_c8c7c525f1a33517"></a>
-### Call template: `text\search\sa_search`
+### LMX example · `sa_search`
 
-Search for ana in banana using its suffix array and find two occurrences.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Find `ana` in `banana`. The suffix array `[5, 3, 1, 0, 4, 2]` orders the starting positions of suffixes alphabetically. Provide a slot for the first matching array index.
 
 ```lm2
-Examples:
-    usage:
-        @text\search\libdivsufsort\const_sauchar_t: T
-        text\search\libdivsufsort\saidx_t: Tsize
-        @text\search\libdivsufsort\const_sauchar_t: P
-        text\search\libdivsufsort\saidx_t: Psize
-        @text\search\libdivsufsort\const_saidx_t: SA
-        text\search\libdivsufsort\saidx_t: SAsize
-        @text\search\libdivsufsort\saidx_t: left
-        return: text\search\libdivsufsort\saidx_t
-        run:
-            return: text\search\sa_search(T Tsize P Psize SA SAsize left)
+CountOccurrences:
+    @text\search\libdivsufsort\const_sauchar_t: original
+    @text\search\libdivsufsort\const_sauchar_t: pattern
+    @text\search\libdivsufsort\const_saidx_t: suffixes
+    @text\search\libdivsufsort\saidx_t: firstMatch
+    return: text\search\libdivsufsort\saidx_t
+    run:
+        text\search\libdivsufsort\saidx_t: textSize 6
+        text\search\libdivsufsort\saidx_t: patternSize 3
+        text\search\libdivsufsort\saidx_t: count 6
+        return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
 ```
 
-Native inputs of this example:
+The count is 2. The matches start at offsets 1 and 3 in the original word and overlap by one letter.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `T` | A readable six-byte text buffer containing banana. |
-| `Tsize` | `6` — Text byte count. |
-| `P` | A readable three-byte pattern containing ana. |
-| `Psize` | `3` — Pattern byte count. |
-| `SA` | A readable native saidx_t array [5,3,1,0,4,2], the suffix array of banana. |
-| `SAsize` | `6` — Suffix-array entry count. |
-| `left` | A writable native saidx_t output slot for the left search boundary. |
-
-Conditions of this example:
-
-- Use the 32-bit index API and the same byte ordering used to construct this suffix array; lengths exclude terminators.
-- Text, pattern and suffix array are borrowed; the left output remains caller-owned.
-
-The check expects the native result: `2`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| The matching interval starts at suffix-array index 1. | `1` |
-
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
-
-Test execution status: `NOT_RUN`.
+[`sa_search`](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
 
 <a id="purpose-resources"></a>
 ## Results and resources
@@ -240,8 +224,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utils.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
   Source: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L51) · [divsufsort.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L101)
@@ -261,8 +243,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:53 (bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
@@ -284,8 +264,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [divsufsort.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
   Source: [divsufsort.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L80) · [divsufsort.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L90)
@@ -305,8 +283,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [divsufsort.c:361 (divbwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-361)
 
@@ -328,8 +304,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [divsufsort.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
   Source: [divsufsort.c:329](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/divsufsort.c#L329) · [divsufsort.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L69)
@@ -349,8 +323,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [divsufsort.c:332 (divsufsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
@@ -372,8 +344,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\divsufsort64_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **C implementation:** [divsufsort.c:396 (divsufsort_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
   Source: [divsufsort64.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L92) · [divsufsort64.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L98)
@@ -394,7 +364,17 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\divsufsort_version()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+  <a id="worked-capi_9125061f60b06864"></a>
+  **LMX example · `divsufsort_version`**
+
+  Save the address returned by `divsufsort_version` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address text\search\libdivsufsort\divsufsort_version()
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [divsufsort.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-396)
 
@@ -416,8 +396,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utils.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
   Source: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L110) · [divsufsort.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L116)
@@ -437,8 +415,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:112 (inverse_bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
@@ -460,8 +436,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **C implementation:** [utils.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
   Source: [utils.c:159](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L159) · [divsufsort.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L131)
@@ -481,8 +455,6 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **C implementation:** [utils.c:161 (sufcheck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 

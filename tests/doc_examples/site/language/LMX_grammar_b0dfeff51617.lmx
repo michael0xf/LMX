@@ -1,0 +1,5 @@
+values[lo():hi():step()]
+values[::2]
+values[::-1]
+values[flag ? 1 : 2:6]
+values[(flag ? 1 : 2):6]

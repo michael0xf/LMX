@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\binary\cmp\cmp_write_bool(ctx b)
+if: flag
+    matches += 1

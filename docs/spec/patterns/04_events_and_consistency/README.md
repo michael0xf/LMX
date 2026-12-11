@@ -1,23 +1,17 @@
 # События, распределённое состояние и согласованность
 
-[Руководство RU](LMX_Design_Patterns.ru.md) · [Guide EN](LMX_Design_Patterns.en.md)
+Если данные меняются по частям, важно отличать уже совершившееся событие от команды, которую ещё предстоит выполнить. Посмотрите, как этот выбор влияет на повторную обработку сообщений.
 
-Сохранены исходные IDs 11,12,41,48,50,51,55,57; добавлен 86. LMX-обработчики размещаются в исполняемых Message с одной полосой записи и собственными аренами. Между владельцами используются post/send/receive и уже описанный HTTP-профиль §32: endpoint+route, application/lmx, intake/admission, синхронный reply либо replyTo/correlation. Обозначения transport/db/store/coordinator в листингах — явно перечисленные адаптерные контракты, не новые встроенные ресиверы. Их реализация одинаково исключена из всех трёх листингов и длины кода. Серийный turn не заменяет транзакцию БД, consensus, долговременный журнал или дедупликацию. Код собственный; источники задают смысл и ограничения паттернов. LMX-фикстура заранее помещает зависимости и начальное состояние в фактический DATA владельца; входы с потенциальной неоднозначностью позиции передаются явно по имени. Например, account\debit(amount := 30). Листинги контролей рассчитаны на Python 3.10+, C# 12, Java 17 и Go 1.18+ там, где соответствующий язык присутствует.
+[Руководство](LMX_Design_Patterns.ru.md) · [English guide](LMX_Design_Patterns.en.md) · [Таблица](LMX_Comparison_04_events_and_consistency.md) · [Как сравнивать примеры](../COMPARISON_METHODOLOGY.ru.md)
 
-[LMX_Comparison_04_events_and_consistency.xlsx](LMX_Comparison_04_events_and_consistency.xlsx) · [LMX_Comparison_04_events_and_consistency.pdf](LMX_Comparison_04_events_and_consistency.pdf) · [LMX_Comparison_04_events_and_consistency.md](LMX_Comparison_04_events_and_consistency.md)
+## Примеры
 
-Редактируемый источник материалов — patterns.json. Листинги вынесены в examples.
-
-## Редакция 22 ноября 2026
-
-[Единое ядро и обзор изменений](../CORE_RECEIVERS_REVIEW.md) · [правила выбора основного варианта](../COMPARISON_RULES.md) · [каталог ресиверов](../RECEIVERS.md) · [общая статистика](../STATISTICS_2026-11-22.md). Основные листинги, сохранённые поясняющие варианты и стоимость общих реализаций учитываются раздельно.
-
-## Редакция 23 ноября 2026
-
-Иностранные clients используют реальные библиотечные средства. Самостоятельные реализации сохранены как отдельные сравнения с ядром LMX. Местные изменения аргументов/return/leaf-вызовов не дублируются целыми листингами. [Реестр этой проверки](../validation/group_library_revision_20261123.json).
-
-## Запуск R0 и вызов сценария
-
-Программа всегда начинает выполнение с **R0**, обычного L3 Thread под родительской заглушкой, без DATA и пользовательских actuals. Отсутствие DATA пропускает только обработку входов; локальные переменные, обычные вызовы, диспетчеризация и выходы сохраняются. Именованный сценарий вызывается из уже запущенного корня или обработчика обычным механизмом и не заменяет точку старта.
-
-Для фрагмента указываются его принимающий контекст и обычный вызов сценария. Описание DATA получает эту роль только по существующему договору принимающей операции; оно не превращает CODE корня в DATA и не вводит отдельный профиль загрузки или выбор Main. Родительская заглушка может передать свои значения обычным сообщением корню; внутренние параметры запуска Thread не становятся пользовательскими actuals. См. [запуск корня](../../LMX_semantics.en.md#root-entry).
+- [011. CQRS](011_cqrs_comparision.md)
+- [012. Event Sourcing](012_event_sourcing_comparision.md)
+- [041. Saga](041_saga_comparision.md)
+- [048. Transactional Outbox](048_transactional_outbox_comparision.md)
+- [050. Materialized View](050_materialized_view_comparision.md)
+- [051. Sharding](051_sharding_comparision.md)
+- [055. Leader Election](055_leader_election_comparision.md)
+- [057. Claim Check](057_claim_check_comparision.md)
+- [086. Idempotent Consumer / Transactional Inbox](086_idempotent_consumer_inbox_comparision.md)

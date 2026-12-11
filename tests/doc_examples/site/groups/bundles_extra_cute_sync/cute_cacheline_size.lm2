@@ -1,0 +1,2 @@
+int: lineBytes os\thread\cute_sync\cute_cacheline_size()
+int: offset lineBytes > 0 ? 3 * lineBytes : 0

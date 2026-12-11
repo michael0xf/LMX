@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+if: flag
+    matches += 1

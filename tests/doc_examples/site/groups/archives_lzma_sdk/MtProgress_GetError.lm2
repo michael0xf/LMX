@@ -1,0 +1,5 @@
+ReadMtProgressGetError:
+    @archive\lzma_sdk\CMtProgress: p
+    return: archive\lzma_sdk\SRes
+    run:
+        return: archive\lzma_sdk\MtProgress_GetError(p)

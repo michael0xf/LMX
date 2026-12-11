@@ -1,0 +1,3 @@
+if: hasItem
+    image\gpu\sdl\glGetActiveAtomicCounterBufferiv(program bufferIndex pname params)
+    calls += 1

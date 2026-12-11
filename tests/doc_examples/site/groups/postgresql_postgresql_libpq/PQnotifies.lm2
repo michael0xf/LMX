@@ -1,0 +1,2 @@
+@db\sql\postgresql_libpq\PGnotify: address db\sql\postgresql_libpq\PQnotifies(conn)
+int: hasAddress address != 0

@@ -14,7 +14,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37567) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37567) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -66,7 +66,17 @@
   math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_a540549d3eed5b8a"></a>
+  **Пример на LMX · `lsoda_prepare`**
+
+  Сверим ответ `lsoda_prepare` с контрольным значением `expected` того же типа.
+
+  ```lm2
+  int: observed math\ode\liblsoda\lsoda_prepare(ctx opt)
+  int: matches observed = expected
+  ```
+
+  Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
   **Реализация C:** [lsoda.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-436)
 
@@ -97,7 +107,18 @@
   math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_beaed5e4b0c57a46"></a>
+  **Пример на LMX · `lsoda`**
+
+  Продолжим решение от момента 1 до момента 2 с тем же состоянием решателя.
+
+  ```lm2
+  double: nextTime 2.0
+  int: status math\ode\liblsoda\lsoda(solver value time nextTime)
+  int: reached status = 2
+  ```
+
+  Проверяем код до чтения обновлённого значения. При коде 2 можно использовать следующий отсчёт.
 
   **Реализация C:** [lsoda.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493)
 
@@ -108,51 +129,24 @@
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
-### Шаблон вызова: `math\ode\lsoda`
+### Пример на LMX · `lsoda`
 
-Интегрирование y'=-y от y(0)=1 до t=1 для одного уравнения и проверка кода завершения 2.
-
-Для этого вызова вызывающий код подготавливает значения DATA, описанные ниже. Шаблон использует уже созданные нативные ресурсы и буферы; их время жизни охватывает вызов.
+Зададим уравнение, в котором скорость убывания равна текущему значению со знаком минус. Вызовем `lsoda_prepare` для одного уравнения с производной `−y`. Начальные значения времени и функции равны 0 и 1.
 
 ```lm2
-Examples:
-    usage:
-        @math\ode\liblsoda\struct_lsoda_context_t: ctx
-        @double: y
-        @double: t
-        double: tout
-        return: int
-        run:
-            return: math\ode\lsoda(ctx y t tout)
+ExponentialDecay:
+    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @double: value
+    @double: time
+    return: int
+    run:
+        double: finish 1.0
+        return: math\ode\liblsoda\lsoda(solver value time finish)
 ```
 
-Нативные входы этого примера:
+Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию.
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `ctx` | A prepared lsoda_context_t with neq=1, state=1, synchronous derivative callback ydot[0]=-y[0], and a successfully prepared option block. |
-| `y` | A writable one-double array initially containing 1.0. |
-| `t` | A writable native double initially containing 0.0. |
-| `tout` | `1.0` — Requested endpoint. |
-
-Условия этого примера:
-
-- Set itask=1, rtol[0]=1e-9 and atol[0]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda_prepare.
-- The derivative callback writes its output and returns during the C call; it cannot depend on an asynchronous Message result.
-- The fixture keeps the context, callback, option block and arrays live, then calls lsoda_free. The callback receives borrowed y and ydot arrays.
-
-Проверка ожидает нативный результат: `2`.
-
-Проверка наблюдает результат и выходные данные:
-
-| Наблюдение | Ожидается |
-| --- | --- |
-| Integrated solution e^(-1). | `0.36787944117144233 ± 0.00000001` |
-| Requested output time. | `1.0` |
-
-[Пример LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
-
-Статус исполнения проверок: `NOT_RUN`.
+[`lsoda`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_beaed5e4b0c57a46) · [Исходные данные](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Проверка вызова](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
 
 <a id="purpose-cleanup"></a>
 ## Сброс и освобождение ресурсов
@@ -174,7 +168,18 @@ Examples:
   math\ode\liblsoda\lsoda_free(input_ctx)
   ```
 
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+  <a id="worked-capi_fce998da4c5b1e9d"></a>
+  **Пример на LMX · `lsoda_free`**
+
+  Завершим работу с ресурсом один раз, даже если до этого места можно дойти повторно.
+
+  ```lm2
+  if: releasePending
+      math\ode\liblsoda\lsoda_free(ctx)
+      releasePending := 0
+  ```
+
+  Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `lsoda_free`.
 
   **Реализация C:** [lsoda.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-467)
 
@@ -191,8 +196,6 @@ Examples:
   ```lm2
   math\ode\liblsoda\lsoda_free_opt(input_opt)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [lsoda.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
 
@@ -211,8 +214,6 @@ Examples:
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)
   ```
-
-  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   **Реализация C:** [lsoda.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-457)
 

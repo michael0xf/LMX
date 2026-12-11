@@ -1,0 +1,5 @@
+ReadRandomGenIsize:
+    @random\gb\gbRandom: r
+    return: random\gb\isize
+    run:
+        return: random\gb\random_gen_isize(r)

@@ -1,0 +1,2 @@
+float: observed math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+float: difference observed - reference

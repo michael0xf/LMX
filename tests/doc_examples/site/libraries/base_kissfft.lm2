@@ -1,0 +1,6 @@
+PaddingForTransform:
+    return: int
+    run:
+        int: samples 17
+        int: length math\transform\kissfft\kiss_fft_next_fast_size(samples)
+        return: length - samples

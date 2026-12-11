@@ -2,13 +2,13 @@
 
 One module computes business logic over all the rows in a set.
 
-## Shared scenario
+## Example
 
 The table contains rows quantity=2,price=10 and quantity=3,price=7. The module computes the order total.
 
-**Expected observation:** The total is 41; the rows remain unchanged.
+**Result** — The total is 41; the rows remain unchanged.
 
-**Comparison boundary:** Scenario core. Tax, rounding, and overflow are excluded by the agreed range of integer inputs. SQL and DataTable are not required to demonstrate Table Module.
+Tax, rounding, and overflow are excluded by the agreed range of integer inputs. SQL and DataTable are not required to demonstrate Table Module.
 
 ## LMX
 
@@ -42,8 +42,6 @@ class OrderTable:
         return result
 ```
 
-Tax, rounding, and overflow are excluded by the agreed range of integer inputs. SQL and DataTable are not required to demonstrate Table Module.
-
 [Standalone listing](examples/python/026_table_module.py)
 
 ## C#
@@ -60,19 +58,13 @@ public sealed class OrderTable(IReadOnlyList<Row> rows) {
 }
 ```
 
-Tax, rounding, and overflow are excluded by the agreed range of integer inputs. SQL and DataTable are not required to demonstrate Table Module.
-
 [Standalone listing](examples/csharp/026_table_module.cs)
-
-## LMX walkthrough
-
-rows is an array of quantity/price structures. A single method serves the entire set without creating a domain object for every row.
 
 ## Comparison
 
 LMX and Python iterate over the rows; C# uses a loop with the same multiplication and addition. What matters here is the unit in which the logic is organized, not the collection type.
 
-## Size of the displayed source
+## Source size
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
@@ -80,36 +72,10 @@ LMX and Python iterate over the rows; C# uses a loop with the same multiplicatio
 | Python | 142 | 7 |
 | C# | 224 | 9 |
 
-The count includes all displayed code and comments; only whitespace characters are excluded. This is the size of the listing, not its speed or the size of the complete system. [Methodology](../COMPARISON_METHODOLOGY.ru.md).
-
-The author considers explicit finite failure lists and shared Throws/copy(@Throws) an advantage of LMX: they make it clear which method produces which outcomes. The primary sizes and ratios retain all the text. All declarations, arguments, and references to the shared error bank are counted in full.
-
-## English explanation
-
-One module applies business logic to a complete row set.
-
-**Scenario.** Rows (quantity=2,price=10) and (quantity=3,price=7) form an order.
-
-**Expected observation.** Total is 41; input rows remain unchanged.
-
-**LMX.** rows is an Array of quantity/price Structures. One module owns the operation over the table.
-
-**Comparison.** All versions perform the same multiply-and-sum loop; organization, not collection syntax, defines the pattern.
-
-**Scope and limitations.** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
-
-### Dependencies and execution boundaries
-
-- **LMX:** rows is an Array of quantity/price Structures. One module owns the operation over the table.
-- **Python:** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
-- **C#:** Inputs are bounded integers without overflow. Tax and rounding are excluded. SQL and DataTable are not required to demonstrate a Table Module.
+Each count includes all non-whitespace characters, including comments. [Counting rules](../COMPARISON_METHODOLOGY.en.md).
 
 ## Sources
 
 - [Martin Fowler — Table Module](https://martinfowler.com/eaaCatalog/tableModule.html) — Pattern definition and boundaries.
 
-**LMX specification:** [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Validation
-
-The LMX runtime is absent from the documentation archive; execution is not claimed. Applicable separate checks of the reference languages and source files are recorded in the [shared report](../VALIDATION.md).
+[Calls and binding](../../LMX_semantics.en.md#binding-places) · [Examples of LMX semantics](../../LMX_semantics_guide.en.md)

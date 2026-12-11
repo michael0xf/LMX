@@ -2,11 +2,37 @@
 
 Pinned source version: `1.5`. License: LicenseRef-Markwardt-and-MINPACK.
 
-Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
+<a id="example"></a>
+## LMX example · `mpfit`
+
+Fitting one parameter to one observation requires a function that computes the difference from the model. Supply a null C callback as `residual`. The remaining pointers are also null in this case.
+
+```lm2
+MissingResidualFunction:
+    math\fit\cmpfit\mp_func: residual
+    @double: parameters
+    @math\fit\cmpfit\mp_par: limits
+    @math\fit\cmpfit\mp_config: options
+    @: userData
+    @math\fit\cmpfit\mp_result: report
+    return: int
+    run:
+        int: samples 1
+        int: parameterCount 1
+        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+```
+
+The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
+
+[`mpfit`](#method-capi_093ab4309a828439)
+
+## Reading the reference
+
+In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
-† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.
 
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
@@ -245,8 +271,6 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 ```lm2
 math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
-
-Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 **C implementation:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 

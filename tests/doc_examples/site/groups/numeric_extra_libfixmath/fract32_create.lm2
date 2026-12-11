@@ -1,0 +1,6 @@
+ReadFract32Create:
+    uint32_t: inNumerator
+    uint32_t: inDenominator
+    return: number\fixed\libfixmath\fract32_t
+    run:
+        return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)

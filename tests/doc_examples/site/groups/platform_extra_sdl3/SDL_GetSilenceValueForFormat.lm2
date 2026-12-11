@@ -1,0 +1,5 @@
+QuietByte:
+    return: int
+    run:
+        audio\sdl\SDL_AudioFormat: format 0x0008
+        return: audio\sdl\GetSilenceValueForFormat(format)

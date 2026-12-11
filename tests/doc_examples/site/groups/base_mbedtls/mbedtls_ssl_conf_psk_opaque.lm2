@@ -1,0 +1,2 @@
+int: status net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+int: succeeded status = 0

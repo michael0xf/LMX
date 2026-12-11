@@ -1,0 +1,7 @@
+FindRun:
+    const_char_ptr: pattern
+    const_char_ptr: subject
+    @int: matchLength
+    return: int
+    run:
+        return: text\tiny_regex_c\re_match(pattern subject matchLength)

@@ -1,0 +1,2 @@
+uint64_t: measured seq\klib\kbi_popcount64(y)
+int: atLeast16 measured >= 16

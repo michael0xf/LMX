@@ -1,0 +1,5 @@
+Base64Capacity:
+    return: int
+    run:
+        int: sourceBytes 3
+        return: document\binary\apr_util\base64_encode_len(sourceBytes)

@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag math\linear\cglm\glmc_vec3_isvalid(v)
+if: flag
+    matches += 1

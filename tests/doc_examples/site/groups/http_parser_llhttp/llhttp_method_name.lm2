@@ -1,0 +1,2 @@
+const_char_ptr: address net\http\llhttp\llhttp_method_name(method)
+int: hasAddress address != 0

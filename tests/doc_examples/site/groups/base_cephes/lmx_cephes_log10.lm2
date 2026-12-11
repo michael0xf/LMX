@@ -1,0 +1,5 @@
+ScaleOrders:
+    return: double
+    run:
+        double: ratio 10000.0
+        return: math\cephes\log10(ratio)

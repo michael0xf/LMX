@@ -10,8 +10,8 @@ Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76700) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76752) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76700) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L76752) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -41,7 +41,18 @@ An atlas packs several images into one texture. Register a premade atlas when av
   image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_d9a2f8c667816cf8"></a>
+  **LMX example · `spritebatch_register_premade_atlas`**
+
+  Count calls to `spritebatch_register_premade_atlas` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **Implementation in header:** [cute_spritebatch.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-990)
 
@@ -73,8 +84,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_aseprite.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-1294)
 
   Source: [cute_aseprite.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L109)
@@ -91,8 +100,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_aseprite.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-866)
 
   Source: [cute_aseprite.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L107)
@@ -108,8 +115,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_aseprite.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-938)
 
@@ -129,8 +134,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1416)
 
   Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L266) · [cute_spritebatch.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L268)
@@ -148,8 +151,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_spritebatch.h:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1865)
 
@@ -169,8 +170,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1022)
 
   Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L251) · [cute_spritebatch.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L254)
@@ -189,8 +188,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1321)
 
   Source: [cute_spritebatch.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L259) · [cute_spritebatch.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L264)
@@ -206,8 +203,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_spritebatch.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-804)
 
@@ -227,8 +222,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:1837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1837)
 
   Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L242) · [cute_spritebatch.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L249)
@@ -246,8 +239,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_spritebatch.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1013)
 
@@ -267,8 +258,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-983)
 
   Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L232) · [cute_spritebatch.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L233)
@@ -286,8 +275,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_spritebatch.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-909)
 
@@ -307,8 +294,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cute_spritebatch.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-918)
 
   Source: [cute_spritebatch.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L349) · [cute_spritebatch.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L351)
@@ -324,8 +309,6 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cute_spritebatch.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-878)
 
@@ -345,7 +328,18 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_14dc1957bc8d46f2"></a>
+  **LMX example · `spritebatch_tick`**
+
+  Count calls to `spritebatch_tick` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      image\sprite\cute_spritebatch\spritebatch_tick(sb)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **Implementation in header:** [cute_spritebatch.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1300)
 
@@ -356,73 +350,36 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
 
 <a id="example-capi_b2567857a78fadec"></a>
-### Call template: `image\sprite\cute_aseprite_load_from_file`
+### LMX example · `cute_aseprite_load_from_file`
 
-Verify that a guaranteed absent input file returns a native null document.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Open a missing file named `absent.aseprite`. Pass a C string for the path and a null context for the default allocator.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: path
-        @: mem_ctx
-        return: @image\sprite\cute_aseprite\ase_t
-        run:
-            return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
+OpenMissingSprite:
+    const_char_ptr: filename
+    @: allocator
+    return: @image\sprite\cute_aseprite\ase_t
+    run:
+        return: image\sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)
 ```
 
-Native inputs of this example:
+The loader returns a null pointer. Check the document before accessing its frames.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `path` | A zero-terminated path absent from an isolated fixture directory, for example fixture/absent.aseprite. |
-| `mem_ctx` | `0` — Native null allocation context using the default allocator. |
-
-Conditions of this example:
-
-- Use a fixture directory where the named file is known not to exist; do not feed malformed memory to this loader because its parser contains assertions.
-
-The check expects the native result: `NULL`.
-
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L66)
-
-Test execution status: `NOT_RUN`.
+[`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2#L66)
 
 <a id="example-capi_edf027e54d5ea7ce"></a>
-### Call template: `image\sprite\spritebatch_flush`
+### LMX example · `spritebatch_flush`
 
-Flush an initialized batch with no submitted sprites and verify that it emits zero batches.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+A sprite batch has been initialized but no sprites were submitted this frame. Flush the queue.
 
 ```lm2
-Examples:
-    usage:
-        @image\sprite\cute_spritebatch\spritebatch_t: sb
-        return: int
-        run:
-            return: image\sprite\spritebatch_flush(sb)
+FlushEmptyBatch:
+    @image\sprite\cute_spritebatch\spritebatch_t: batch
+    return: int
+    run:
+        return: image\sprite\cute_spritebatch\spritebatch_flush(batch)
 ```
 
-Native inputs of this example:
+Zero batches are emitted and the drawing callback is never invoked.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `sb` | A successfully initialized spritebatch_t with zero pending input sprites, zero queued output sprites and no previously retained textures. |
-
-Conditions of this example:
-
-- Use spritebatch_init with a valid configuration and live synchronous callback registrations; no callback should run for this empty fixture. Terminate the batch after the test.
-
-The check expects the native result: `0`.
-
-The check observes the result and output data:
-
-| Observation | Expected |
-| --- | --- |
-| Read the actual number of batch_callback invocations during this operation. | `0` |
-
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L71)
-
-Test execution status: `NOT_RUN`.
+[`spritebatch_flush`](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2#L71)

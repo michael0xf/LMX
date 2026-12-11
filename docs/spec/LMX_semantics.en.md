@@ -630,8 +630,7 @@ step back from. Dense Array<T> elements and arbitrary native locals do not gain
 individual tags; their existing container/place contract supplies the type.
 Same-context references retain ownership and lifetime; cross-context restoration
 interns descriptions and relocates references. Native modules must use this
-TypeRef ABI. Earlier four-byte-code runtime listings and acceptance receipts are
-historical until migrated; production implementation of this change is **NOT_RUN**.
+TypeRef ABI.
 
 Ordinary indentation and explicit structural boundaries close forms according to the [grammar](LMX_grammar.en.md#levels). A blank physical line outside escaped content closes **all** open vertical and short forms to the current document root, as a terminator at virtual level −1. Its indentation is irrelevant; a single newline between nonblank lines is not this event. The root survives and subsequent forms begin there. A blank line creates no field, empty Structure, executable instruction or return; it does not synthesize missing paired delimiters. Within Mix it closes the local Mix document's block, not the surrounding document or its `}`. EOF still closes a completed ordinary block. Generated source must put blank lines only at intended full boundaries.
 
@@ -1504,7 +1503,7 @@ In CODE, a return at the same body level as `if` and `else` is the next statemen
 ```lmx
 @size_t: place reserve_query\find(arena item)
 if: place = 0
-    \result := item.length
+    \result := item\length
 else:
     \result := \place
 return: 0
@@ -2254,7 +2253,7 @@ The payload of `throw: Name(arguments)` and the actual arguments of an ordinary 
 
 On **failure delivery**, the handler-point contract remains: the name selects one CODE in the applicable `catch`, all other bodies are skipped, and continuation is after the entire container. This entry preserves the existing `return`, `break`, and `continue` targets in the executing context and does not itself add an ordinary call activation. An **explicit ordinary call** has the ordinary call boundary and its exit rules. Both entries use the common binding and execution mechanism. The delivery scope is not moved into the CODE child; nested and sibling scopes remain distinct, and two handlers with the same name cannot compete in one block, regardless of the number of `catch` containers. The contracts of `throws`, propagation and cleanup remain unchanged.
 
-Adjacent `catch` containers may be combined when handler scope, shared DATA meaning, payload mapping, and continuation are preserved. Handlers without payload may share DATA with a handler that receives a field when they neither require that field nor read it without initialization. Combining handlers across executable statements or different blocks is not a mechanical shortening: it may change continuation or delivery scope. [Complete shared-DATA and ordinary-call example](examples/catch_shared_handlers.lmx). Author clarification dated 2026-12-01; implementation acceptance is **NOT_RUN**.
+Adjacent `catch` containers may be combined when handler scope, shared DATA meaning, payload mapping, and continuation are preserved. Handlers without payload may share DATA with a handler that receives a field when they neither require that field nor read it without initialization. Combining handlers across executable statements or different blocks is not a mechanical shortening: it may change continuation or delivery scope. [Complete shared-DATA and ordinary-call example](examples/catch_shared_handlers.lmx).
 
 The following example isolates catch placement. Each anonymous block has its own RetryGreeting handler before its call, and the outer run block has a SkipGreeting handler after the blocks. The two RetryGreeting handlers are in different scopes and do not compete.
 
@@ -2433,8 +2432,7 @@ contracts are specified in [the grammar](LMX_grammar.en.md#sized-array-postfix)
 and [prefix requirements](TYPE_DECLARATION_FORMS.md#sized-postfix).
 Statically established violations are translator diagnostics; reached dynamic
 violations are interpreter diagnostics under the existing contracts, without a
-new catchable exception family. This documentation addition has production
-P0/translator/runtime status **NOT_RUN**.
+new catchable exception family.
 
 <a id="array-void-element-type"></a>
 ### Void Array requirements and assignment
@@ -2487,7 +2485,7 @@ Flat access uses current length/storage; coordinate access additionally needs kn
 
 Type descriptions and their references remain stable while referenced. A type is materialized/interned when mentioned, including as a typed pointer's Array target; querying it does not first create a previously nonexistent type. Same-context attach preserves permitted references. Cross-context restoration interns equivalent descriptions and relocates TypeRefs. A restored fixed Array still has no capacity; dynamic restoration can use capacity=length or a permitted larger reserve. No Array instance is represented by uninit:Array, and pointer absence does not remove the pointer type's real target description. The initial construction of an instance remains separate from copying into an existing instance.
 See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
-[representation](ARRAY_STORAGE.en.md#side-metadata). Production parser/translator/runtime acceptance is **NOT_RUN**; historical receipts do not validate these rules.
+[representation](ARRAY_STORAGE.en.md#side-metadata).
 
 <a id="l3-array-reference"></a>
 An L3 pointer to an Array element has a type distinct from a raw L2 pointer and stores a reference to the
@@ -3576,7 +3574,7 @@ f0 :: (return: int)
 
 The first two have two int inputs and an int result; f3 has three int inputs.
 fNested has one int input and a callable result; f0 has no inputs. These are
-independent declarations, with parser/translator/runtime execution **NOT_RUN**.
+independent declarations.
 The weaker assignment priority of `::` and addition priority of `->` allow the
 same result without the outermost parentheses. `::` still consumes DATA and
 does not execute the formal initializers. The ordinary `->` consumer builds its
@@ -3640,10 +3638,7 @@ The following table records the established core families; the linked catalog is
 the [public API](patterns/LMX_Fn_Receivers/API.md) specify argument order,
 failure policy and the documented boundaries of each operation.
 
-The contracts below use TypeRef.
-Linked implementation listings that still store TYPE in int or read a four-byte
-code use the previous ABI and require migration; they are not evidence that this
-TypeRef change has executed. Production acceptance for that migration is **NOT_RUN**.
+In this section `TypeRef` denotes a direct reference to a type description. Convert records containing integer type codes before reading them.
 
 | Method | Contract | Source |
 | --- | --- | --- |

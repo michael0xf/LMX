@@ -1,0 +1,6 @@
+ScalePositions:
+    return: int
+    run:
+        int: samples 8
+        int: scales math\transform\wavelib\getCWTScaleLength(samples)
+        return: scales * samples

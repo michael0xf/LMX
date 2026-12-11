@@ -1,0 +1,2 @@
+int: observed text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+int: matches observed = expected

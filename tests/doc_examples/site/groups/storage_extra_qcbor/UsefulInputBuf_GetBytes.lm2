@@ -1,0 +1,2 @@
+const_void_ptr: address document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+int: hasAddress address != 0

@@ -10,8 +10,8 @@ Group: `image\scene`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cgltf | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73920) | glTF 2 parsing, validation and accessor helpers. |
-| fast_obj | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74781) | Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. |
+| cgltf | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_cgltf.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73920) | glTF 2 parsing, validation and accessor helpers. |
+| fast_obj | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2) · [Example](../../docs/core_catalog/bindings/help/documents_fast_obj.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74781) | Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. |
 
 ## Contents
 
@@ -43,8 +43,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2355)
 
   Source: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
@@ -60,8 +58,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   ```lm2
   image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2519)
 
@@ -79,8 +75,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2499)
 
   Source: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
@@ -96,8 +90,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   ```lm2
   image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1320)
 
@@ -115,8 +107,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1478)
 
   Source: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
@@ -132,8 +122,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   ```lm2
   image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1111)
 
@@ -151,8 +139,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1243)
 
   Source: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L849)
@@ -169,7 +155,17 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\fast_obj\fast_obj_read(input_path)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_41fe1c6e5be4d9fe"></a>
+  **LMX example · `fast_obj_read`**
+
+  Save the address returned by `fast_obj_read` and check it before accessing the data.
+
+  ```lm2
+  @image\scene\fast_obj\fastObjMesh: address image\scene\fast_obj\fast_obj_read(path)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [fast_obj.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1411)
 
@@ -187,8 +183,6 @@ Parsing creates a scene description; external buffers and geometry data are load
   image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fast_obj.h:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1423)
 
   Source: [fast_obj.h:176](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
@@ -198,36 +192,23 @@ Parsing creates a scene description; external buffers and geometry data are load
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Wavefront .obj file](https://en.wikipedia.org/wiki/Wavefront_.obj_file) · [Repository: fast_obj: fast_obj_read_with_callbacks](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
 
 <a id="example-capi_5849ffce6b154bdf"></a>
-### Call template: `image\scene\fast_obj_read_with_callbacks`
+### LMX example · `fast_obj_read_with_callbacks`
 
-Check the explicit rejection of an absent file-callback table before I/O.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+Supply the path `unused.obj` and null pointers for the file callbacks and their context. This exercises the loader without file access.
 
 ```lm2
-Examples:
-    usage:
-        const_char_ptr: path
-        @image\scene\fast_obj\const_fastObjCallbacks: callbacks
-        @: user_data
-        return: @image\scene\fast_obj\fastObjMesh
-        run:
-            return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
+MissingFileHandlers:
+    const_char_ptr: filename
+    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    @: context
+    return: @image\scene\fast_obj\fastObjMesh
+    run:
+        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
 ```
 
-Native inputs of this example:
+The loader returns a null pointer before opening the file. Reading the mesh requires the callback table.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `path` | `"unused.obj"` — A valid zero-terminated placeholder path; never opened on this error path. |
-| `callbacks` | `0` — Native null callback table. |
-| `user_data` | `0` — Native null callback user data. |
-
-The check expects the native result: `NULL`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
-
-Test execution status: `NOT_RUN`.
+[`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/help/documents_fast_obj.md#method-capi_5849ffce6b154bdf) · [Reference inputs](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
 
 <a id="purpose-nodes"></a>
 ## Nodes, geometry and materials
@@ -250,8 +231,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2628)
 
   Source: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
@@ -267,8 +246,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   ```lm2
   image\scene\cgltf\cgltf_animation_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2616)
 
@@ -286,8 +263,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2622)
 
   Source: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
@@ -303,8 +278,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   ```lm2
   image\scene\cgltf\cgltf_material_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2544)
 
@@ -322,7 +295,21 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_mesh_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_6fd247c65a86bf2c"></a>
+  **LMX example · `cgltf_mesh_index`**
+
+  Collect the inputs of `cgltf_mesh_index` in one method description.
+
+  ```lm2
+  ReadCgltfMeshIndex:
+      @image\scene\cgltf\const_cgltf_data: data
+      @image\scene\cgltf\const_cgltf_mesh: object
+      return: image\scene\cgltf\cgltf_size
+      run:
+          return: image\scene\cgltf\cgltf_mesh_index(data object)
+  ```
+
+  Calling `run` yields a `cgltf_size` value that another method of the same input type can receive.
 
   **Implementation in header:** [cgltf.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2538)
 
@@ -340,8 +327,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_node_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2604)
 
   Source: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
@@ -357,8 +342,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   ```lm2
   image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2132)
 
@@ -376,8 +359,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2177)
 
   Source: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
@@ -394,8 +375,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   image\scene\cgltf\cgltf_skin_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2586)
 
   Source: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
@@ -411,8 +390,6 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
   ```lm2
   image\scene\cgltf\cgltf_texture_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2574)
 
@@ -446,8 +423,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_accessor_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2550)
 
   Source: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
@@ -463,8 +438,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2375)
 
@@ -482,8 +455,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2634)
 
   Source: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L884)
@@ -499,8 +470,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_buffer_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2562)
 
@@ -518,8 +487,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_buffer_view_data(input_view)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2330)
 
   Source: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
@@ -535,8 +502,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2556)
 
@@ -554,8 +519,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:6336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6336)
 
   Source: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
@@ -571,8 +534,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_camera_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2592)
 
@@ -590,7 +551,20 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_component_size(input_component_type)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_02de531a783504ac"></a>
+  **LMX example · `cgltf_component_size`**
+
+  Collect the inputs of `cgltf_component_size` in one method description.
+
+  ```lm2
+  ReadCgltfComponentSize:
+      image\scene\cgltf\cgltf_component_type: component_type
+      return: image\scene\cgltf\cgltf_size
+      run:
+          return: image\scene\cgltf\cgltf_component_size(component_type)
+  ```
+
+  Calling `run` yields a `cgltf_size` value that another method of the same input type can receive.
 
   **Implementation in header:** [cgltf.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6318)
 
@@ -610,8 +584,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1803)
 
   Source: [cgltf.h:886](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L886) · [cgltf.h:887](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L887)
@@ -627,8 +599,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_decode_string(input_string)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1376)
 
@@ -646,8 +616,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_decode_uri(input_uri)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1447)
 
   Source: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L862)
@@ -663,8 +631,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2343)
 
@@ -682,8 +648,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_free(input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1846)
 
   Source: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
@@ -699,8 +663,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_image_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2568)
 
@@ -718,8 +680,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_light_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2598)
 
   Source: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
@@ -735,8 +695,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_num_components(input_type)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:6296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6296)
 
@@ -754,8 +712,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_sampler_index(input_data input_object)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:2580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2580)
 
   Source: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
@@ -771,8 +727,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_scene_index(input_data input_object)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf.h:2610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2610)
 
@@ -790,8 +744,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_validate(input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1592)
 
   Source: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
@@ -807,8 +759,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   ```lm2
   image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [cgltf_write.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1334)
 
@@ -826,8 +776,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [cgltf_write.h:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1245)
 
   Source: [cgltf_write.h:42](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L42)
@@ -844,8 +792,6 @@ An accessor defines element type, component count and data layout. Reading helpe
   image\scene\fast_obj\fast_obj_destroy(input_mesh)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [fast_obj.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1378)
 
   Source: [fast_obj.h:177](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
@@ -855,29 +801,19 @@ An accessor defines element type, component count and data layout. Reading helpe
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Wavefront .obj file](https://en.wikipedia.org/wiki/Wavefront_.obj_file) · [Repository: fast_obj: fast_obj_destroy](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
 
 <a id="example-capi_0e4d6da9bdb099c2"></a>
-### Call template: `image\scene\cgltf_num_components`
+### LMX example · `cgltf_num_components`
 
-Read the number of scalar components in a vec3 accessor type.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+A triangle has three vertices. Each vertex in a glTF model uses type `cgltf_type_vec3`.
 
 ```lm2
-Examples:
-    usage:
-        image\scene\cgltf\cgltf_type: type
-        return: image\scene\cgltf\cgltf_size
-        run:
-            return: image\scene\cgltf_num_components(type)
+TriangleCoordinates:
+    image\scene\cgltf\cgltf_type: vectorType
+    return: image\scene\cgltf\cgltf_size
+    run:
+        image\scene\cgltf\cgltf_size: components image\scene\cgltf\cgltf_num_components(vectorType)
+        return: components * 3
 ```
 
-Native inputs of this example:
+The function gives three coordinates per vertex, so the triangle requires nine numbers.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `type` | The admitted cgltf_type enum value cgltf_type_vec3, preserving its exact C enum ABI. |
-
-The check expects the native result: `3`.
-
-[LMX example](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)
-
-Test execution status: `NOT_RUN`.
+[`cgltf_num_components`](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_0e4d6da9bdb099c2) · [Reference inputs](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)

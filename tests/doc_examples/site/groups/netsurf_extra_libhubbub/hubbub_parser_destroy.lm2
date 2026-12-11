@@ -1,0 +1,5 @@
+ReadHubbubParserDestroy:
+    @document\html\libhubbub\hubbub_parser: parser
+    return: document\html\libhubbub\hubbub_error
+    run:
+        return: document\html\libhubbub\hubbub_parser_destroy(parser)

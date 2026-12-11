@@ -1,0 +1,5 @@
+ReadGlmsVec2:
+    math\linear\cglm\vec3s: v3
+    return: math\linear\cglm\vec2s
+    run:
+        return: math\linear\cglm\glms_vec2(v3)

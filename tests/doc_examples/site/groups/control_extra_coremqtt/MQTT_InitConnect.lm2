@@ -1,0 +1,2 @@
+net\mqtt\coremqtt\MQTTStatus_t: observed net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+int: matched observed = expectedStatus

@@ -1,0 +1,5 @@
+ReadF128ToF16:
+    number\float\softfloat\float128_t: inputFloat128T1
+    return: number\float\softfloat\float16_t
+    run:
+        return: number\float\softfloat\f128_to_f16(inputFloat128T1)

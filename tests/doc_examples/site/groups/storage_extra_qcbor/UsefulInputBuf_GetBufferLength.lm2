@@ -1,0 +1,2 @@
+size_t: measured document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+int: atLeast16 measured >= 16

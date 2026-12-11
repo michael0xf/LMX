@@ -1,0 +1,8 @@
+HasLocalPalette:
+    @image\libnsgif\const_nsgif_t: gif
+    image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: palette
+    @size_t: entries
+    return: native_bool
+    run:
+        uint32_t: frame 0
+        return: image\libnsgif\nsgif_local_palette(gif frame palette entries)

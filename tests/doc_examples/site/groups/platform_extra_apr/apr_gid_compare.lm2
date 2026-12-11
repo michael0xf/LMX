@@ -1,0 +1,2 @@
+os\apr\apr_status_t: observed os\apr\gid_compare(left right)
+int: matched observed = expectedStatus

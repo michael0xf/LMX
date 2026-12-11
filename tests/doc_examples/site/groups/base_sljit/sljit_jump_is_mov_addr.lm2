@@ -1,0 +1,5 @@
+ReadSljitJumpIsMovAddr:
+    @code\jit\sljit\struct_sljit_jump: jump
+    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    run:
+        return: code\jit\sljit\sljit_jump_is_mov_addr(jump)

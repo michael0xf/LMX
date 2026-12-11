@@ -1,0 +1,2 @@
+@document\bson\mongo_c_driver\bson_t: address document\bson\mongo_c_driver\bson_sized_new(size)
+int: hasAddress address != 0

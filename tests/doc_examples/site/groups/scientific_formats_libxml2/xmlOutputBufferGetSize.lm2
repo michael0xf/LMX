@@ -1,0 +1,2 @@
+size_t: measured document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+int: atLeast16 measured >= 16

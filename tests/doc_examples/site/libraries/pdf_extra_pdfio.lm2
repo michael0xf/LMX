@@ -1,0 +1,5 @@
+PdfArraySize:
+    @document\pdf\pdfio\pdfio_array_t: numbers
+    return: size_t
+    run:
+        return: document\pdf\pdfio\pdfioArrayGetSize(numbers)

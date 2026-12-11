@@ -1,0 +1,6 @@
+PredictionLoss:
+    return: double
+    run:
+        double: prediction 3.0
+        double: target 1.0
+        return: ml\afan_neural_network\compute_error(prediction target)

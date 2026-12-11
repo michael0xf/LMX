@@ -2,11 +2,37 @@
 
 Закреплённая версия исходников: `1.5`. Лицензия: LicenseRef-Markwardt-and-MINPACK.
 
-После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
+<a id="example"></a>
+## Пример на LMX · `mpfit`
+
+Чтобы подобрать один параметр по одному измерению, CMPFIT нужна функция расчёта отклонения от модели. Передадим в `residual` пустой указатель C. Остальные указатели в этом примере тоже пустые.
+
+```lm2
+MissingResidualFunction:
+    math\fit\cmpfit\mp_func: residual
+    @double: parameters
+    @math\fit\cmpfit\mp_par: limits
+    @math\fit\cmpfit\mp_config: options
+    @: userData
+    @math\fit\cmpfit\mp_result: report
+    return: int
+    run:
+        int: samples 1
+        int: parameterCount 1
+        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+```
+
+Код `MP_ERR_FUNC` (−17) означает, что вычислять отклонение нечем. Это позволяет сообщить о пропущенном аргументе до начала подгонки.
+
+[`mpfit`](#method-capi_093ab4309a828439)
+
+## Как читать справку
+
+В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
-† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+† — назначение восстановлено по имени и типу аргумента с учётом того, что делает функция. Ссылки на исходники приведены под её описанием.
 
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
@@ -150,8 +176,6 @@ wa4 — рабочий array длиной m.
 ```lm2
 math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
-
-Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 **Реализация C:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272)
 

@@ -1,0 +1,5 @@
+ReadFusionAhrsGetFlags:
+    sensor\fusion\const_FusionAhrs_ptr_const: ahrs
+    return: sensor\fusion\FusionAhrsFlags
+    run:
+        return: sensor\fusion\FusionAhrsGetFlags(ahrs)

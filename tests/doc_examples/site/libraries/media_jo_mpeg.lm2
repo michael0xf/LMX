@@ -1,0 +1,8 @@
+BlackVideoFrame:
+    @FILE: file
+    const_uchar_ptr: pixels
+    run:
+        int: width 16
+        int: height 16
+        int: fps 30
+        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)

@@ -1,0 +1,6 @@
+ScreenDiagonal:
+    return: double
+    run:
+        double: width 12.0
+        double: height 5.0
+        return: math\cephes\hypot(width height)

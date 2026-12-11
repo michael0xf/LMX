@@ -1,39 +1,12 @@
 # 11. Chain of Responsibility: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+Chain of Responsibility passes a request along a sequence of handlers until one accepts it.
 
-## Task
+## How the example works
 
-negative handles a negative number and returns 1; even handles an even number and returns 2. Zero means that the handler declines. dispatch uses negative and even by default, but allows both other references to be passed explicitly or their order to be reversed.
+`negative` returns 1 for a negative number and `even` returns 2 for an even one. Zero passes the request on. The inputs −2, 4 and 3 yield 1, 2 and 0. With `even` first, −2 yields 2.
 
-**External LMX invocation:** `chain\demo()`. **Expected result: 5.**
-
-A minimal chain of exactly two configurable handlers. The first handler that accepts the request ends processing; if both decline, the result is 0. Arbitrary chain length, an empty chain, and asynchronous handlers are outside this scenario.
-
-## LMX architecture
-
-Like a Python function with two default parameters, LMX DATA defines first = negative and second = even. dispatch calls first and, if the result is zero, calls second. value is passed to the handlers as an explicit argument. Prepared defaults are not replaced by same-named locals: the order is explicitly reversed through dispatch(-2, @even, @negative). Java and C# provide an ordinary overload for the defaults; Go and Rust use a short wrapper function.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 305 | 527 | 24 | 1.00× |
-| Python | 297 | 401 | 18 | 0.97× |
-| Java | 549 | 773 | 29 | 1.80× |
-| C++ | 361 | 484 | 23 | 1.18× |
-| C# | 461 | 688 | 29 | 1.51× |
-| TypeScript | 437 | 566 | 23 | 1.43× |
-| Go | 441 | 628 | 37 | 1.45× |
-| Rust | 434 | 597 | 29 | 1.42× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `chain\demo()` returns **5**.
 
 ## 1. LMX
 
@@ -63,11 +36,10 @@ chain:
         result += dispatch(-2, @even, @negative)
         return: result
 ```
-External invocation: `chain\demo()`. It is excluded from the measurement.
-
-With the default order, requests −2, 4, and 3 produce 1, 2, and 0. Then an explicit call with the order even, negative produces 2 for the same −2. The total is 5. If the first handler accepts a request, the second is not called.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 def negative(value):
@@ -89,9 +61,10 @@ def demo():
     result += dispatch(-2, even, negative)
     return result
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 import java.util.function.IntUnaryOperator;
@@ -124,9 +97,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 using Handler = int (*)(int);
@@ -153,9 +127,10 @@ int demo() {
     return result;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 using System;
@@ -188,9 +163,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 type Handler = (value: number) => number;
@@ -217,9 +193,10 @@ function demo(): number {
     return result;
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -260,9 +237,10 @@ func demo() int {
     return result
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 type Handler = fn(i32) -> i32;
@@ -295,24 +273,30 @@ pub fn demo() -> i32 {
     result
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-The LMX comparison uses the current operand =. Handler order, defaults, and expected results are preserved.
+The answers sum to 5. Both handlers can accept −2, so their order determines the answer.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 305 | 527 | 24 | 1.00× |
+| Python | 297 | 401 | 18 | 0.97× |
+| Java | 549 | 773 | 29 | 1.80× |
+| C++ | 361 | 484 | 23 | 1.18× |
+| C# | 461 | 688 | 29 | 1.51× |
+| TypeScript | 437 | 566 | 23 | 1.43× |
+| Go | 441 | 628 | 37 | 1.45× |
+| Rust | 434 | 597 | 29 | 1.42× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
-
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
 
 - [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)

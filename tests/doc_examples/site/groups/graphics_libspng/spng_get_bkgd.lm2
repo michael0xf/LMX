@@ -1,0 +1,2 @@
+int: observed image\libspng\spng_get_bkgd(ctx bkgd)
+int: matches observed = expected

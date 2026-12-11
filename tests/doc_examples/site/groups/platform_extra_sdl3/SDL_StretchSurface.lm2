@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+if: flag
+    matches += 1

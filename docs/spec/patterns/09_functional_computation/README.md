@@ -1,21 +1,18 @@
 # Функциональные вычисления
 
-Четыре задачи имеют две полные LMX-записи: процедурную и функциональную. Haskell и Scala сохраняют контрольные договоры; в 085 также убраны неиспользуемая переменная и одноразовое промежуточное имя. Четыре реализации ядра сравниваются отдельно и имеют по одному общему LMX-телу.
+Один способ описать вычисление — выписать последовательность шагов. Другой — передавать операции как значения. В каждой паре примеров сравните, как эти две записи показывают результат и обработку ошибки.
 
-[Каталог](LMX_Design_Patterns.ru.md) · [Сравнение](LMX_Comparison_09_functional_computation.md) · [Зависимости](IMPLEMENTATION_DEPENDENCIES.md) · [Ошибки](FAILURE_BOUNDARIES.md)
+[Руководство](LMX_Design_Patterns.ru.md) · [English guide](LMX_Design_Patterns.en.md) · [Таблица](LMX_Comparison_09_functional_computation.md) · [Как сравнивать примеры](../COMPARISON_METHODOLOGY.ru.md)
 
-Клиенты082–085 имеют процедурную и функциональную форму с одним observablecontract. Функциональная запись находится по прежнему пути; procedural — в examples/lmx/procedural. Обе включены в таблицы и считаются полностью. В091/092/098/099 находится одно точное общее тело ядра, без стилевых копий.
+## Примеры
 
-Haskell использует Maybe, free, Control.Exception.bracket и обычное применение; Scala — Option, TailCalls, Using.resource и Function2.curried. В 085 удалены неиспользуемая переменная и одноразовое промежуточное имя во всех функциональных клиентах; договор и результат сохранены.
+- [082. Monad](082_monad_comparision.md)
+- [083. Trampoline](083_trampoline_comparision.md)
+- [084. Execute Around](084_execute_around_comparision.md)
+- [085. Currying](085_currying_comparision.md)
+- [091. Maybe container and bind implementation](091_maybe_container_and_bind_implementation_comparision.md)
+- [092. Trampoline container and runner implementation](092_trampoline_container_and_runner_implementation_comparision.md)
+- [098. Execute Around implementation](098_execute_around_implementation_comparision.md)
+- [099. General partial-application implementation](099_integer_partial_application_implementation_comparision.md)
 
-Воспроизведение: sync_receiver_bodies.py → select_shortest.py (теперь сохраняет обе стилевые записи) → regenerate_publication.py → curry_appendix.py → check_publication.py. LMX runtime: NOT_RUN.
-
-Считается полный текст каждой формы: все определения, вспомогательные методы, комментарии внутри листинга, обработчики, имена ошибок и полные ссылки `throws: copy(target\throws)`. Списки берутся из фактически выбранных методов или явно заданного конечного объединения договоров. Статистического удаления аргументов Throws нет. В PDF/XLSX зелёным шрифтом и подчёркиванием числа выделяются **все** равные минимумы полного счёта сопоставимой строки; неполные аналогии победителя не получают.
-
-## Запуск корня и дальнейшие операции
-
-Всегда запускается корень R0 как L3 Thread. У корня нет DATA и пользовательских аргументов. Локальные объявления и вызовы обрабатываются общим механизмом языка.
-
-Именованные операции из invoke, inputs и тестовых cases выполняются корнем или обычным обработчиком уже после старта. Main и Example\run не являются альтернативными точками запуска программы. Заглушка-родитель может иметь собственные аргументы и отправить корню сообщение; эти аргументы не становятся DATA корня.
-
-load_before обозначает необходимые определения фикстуры. Отдельного режима запуска через загрузку в DATA он не вводит; import открывает доступные имена. Для короткого фрагмента явно задаётся принимающий контекст последующей обычной операции. Новая команда CLI или API запуска здесь не определяется. LMX runtime: NOT_RUN. [Норма запуска](../../LMX_semantics.en.md#source-entry-profiles).
+[Общие операции](IMPLEMENTATION_DEPENDENCIES.md) · [Обработка отказов](FAILURE_BOUNDARIES.md)

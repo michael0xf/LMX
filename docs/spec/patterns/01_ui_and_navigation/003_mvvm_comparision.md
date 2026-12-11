@@ -1,14 +1,14 @@
 # 003. MVVM (Model-View-ViewModel)
 
-ViewModel предоставляет состояние представления и уведомляет binding об изменениях.
+Модель представления хранит данные в удобном для экрана виде. Когда значение меняется, привязка данных сообщает об этом представлению.
 
-## Общий сценарий
+## Пример
 
 Ввести значение 6; отображаемое производное значение равно удвоенному вводу и обновляется через подписку.
 
-**Ожидаемое наблюдение:** 12; обновление доходит до экрана через зарегистрированную связь.
+**Результат** — 12; обновление доходит до экрана через зарегистрированную связь.
 
-**Граница сравнения:** Ядро сценария. Один подписчик, одна производная характеристика, без XAML/DOM, очистки подписок и двухсторонней синхронизации.
+Один подписчик, одна производная характеристика, без XAML/DOM, очистки подписок и двухсторонней синхронизации.
 
 ## LMX
 
@@ -34,7 +34,7 @@ Demo:
         return: Screen\shown
 ```
 
-Вызов Demo\run(). changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.
+Вызов `Demo\run()`. changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.
 
 [Отдельный листинг](examples/lmx/003_mvvm.lm3)
 
@@ -59,7 +59,7 @@ function demo() {
 }
 ```
 
-Внешний вызов demo(); DOM и HTTP-сервер не входят в ядро.
+Вызов `demo()`.
 
 [Отдельный листинг](examples/typescript/003_mvvm.ts)
 
@@ -88,19 +88,15 @@ static class Example {
 }
 ```
 
-Внешний вызов Example.Demo(); графический toolkit и web-host не входят в ядро.
+Вызов `Example.Demo()`.
 
 [Отдельный листинг](examples/csharp/003_mvvm.cs)
-
-## Разбор LMX
-
-Вызов Demo\run(). changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.
 
 ## Сопоставление
 
 LMX и TypeScript показывают одну связь уведомления; C# использует стандартный INotifyPropertyChanged. Полный binding engine ни одному языку не приписывается бесплатно.
 
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -108,36 +104,10 @@ LMX и TypeScript показывают одну связь уведомлени�
 | TypeScript | 268 | 16 |
 | C# | 463 | 20 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A view model exposes presentation state and notifies a binding when it changes.
-
-**Scenario.** Set the input to 6; a subscription updates the displayed derived value to twice the input.
-
-**Expected observation.** 12; the registered binding propagates the update to the screen.
-
-**LMX.** Call Demo\run(). changed is an explicit binding, not automatic observation of arbitrary graph mutations.
-
-**Comparison.** LMX and TypeScript show one explicit notification binding; C# uses INotifyPropertyChanged. No language is credited with an unimplemented binding engine.
-
-**Scope and limitations.** One subscriber and one derived property; XAML/DOM, subscription cleanup, and two-way synchronization are excluded.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Demo\run(). changed is an explicit binding, not automatic observation of arbitrary graph mutations.
-- **TypeScript:** Call demo(); the DOM and HTTP server are outside the core.
-- **C#:** Call Example.Demo(); a GUI toolkit and web host are outside the core.
-
-## Источники / Sources
+## Источники
 
 - [Microsoft — Model-View-ViewModel](https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm) — Разделение View/ViewModel и механизмы binding.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

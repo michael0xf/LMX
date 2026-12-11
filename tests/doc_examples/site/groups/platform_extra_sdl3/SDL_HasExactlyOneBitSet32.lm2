@@ -1,0 +1,4 @@
+int: matches 0
+native_bool: flag math\sdl\HasExactlyOneBitSet32(x)
+if: flag
+    matches += 1

@@ -1,0 +1,2 @@
+int: observed net\ssh\libssh2\channel_eof(channel)
+int: matches observed = expected

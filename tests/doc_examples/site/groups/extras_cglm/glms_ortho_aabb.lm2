@@ -1,0 +1,5 @@
+ReadGlmsOrthoAabb:
+    math\linear\cglm\vec3s_array_2: box
+    return: math\linear\cglm\mat4s
+    run:
+        return: math\linear\cglm\glms_ortho_aabb(box)

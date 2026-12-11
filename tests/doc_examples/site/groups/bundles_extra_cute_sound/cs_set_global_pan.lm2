@@ -1,0 +1,3 @@
+float: left 0.0
+float: right 1.0
+audio\cute_sound\cs_set_global_pan((left + right) / 2.0)

@@ -1,0 +1,4 @@
+int: value 7
+@: valueType sys\typeof(value)
+@: numbersType []int
+[]int: numbers [1 2 3]

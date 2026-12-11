@@ -24,8 +24,6 @@ Ordinary arrays, a head index, and Python append are used. This does not require
 
 distance/queue preparation and the single BfsDiscover discovery step are shared. The procedural driver contains two while loops; the functional driver replaces the vertex stream with collect and neighbor traversal with foldl. distance, queue, head, tail, and nextDistance belong to BfsState, created for one traversal. Both drivers receive state explicitly; the functional callbacks bind it through partial. This form uses functional combinators over separate mutable working state and is not presented as a persistent queue.
 
-The selected driver is part of the fixture, not a special entry point. The root starts as an L3 Thread without DATA; the ordinary call specified below is performed after startup. Shared methods are available in the same graph. Working data is passed as explicit arguments; the callback receives a state reference through a bound partial prefix.
-
 | Style | Ordinary call after startup |
 | --- | --- |
 | Procedural | `BreadthFirst\run(graph start BfsProcedural\run)` |
@@ -192,12 +190,6 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | `bfs_self_duplicate` | `{"graph":[[0,1,1],[0,2],[2]],"start":0}` | `[0,1,2]` |
 | `bfs_other_start` | `{"graph":[[1],[2],[],[]],"start":1}` | `[-1,0,1,-1]` |
 
-## Comparative publication and validation
-
-The complete sizes of both LMX forms have been recalculated from the current sources and are listed below. Shared parts are included exactly once in every boundary that uses them; all declarations and Throws are retained.
-
-The programs in other languages were checked with a [reproducible runner](tests/run_foreign.py), fixed cases, and 120 generated inputs per task. The [execution report](tests/validation.json) distinguishes this from unconfirmed LMX execution. Callback and resource failures are not replaced with fictitious success; violation of explicitly listed preconditions is not a claimed error-recovery API.
-
 ## Complete source size
 
 | Form | Non-whitespace characters | Non-empty lines |
@@ -207,4 +199,4 @@ The programs in other languages were checked with a [reproducible runner](tests/
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 
-For each LMX form, all of its source_files are counted, including shared definitions exactly once. All declarations and Throws contribute to the size. Green underlining marks the minimum complete comparable listing; equal minima are highlighted together.
+Each size includes the shared code, the code specific to that version and all failure declarations. [Counting rules](../COMPARISON_METHODOLOGY.en.md).

@@ -1,0 +1,4 @@
+int: matches 0
+uint: flag image\lodepng\lodepng_is_greyscale_type(info)
+if: flag
+    matches += 1

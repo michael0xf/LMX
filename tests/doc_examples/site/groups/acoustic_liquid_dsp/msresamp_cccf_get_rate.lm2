@@ -1,0 +1,2 @@
+float: observed audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
+float: difference observed - reference

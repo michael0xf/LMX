@@ -1,0 +1,7 @@
+int: x         # int place without an initial value
+int: x 5       # int with value 5
+
+@: ptr         # void reference without an initial address
+@: ptr 0       # void reference with an explicit null address
+@: ptr @myModel       # void pointer to the Structure myModel
+@Model: ptr @myModel  # same target, with the Model requirement in the head

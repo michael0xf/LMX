@@ -1,14 +1,14 @@
 # 008. Onion Architecture
 
-Доменная сущность находится в центре; прикладная операция использует внешний порт сохранения.
+В центре приложения находятся данные и правила предметной области. Для обращения к внешним службам прикладной код задаёт только необходимые ему операции.
 
-## Общий сценарий
+## Пример
 
 Сохранить Order(quantity=3, price=10) через переданный репозиторий и получить доменный total.
 
-**Ожидаемое наблюдение:** 30; сохранён именно переданный объект заказа.
+**Результат** — 30; сохранён именно переданный объект заказа.
 
-**Граница сравнения:** Ядро сценария. In-memory сохранение не обеспечивает долговечность. В fixture quantity положительно, price неотрицательно; SQL mapping и транзакция вне примера.
+In-memory сохранение не обеспечивает долговечность. В fixture quantity положительно, price неотрицательно; SQL mapping и транзакция вне примера.
 
 ## LMX
 
@@ -37,7 +37,7 @@ Application:
         return: submit(@Order, @Repository\save)
 ```
 
-Вызов Application\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.
+Вызов `Application\demo()`. Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение: The retained save callback receives the caller order by its declared same-name input.
 
 [Отдельный листинг](examples/lmx/008_onion_architecture.lm3)
 
@@ -59,8 +59,6 @@ class Example {
 }
 ```
 
-Листинг ядра; внешний вызов Example.demo(), если он определён. Внешние порты описаны в границах сценария.
-
 [Отдельный листинг](examples/java/008_onion_architecture.java)
 
 ## Go
@@ -76,23 +74,13 @@ func submit(o *Order, r Repository) int { r.Save(o); return o.Total() }
 func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 ```
 
-Листинг пакета; внешний вызов demo(), если он определён. main и транспортный host не входят в подсчёт.
-
 [Отдельный листинг](examples/go/008_onion_architecture.go)
-
-## Разбор LMX
-
-Вызов Application\demo(). Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение 23-Nov: The retained save callback receives the caller order by its declared same-name input.
 
 ## Сопоставление
 
 Сценарий подчёркивает entity-centric устройство Onion. Это близкий родственник Hexagonal/Clean, но отдельная исходная позиция сохранена.
 
-### Небольшие варианты записи
-
-Позиционные аргументы можно записать именованными, булев return — через if/return. Такие местные изменения записи и вызовов уже показанных leaf-методов не повторяются целыми листингами.
-
-## Объём показанного исходника
+## Размер исходного кода
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
@@ -100,36 +88,10 @@ func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 
-Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
 
-Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.
-
-## English explanation
-
-A domain entity is central; application behavior uses an outer persistence port.
-
-**Scenario.** Save Order(quantity=3, price=10) through an injected repository and obtain its domain total.
-
-**Expected observation.** 30; the repository retains the supplied order object.
-
-**LMX.** Call Application\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.
-
-**Comparison.** This highlights Onion’s entity-centered arrangement. It overlaps with Hexagonal/Clean but remains a separate original entry.
-
-**Scope and limitations.** In-memory persistence is not durable. The fixture has positive quantity and nonnegative price; SQL mapping and transactions are outside scope.
-
-### Dependencies and execution boundaries
-
-- **LMX:** Call Application\demo(). Order has no repository dependency; the test adapter save(order:@) retains a reference.
-- **Java:** Core listing; call Example.demo() when supplied. External ports are described in the scenario boundary.
-- **Go:** Package listing; call demo() when supplied. main and the transport host are excluded.
-
-## Источники / Sources
+## Источники
 
 - [Jeffrey Palermo — The Onion Architecture, part 1](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) — Авторское описание отделения инфраструктуры от домена.
 
-**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).
-
-## Проверка
-
-Runtime LMX отсутствует в документационном архиве; его выполнение не заявляется. Применимые отдельные проверки контрольных языков и исходников отмечены в [общем отчёте](../VALIDATION.md).
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

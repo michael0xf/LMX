@@ -1,0 +1,5 @@
+ReadSljitHasCpuFeature:
+    code\jit\sljit\sljit_s32: feature_type
+    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    run:
+        return: code\jit\sljit\sljit_has_cpu_feature(feature_type)

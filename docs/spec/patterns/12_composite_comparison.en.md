@@ -1,39 +1,12 @@
 # 12. Composite: LMX and seven other languages
 
-November 21, 2026 · Aligned with the documentation in docs
+Composite lets a caller treat an individual item and a group of items alike.
 
-## Task
+## How the example works
 
-A leaf returns its own value; Pair adds the totals of its left and right children. Each child can be another Pair, so tree depth is not hardcoded into the algorithm. demo builds the tree 2 + (3 + 5), producing 10.
+A `Leaf` returns its number. A `Pair` calls `total` on both children and adds their answers. The inner pair contributes 3 + 5 and the outer pair adds 2.
 
-**External LMX invocation:** `Pair\demo()`. **Expected result: 10.**
-
-A finite acyclic binary tree: each internal node has exactly two children, and depth is arbitrary. LMX merge copies the graph in use and redirects references; these are not shared mutable a/b/c. Other versions use references or borrows. The comparison covers construction and reading without later changes to the leaves; copying costs and tree-editing semantics are not equated.
-
-## LMX architecture
-
-The Leaf and Pair structures reproduce the two roles of the Python prototype. Pair does not identify the specific child kind: it calls the same total method. `merge` combines the model with an explicitly supplied value structure and produces a field stream. The core operation `derive(base extension)` performs the same `(merge(base extension))` and returns the assembled instance. It requires no import; the core source is shown separately in [structures.lmx](LMX_Fn_Receivers/src/structures.lmx). The left/right fields are populated under the ordinary rules of one merge; the receiving variable does not participate in the merge. Both sources are processed as standard CODE arguments. [Field streams and grouping](../LMX_semantics.en.md#stream-or-group) A binary tree needs neither a variable-length container nor length.
-
-The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
-
-## Source measurements
-
-The main metric is **non-whitespace characters**: `sum(not ch.isspace() for ch in code)`. The total size and number of physical lines are also shown. Normalization: LF, no leading or trailing blank lines, and one LF at the end.
-
-The measurement includes the entire displayed source, imports, required language wrappers, and `demo`. External invocation, `main`, printing the result, the test harness, and standard-library/runtime implementation are excluded. Names are not normalized. Python is written without optional type annotations. The comparison covers specific implementations of one task; it does not assess performance or equivalent static guarantees.
-
-| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
-|---|---:|---:|---:|---:|
-| LMX | 296 | 452 | 19 | 1.00× |
-| Python | 295 | 430 | 22 | 1.00× |
-| Java | 480 | 756 | 33 | 1.62× |
-| C++ | 453 | 592 | 24 | 1.53× |
-| C# | 469 | 746 | 33 | 1.58× |
-| TypeScript | 499 | 673 | 32 | 1.69× |
-| Go | 312 | 426 | 28 | 1.05× |
-| Rust | 379 | 530 | 29 | 1.28× |
-
-The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
+The call `Pair\demo()` returns **10**.
 
 ## 1. LMX
 
@@ -58,11 +31,12 @@ Pair:
         @: tree derive(@Pair, (@: left a; @: right inner))
         return: tree\total()
 ```
-External invocation: `Pair\demo()`. It is excluded from the measurement.
 
-Leaves a=2, b=3, and c=5 are created; inner combines b and c, while tree combines a and inner. inner\total() returns 8, then tree\total() returns 10. Exactly the same operation applies to further nesting of Pair.
+`derive` creates an object from a model and replaces the specified fields. You can also write this operation as `(merge(base overlay))`. The parentheses collect the resulting fields into one object.
 
 ## 2. Python
+
+Call `demo()`.
 
 ```python
 class Leaf:
@@ -88,9 +62,10 @@ def demo():
     tree = Pair(a, inner)
     return tree.total()
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 3. Java
+
+Call `Example.demo()`.
 
 ```java
 class Example {
@@ -127,9 +102,10 @@ class Example {
     }
 }
 ```
-External invocation: `Example.demo()`. It is excluded from the measurement.
 
 ## 4. C++
+
+Call `demo()`.
 
 ```cpp
 struct Component {
@@ -157,9 +133,10 @@ int demo() {
     return tree.total();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 5. C#
+
+Call `Example.Demo()`.
 
 ```csharp
 static class Example {
@@ -196,9 +173,10 @@ static class Example {
     }
 }
 ```
-External invocation: `Example.Demo()`. It is excluded from the measurement.
 
 ## 6. TypeScript
+
+Call `demo()`.
 
 ```typescript
 interface Component {
@@ -234,9 +212,10 @@ function demo(): number {
     return tree.total();
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 7. Go
+
+Call `demo()`.
 
 ```go
 package main
@@ -268,9 +247,10 @@ func demo() int {
     return tree.total()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
 ## 8. Rust
+
+Call `demo()`.
 
 ```rust
 trait Component {
@@ -303,30 +283,32 @@ pub fn demo() -> i32 {
     tree.total()
 }
 ```
-External invocation: `demo()`. It is excluded from the measurement.
 
-## Changes in this revision
+## What the example shows
 
-The five merge results are explicitly grouped when populating reference variables. Each merge still combines exactly its two sources; the receiving variable does not become a source or model.
+One call to `total` at the root covers the entire tree. Each node only needs to know its immediate children.
 
-The other seven listings are unchanged from the uploaded archive.
+## Source measurements
 
-## Verification
+Compare the eight solutions to the same task. The last column divides each listing’s non-whitespace character count by the count for LMX. A ratio of 2 means the listing is twice as long. [Counting rules](COMPARISON_METHODOLOGY.en.md).
 
-LMX was checked against the rules in docs: DATA/CODE roles, arguments, binding, lexical node, and syntactic boundaries. For copy/merge, the result stream and explicit grouping are taken into account. The expected results refer to this model.
+| Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
+|---|---:|---:|---:|---:|
+| LMX | 296 | 452 | 19 | 1.00× |
+| Python | 295 | 430 | 22 | 1.00× |
+| Java | 480 | 756 | 33 | 1.62× |
+| C++ | 453 | 592 | 24 | 1.53× |
+| C# | 469 | 746 | 33 | 1.58× |
+| TypeScript | 499 | 673 | 32 | 1.69× |
+| Go | 312 | 426 | 28 | 1.05× |
+| Rust | 379 | 530 | 29 | 1.28× |
 
-The original revision reported execution of Python, Java, C++, and TypeScript and static inspection of C#, Go, and Rust. Their listings are unchanged; this revision claims no new runs. The LMX core was not run here.
-
-The metrics are recalculated directly from the eight main source blocks. The external invocation and test harness are excluded.
+The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 
 ## Sources
 
-Online examples were used to check the pattern's roles. The programs shown are independent adaptations of a shared scenario, rather than measurements of the source length on those pages.
+[Method calls](../LMX_semantics.en.md#structural-call) · [Binding and references](../LMX_semantics.en.md#binding-places) · [Block boundaries](../LMX_grammar.en.md#levels)
+
+[Collecting fields into a single object](../LMX_semantics.en.md#merge-two-forms)
 
 - [Refactoring.Guru — Composite in Python, conceptual example](https://refactoring.guru/design-patterns/composite/python/example)
-
-
-
-### A small variation without repeating the listing
-
-`derive(base overlay)` can be replaced with `(merge(base overlay))` on the five node-creation lines. The remaining lines and the algorithm are identical, so a second full listing is omitted.

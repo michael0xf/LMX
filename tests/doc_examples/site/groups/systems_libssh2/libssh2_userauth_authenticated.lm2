@@ -1,0 +1,2 @@
+int: observed net\ssh\libssh2\userauth_authenticated(session)
+int: matches observed = expected

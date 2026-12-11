@@ -1,0 +1,6 @@
+ReadH5DSgetNumScales:
+    document\hdf5\hdf5\hid_t: did
+    uint: idx
+    return: document\hdf5\hdf5\H5HL_DLL_int
+    run:
+        return: document\hdf5\hdf5\H5DSget_num_scales(did idx)

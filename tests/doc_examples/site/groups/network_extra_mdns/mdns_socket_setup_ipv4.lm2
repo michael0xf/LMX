@@ -1,0 +1,2 @@
+int: observed net\discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
+int: matches observed = expected

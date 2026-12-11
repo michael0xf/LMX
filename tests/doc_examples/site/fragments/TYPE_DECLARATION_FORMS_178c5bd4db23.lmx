@@ -1,0 +1,4 @@
+[](1)int: [1 2 3 4]
+@(2)int: ptr_to_ptr
+[](1 + 2)int: volume
+@(1 + 2)int: ptr3

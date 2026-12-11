@@ -1,0 +1,2 @@
+int: measured db\sql\sqlite3\bind_parameter_count(inputSqlite3Stmt1)
+int: atLeast16 measured >= 16

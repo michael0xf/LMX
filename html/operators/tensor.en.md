@@ -12,8 +12,8 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lm2) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L5) | A compact tensor and inference implementation whose shape metadata describes the number of scalar elements. |
-| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lm2) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L1001) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
+| mint | [Help](../../docs/core_catalog/bindings/tensors_mint.help.lm2) · [Example](../../docs/core_catalog/bindings/help/tensors_mint.md#example) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L5) | A compact tensor and inference implementation whose shape metadata describes the number of scalar elements. |
+| utensil | [Help](../../docs/core_catalog/bindings/tensors_utensil.help.lm2) · [Example](../../docs/core_catalog/bindings/help/tensors_utensil.md#example) | [Adapters](../../docs/core_catalog/bindings/tensor.lm2#L1001) | Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination. |
 
 ## Contents
 
@@ -45,8 +45,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   tensor\utensil\ut_metal_ctx()
   ```
 
-  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
-
   **Implementation in header — source variants:** [utensil.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-887) · [utensil.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-904)
 
   Source: [utensil.h:887](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L887)
@@ -57,7 +55,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2185)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -67,8 +65,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_to_device(input_t input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-965)
 
@@ -80,7 +76,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2666)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -90,8 +86,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_sync_gpu(input_t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-959)
 
@@ -103,7 +97,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2657)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -113,8 +107,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_sync_cpu(input_t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-944)
 
@@ -126,7 +118,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2636)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -136,8 +128,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_retain(input_t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1052)
 
@@ -149,7 +139,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1100)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -159,8 +149,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-993)
 
@@ -172,7 +160,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2627)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -183,7 +171,17 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   tensor\utensil\ut_clone(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8dbff3b9f9b59fd7"></a>
+  **LMX example · `ut_clone`**
+
+  Save the address returned by `ut_clone` and check it before accessing the data.
+
+  ```lm2
+  @tensor\utensil\ut_tensor: address tensor\utensil\ut_clone(t)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [utensil.h:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1027)
 
@@ -195,7 +193,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2648)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -205,8 +203,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_free(input_t)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1035)
 
@@ -218,7 +214,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1082)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -228,8 +224,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1020)
 
@@ -241,7 +235,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1199)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -251,8 +245,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1330)
 
@@ -264,7 +256,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2366)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -274,8 +266,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_linear_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1385)
 
@@ -287,7 +277,7 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
 
 - [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1062)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -297,8 +287,6 @@ A tensor combines stored values with a shape. Check axis sizes before selecting 
   ```lm2
   tensor\utensil\ut_shape_new(input_ndim input_dim)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-932)
 
@@ -322,7 +310,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2201)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -332,8 +320,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   tensor\utensil\ut_index(input_s input_idx)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-938)
 
@@ -345,7 +331,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1960)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -355,8 +341,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   tensor\utensil\ut_view(input_t input_ndim input_dim)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1054)
 
@@ -368,7 +352,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -381,8 +365,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1322)
 
   Source: [mint.h:229](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L229) · [mint.h:230](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L230)
@@ -393,7 +375,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -406,7 +388,17 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_790bfbde82b171bc"></a>
+  **LMX example · `mt_image_resize`**
+
+  Save the address returned by `mt_image_resize` and check it before accessing the data.
+
+  ```lm2
+  @tensor\mint\mt_tensor: address tensor\mint\mt_image_resize(t target_height target_width)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:1723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1723)
 
@@ -418,7 +410,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -431,8 +423,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_permute_dims(input_t input_dims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2660)
 
   Source: [mint.h:2659](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L2659) · [mint.h:312](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L312)
@@ -443,7 +433,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -456,8 +446,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3070)
 
   Source: [mint.h:315](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L315) · [mint.h:316](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L316)
@@ -468,7 +456,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -481,8 +469,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2883)
 
   Source: [mint.h:318](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L318) · [mint.h:319](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L319)
@@ -493,7 +479,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -506,8 +492,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3095)
 
   Source: [mint.h:321](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L321) · [mint.h:322](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L322)
@@ -518,7 +502,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -531,8 +515,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_squeeze_inplace(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3160)
 
   Source: [mint.h:326](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L326) · [mint.h:327](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L327)
@@ -543,7 +525,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -556,8 +538,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3152)
 
   Source: [mint.h:324](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L324) · [mint.h:325](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L325)
@@ -568,7 +548,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1976)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -578,8 +558,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   tensor\utensil\ut_reshape(input_t input_ndim input_dims)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1067)
 
@@ -591,7 +569,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L2011)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -601,8 +579,6 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1073)
 
@@ -631,7 +607,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1892)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -641,8 +617,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_unary(input_a input_kern input_fn)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1167)
 
@@ -654,7 +628,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2150)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -664,8 +638,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1182)
 
@@ -677,7 +649,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1926)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -687,8 +659,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_scale(input_a input_s)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1213)
 
@@ -700,7 +670,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1293)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -710,8 +680,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_add(input_out input_a input_b input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1155)
 
@@ -723,7 +691,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1305)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -733,8 +701,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_div(input_out input_a input_b input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1164)
 
@@ -746,7 +712,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1346)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -756,8 +722,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_exp(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1134)
 
@@ -769,7 +733,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1317)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -779,8 +743,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_mul(input_out input_a input_b input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1161)
 
@@ -792,7 +754,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1379)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -802,8 +764,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_neg(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1131)
 
@@ -815,7 +775,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1329)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -825,8 +785,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ew_sub(input_out input_a input_b input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1158)
 
@@ -838,7 +796,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -851,8 +809,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_add(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1233)
 
   Source: [mint.h:220](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L220) · [mint.h:221](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L221)
@@ -863,7 +819,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -876,8 +832,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_div(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1689)
 
   Source: [mint.h:235](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L235) · [mint.h:236](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L236)
@@ -888,7 +842,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -901,7 +855,17 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_exp(input_a)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_4587ad6c4485d03e"></a>
+  **LMX example · `mt_exp`**
+
+  Save the address returned by `mt_exp` and check it before accessing the data.
+
+  ```lm2
+  @tensor\mint\mt_tensor: address tensor\mint\mt_exp(a)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1694)
 
@@ -913,7 +877,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -926,8 +890,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_image_standardize(input_t input_mu input_std)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1798)
 
   Source: [mint.h:245](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L245) · [mint.h:246](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L246)
@@ -938,7 +900,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -951,8 +913,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1875)
 
   Source: [mint.h:252](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L252) · [mint.h:253](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L253)
@@ -963,7 +923,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -976,8 +936,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_mul(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2453)
 
   Source: [mint.h:266](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L266) · [mint.h:267](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L267)
@@ -988,7 +946,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1001,8 +959,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_sub(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2804)
 
   Source: [mint.h:277](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L277) · [mint.h:278](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L278)
@@ -1013,7 +969,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1026,8 +982,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_tensor_clone(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-744)
 
   Source: [mint.h:297](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L297) · [mint.h:299](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L299)
@@ -1038,7 +992,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1051,8 +1005,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_tensor_count_element(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-748)
 
   Source: [mint.h:300](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L300) · [mint.h:301](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L301)
@@ -1063,7 +1015,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1076,8 +1028,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_tensor_debug_info(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3226)
 
   Source: [mint.h:302](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L302) · [mint.h:303](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L303)
@@ -1088,7 +1038,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1101,8 +1051,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2271)
 
   Source: [mint.h:2264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L2264) · [mint.h:310](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L310)
@@ -1113,7 +1061,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1126,8 +1074,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_tensor_print(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3035)
 
   Source: [mint.h:313](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L313) · [mint.h:314](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L314)
@@ -1138,7 +1084,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1151,8 +1097,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2813)
 
   Source: [mint.h:281](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L281) · [mint.h:283](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L283)
@@ -1163,7 +1107,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2532)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1173,8 +1117,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_add(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1209)
 
@@ -1186,7 +1128,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2542)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1196,8 +1138,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_div(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1212)
 
@@ -1209,7 +1149,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2454)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1219,8 +1159,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_exp(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1202)
 
@@ -1232,7 +1170,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2562)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1242,8 +1180,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_mul(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1211)
 
@@ -1255,7 +1191,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2481)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1265,8 +1201,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   tensor\utensil\ut_neg(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1201)
 
@@ -1278,7 +1212,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2572)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1289,8 +1223,6 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   tensor\utensil\ut_sub(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1210)
 
   Source: [utensil.h:1210](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1210)
@@ -1300,38 +1232,21 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_sub](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1210)
 
 <a id="example-capi_8ec8ab463f0558b0"></a>
-#### Call template: `tensor\mt_tensor_count_element`
+#### LMX example · `mt_tensor_count_element`
 
-Count the elements of a CPU tensor with shape [2,3,4].
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+A CPU tensor has dimensions 2 × 3 × 4. Count its elements for a linear traversal.
 
 ```lm2
-Examples:
-    usage:
-        @tensor\mint\mt_tensor: t
-        return: int
-        run:
-            return: tensor\mt_tensor_count_element(t)
+TensorElements:
+    @tensor\mint\mt_tensor: samples
+    return: int
+    run:
+        return: tensor\mint\mt_tensor_count_element(samples)
 ```
 
-Native inputs of this example:
+There are 24 elements, with linear indices 0 through 23.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `t` | A live CPU mt_tensor with ndim=3, shape=[2,3,4] and valid fixture-owned tensor storage. |
-
-Conditions of this example:
-
-- Build the actual CPU implementation once with MT_IMPLEMENTATION; a declaration-only include is insufficient.
-- Use nonnegative dimensions whose product fits int; this fixture does not invoke GPU stubs.
-- The fixture owns the tensor and frees it using mint's matching allocator API after the count.
-
-The check expects the native result: `24`.
-
-[LMX example](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L64)
-
-Test execution status: `NOT_RUN`.
+[`mt_tensor_count_element`](../../docs/core_catalog/bindings/help/tensors_mint.md#method-capi_8ec8ab463f0558b0) · [Reference inputs](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L64)
 
 <a id="family-nn-matrix"></a>
 ### Matrix products
@@ -1344,7 +1259,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1046)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1354,8 +1269,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1235)
 
@@ -1367,7 +1280,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1380,7 +1293,17 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_matmul(input_a input_b)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_0a4443a4477ca02f"></a>
+  **LMX example · `mt_matmul`**
+
+  Save the address returned by `mt_matmul` and check it before accessing the data.
+
+  ```lm2
+  @tensor\mint\mt_tensor: address tensor\mint\mt_matmul(a b)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2171)
 
@@ -1392,7 +1315,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2552)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1402,8 +1325,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_matmul(input_a input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1250)
 
@@ -1415,7 +1336,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2170)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1425,8 +1346,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1301)
 
@@ -1448,7 +1367,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1460,8 +1379,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\mint\mt_affine(input_x input_w input_b)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mint.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1249)
 
@@ -1479,8 +1396,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_layer_debug_info(input_l)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4187)
 
   Source: [mint.h:392](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L392)
@@ -1497,7 +1412,17 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_layer_kind_to_string(input_kind)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_6d1b16293d2ef2f6"></a>
+  **LMX example · `mt_layer_kind_to_string`**
+
+  Save the address returned by `mt_layer_kind_to_string` and check it before accessing the data.
+
+  ```lm2
+  const_char_ptr: address tensor\mint\mt_layer_kind_to_string(kind)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3621)
 
@@ -1515,8 +1440,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_model_get_output(input_model input_name)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4105)
 
   Source: [mint.h:383](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L383)
@@ -1532,8 +1455,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\mint\mt_model_run(input_model input_callbak input_data)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mint.h:4120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4120)
 
@@ -1551,8 +1472,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_model_set_input(input_model input_name input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4172)
 
   Source: [mint.h:388](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L388)
@@ -1563,7 +1482,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1575,8 +1494,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2392)
 
@@ -1597,7 +1514,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1610,7 +1527,17 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_max(input_input input_axis input_keep_dims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_e14346718031e20b"></a>
+  **LMX example · `mt_max`**
+
+  Save the address returned by `mt_max` and check it before accessing the data.
+
+  ```lm2
+  @tensor\mint\mt_tensor: address tensor\mint\mt_max(input axis keep_dims)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2429)
 
@@ -1622,7 +1549,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1635,8 +1562,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_mean(input_input input_axis input_keep_dims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2433)
 
   Source: [mint.h:262](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L262) · [mint.h:263](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L263)
@@ -1647,7 +1572,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1660,8 +1585,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_min(input_input input_axis input_keep_dims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2448)
 
   Source: [mint.h:264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L264) · [mint.h:265](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L265)
@@ -1672,7 +1595,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1685,8 +1608,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2675)
 
   Source: [mint.h:268](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L268) · [mint.h:269](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L269)
@@ -1697,7 +1618,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1709,8 +1630,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\mint\mt_sum(input_input input_axis input_keep_dims)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [mint.h:2809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2809)
 
@@ -1738,8 +1657,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_model_free(input_model)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3590)
 
   Source: [mint.h:382](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L382)
@@ -1750,7 +1667,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1763,8 +1680,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_alloc(input_shape input_ndim)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3185)
 
   Source: [mint.h:289](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L289) · [mint.h:290](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L290)
@@ -1775,7 +1690,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1788,8 +1703,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3199)
 
   Source: [mint.h:291](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L291) · [mint.h:292](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L292)
@@ -1800,7 +1713,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1813,8 +1726,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3217)
 
   Source: [mint.h:295](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L295) · [mint.h:296](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L296)
@@ -1825,7 +1736,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1838,8 +1749,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3208)
 
   Source: [mint.h:293](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L293) · [mint.h:294](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L294)
@@ -1850,7 +1759,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1863,7 +1772,18 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_free(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_71ba831c07f927f5"></a>
+  **LMX example · `mt_tensor_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      tensor\mint\mt_tensor_free(t)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mt_tensor_free`.
 
   **Implementation in header:** [mint.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3272)
 
@@ -1875,7 +1795,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1259)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1885,8 +1805,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2373)
 
@@ -1898,7 +1816,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2249)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1908,8 +1826,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_batchnorm2d_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2573)
 
@@ -1921,7 +1837,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2236)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -1931,8 +1847,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_batchnorm2d_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2577)
 
@@ -1955,8 +1869,6 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_model_load(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:3570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3570)
 
   Source: [mint.h:381](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L381)
@@ -1967,7 +1879,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -1980,7 +1892,17 @@ Test execution status: `NOT_RUN`.
   tensor\mint\mt_tensor_load_image(input_filename)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2e17e0f214a978b2"></a>
+  **LMX example · `mt_tensor_load_image`**
+
+  Save the address returned by `mt_tensor_load_image` and check it before accessing the data.
+
+  ```lm2
+  @tensor\mint\mt_tensor: address tensor\mint\mt_tensor_load_image(filename)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [mint.h:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3281)
 
@@ -2000,7 +1922,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1274)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2011,7 +1933,21 @@ Test execution status: `NOT_RUN`.
   tensor\utensil\ut_layernorm_alloc(input_d input_dev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8149f5151d020171"></a>
+  **LMX example · `ut_layernorm_alloc`**
+
+  Collect the inputs of `ut_layernorm_alloc` in one method description.
+
+  ```lm2
+  ReadUtLayernormAlloc:
+      int: d
+      tensor\utensil\ut_dev: dev
+      return: tensor\utensil\ut_layernorm
+      run:
+          return: tensor\utensil\ut_layernorm_alloc(d dev)
+  ```
+
+  Calling `run` yields a `ut_layernorm` value that another method of the same input type can receive.
 
   **Implementation in header:** [utensil.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1430)
 
@@ -2023,7 +1959,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2353)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2033,8 +1969,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_layernorm_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1585)
 
@@ -2046,7 +1980,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1690)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2056,8 +1990,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1446)
 
@@ -2069,7 +2001,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2340)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2079,8 +2011,6 @@ Test execution status: `NOT_RUN`.
   ```lm2
   tensor\utensil\ut_layernorm_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1589)
 
@@ -2104,7 +2034,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1357)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2114,8 +2044,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1149)
 
@@ -2127,7 +2055,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1368)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2137,8 +2065,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_hardswish(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1152)
 
@@ -2150,7 +2076,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1390)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2160,8 +2086,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_relu(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1143)
 
@@ -2173,7 +2097,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1401)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2183,8 +2107,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_relu6(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1146)
 
@@ -2196,7 +2118,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1412)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2206,8 +2128,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_sigmoid(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1137)
 
@@ -2219,7 +2139,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1423)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2229,8 +2149,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ew_tanh(input_out input_a input_n)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1140)
 
@@ -2242,7 +2160,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2255,8 +2173,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1869)
 
   Source: [mint.h:250](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L250) · [mint.h:251](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L251)
@@ -2267,7 +2183,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2280,7 +2196,18 @@ An activation transforms a neuron or layer output. During training, its derivati
   tensor\mint\mt_relu_inplace(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_2fee9d9ad6b51807"></a>
+  **LMX example · `mt_relu_inplace`**
+
+  Count calls to `mt_relu_inplace` while processing the next item.
+
+  ```lm2
+  if: hasItem
+      tensor\mint\mt_relu_inplace(t)
+      calls += 1
+  ```
+
+  Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
   **Implementation in header:** [mint.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2719)
 
@@ -2292,7 +2219,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2305,8 +2232,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   tensor\mint\mt_sigmoid_inplace(input_t)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2771)
 
   Source: [mint.h:273](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L273) · [mint.h:274](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L274)
@@ -2317,7 +2242,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2330,8 +2255,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   tensor\mint\mt_softmax(input_input input_axis)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2780)
 
   Source: [mint.h:275](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L275) · [mint.h:276](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L276)
@@ -2342,7 +2265,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2463)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2352,8 +2275,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_hardsigmoid(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1207)
 
@@ -2365,7 +2286,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2472)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2375,8 +2296,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_hardswish(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1208)
 
@@ -2388,7 +2307,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2490)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2398,8 +2317,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_relu(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1205)
 
@@ -2411,7 +2328,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2499)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2421,8 +2338,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_relu6(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1206)
 
@@ -2434,7 +2349,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2508)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2444,8 +2359,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_sigmoid(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1203)
 
@@ -2457,7 +2370,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1942)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2467,8 +2380,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_softmax(input_t input_dim)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2739)
 
@@ -2480,7 +2391,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2517)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2490,8 +2401,6 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   tensor\utensil\ut_tanh(input_a)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1204)
 
@@ -2516,7 +2425,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2529,8 +2438,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-765)
 
   Source: [mint.h:216](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L216) · [mint.h:219](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L219)
@@ -2541,7 +2448,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2554,8 +2461,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1269)
 
   Source: [mint.h:226](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L226) · [mint.h:227](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L227)
@@ -2566,7 +2471,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2579,8 +2484,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1520)
 
   Source: [mint.h:231](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L231) · [mint.h:232](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L232)
@@ -2591,7 +2494,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2604,8 +2507,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\mint\mt_global_avg_pool_2d(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1696)
 
   Source: [mint.h:239](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L239) · [mint.h:241](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L241)
@@ -2616,7 +2517,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -2629,8 +2530,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2204)
 
   Source: [mint.h:2195](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L2195) · [mint.h:258](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L258)
@@ -2641,7 +2540,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2654,8 +2553,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2691)
 
   Source: [utensil.h:2689](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2689) · [utensil.h:2691](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2691)
@@ -2666,7 +2563,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L2077)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2676,8 +2573,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1636)
 
@@ -2689,7 +2584,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1179)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2699,8 +2594,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1676)
 
@@ -2712,7 +2605,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2275)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2722,8 +2615,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv1d_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1768)
 
@@ -2735,7 +2626,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1568)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2745,8 +2636,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1685)
 
@@ -2758,7 +2647,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2262)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2768,8 +2657,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv1d_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1772)
 
@@ -2781,7 +2668,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1128)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2791,8 +2678,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2023)
 
@@ -2804,7 +2689,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2301)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2814,8 +2699,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv2d_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2196)
 
@@ -2827,7 +2710,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1608)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2837,8 +2720,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2033)
 
@@ -2850,7 +2731,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2288)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2860,8 +2741,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_conv2d_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2201)
 
@@ -2873,7 +2752,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1154)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2883,8 +2762,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2213)
 
@@ -2896,7 +2773,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2327)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2906,8 +2783,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_dwconv2d_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2361)
 
@@ -2919,7 +2794,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2932,8 +2807,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2224)
 
   Source: [utensil.h:2221](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2221) · [utensil.h:2224](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2224)
@@ -2944,7 +2817,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2314)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2954,8 +2827,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_dwconv2d_free(input_l)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2365)
 
@@ -2967,7 +2838,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -2980,7 +2851,17 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_global_avgpool2d(input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_5c1951294be48454"></a>
+  **LMX example · `ut_global_avgpool2d`**
+
+  Save the address returned by `ut_global_avgpool2d` and check it before accessing the data.
+
+  ```lm2
+  @tensor\utensil\ut_tensor: address tensor\utensil\ut_global_avgpool2d(x)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [utensil.h:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2588)
 
@@ -2992,7 +2873,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L2047)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3002,8 +2883,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1598)
 
@@ -3015,7 +2894,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2130)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3025,8 +2904,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2643)
 
@@ -3038,7 +2915,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2418)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3048,8 +2925,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_maxpool2d_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2684)
 
@@ -3071,7 +2946,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3084,8 +2959,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1787)
 
   Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1777) · [utensil.h:1787](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1787)
@@ -3096,7 +2969,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2392)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3106,8 +2979,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_lstm_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1931)
 
@@ -3119,7 +2990,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3132,8 +3003,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1946)
 
   Source: [utensil.h:1941](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1941) · [utensil.h:1946](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1946)
@@ -3144,7 +3013,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2379)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3155,7 +3024,18 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_lstm_free(input_l)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_92ec5eff87bb8ad3"></a>
+  **LMX example · `ut_lstm_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      tensor\utensil\ut_lstm_free(l)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ut_lstm_free`.
 
   **Implementation in header:** [utensil.h:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1936)
 
@@ -3167,7 +3047,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2405)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3177,8 +3057,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_lstm_seq_cache_free(input_c)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2013)
 
@@ -3190,7 +3068,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3202,8 +3080,6 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1804)
 
@@ -3223,7 +3099,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3236,7 +3112,17 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   tensor\utensil\ut_linear_forward(input_l input_x)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_8f9847aea7bbb0c2"></a>
+  **LMX example · `ut_linear_forward`**
+
+  Save the address returned by `ut_linear_forward` and check it before accessing the data.
+
+  ```lm2
+  @tensor\utensil\ut_tensor: address tensor\utensil\ut_linear_forward(l x)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [utensil.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1339)
 
@@ -3261,7 +3147,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2614)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3271,8 +3157,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_mse(input_pred input_target input_grad_in)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808)
 
@@ -3284,7 +3168,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
@@ -3297,8 +3181,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [mint.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1812)
 
   Source: [mint.h:247](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L247) · [mint.h:248](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L248)
@@ -3309,7 +3191,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1469)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3319,8 +3201,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2879)
 
@@ -3332,7 +3212,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2223)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3342,8 +3222,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_adam_free(input_o)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2924)
 
@@ -3355,7 +3233,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1484)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3365,8 +3243,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_adam_step(input_o input_clip)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2898)
 
@@ -3378,7 +3254,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2106)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3388,8 +3264,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2713)
 
@@ -3401,7 +3275,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1506)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3411,8 +3285,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2497)
 
@@ -3424,7 +3296,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1550)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3434,8 +3306,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1723)
 
@@ -3447,7 +3317,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1590)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3457,8 +3327,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2110)
 
@@ -3470,7 +3338,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1910)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3480,8 +3348,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2784)
 
@@ -3493,7 +3359,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1630)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3503,8 +3369,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2283)
 
@@ -3516,7 +3380,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1994)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3526,8 +3390,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2615)
 
@@ -3539,7 +3401,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1672)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3549,8 +3411,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1526)
 
@@ -3562,7 +3422,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1729)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3572,8 +3432,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1362)
 
@@ -3585,7 +3443,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3598,8 +3456,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1864)
 
   Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1859) · [utensil.h:1864](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1864)
@@ -3610,7 +3466,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3623,8 +3479,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1985)
 
   Source: [utensil.h:1981](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1981) · [utensil.h:1985](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1985)
@@ -3635,7 +3489,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1859)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3645,8 +3499,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2675)
 
@@ -3658,7 +3510,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2587)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3668,8 +3520,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1409)
 
@@ -3681,7 +3531,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2597)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3691,8 +3541,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1390)
 
@@ -3704,7 +3552,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1443)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3714,8 +3562,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2826)
 
@@ -3727,7 +3573,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2431)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3738,7 +3584,18 @@ A forward pass evaluates the model, a loss function compares it with the target,
   tensor\utensil\ut_sgd_free(input_o)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_3272f0466d3f1099"></a>
+  **LMX example · `ut_sgd_free`**
+
+  Finish using the resource once, even when control reaches this code repeatedly.
+
+  ```lm2
+  if: releasePending
+      tensor\utensil\ut_sgd_free(o)
+      releasePending := 0
+  ```
+
+  The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `ut_sgd_free`.
 
   **Implementation in header:** [utensil.h:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2869)
 
@@ -3750,7 +3607,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1874)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3760,8 +3617,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ```lm2
   tensor\utensil\ut_sgd_step(input_o input_clip)
   ```
-
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   **Implementation in header:** [utensil.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2849)
 
@@ -3773,7 +3628,7 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2440)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3784,8 +3639,6 @@ A forward pass evaluates the model, a loss function compares it with the target,
   tensor\utensil\ut_sgd_zero(input_o)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
-
   **Implementation in header:** [utensil.h:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2844)
 
   Source: [utensil.h:2844](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
@@ -3795,42 +3648,23 @@ A forward pass evaluates the model, a loss function compares it with the target,
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: utensil: ut_sgd_zero](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L2844)
 
 <a id="example-capi_39f1c95ba963d9cb"></a>
-### Call template: `tensor\ut_mse`
+### LMX example · `ut_mse`
 
-Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2.
-
-The caller supplies the initialized DATA described below. This template uses existing native resources and buffers, kept alive for the call.
+The prediction tensor holds 1 and 3 and the target holds 1 and 1. Request the mean squared error, passing a null gradient pointer.
 
 ```lm2
-Examples:
-    usage:
-        @tensor\utensil\ut_tensor: pred
-        @tensor\utensil\ut_tensor: target
-        @tensor\utensil\ut_tensor: grad_in
-        return: float
-        run:
-            return: tensor\ut_mse(pred target grad_in)
+MeanSquareLoss:
+    @tensor\utensil\ut_tensor: prediction
+    @tensor\utensil\ut_tensor: target
+    @tensor\utensil\ut_tensor: gradient
+    return: float
+    run:
+        return: tensor\utensil\ut_mse(prediction target gradient)
 ```
 
-Native inputs of this example:
+The squared differences are 0 and 4. Their mean is 2.
 
-| Argument | Value and meaning |
-| --- | --- |
-| `pred` | A live two-element UT_CPU tensor with data [1.0,3.0]. |
-| `target` | A distinct live UT_CPU tensor of the same shape with data [1.0,1.0]. |
-| `grad_in` | An admitted null ut_tensor pointer, selecting loss calculation without a gradient output. |
-
-Conditions of this example:
-
-- Compile the implementation-bearing utensil header in one translation unit and select UT_CPU.
-- Both inputs have the same nonzero element count. No Metal/GPU stub is used.
-- The inputs are borrowed; the fixture releases both tensors with the library's reference-count/lifetime API after the call.
-
-The check expects the native result: `2.0`.
-
-[LMX example](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L74)
-
-Test execution status: `NOT_RUN`.
+[`ut_mse`](../../docs/core_catalog/bindings/help/tensors_utensil.md#method-capi_39f1c95ba963d9cb) · [Reference inputs](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L59) · [Call check](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L74)
 
 <a id="purpose-utilities"></a>
 ## Random-value generation
@@ -3843,7 +3677,7 @@ Test execution status: `NOT_RUN`.
 
 - [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1243)
 
-  **Native build profile:**
+  **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
@@ -3854,7 +3688,17 @@ Test execution status: `NOT_RUN`.
   tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
   ```
 
-  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+  <a id="worked-capi_b6beaacb0d6c64bb"></a>
+  **LMX example · `ut_randn`**
+
+  Save the address returned by `ut_randn` and check it before accessing the data.
+
+  ```lm2
+  @tensor\utensil\ut_tensor: address tensor\utensil\ut_randn(ndim dim mean stddev dev)
+  int: hasAddress address != 0
+  ```
+
+  Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **Implementation in header:** [utensil.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1007)
 

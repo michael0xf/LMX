@@ -1,0 +1,4 @@
+OptionCount:
+    return: int
+    run:
+        return: image\gpu\sokol\sargs_num_args()

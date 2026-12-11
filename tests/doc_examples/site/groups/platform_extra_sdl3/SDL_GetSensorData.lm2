@@ -1,0 +1,2 @@
+int: dimensions 3
+native_bool: ready sensor\sdl\GetSensorData(accelerometer axes dimensions)

@@ -1,0 +1,5 @@
+ReadGzoffset:
+    archive\zlib\gzFile: inputGzFile1
+    return: archive\zlib\z_off_t
+    run:
+        return: archive\zlib\gzoffset(inputGzFile1)

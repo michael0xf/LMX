@@ -1,0 +1,6 @@
+ReadUtLayernormAlloc:
+    int: d
+    tensor\utensil\ut_dev: dev
+    return: tensor\utensil\ut_layernorm
+    run:
+        return: tensor\utensil\ut_layernorm_alloc(d dev)

@@ -4,6 +4,8 @@
 # --toolchain tinycc --cc PATH --compiler-sha256 SHA [--compiler-arg=-BPATH].
 # Forward --case NAME for a short run, or omit --case for the full suite.
 # Explicit --cflag and --ldflag are forwarded as individual arguments.
+# For marked atomic units, pass --atomic-library ABSOLUTE_PATH and
+# --atomic-library-sha256 SHA. The checker selects the define per C unit.
 set -u
 toolchain=checked
 if [ "${1-}" = "--toolchain" ]; then

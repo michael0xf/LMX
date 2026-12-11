@@ -69,6 +69,7 @@ class CompilerConfigurationTest(unittest.TestCase):
             root = Path(tmp)
             work = {"case": "base", "directory": tmp}
             ctx = {"artifacts": {"c": {"path": str(root / "input.c")}}}
+            (root / "input.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
             compiler = checker.Compiler("/tools/tcc", "tcc", ("/tools/tcc", "-B/private"))
 
             def fake_compile(argv, directory, *args, **kwargs):

@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev")]
 
 from c99 import Compiler, PROFILES, native_compiler, native_flags
+import atomic_provider
 from tools.lmx_dev.new_sources import NAME, settings, source_set
 from tools.lmx_dev.process import execute
 from tools.lmx_dev.runner import Runner, machine_lock, sha, write_json
@@ -632,6 +633,37 @@ def compiler_identity_error(compiler: Compiler | None, compiler_sha: str | None,
     return None
 
 
+def reserved_atomic_define(arguments: list[str]) -> bool:
+    """Only the per-unit marker may select the libatomic implementation."""
+    name = "LMX_USE_LIBATOMIC"
+    for index, argument in enumerate(arguments):
+        if argument == "-D" and index + 1 < len(arguments):
+            value = arguments[index + 1]
+        elif argument.startswith("-D"):
+            value = argument[2:]
+        else:
+            continue
+        if value == name or value.startswith(name + "="):
+            return True
+    return False
+
+
+def reserved_atomic_link(arguments: list[str]) -> bool:
+    """The provider is linked only by per-unit policy, never by an ambiguous user flag."""
+    for index, argument in enumerate(arguments):
+        if argument == "-latomic" or argument.startswith("-l:libatomic.") or "libatomic.so" in argument:
+            return True
+        if argument == "-l" and index + 1 < len(arguments) and arguments[index + 1] == "atomic":
+            return True
+        if argument.startswith("-Wl,"):
+            parts = argument[4:].split(",")
+            if any(part == "-latomic" or part.startswith("-l:libatomic.") or "libatomic.so" in part
+                   or (part == "-l" and i + 1 < len(parts) and parts[i + 1] == "atomic")
+                   for i, part in enumerate(parts)):
+                return True
+    return False
+
+
 def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler, flags: list[str],
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
@@ -639,18 +671,60 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
     directory = Path(work["directory"])
     artifacts = ctx["artifacts"]
     executable = directory / ("program.exe" if os.name == "nt" else "program")
+    provider = getattr(args, "atomic_provider", None)
+    compile_flags, link_flags = list(flags), list(getattr(args, "ldflag", []))
+    marker = None
+    if compiler.family == "tcc":
+        try:
+            inspected = atomic_provider.inspect_c(Path(artifacts["c"]["path"]), artifacts["c"].get("sha256"))
+        except Exception as error:
+            work.update(stale=True, atomicInputError=str(error))
+            raise
+        marker = inspected["marker"]
+        work["atomic"] = {"marker": marker, "sourceSha256": inspected["sha256"]}
+        if marker and provider is None:
+            raise ValueError("TinyCC C unit uses atomics but no pinned --atomic-library was supplied")
+        if provider is not None:
+            try:
+                atomic_provider.check_provider(provider)
+            except Exception as error:
+                work.update(stale=True, atomicProviderError=str(error))
+                raise
+        if marker:
+            compile_flags.append("-DLMX_USE_LIBATOMIC=1")
+            link_flags.append(provider["path"])
+            work["atomic"]["provider"] = provider
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
-    compilation = process([*compiler.prefix, *flags, artifacts["c"]["path"], "-o", str(executable),
-                           *getattr(args, "ldflag", [])],
-                          directory, "compile", args.timeout, cancel,
-                          memory_floor=config.get("memory_floor_mb", 0))
+    try:
+        compilation = process([*compiler.prefix, *compile_flags, artifacts["c"]["path"], "-o", str(executable),
+                               *link_flags], directory, "compile", args.timeout, cancel,
+                              memory_floor=config.get("memory_floor_mb", 0))
+    finally:
+        if provider is not None:
+            try:
+                atomic_provider.check_provider(provider)
+            except Exception as error:
+                work.update(stale=True, atomicProviderError=str(error))
+        if compiler.family == "tcc":
+            try:
+                atomic_provider.inspect_c(Path(artifacts["c"]["path"]), inspected["sha256"])
+            except Exception as error:
+                work.update(stale=True, atomicInputError=str(error))
     compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
     log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
     compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
+    compilation.update(compileFlags=compile_flags, linkFlags=link_flags, atomicMarker=marker)
     work["compilation"] = compilation
     if not passed(compilation) or not executable.is_file():
         raise ValueError("Native C compilation did not complete successfully")
+    if work.get("atomicProviderError") or work.get("atomicInputError"):
+        raise ValueError("Atomic provider or generated C changed during compilation")
+    if compiler.family == "tcc" and (provider is not None or
+            (ctx.get("request", {}).get("target_os") == "linux" and
+             ctx.get("request", {}).get("data_model") == "lp64")):
+        soname = provider["soname"] if provider is not None else "libatomic.so.1"
+        work.setdefault("atomic", {})["elf"] = atomic_provider.inspect_elf(executable, soname, marker)
     work["executable"] = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
 
 
@@ -670,9 +744,21 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
         except Exception:
             work["stale"] = True
             raise
-        if current != before_case or sha(executable) != binary["sha256"]:
+        try:
+            executable_sha = sha(executable)
+        except OSError as error:
+            work.update(stale=True, inputCheckError=f"Executable unavailable before execution: {error}")
+            raise ValueError(work["inputCheckError"]) from error
+        if current != before_case or executable_sha != binary["sha256"]:
             work["stale"] = True
             raise ValueError("Source/producer bytes or this case's executable changed before its execution")
+        atomic_source = work.get("atomic", {}).get("sourceSha256")
+        if atomic_source is not None:
+            try:
+                atomic_provider.inspect_c(Path(ctx["artifacts"]["c"]["path"]), atomic_source)
+            except Exception as error:
+                work.update(stale=True, atomicInputError=str(error))
+                raise
         native_argv = [str(executable)]
         expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
         native_timeout = args.timeout
@@ -687,19 +773,45 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
         work["expectedExitCode"] = expected_exit
         variables = case_environment(name, not args.no_sanitizers)
         work["environment"] = variables
+        environment = {**os.environ, **variables}
+        provider = getattr(args, "atomic_provider", None)
+        uses_atomic = work.get("atomic", {}).get("marker") is True
+        if provider is not None:
+            try:
+                atomic_provider.check_provider(provider)
+                if uses_atomic:
+                    environment, receipt = atomic_provider.loader_preflight(executable, provider, directory, environment)
+                    work["atomic"]["loaderBefore"] = receipt
+            except Exception as error:
+                work.update(stale=True, atomicProviderError=str(error))
+                raise
         print(name + ": native execution", flush=True)
         execute_before = children_peak_rss_mb()
-        work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
-                                    env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
-        work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
-        # Always take the after-snapshot after a returned process, even if its
-        # exit code or diagnostic is wrong. Preserve the primary execution error.
         try:
-            _, after_case = source_inventory(entry, runner, target, cwd=directory)
-            work["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
-        except Exception as error:
-            work["stale"] = True
-            work["inputCheckError"] = str(error)
+            work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
+                                        env=environment, memory_floor=config.get("memory_floor_mb", 0))
+        finally:
+            if atomic_source is not None:
+                try:
+                    atomic_provider.inspect_c(Path(ctx["artifacts"]["c"]["path"]), atomic_source)
+                except Exception as error:
+                    work.update(stale=True, atomicInputError=str(error))
+            if provider is not None:
+                try:
+                    atomic_provider.check_provider(provider)
+                    if uses_atomic:
+                        _, receipt = atomic_provider.loader_preflight(executable, provider, directory, environment)
+                        work["atomic"]["loaderAfter"] = receipt
+                        if receipt != work["atomic"]["loaderBefore"]:
+                            raise ValueError("Atomic loader resolution changed during execution")
+                except Exception as error:
+                    work.update(stale=True, atomicProviderError=str(error))
+            try:
+                _, after_case = source_inventory(entry, runner, target, cwd=directory)
+                work["stale"] = bool(work.get("stale")) or after_case != before_case or sha(executable) != binary["sha256"]
+            except Exception as error:
+                work.update(stale=True, inputCheckError=str(error))
+        work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
         if (work["execution"].get("execution") != "completed"
                 or work["execution"].get("exitCode") != expected_exit):
             raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
@@ -848,7 +960,12 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             binary = translator["executable"]
             executable = Path(binary["path"])
             _, translator_inputs = source_inventory(translator["entry"], runner, target)
-            if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or sha(executable) != binary["sha256"]:
+            try:
+                executable_sha = sha(executable)
+            except OSError as error:
+                work.update(stale=True, translatorCheckError=f"Translator unavailable before lowering: {error}")
+                raise ValueError(work["translatorCheckError"]) from error
+            if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or executable_sha != binary["sha256"]:
                 work["stale"] = True
                 raise ValueError("The verified translator or its sources changed before lowering")
             request, case_inputs = source_inventory(entry, runner, target, cwd=directory)
@@ -860,20 +977,62 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             variables = case_environment("lower_case", not args.no_sanitizers)
             variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
             work["loweringEnvironment"] = variables
+            environment = {**os.environ, **variables}
+            provider = getattr(args, "atomic_provider", None)
+            translator_uses_atomic = translator.get("atomic", {}).get("marker") is True
+            if translator_uses_atomic and provider is None:
+                raise ValueError("The verified translator requires its pinned atomic provider")
+            if provider is not None:
+                try:
+                    atomic_provider.check_provider(provider)
+                    if translator_uses_atomic:
+                        environment, receipt = atomic_provider.loader_preflight(
+                            executable, provider, Path(translator["directory"]), environment)
+                        work["translatorAtomic"] = {"loaderBefore": receipt}
+                except Exception as error:
+                    work.update(stale=True, atomicProviderError=str(error))
+                    raise
             print(name + ": lowering by the draft (" + entry + ")", flush=True)
             lowering_before = children_peak_rss_mb()
-            lowering = process([str(executable)], directory, "lowering", args.timeout, cancel,
-                               env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
+            try:
+                lowering = process([str(executable)], directory, "lowering", args.timeout, cancel,
+                                   env=environment, memory_floor=config.get("memory_floor_mb", 0))
+            finally:
+                try:
+                    if sha(executable) != binary["sha256"]:
+                        work.update(stale=True, translatorCheckError="Translator executable changed during lowering")
+                except OSError as error:
+                    work.update(stale=True, translatorCheckError=f"Translator unavailable after lowering: {error}")
+                if provider is not None:
+                    try:
+                        atomic_provider.check_provider(provider)
+                        if translator_uses_atomic:
+                            _, receipt = atomic_provider.loader_preflight(
+                                executable, provider, Path(translator["directory"]), environment)
+                            work["translatorAtomic"]["loaderAfter"] = receipt
+                            if receipt != work["translatorAtomic"]["loaderBefore"]:
+                                raise ValueError("Translator atomic loader resolution changed during lowering")
+                    except Exception as error:
+                        work.update(stale=True, atomicProviderError=str(error))
             lowering["memory"] = stage_memory(lowering_before, children_peak_rss_mb())
             work["lowering"] = lowering
             if not passed(lowering) or not program.is_file() or program.stat().st_size == 0:
                 raise ValueError("The verified translator did not write C successfully")
+            if work.get("translatorCheckError"):
+                raise ValueError(work["translatorCheckError"])
+            if work.get("atomicProviderError"):
+                raise ValueError("Atomic provider changed during lowering: " + work["atomicProviderError"])
             c_file = {"path": str(program), "sha256": sha(program), "bytes": program.stat().st_size}
             work["artifacts"] = {"c": c_file}
             work["cComposition"] = c_composition(program)
             ctx = {"request": request, "before": case_inputs, "artifacts": work["artifacts"]}
             finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared=False)
-            if sha(executable) != binary["sha256"] or sha(program) != c_file["sha256"]:
+            try:
+                artifact_changed = sha(executable) != binary["sha256"] or sha(program) != c_file["sha256"]
+            except OSError as error:
+                work.update(stale=True, inputCheckError=f"Lowered artifact unavailable after execution: {error}")
+                raise ValueError(work["inputCheckError"]) from error
+            if artifact_changed:
                 work["stale"] = True
                 raise ValueError("The translator executable or the generated C changed during the lowered case")
         except Exception as error:
@@ -915,6 +1074,9 @@ def main(argv=None) -> int:
                         help="Add one explicit compile argument before the C source; repeatable.")
     parser.add_argument("--ldflag", action="append", default=[], metavar="FLAG",
                         help="Add one explicit link argument after the C source and output; repeatable.")
+    parser.add_argument("--atomic-library", type=Path,
+                        help="Pinned absolute GNU libatomic provider for marked TinyCC C units (Linux LP64 only).")
+    parser.add_argument("--atomic-library-sha256", help="Required SHA-256 of the selected atomic provider.")
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--profile", choices=PROFILES, default="checked",
                           help="checked (default) uses ASan and UBSan. fast and small are unsanitized.")
@@ -946,12 +1108,18 @@ def main(argv=None) -> int:
         parser.error("--require-compiler-family requires an explicit --cc")
     if (args.wrapper_arg or args.wrapper_sha256 is not None) and not args.compiler_wrapper:
         parser.error("--wrapper-arg and --wrapper-sha256 require --compiler-wrapper")
-    for option, digest in (("--compiler-sha256", args.compiler_sha256), ("--wrapper-sha256", args.wrapper_sha256)):
+    for option, digest in (("--compiler-sha256", args.compiler_sha256), ("--wrapper-sha256", args.wrapper_sha256),
+                           ("--atomic-library-sha256", args.atomic_library_sha256)):
         if digest is not None and (len(digest) != 64 or any(c not in "0123456789abcdefABCDEF" for c in digest)):
             parser.error(f"{option} must be a 64-digit SHA-256")
     if profile == "checked" and any(flag.startswith("-fno-sanitize=") for flag in
                                     args.wrapper_arg + args.compiler_arg + args.cflag + args.ldflag):
         parser.error("--profile checked cannot disable sanitizers")
+    user_compiler_arguments = args.wrapper_arg + args.compiler_arg + args.cflag + args.ldflag
+    if args.require_compiler_family == "tcc" and reserved_atomic_define(user_compiler_arguments):
+        parser.error("LMX_USE_LIBATOMIC is selected only by the C marker and pinned atomic provider")
+    if args.require_compiler_family == "tcc" and reserved_atomic_link(user_compiler_arguments):
+        parser.error("GNU libatomic is selected only through --atomic-library and the C marker")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
@@ -964,6 +1132,13 @@ def main(argv=None) -> int:
         parser.error("--translate-jobs above 1 needs fork: this host has none (Linux only)")
     if (args.target_os is None) != (args.data_model is None):
         parser.error("--target-os and --data-model are given together")
+    if (args.atomic_library is None) != (args.atomic_library_sha256 is None):
+        parser.error("--atomic-library and --atomic-library-sha256 are required together")
+    if args.atomic_library is not None and (not args.atomic_library.is_absolute() or os.name == "nt" or
+            args.target_os != "linux" or args.data_model != "lp64" or
+            args.require_compiler_family != "tcc" or not args.compiler_sha256):
+        parser.error("--atomic-library requires an absolute path, pinned TinyCC and explicit Linux LP64 target")
+    args.atomic_provider = None
     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
     if target is not None and (args.target_os == "win") != (os.name == "nt"):
         parser.error("--target-os must name the host platform: the verified executable runs on this host")
@@ -1014,6 +1189,7 @@ def main(argv=None) -> int:
     compiler_sha = None
     underlying = None
     underlying_sha = None
+    provider = None
     try:
         first, _ = source_inventory(entries[0], runner, target)
         report["target"] = {"dataModel": first["data_model"], "targetOs": first["target_os"]}
@@ -1023,6 +1199,9 @@ def main(argv=None) -> int:
         underlying, underlying_sha = select_compiler(profile, args.cc or os.environ.get("CC", "cc"),
                                                      args.compiler_arg, args.require_compiler_family,
                                                      args.compiler_sha256)
+        if underlying.family == "tcc" and (reserved_atomic_define(user_compiler_arguments) or
+                                            reserved_atomic_link(user_compiler_arguments)):
+            raise ValueError("TinyCC atomic flags are selected only by the C marker and pinned provider")
         compiler = wrap_compiler(underlying, args.compiler_wrapper, args.wrapper_arg)
         compiler_sha = sha(Path(compiler.driver)) if args.compiler_wrapper else underlying_sha
         if args.wrapper_sha256 is not None and compiler_sha.lower() != args.wrapper_sha256.lower():
@@ -1045,6 +1224,10 @@ def main(argv=None) -> int:
             raise ValueError("The C compiler did not report its version")
         version_text = Path(version["log"]).read_text(encoding="utf-8", errors="replace")
         verify_compiler_banner(args.require_compiler_family, version_text)
+        if args.atomic_library is not None:
+            provider = atomic_provider.resolve_provider(args.atomic_library, args.atomic_library_sha256)
+            args.atomic_provider = provider
+            report["atomicProvider"] = provider
         report["compiler"] = {"path": compiler.driver, "sha256": compiler_sha,
                               "family": compiler.family, "prefix": compiler.prefix, "versionPrefix": version_prefix,
                               "underlying": {"path": underlying.driver, "sha256": underlying_sha,
@@ -1074,6 +1257,11 @@ def main(argv=None) -> int:
         compiler_error = compiler_identity_error(compiler, compiler_sha, underlying, underlying_sha)
         if compiler_error:
             report.update(stale=True, compilerCheckError=compiler_error)
+        if provider is not None:
+            try:
+                atomic_provider.check_provider(provider)
+            except Exception as error:
+                report.update(stale=True, atomicProviderError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
                             and all(case["result"] == "passed" for case in report["cases"] + lowered) else "failed")

@@ -44,7 +44,7 @@ L1EmitExpr:
     # the declarations of the unit, given by the statement printer: a pointer to a record they declare is spelled with its name (H3)
     @lmx: unit_declarations 0
     @lmx: tls_registry 0
-    @int: tls_used 0
+    @L1CUses: c_uses 0
     @lmx: callee_root 0
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
@@ -267,8 +267,8 @@ L1EmitExpr:
                 word_text := chars + 2U
                 word_size := n - 2U
                 if: L1Headers\arena_registry_word_count\tls_field(arena tls_registry word_text word_size) != 0
-                    if: tls_used != 0
-                        \tls_used := 1
+                    if: c_uses != 0
+                        c_uses\tls := 1
                     if: word\add("LMX_TLS_PLACE(") != 0 || bytes\add(word_text word_size) != 0 || word\add(")") != 0
                         return: 1
                     return: operand_done\mark(was_deref)
@@ -290,6 +290,11 @@ L1EmitExpr:
         return: int
         write:
             if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                if: c_uses != 0
+                    @char: symbol chars + 2U
+                    size_t: count n - 2U
+                    if: L1Text\words\equals\text(symbol count "LMX_ATOMIC_LOAD") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_STORE") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_EXCHANGE") != 0
+                        c_uses\atomics := 1
                 return: bytes\add(chars + 2U n - 2U)
             return: bytes\add(chars n)
     ---

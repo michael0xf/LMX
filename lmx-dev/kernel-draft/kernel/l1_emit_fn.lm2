@@ -30,7 +30,7 @@ L1EmitFn:
     # the declarations of the unit, given by the unit writer: a head that names a Structure declared there is a record TYPE (see L1EmitStmt)
     @lmx: unit_declarations 0
     @lmx: tls_registry 0
-    @int: tls_used 0
+    @L1CUses: c_uses 0
     # the work of the binding of the unit (section 7q): every entry and every Structure the entries call is a function of the unit;
     # 0 where no work is given, and then only the exported members of the external groups are functions
     @BindingWork: work 0
@@ -211,7 +211,7 @@ L1EmitFn:
             size_t: count L1Graph\slots\count(code)
             @char: body 0
             if: count != 0U
-                body := L1EmitStmt\block_text(arena := arena, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := unit_body, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used)
+                body := L1EmitStmt\block_text(arena := arena, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := unit_body, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses)
                 if: body = 0
                     Memory\address\free(signature)
                     return: 0

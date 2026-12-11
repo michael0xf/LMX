@@ -15,11 +15,11 @@ from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, ana
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
-from runtime import CORE_PRELUDE, thread_local_declarations
+from runtime import ATOMIC_DECLARATIONS, CORE_PRELUDE, thread_local_declarations
 from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
-from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
+from ctables import (C_ATOMIC, C_ATOMIC_ADAPTER, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
                      STRUCT_TAGS, STRUCTURE_REFERENCE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from requirements import Requirements, validate_construction
@@ -931,6 +931,7 @@ class Backend:
     def compile(self, entry: Scope, observations: list[str]) -> str:
         from graph import GraphEmitter
         bodies = []
+        self.uses_atomic_adapter = False
         for method in self.program.methods:
             emitter = Body(self, method)
             result = self.method_result(method)
@@ -954,6 +955,8 @@ class Backend:
         for header in sorted(set(self.program.includes)):
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
+        if self.uses_atomic_adapter:
+            generated.append(ATOMIC_DECLARATIONS)
         generated.append(thread_local_declarations([
             (self.ctype(item.type), item.name) for item in self.program.c_tls.values()
         ]))
@@ -1235,6 +1238,9 @@ class Typing:
             return VOID
         if name in C_ATOMIC:
             returned = self.atomic_type(expr, env)
+        elif name in C_ATOMIC_ADAPTER:
+            self.positional(expr, C_ATOMIC_ADAPTER[name], f"c.{name} takes {C_ATOMIC_ADAPTER[name]} positional arguments")
+            returned = VOID
         elif name in C_RETURNS:
             returned = C_RETURNS[name]
         else:
@@ -1683,6 +1689,8 @@ class Body:
             return Value(f"((void)({subject.code}->parent = {cast}(uintptr_t)({parent.code})))", VOID)
         if name.startswith("lmx_callback_"):
             self.b.uses_callbacks = True
+        if name in C_ATOMIC_ADAPTER:
+            self.b.uses_atomic_adapter = True
         arguments = []
         for actual in expr.args[1:]:
             hint = Type("pointer", "", Type("scalar", "wchar_t") if actual.kind == "string" and actual.value.startswith("L") else CHAR) if actual.kind == "string" else None

@@ -83,6 +83,13 @@ L1UnitCheck:
             if: used_tls = 0 || c.strstr(used_tls "LMX_TLS_PLACE(tls_counter) = 11") = 0 || c.strstr(used_tls "&LMX_TLS_PLACE(tls_counter)") = 0 || c.strstr(used_tls "return LMX_TLS_PLACE(tls_counter)") = 0
                 return: 73
             Memory\address\free(used_tls)
+            @lmx: atomic_methods L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    atomic_probe:\n        int: state 0\n        int: next 7\n        c.LMX_ATOMIC_STORE(sizeof(int) @state @next c.LMX_ATOMIC_RELEASE)\n        return\n"))
+            if: atomic_methods = 0
+                return: 74
+            @char: used_atomics L1Unit\write(arena := arena, declarations := declarations, methods := atomic_methods, source := "unit.lm2")
+            if: used_atomics = 0 || c.strstr(unit_text "LMX_USE_LIBATOMIC") != 0 || c.strstr(used_atomics "extern void __atomic_store(size_t") = 0 || c.strstr(used_atomics "LMX_ATOMIC_STORE(sizeof(int), &state, &next, LMX_ATOMIC_RELEASE)") = 0
+                return: 75
+            Memory\address\free(used_atomics)
             # a declaration the header refuses (an external item belongs to the methods root): the unit is 0 and the rule is the header's
             @lmx: refused_declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_x:\n        return\n"))
             if: refused_declarations = 0

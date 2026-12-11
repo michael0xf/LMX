@@ -136,51 +136,64 @@ Memory:
         name_row:
             Counts\add\run(3)
         ---
+    # Supply the providers with the actual size, aligned place, and typed local buffers.
     flag:
         @int: flag
         return: int
         load:
-            return: c.__atomic_load_n(flag c.__ATOMIC_RELAXED)
+            int: loaded 0
+            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
         acquire:
-            return: c.__atomic_load_n(flag c.__ATOMIC_ACQUIRE)
+            int: loaded 0
+            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_ACQUIRE)
+            return: loaded
         ---
     flag_value:
         @int: flag
         int: value
         store:
-            c.__atomic_store_n(flag value c.__ATOMIC_RELAXED)
+            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELAXED)
         release:
-            c.__atomic_store_n(flag value c.__ATOMIC_RELEASE)
+            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELEASE)
         ---
     flag_value_to_int:
         @int: flag
         int: value
         return: int
         exchange:
-            return: c.__atomic_exchange_n(flag value c.__ATOMIC_ACQUIRE)
+            int: previous 0
+            c.LMX_ATOMIC_EXCHANGE(sizeof(int) flag @value @previous c.LMX_ATOMIC_ACQUIRE)
+            return: previous
         ---
     counter:
         @size_t: counter
         return: size_t
         load:
-            return: c.__atomic_load_n(counter c.__ATOMIC_RELAXED)
+            size_t: loaded 0
+            c.LMX_ATOMIC_LOAD(sizeof(size_t) counter @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
         ---
     counter_value:
         @size_t: counter
         size_t: value
         store:
-            c.__atomic_store_n(counter value c.__ATOMIC_RELAXED)
+            c.LMX_ATOMIC_STORE(sizeof(size_t) counter @value c.LMX_ATOMIC_RELAXED)
         ---
     cell:
         @: cell
         return: @
         load:
-            return: c.__atomic_load_n((cast: (@@) cell) c.__ATOMIC_RELAXED)
+            @: loaded 0
+            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
         acquire:
-            return: c.__atomic_load_n((cast: (@@) cell) c.__ATOMIC_ACQUIRE)
+            @: loaded 0
+            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_ACQUIRE)
+            return: loaded
         ---
     cell_value:
         @: cell
         @: value
         release:
-            c.__atomic_store_n((cast: (@@) cell) value c.__ATOMIC_RELEASE)
+            c.LMX_ATOMIC_STORE(sizeof(@) (cast: (@@) cell) @value c.LMX_ATOMIC_RELEASE)

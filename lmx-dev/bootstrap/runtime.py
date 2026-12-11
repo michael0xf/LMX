@@ -748,6 +748,30 @@ static void lm_comment(LmContext *context, Lmx *owner, size_t index, size_t plac
 '''
 
 
+ATOMIC_DECLARATIONS = r"""
+/* LMX atomic operations used by this translation unit. */
+#if defined(LMX_USE_LIBATOMIC) && LMX_USE_LIBATOMIC
+/* GNU libatomic generic ABI, with an explicit object size and typed buffers. */
+extern void __atomic_load(size_t, const volatile void *, void *, int);
+extern void __atomic_store(size_t, volatile void *, void *, int);
+extern void __atomic_exchange(size_t, volatile void *, void *, void *, int);
+#define LMX_ATOMIC_RELAXED 0
+#define LMX_ATOMIC_ACQUIRE 2
+#define LMX_ATOMIC_RELEASE 3
+#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(size, place, result, order)
+#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(size, place, value, order)
+#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(size, place, value, result, order)
+#else
+#define LMX_ATOMIC_RELAXED __ATOMIC_RELAXED
+#define LMX_ATOMIC_ACQUIRE __ATOMIC_ACQUIRE
+#define LMX_ATOMIC_RELEASE __ATOMIC_RELEASE
+#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(place, result, order)
+#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(place, value, order)
+#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(place, value, result, order)
+#endif
+"""
+
+
 def thread_local_declarations(fields: list[tuple[str, str]]) -> str:
     """Emit one set of typed places for LMX TLS declarations and runtime counters."""
     fields = [

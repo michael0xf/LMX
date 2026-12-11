@@ -622,6 +622,10 @@ layout:
         size_t: at
         size_t: column
         @char: text
+    # the C facilities requested by the bodies emitted for a unit
+    L1CUses:
+        int: tls
+        int: atomics
     # a job of the expression printer (L1EmitExpr): a stream, group, square, call, actual or cast body open in the walk, with
     # its list, the next cell of it, its operands and operators written so far, and whether a dereference stands before it
     L1ExprJob:

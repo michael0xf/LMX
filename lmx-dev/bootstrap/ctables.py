@@ -51,6 +51,8 @@ C_CONSTANTS.update({"SIZE_MAX": SIZE, "NULL": Type("pointer"),
                     "stdin": Type("pointer", "", Type("c", "FILE")),
                     "stdout": Type("pointer", "", Type("c", "FILE")),
                     "stderr": Type("pointer", "", Type("c", "FILE"))})
+C_ATOMIC_ADAPTER = {"LMX_ATOMIC_LOAD": 4, "LMX_ATOMIC_STORE": 4, "LMX_ATOMIC_EXCHANGE": 5}
+C_CONSTANTS.update({name: INT for name in ("LMX_ATOMIC_RELAXED", "LMX_ATOMIC_ACQUIRE", "LMX_ATOMIC_RELEASE")})
 C_ATOMIC = {"__atomic_load_n": 2, "__atomic_exchange_n": 3, "__atomic_store_n": 3,
             "__atomic_fetch_add": 3, "__atomic_fetch_sub": 3}
 C_CONSTANTS.update({name: INT for name in ("__ATOMIC_RELAXED", "__ATOMIC_ACQUIRE", "__ATOMIC_RELEASE", "__ATOMIC_ACQ_REL", "__ATOMIC_SEQ_CST")})

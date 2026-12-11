@@ -256,6 +256,12 @@ L1Receivers:
             return: 0
         return: out
     ---
+    # The two C providers take the same typed caller buffers. Only used operations need these declarations.
+    atomic_text:
+        return: @char
+        unit:
+            return: "/* LMX atomic operations used by this translation unit. */\n#if defined(LMX_USE_LIBATOMIC) && LMX_USE_LIBATOMIC\n/* GNU libatomic generic ABI, with an explicit object size and typed buffers. */\nextern void __atomic_load(size_t, const volatile void *, void *, int);\nextern void __atomic_store(size_t, volatile void *, void *, int);\nextern void __atomic_exchange(size_t, volatile void *, void *, void *, int);\n#define LMX_ATOMIC_RELAXED 0\n#define LMX_ATOMIC_ACQUIRE 2\n#define LMX_ATOMIC_RELEASE 3\n#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(size, place, result, order)\n#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(size, place, value, order)\n#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(size, place, value, result, order)\n#else\n#define LMX_ATOMIC_RELAXED __ATOMIC_RELAXED\n#define LMX_ATOMIC_ACQUIRE __ATOMIC_ACQUIRE\n#define LMX_ATOMIC_RELEASE __ATOMIC_RELEASE\n#define LMX_ATOMIC_LOAD(size, place, result, order) __atomic_load(place, result, order)\n#define LMX_ATOMIC_STORE(size, place, value, order) __atomic_store(place, value, order)\n#define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(place, value, result, order)\n#endif\n"
+    ---
     tls_fields:
         @lmx: registry
         int: native

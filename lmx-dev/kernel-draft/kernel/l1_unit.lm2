@@ -28,23 +28,26 @@ L1Unit:
             Memory\address\free(head)
             return: 0
         @lmx: tls_registry L1Headers\arena_unit\tls(arena declarations)
-        int: tls_used 0
-        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, unit_declarations := declarations, tls_registry := tls_registry, tls_used := @tls_used, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
+        L1CUses: c_uses sys\c\zero(c.L1CUses)
+        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, unit_declarations := declarations, tls_registry := tls_registry, c_uses := @c_uses, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
         if: functions = 0
             Memory\address\free(head)
             Memory\address\free(statics)
             return: 0
         @char: places 0
-        @char: unit_out 0
-        if: tls_used != 0
+        if: c_uses\tls != 0
             places := L1Receivers\tls_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)
-            if: places != 0
-                unit_out := join\text(head := head places := places statics := statics functions := functions)
-                Memory\address\free(places)
         else:
             if: process_entry != 0
                 places := "#define LMX_TLS_RELEASE() ((void)0)\n"
-            unit_out := join\text(head := head places := places statics := statics functions := functions)
+        @char: atomics 0
+        if: c_uses\atomics != 0
+            atomics := L1Receivers\atomic_text\unit()
+        @char: unit_out 0
+        if: c_uses\tls = 0 || places != 0
+            unit_out := join\text(head := head places := places atomics := atomics statics := statics functions := functions)
+        if: c_uses\tls != 0 && places != 0
+            Memory\address\free(places)
         Memory\address\free(head)
         Memory\address\free(statics)
         Memory\address\free(functions)
@@ -78,10 +81,11 @@ L1Unit:
             return: 0
         ---
     ---
-    # the four texts in one new text: the head, the places (0 without tls), the statics, a blank line, and the functions (0 when the memory is out)
+    # Join the declarations and any required C providers before the prototypes and function bodies.
     join:
         @char: head
         @char: places
+        @char: atomics 0
         @char: statics
         @char: functions
         return: @char
@@ -90,18 +94,23 @@ L1Unit:
             size_t: places_size 0U
             if: places != 0
                 places_size := Memory\text\measure(places)
+            size_t: atomics_size 0U
+            if: atomics != 0
+                atomics_size := Memory\text\measure(atomics)
             size_t: statics_size Memory\text\measure(statics)
             size_t: functions_size Memory\text\measure(functions)
-            size_t: total head_size + places_size + statics_size + 1U + functions_size
+            size_t: total head_size + places_size + atomics_size + statics_size + 1U + functions_size
             @char: joined (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
             if: joined = 0
                 return: 0
             Memory\destination_source_count\copy(joined head head_size)
-            if: places_size != 0
-                Memory\destination_source_count\copy(joined + head_size places places_size)
-            Memory\destination_source_count\copy(joined + head_size + places_size statics statics_size)
-            joined[head_size + places_size + statics_size] := 10
-            Memory\destination_source_count\copy(joined + head_size + places_size + statics_size + 1U functions functions_size)
+            Memory\destination_source_count\copy(joined + head_size places places_size)
+            size_t: after_places head_size + places_size
+            Memory\destination_source_count\copy(joined + after_places atomics atomics_size)
+            size_t: after_atomics after_places + atomics_size
+            Memory\destination_source_count\copy(joined + after_atomics statics statics_size)
+            joined[after_atomics + statics_size] := 10
+            Memory\destination_source_count\copy(joined + after_atomics + statics_size + 1U functions functions_size)
             joined[total] := 0
             return: joined
         ---

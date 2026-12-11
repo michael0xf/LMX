@@ -591,6 +591,38 @@ Expression:
         group:
             walk\refusal := refusal
             @BindingWalk: binding walk\binding
+            # A ROLE provider must bind deferred occurrences before grouping may expose them as values.
+            if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
+                return: 1
+            return: collect()
+        # For a private provisional Binding walk only: deferred fields or exit statements already
+        # logged as opaque operands may be grouped with ordinary operators and actual matching. Its rows are
+        # temporary facts for selecting each receiving role, never a completed Expression walk.
+        # The caller discards this walk before binding the selected children and regroups after
+        # every deferred occurrence has been resolved. No user expression is evaluated here.
+        provisional_outer:
+            if: walk = 0 || refusal = 0 || walk\binding = 0
+                return: 1
+            if: (walk\binding\provisional = 0 && walk\binding\exit_provisional = 0) || walk\binding\provisional_failed != 0 || walk\binding\exit_failed != 0
+                return: 1
+            if: walk\binding\deferred_count = 0U && walk\binding\address_count = 0U && walk\binding\exit_count = 0U
+                return: 1
+            if: (walk\binding\deferred_count != 0U || walk\binding\address_count != 0U) && walk\binding\provisional = 0
+                return: 1
+            if: walk\binding\exit_count != 0U && walk\binding\exit_provisional = 0
+                return: 1
+            if: walk\binding\deferred_count > walk\binding\deferred_room || (walk\binding\deferred_count != 0U && walk\binding\deferred = 0)
+                return: 1
+            if: walk\binding\address_count > walk\binding\address_room || (walk\binding\address_count != 0U && walk\binding\addresses = 0)
+                return: 1
+            if: walk\binding\exit_count > walk\binding\exit_room || (walk\binding\exit_count != 0U && walk\binding\exit_sources = 0)
+                return: 1
+            if: walk\nodes != 0 || walk\values != 0 || walk\roots != 0 || walk\actuals != 0 || walk\lists != 0 || walk\operands != 0 || walk\steps != 0
+                return: 1
+            walk\refusal := refusal
+            return: collect()
+        collect:
+            @BindingWalk: binding walk\binding
             size_t: count binding\list_count
             size_t: widest 0U
             size_t: i 0U
@@ -1371,6 +1403,80 @@ Expression:
                 return: 0
             return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
     ---
+    walk_deferred_to_ref_slot:
+        @ExpressionWalk: walk
+        size_t: deferred
+        return: @@
+        # Resolve an opaque occurrence against the ordinary matched actuals of a private outer
+        # grouping. A returned slot is the receiving formal, not proof of TYPE compatibility.
+        # Unknown, nested and ambiguous uses are left for a later ROLE provider.
+        formal:
+            if: walk = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred = 0 || deferred >= walk\binding\deferred_count || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @@: source walk\binding\deferred[deferred]\slot
+            if: source = 0
+                return: 0
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual_node != 0U && actual_node <= walk\node_count
+                                actual_node := Expression\walk_node_to_size_t\unwrapped(walk actual_node)
+                                if: actual_node != 0U && actual_node <= walk\node_count && walk\nodes[actual_node - 1U]\slot = source
+                                    if: found != 0
+                                        return: 0
+                                    found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                    if: found = 0
+                                        return: 0
+                            at := at + 1U
+                list := list + 1U
+            return: found
+    ---
+    walk_slot_to_ref_formal:
+        @ExpressionWalk: walk
+        @@: source
+        return: @@
+        # The receiving formal of one direct element of a free-square actual. This is a
+        # structural ROLE query only: the caller must separately admit its Array TYPE.
+        # An index, nested expression, unknown call, or duplicate occurrence is not admitted.
+        square_element:
+            if: walk = 0 || source = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @KernelArena: arena walk\binding\arena
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual != 0U && actual <= walk\node_count
+                                actual := Expression\walk_node_to_size_t\unwrapped(walk actual)
+                                if: actual != 0U && actual <= walk\node_count
+                                    @ExpressionNode: square walk\nodes + (actual - 1U)
+                                    if: square\form = Expression\forms\operand && Printer\arena_place\field(arena square\slot) = Printer\field\square && square\opens != 0U && square\opens <= walk\binding\list_count && walk\binding\lists[square\opens - 1U]\squared = 1
+                                        @ExpressionRoots: elements walk\lists + (square\opens - 1U)
+                                        size_t: k 0U
+                                        while: k < elements\count
+                                            size_t: item walk\roots[elements\first + k]
+                                            if: item != 0U && item <= walk\node_count && walk\nodes[item - 1U]\form = Expression\forms\operand && walk\nodes[item - 1U]\slot = source && Printer\arena_place\field(arena source) = Printer\field\atom
+                                                if: found != 0
+                                                    return: 0
+                                                found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                                if: found = 0
+                                                    return: 0
+                                            k := k + 1U
+                            at := at + 1U
+                list := list + 1U
+            return: found
+    ---
     walk_owner_at_to_lmx:
         @ExpressionWalk: walk
         size_t: owner
@@ -1384,3 +1490,196 @@ Expression:
             @BindingWalk: binding walk\binding
             @KernelArena: arena binding\arena
             return: Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))
+    ---
+    # The caller supplies a freshly and successfully grouped private walk. Its
+    # graph and both walks stay held and unchanged until the consumer closes its
+    # catalogue. The returned rows and heads belong to the caller, including on
+    # success with no exit occurrences. No opaque exit body is visited here.
+    walk_rows_count_heads_to_int:
+        @ExpressionWalk: walk
+        @@BindingExitBoundary: out_rows
+        @size_t: out_count
+        @@size_t: out_heads
+        return: int
+        boundaries:
+            if: out_rows = 0 || out_count = 0 || out_heads = 0
+                return: 1
+            \out_rows := 0,
+            \out_count := 0U,
+            \out_heads := 0
+            if: walk = 0 || walk\binding = 0 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0
+                return: 1
+            @BindingWalk: binding walk\binding
+            size_t: count binding\list_count
+            size_t: maximum (cast: (size_t) -1)
+            if: count = 0U || binding\lists = 0 || binding\fields = 0 || count > maximum / sizeof(BindingExitBoundary) || count > maximum / sizeof(size_t) || walk\root_count = maximum || walk\root_count + 1U > maximum / sizeof(size_t)
+                return: 1
+            if: binding\exit_count > binding\exit_room || (binding\exit_count != 0U && (binding\exit_sources = 0 || binding\exit_provisional = 0 || binding\exit_failed != 0))
+                return: 1
+            @BindingExitBoundary: rows (cast: (@BindingExitBoundary) Memory\count_size\allocate(count sizeof(BindingExitBoundary)))
+            @size_t: heads (cast: (@size_t) Memory\count_size\allocate(walk\root_count + 1U sizeof(size_t)))
+            @size_t: queue (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
+            @size_t: skips (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
+            if: rows = 0 || heads = 0 || queue = 0 || skips = 0
+                Memory\address\free(rows)
+                Memory\address\free(heads)
+                Memory\address\free(queue)
+                Memory\address\free(skips)
+                return: 2
+            size_t: produced 0U
+            int: status Expression\walk_rows_heads_queue_skips_count_to_int\boundary_fill(walk rows heads queue skips @produced)
+            Memory\address\free(queue)
+            Memory\address\free(skips)
+            if: status != 0
+                Memory\address\free(rows)
+                Memory\address\free(heads)
+                return: status
+            \out_rows := rows,
+            \out_count := produced,
+            \out_heads := heads
+            return: 0
+    ---
+    walk_row_node_to_size_t:
+        @ExpressionWalk: walk
+        size_t: row_number
+        size_t: number
+        return: size_t
+        # One plus physical source index, zero on an inconsistent row.
+        boundary_index:
+            if: row_number >= walk\binding\list_count || number = 0U || number > walk\node_count
+                return: 0U
+            @BindingList: row walk\binding\lists + row_number
+            if: row\list = 0 || row\count != length(row\list) || row\first > walk\binding\field_count || row\count > walk\binding\field_count - row\first || (row\count != 0U && row\list\storage = 0)
+                return: 0U
+            @@: slot Expression\walk_node_to_ref\first(walk number)
+            size_t: i 0U
+            while: i < row\count
+                if: walk\binding\fields[row\first + i]\slot != (cast: (@@) row\list\storage) + i
+                    return: 0U
+                if: walk\binding\fields[row\first + i]\slot = slot
+                    return: i + 1U
+                i := i + 1U
+            return: 0U
+    ---
+    walk_rows_heads_queue_skips_count_to_int:
+        @ExpressionWalk: walk
+        @BindingExitBoundary: rows
+        @size_t: heads
+        @size_t: queue
+        @size_t: skips
+        @size_t: result
+        return: int
+        boundary_fill:
+            @BindingWalk: binding walk\binding
+            @KernelArena: arena binding\arena
+            size_t: root binding\list_count
+            size_t: i 0U
+            while: i < binding\list_count
+                @BindingList: candidate binding\lists + i
+                if: candidate\list = binding\code && candidate\coded != 0 && candidate\opener = 0 && candidate\members = 0
+                    if: root != binding\list_count
+                        return: 1
+                    root := i
+                i := i + 1U
+            if: root = binding\list_count
+                return: 1
+            queue[0] := root
+            size_t: blocks 1U
+            size_t: used 0U
+            size_t: current 0U
+            while: current < blocks
+                size_t: source_row queue[current]
+                @BindingList: source binding\lists + source_row
+                @ExpressionRoots: roots walk\lists + source_row
+                if: source\list = 0 || roots\first > walk\root_count || roots\count > walk\root_count - roots\first || skips[current] > roots\count
+                    return: 1
+                @BindingExitBoundary: output rows + current
+                output\list := source\list,
+                output\end := length(source\list),
+                output\statements := heads + used
+                size_t: k skips[current]
+                if: k = roots\count
+                    output\start := output\end
+                else:
+                    size_t: first Expression\walk_row_node_to_size_t\boundary_index(walk source_row walk\roots[roots\first + k])
+                    if: first = 0U
+                        return: 1
+                    output\start := first - 1U
+                while: k < roots\count
+                    size_t: number walk\roots[roots\first + k]
+                    size_t: index Expression\walk_row_node_to_size_t\boundary_index(walk source_row number)
+                    if: index = 0U || used >= walk\root_count || (output\count != 0U && heads[used - 1U] >= index - 1U)
+                        return: 1
+                    heads[used] := index - 1U
+                    used := used + 1U,
+                    output\count := output\count + 1U
+                    @ExpressionNode: item_node walk\nodes + (number - 1U)
+                    if: item_node\form = Expression\forms\operand && item_node\slot != 0
+                        int: shape Printer\arena_place\field(arena item_node\slot)
+                        if: shape = Printer\field\group && item_node\opens != 0U
+                            return: 1
+                        if: shape = Printer\field\frame
+                            @lmx: name Names\arena_slot\lookup(arena item_node\slot)
+                            int: control 0
+                            if: Printer\arena_name_word\equals(arena name "if") != 0 || Printer\arena_name_word\equals(arena name "while") != 0
+                                control := 1
+                            if: Printer\arena_name_word\equals(arena name "else") != 0
+                                control := 2
+                            if: Printer\arena_name_word\equals(arena name "os") != 0
+                                control := 3
+                            if: control != 0
+                                if: item_node\opens = 0U || item_node\opens > binding\list_count || blocks >= binding\list_count
+                                    return: 1
+                                size_t: child item_node\opens - 1U
+                                @BindingList: opened binding\lists + child
+                                if: opened\coded = 0 || opened\members != 0 || opened\opener != item_node\slot || walk\lists[child]\owner != number || opened\class != Binding\classes\plain
+                                    return: 1
+                                @@: control_slot item_node\slot
+                                @lmx: body (cast: (@lmx) \control_slot)
+                                if: control = 3
+                                    @@: selected Binding\walk_receiver_to_ref\chosen(binding body)
+                                    if: selected = 0 || opened\list != (cast: (@lmx) \selected)
+                                        return: 1
+                                else:
+                                    if: opened\list != body
+                                        return: 1
+                                size_t: prior 0U
+                                while: prior < blocks
+                                    if: queue[prior] = child
+                                        return: 1
+                                    prior := prior + 1U
+                                queue[blocks] := child,
+                                rows[blocks]\parent := current + 1U
+                                if: control = 1
+                                    skips[blocks] := 1U
+                                blocks := blocks + 1U
+                    k := k + 1U
+                current := current + 1U
+            # Each opaque exit is exactly one outer statement, never a child of
+            # an expression or a condition. Its list has not been entered.
+            i := 0U
+            while: i < binding\exit_count
+                @BindingExitSource: occurrence binding\exit_sources + i
+                if: occurrence\state != BindingExit\states\pending || occurrence\list >= binding\list_count || occurrence\slot = 0 || occurrence\role < BindingExit\roles\handler || occurrence\role > BindingExit\roles\cleanup
+                    return: 1
+                size_t: matches 0U
+                size_t: block 0U
+                while: block < blocks
+                    if: queue[block] = occurrence\list
+                        @BindingList: source binding\lists + queue[block]
+                        @ExpressionRoots: roots walk\lists + queue[block]
+                        if: source\list != occurrence\container || occurrence\index >= source\count || source\list\storage = 0 || occurrence\slot != (cast: (@@) source\list\storage) + occurrence\index || binding\fields[source\first + occurrence\index]\opens != 0U
+                            return: 1
+                        size_t: k skips[block]
+                        while: k < roots\count
+                            size_t: number walk\roots[roots\first + k]
+                            @ExpressionNode: item_node walk\nodes + (number - 1U)
+                            if: item_node\slot = occurrence\slot && item_node\form = Expression\forms\operand && item_node\opens = 0U
+                                matches := matches + 1U
+                            k := k + 1U
+                    block := block + 1U
+                if: matches != 1U
+                    return: 1
+                i := i + 1U
+            \result := blocks
+            return: 0

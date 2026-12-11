@@ -86,6 +86,28 @@ Binding:
         int: depth 5
         int: qualifier 6
     ---
+    # The first stage records an occurrence without deciding how its consumer reads it.
+    deferred_state:
+        int: pending 1
+        int: attached 2
+    ---
+    address_state:
+        int: pending 1
+        int: confirmed 2
+    deferred_role:
+        int: unknown 0
+        int: value 1
+        int: place 2
+        int: data 3
+        int: body 4
+        int: type 5
+    deferred_address:
+        int: unknown 0
+        int: data 1
+        # Signature admission alone is not CODE reach. A later worklist API must distinguish a known call, an explicit entry,
+        # and a native callback operation that requires an ABI bridge.
+        int: signature 2
+    ---
     int_to_char:
         int: code
         return: @char
@@ -279,7 +301,9 @@ Binding:
                     return: 1
                 return: Admission\arena_value_name\square(arena, (cast: (@byte) parts[0]), first)
             size_t: ats Builder\word\ats(name)
-            if: ats != 0U && ats < length(name)
+            # Any written pointer prefix is already a TYPE spelling. Do not
+            # allocate pointer TYPE records just to answer this predicate.
+            if: ats != 0U
                 return: 1
             if: Builder\arena_word\base(arena name) != 0
                 return: 1
@@ -297,6 +321,8 @@ Binding:
         # are added to work where one is given. The results and the log of the lists stay from one call to the next: a unit that is
         # bound from several entries is read from one walk, and what the entries bind is keyed by slots, which are not the same
         bind:
+            if: (walk\provisional != 0 || walk\exit_provisional != 0) && walk\work != 0
+                return: 1
             walk\group := group
             walk\code := code
             walk\refusal := refusal
@@ -304,6 +330,41 @@ Binding:
             int: outcome Binding\walk_list_to_int\visit(walk group 0)
             if: outcome = 0
                 outcome := Binding\walk_list_to_int\visit(walk code 1)
+            return: outcome
+        # Only the internal generated-L1 pipeline may opt in. The ordinary source bind stays unchanged.
+        bind_l1:
+            if: walk = 0 || walk\provisional != 0 || walk\l1_controls != 0
+                return: 1
+            walk\l1_controls := 1
+            int: outcome bind()
+            walk\l1_controls := 0
+            return: outcome
+        # Outer grouping only. Both the walk and work must be fresh and private; no caller may publish work until every
+        # deferred occurrence has been resolved, attached and checked. Releasing either after refusal is the caller's duty.
+        provisional:
+            if: walk = 0 || group = 0 || code = 0 || refusal = 0 || work = 0
+                return: 1
+            if: walk\provisional != 0 || walk\work != 0 || walk\result_count != 0U || walk\list_count != 0U || walk\field_count != 0U || walk\deferred_count != 0U
+                return: 1
+            if: work\items != 0 || work\count != 0U || work\room != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U
+                return: 1
+            walk\provisional := 1
+            return: bind()
+        # Private outer walk only. Exit bodies are not visited and this work
+        # must not be published until ordinary grouping and role attachment.
+        exit_outer:
+            if: walk = 0 || group = 0 || code = 0 || refusal = 0 || work = 0
+                return: 1
+            if: walk\provisional != 0 || walk\exit_provisional != 0 || walk\l1_controls != 0 || walk\work != 0 || walk\result_count != 0U || walk\list_count != 0U || walk\field_count != 0U || walk\deferred_count != 0U || walk\address_count != 0U || walk\exit_sources != 0 || walk\exit_count != 0U || walk\exit_room != 0U || walk\exit_failed != 0 || walk\exit_failed_slot != 0
+                return: 1
+            if: work\items != 0 || work\count != 0U || work\room != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U
+                return: 1
+            walk\exit_provisional := 1
+            int: outcome bind()
+            if: outcome != 0
+                walk\exit_failed := 1
+                if: refusal\slot != 0
+                    walk\exit_failed_slot := refusal\slot
             return: outcome
     ---
     walk_list_to_int:
@@ -439,11 +500,341 @@ Binding:
                 field\class := Binding\fields\skipped
                 field\after := Binding\fields\skipped
                 field\opens := 0U
+                field\deferred := 0U
                 i := i + 1U
             frame\first := walk\field_count
             frame\row := walk\list_count
             walk\field_count := walk\field_count + count
             walk\list_count := walk\list_count + 1U
+            return: 0
+    ---
+    walk_frame_index_to_int:
+        @BindingWalk: walk
+        size_t: frame_index
+        size_t: index
+        return: int
+        # Register a source occurrence, not its children. The caller holds the source graph and its storage unchanged
+        # throughout the walk. Indices into Binding tables stay valid when those tables move; no table pointer is kept.
+        # 0 registered, 1 invalid or already registered, -1 where the table cannot grow. A refusal cannot publish work.
+        defer:
+            if: walk = 0 || walk\frames = 0 || walk\fields = 0 || walk\lists = 0 || frame_index > walk\depth || frame_index >= walk\room
+                return: 1
+            @BindingFrame: frame walk\frames + frame_index
+            if: frame\list = 0 || frame\list\storage = 0 || index >= length(frame\list) || frame\row >= walk\list_count
+                return: 1
+            if: walk\lists[frame\row]\list != frame\list || walk\lists[frame\row]\first != frame\first || walk\lists[frame\row]\count != length(frame\list) || frame\first >= walk\field_count || index >= walk\field_count - frame\first
+                return: 1
+            size_t: field_index frame\first + index
+            @@: slot (cast: (@@) frame\list\storage) + index
+            if: walk\fields[field_index]\slot != slot || walk\fields[field_index]\deferred != 0U || walk\deferred_count > walk\deferred_room
+                return: 1
+            if: walk\deferred_count != 0U && walk\deferred = 0
+                return: 1
+            size_t: maximum (cast: (size_t) -1)
+            if: walk\deferred_count = maximum
+                return: -1
+            if: walk\deferred_count = walk\deferred_room
+                size_t: room 8U
+                if: walk\deferred_room != 0U
+                    if: walk\deferred_room > maximum / 2U
+                        return: -1
+                    room := 2U * walk\deferred_room
+                if: room > maximum / sizeof(BindingDeferred)
+                    return: -1
+                @BindingDeferred: grown (cast: (@BindingDeferred) Memory\count_size\allocate(room sizeof(BindingDeferred)))
+                if: grown = 0
+                    return: -1
+                if: walk\deferred_count != 0U
+                    Memory\destination_source_count\copy(grown walk\deferred walk\deferred_count * sizeof(BindingDeferred))
+                Memory\address\free(walk\deferred)
+                walk\deferred := grown,
+                walk\deferred_room := room
+            if: walk\deferred = 0
+                return: 1
+            size_t: position walk\deferred_count
+            @BindingDeferred: made walk\deferred + position
+            made\slot := slot,
+            made\container := frame\list,
+            made\lexical_code := walk\code,
+            made\list := frame\row,
+            made\coded := walk\coded,
+            made\state := Binding\deferred_state\pending,
+            made\role := Binding\deferred_role\unknown,
+            made\address_use := Binding\deferred_address\unknown
+            walk\fields[field_index]\deferred := position + 1U,
+            walk\deferred_count := position + 1U
+            return: 0
+    ---
+    walk_key_to_int:
+        @BindingWalk: walk
+        @@: key
+        return: int
+        # Syntactic candidate only. Expression must later prove it is a complete immediate Array actual element.
+        square_address:
+            if: walk\provisional = 0 || walk\provisional_array_child != 0 || walk\frames = 0 || walk\depth >= walk\room || key = 0
+                return: 0
+            @BindingFrame: top walk\frames + walk\depth
+            if: top\squared != 1 || top\step != 0 || top\list = 0 || top\next = 0U || top\next > length(top\list) || key != (cast: (@@) top\list\storage) + (top\next - 1U)
+                return: 0
+            @lmx: name Names\arena_slot\lookup(walk\arena key)
+            if: name = 0 || Builder\word\ats(name) = 0U
+                return: 0
+            size_t: after Binding\arena_list_at_to_size_t\after(walk\arena top\list top\next)
+            if: after < length(top\list) && Binding\arena_place_to_int\backslash(walk\arena (cast: (@@) top\list\storage) + after) != 0
+                return: 0
+            return: 1
+        record_square_address:
+            if: walk\slot = 0 || walk\container = 0 || walk\frames[walk\depth]\row >= walk\list_count
+                return: 1
+            size_t: maximum (cast: (size_t) -1)
+            if: walk\address_count = maximum || walk\address_count > walk\address_room
+                return: -1
+            if: walk\address_count = walk\address_room
+                size_t: room 8U
+                if: walk\address_room != 0U
+                    if: walk\address_room > maximum / 2U
+                        return: -1
+                    room := 2U * walk\address_room
+                if: room > maximum / sizeof(BindingAddress)
+                    return: -1
+                @BindingAddress: grown (cast: (@BindingAddress) Memory\count_size\allocate(room sizeof(BindingAddress)))
+                if: grown = 0
+                    return: -1
+                if: walk\address_count != 0U
+                    if: walk\addresses = 0
+                        Memory\address\free(grown)
+                        return: 1
+                    Memory\destination_source_count\copy(grown walk\addresses walk\address_count * sizeof(BindingAddress))
+                Memory\address\free(walk\addresses)
+                walk\addresses := grown,
+                walk\address_room := room
+            if: walk\addresses = 0
+                return: 1
+            @BindingAddress: item walk\addresses + walk\address_count
+            item\source := key,
+            item\target := walk\slot,
+            item\target_container := walk\container,
+            item\list := walk\frames[walk\depth]\row,
+            item\state := Binding\address_state\pending,
+            walk\address_count := walk\address_count + 1U
+            return: 0
+    ---
+    # Capture only an outer CODE occurrence. Its descendants and their work
+    # remain untouched until an ordinary grouping/ROLE provider selects them.
+    walk_frame_role_to_int:
+        @BindingWalk: walk
+        @BindingFrame: frame
+        int: role
+        return: int
+        defer_exit:
+            if: walk = 0 || frame = 0 || frame\list = 0 || frame\next = 0U
+                return: 1
+            size_t: index frame\next - 1U
+            if: index >= length(frame\list) || frame\row >= walk\list_count || walk\lists[frame\row]\list != frame\list || walk\exit_count > walk\exit_room || (walk\exit_count != 0U && walk\exit_sources = 0) || walk\exit_failed != 0
+                walk\exit_failed := 1
+                return: 1
+            @@: slot (cast: (@@) frame\list\storage) + index
+            walk\exit_failed_slot := slot
+            size_t: i 0U
+            while: i < walk\exit_count
+                if: walk\exit_sources[i]\slot = slot
+                    walk\exit_failed := 1
+                    return: 1
+                i := i + 1U
+            if: walk\exit_count = walk\exit_room
+                size_t: maximum (cast: (size_t) -1)
+                size_t: room 8U
+                if: walk\exit_room != 0U
+                    if: walk\exit_room > maximum / 2U
+                        walk\exit_failed := 1
+                        return: -1
+                    room := 2U * walk\exit_room
+                if: room > maximum / sizeof(BindingExitSource)
+                    walk\exit_failed := 1
+                    return: -1
+                @BindingExitSource: grown (cast: (@BindingExitSource) Memory\count_size\allocate(room sizeof(BindingExitSource)))
+                if: grown = 0
+                    walk\exit_failed := 1
+                    return: -1
+                if: walk\exit_count != 0U
+                    Memory\destination_source_count\copy(grown walk\exit_sources walk\exit_count * sizeof(BindingExitSource))
+                Memory\address\free(walk\exit_sources)
+                walk\exit_sources := grown,
+                walk\exit_room := room
+            @BindingExitSource: made walk\exit_sources + walk\exit_count
+            made\container := frame\list,
+            made\index := index,
+            made\slot := slot,
+            made\list := frame\row,
+            made\role := role,
+            made\state := BindingExit\states\pending,
+            walk\exit_count := walk\exit_count + 1U,
+            walk\exit_failed_slot := 0
+            return: 0
+        ---
+    ---
+    walk_refusal_to_int:
+        @BindingWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        # Pending and failed provisional walks are never suitable for final grouping.
+        ready:
+            if: walk = 0 || refusal = 0
+                return: 1
+            if: walk\exit_provisional != 0
+                refusal\rule := "exit_role_unsupported",
+                refusal\slot := walk\exit_failed_slot
+                if: walk\exit_failed = 0 && walk\exit_count != 0U && walk\exit_sources != 0
+                    refusal\slot := walk\exit_sources[0]\slot
+                return: 1
+            if: walk\provisional_failed != 0
+                refusal\rule := "role_unsupported",
+                refusal\slot := walk\provisional_failed_slot
+                return: 1
+            if: walk\deferred_count != 0U && walk\deferred = 0
+                return: 1
+            size_t: i 0U
+            while: i < walk\deferred_count
+                if: walk\deferred[i]\state != Binding\deferred_state\attached || walk\deferred[i]\role != Binding\deferred_role\value || walk\deferred[i]\formal = 0
+                    refusal\rule := "role_unsupported",
+                    refusal\slot := walk\deferred[i]\slot
+                    return: 1
+                i := i + 1U
+            if: walk\address_count != 0U && walk\addresses = 0
+                return: 1
+            i := 0U
+            while: i < walk\address_count
+                if: walk\addresses[i]\state != Binding\address_state\confirmed || walk\addresses[i]\formal = 0
+                    refusal\rule := "role_unsupported",
+                    refusal\slot := walk\addresses[i]\source
+                    return: 1
+                i := i + 1U
+            # Outer address occurrences retain legacy reach in private work until their consumer/bridge role is known.
+            if: walk\provisional_address_unresolved != 0
+                refusal\rule := "role_unsupported",
+                refusal\slot := walk\provisional_address_slot
+                return: 1
+            return: 0
+    ---
+    walk_index_formal_to_int:
+        @BindingWalk: walk
+        size_t: index
+        @@: formal
+        return: int
+        # Private staged API. The caller MUST obtain this exact formal from ordinary Expression matching and
+        # establish its Array receiving role before calling. Element TYPE/admission still require the normal
+        # final Typing pass. Only a flat list of addressed names in one held graph is handled in this slice.
+        # Any error poisons the private walk: caller releases the walk and private work instead of publishing them.
+        confirm_square:
+            if: walk = 0
+                return: 1
+            if: walk\provisional_failed != 0
+                return: 1
+            walk\provisional_failed := 1,
+            walk\provisional_failed_slot := 0
+            if: walk\provisional = 0 || walk\work = 0 || walk\addresses = 0 || index >= walk\address_count || formal = 0
+                return: 1
+            @BindingAddress: item walk\addresses + index
+            walk\provisional_failed_slot := item\source
+            if: item\state != Binding\address_state\pending || item\source = 0 || item\target = 0 || item\target_container = 0 || item\list >= walk\list_count
+                return: 1
+            if: Arena\arena_address_count\held(walk\arena (cast: (@byte) formal) sizeof(@)) = 0
+                return: 1
+            if: Arena\arena_address\held_value(walk\arena (cast: (@byte) item\target_container)) = 0 || item\target_container\storage = 0
+                return: 1
+            size_t: target_at 0U
+            int: target_found 0
+            while: target_at < length(item\target_container)
+                if: item\target = (cast: (@@) item\target_container\storage) + target_at
+                    target_found := 1
+                target_at := target_at + 1U
+            if: target_found = 0
+                return: 1
+            @BindingList: row walk\lists + item\list
+            if: row\squared != 1 || row\list = 0 || row\first > walk\field_count || row\count > walk\field_count - row\first
+                return: 1
+            size_t: at 0U
+            int: found 0
+            while: at < row\count
+                if: walk\fields[row\first + at]\slot = item\source
+                    if: found != 0 || item\source != (cast: (@@) row\list\storage) + at
+                        return: 1
+                    found := 1
+                at := at + 1U
+            if: found = 0
+                return: 1
+            item\formal := formal,
+            item\state := Binding\address_state\confirmed,
+            walk\provisional_failed := 0,
+            walk\provisional_failed_slot := 0
+            return: 0
+        attach_array:
+            if: walk = 0
+                return: 1
+            if: walk\provisional_failed != 0
+                return: 1
+            walk\provisional_failed := 1,
+            walk\provisional_failed_slot := 0
+            if: walk\provisional = 0 || walk\work = 0 || walk\deferred = 0 || index >= walk\deferred_count || formal = 0
+                return: 1
+            @BindingDeferred: pending walk\deferred + index
+            @@: slot pending\slot
+            walk\provisional_failed_slot := slot
+            @lmx: container pending\container
+            size_t: parent pending\list
+            if: pending\state != Binding\deferred_state\pending || slot = 0 || container = 0 || pending\lexical_code != walk\code || pending\coded != 1 || parent >= walk\list_count
+                return: 1
+            if: Arena\arena_address\held_value(walk\arena (cast: (@byte) container)) = 0 || Arena\arena_address_count\held(walk\arena (cast: (@byte) formal) sizeof(@)) = 0
+                return: 1
+            @BindingList: row walk\lists + parent
+            if: row\list != container || container\storage = 0 || row\first > walk\field_count || row\count > walk\field_count - row\first
+                return: 1
+            size_t: at 0U
+            size_t: field_index walk\field_count
+            while: at < row\count
+                if: walk\fields[row\first + at]\slot = slot
+                    if: field_index != walk\field_count || slot != (cast: (@@) container\storage) + at
+                        return: 1
+                    field_index := row\first + at
+                at := at + 1U
+            if: field_index = walk\field_count || walk\fields[field_index]\deferred != index + 1U || walk\fields[field_index]\opens != 0U
+                return: 1
+            if: Printer\arena_place\field(walk\arena slot) != Printer\field\frame || Printer\arena_name_word\equals(walk\arena Names\arena_slot\lookup(walk\arena slot) "@") = 0
+                return: 1
+            @lmx: child (cast: (@lmx) \slot)
+            if: child = 0 || Arena\arena_address\held_value(walk\arena (cast: (@byte) child)) = 0 || child\parent != container
+                return: 1
+            size_t: previous 0U
+            while: previous < walk\list_count
+                if: walk\lists[previous]\list = child
+                    return: 1
+                previous := previous + 1U
+            if: length(child) != 0U && child\storage = 0
+                return: 1
+            at := Binding\arena_list_at_to_size_t\after(walk\arena child 0U)
+            while: at < length(child)
+                @@: item (cast: (@@) child\storage) + at
+                @lmx: name Names\arena_slot\lookup(walk\arena item)
+                if: Printer\arena_place\field(walk\arena item) != Printer\field\atom || name = 0 || Builder\word\ats(name) = 0U || Builder\word\ats(name) >= length(name)
+                    return: 1
+                at := Binding\arena_list_at_to_size_t\after(walk\arena child at + 1U)
+            size_t: first walk\list_count
+            walk\provisional_array_child := 1
+            int: result Binding\walk_list_to_int\visit(walk child 1)
+            walk\provisional_array_child := 0
+            if: result != 0
+                return: result
+            # visit may move every Binding table. Reacquire rows by index, never a saved table pointer.
+            if: first >= walk\list_count || walk\lists[first]\list != child || walk\fields[field_index]\slot != slot || walk\fields[field_index]\opens != 0U || walk\deferred[index]\slot != slot
+                return: 1
+            walk\lists[first]\opening := Binding\openings\frame,
+            walk\lists[first]\opener := slot,
+            walk\fields[field_index]\opens := first + 1U,
+            walk\deferred[index]\formal := formal,
+            walk\deferred[index]\role := Binding\deferred_role\value,
+            walk\deferred[index]\state := Binding\deferred_state\attached,
+            walk\provisional_failed := 0,
+            walk\provisional_failed_slot := 0
             return: 0
     ---
     walk_row_index_to_int:
@@ -739,6 +1130,20 @@ Binding:
             top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
             # the address of a Structure is taken by a word written with @ that no step follows
             if: steps = 0 && top\pathats != 0 && walk\typing = 0
+                if: walk\provisional_array_child != 0
+                    return: 0
+                if: walk\provisional != 0 && Binding\walk_key_to_int\square_address(walk slot) != 0
+                    int: recorded Binding\walk_key_to_int\record_square_address(walk slot)
+                    if: recorded != 0
+                        walk\provisional_failed := 1,
+                        walk\provisional_failed_slot := slot
+                        if: walk\refusal != 0
+                            walk\refusal\rule := "role_unsupported",
+                            walk\refusal\slot := slot
+                    return: recorded
+                if: walk\provisional != 0 && walk\provisional_address_unresolved = 0
+                    walk\provisional_address_unresolved := 1,
+                    walk\provisional_address_slot := slot
                 return: Binding\walk_to_int\reach(walk)
             return: 0
         # the word after a \ that joins a step: a member of what the path before it denotes
@@ -764,6 +1169,11 @@ Binding:
                 # the last step of a path whose first word is written with @ takes the address of what it names
                 size_t: ahead Binding\arena_list_at_to_size_t\after(arena top\list top\next)
                 if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
+                    if: walk\provisional_array_child != 0
+                        return: 0
+                    if: walk\provisional != 0 && walk\provisional_address_unresolved = 0
+                        walk\provisional_address_unresolved := 1,
+                        walk\provisional_address_slot := slot
                     return: Binding\walk_to_int\reach(walk)
                 return: 0
             top\before_slot := 0
@@ -987,6 +1397,65 @@ Binding:
                 return: 0
             if: top\step != 0
                 return: stepping()
+            if: walk\exit_provisional != 0 && walk\coded != 0
+                int: exit_role 0
+                if: Printer\arena_name_word\equals(arena head "catch") != 0
+                    exit_role := BindingExit\roles\handler
+                if: Printer\arena_name_word\equals(arena head "throws") != 0
+                    exit_role := BindingExit\roles\declared
+                if: Printer\arena_name_word\equals(arena head "throw") != 0
+                    exit_role := BindingExit\roles\thrown
+                if: Printer\arena_name_word\equals(arena head "finally") != 0
+                    exit_role := BindingExit\roles\cleanup
+                if: exit_role != 0
+                    if: top\members != 0 || top\class != Binding\classes\plain
+                        walk\refusal\rule := "exit_role_unsupported",
+                        walk\refusal\slot := slot
+                        return: 1
+                    int: saved Binding\walk_frame_role_to_int\defer_exit(walk top exit_role)
+                    if: saved < 0
+                        return: -1
+                    if: saved != 0
+                        walk\refusal\rule := "exit_role_unsupported",
+                        walk\refusal\slot := slot
+                        return: 1
+                    return: value()
+            if: walk\l1_controls != 0 && (Printer\arena_name_word\equals(arena head "l1_label") != 0 || Printer\arena_name_word\equals(arena head "l1_jump") != 0)
+                # A label is syntax, not a variable, call, or worklist entry. P2 checks definitions and targets.
+                @lmx: body (cast: (@lmx) \slot)
+                size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
+                if: top\members != 0 || top\class != Binding\classes\plain || first >= length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                @@: name_slot (cast: (@@) body\storage) + first
+                if: Printer\arena_place\field(arena name_slot) != Printer\field\atom || Binding\arena_name_to_int\portable(arena Names\arena_slot\lookup(arena name_slot)) = 0 || Binding\arena_list_at_to_size_t\after(arena body first + 1U) != length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                int: collision BindingControl\walk_code_list_slot_name_live_to_int\visible(walk walk\code top\list slot head 1)
+                if: collision = -1
+                    return: -1
+                if: collision < 0
+                    walk\refusal\rule := "l1_control_context",
+                    walk\refusal\slot := slot
+                    return: 1
+                if: collision != 0
+                    walk\refusal\rule := "l1_control_reserved",
+                    walk\refusal\slot := slot
+                    return: 1
+                return: absent()
+            # A bare address Frame in an actual-list needs its consumer's ROLE before its children can be read.
+            # The outer pass records only the source slot, not a VALUE decision and not any descendant reach.
+            if: walk\provisional != 0 && top\class = Binding\classes\actuals && top\members = 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                int: deferred Binding\walk_frame_index_to_int\defer(walk walk\depth top\next - 1U)
+                if: deferred < 0
+                    return: -1
+                if: deferred != 0
+                    walk\refusal\rule := "role_unsupported",
+                    walk\refusal\slot := slot
+                    return: 1
+                return: value()
             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
             if: Printer\arena_name\composite(arena head) != 0
                 @@: parts (cast: (@@) head\storage)
@@ -1301,6 +1770,8 @@ Binding:
                 return: 0
             @KernelArena: arena walk\arena
             @lmx: default Names\arena_bytes_count\intern(arena "default" 7U)
+            if: default = 0 && walk\lookup_failed != 0
+                \walk\lookup_failed := 1
             @@: slots (cast: (@@) receiver\storage)
             @@: found 0
             size_t: i 0U
@@ -1395,7 +1866,9 @@ Binding:
             made\container := walk\container
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
-            if: walk\kind = Binding\denotes\method && walk\typing = 0
+            if: walk\kind = Binding\denotes\method && walk\typing = 0 && (walk\provisional_array_child = 0 || noun = Binding\nouns\call || noun = Binding\nouns\sliced)
+                if: walk\provisional != 0 && noun = Binding\nouns\name && Binding\walk_key_to_int\square_address(walk key) != 0
+                    return: 1
                 if: Binding\walk_to_int\reach(walk) < 0
                     return: 0
             return: 1
@@ -1483,7 +1956,10 @@ Binding:
                 walk\refusal\rule := "S9"
                 walk\refusal\slot := first
                 return: 1
-            @@: earlier Binding\walk_level_limit_word_coded\find(walk container at word walk\coded)
+            int: scan_failed 0
+            @@: earlier Binding\walk_level_limit_word_coded_checked\find(walk container at word walk\coded @scan_failed)
+            if: scan_failed != 0
+                return: -1
             if: earlier != 0
                 size_t: before Binding\arena_list_slot_to_size_t\index(arena walk\container earlier)
                 if: Binding\walk_container_at_coded_to_int\declares(walk walk\container before walk\coded) = 1
@@ -1649,7 +2125,10 @@ Binding:
                     limit := limit + 1U
                 if: level\coded = 0 && walk\coded != 0
                     limit := length(level\structure)
-                @@: slot Binding\walk_level_limit_word_coded\find(walk level\structure limit tail level\coded)
+                int: scan_failed 0
+                @@: slot Binding\walk_level_limit_word_coded_checked\find(walk level\structure limit tail level\coded @scan_failed)
+                if: scan_failed != 0
+                    return: -1
                 if: slot != 0
                     Binding\walk_slot_level\found(walk slot level)
                     return: 1
@@ -1711,6 +2190,8 @@ Binding:
             @lmx: item Names\arena_bytes_count\intern(arena "struct" 6U)
             @lmx: pointer_item Names\arena_bytes_count\intern(arena "fnptr" 5U)
             if: item = 0 || pointer_item = 0
+                if: walk\lookup_failed != 0
+                    \walk\lookup_failed := 1
                 return: 0
             @lmx: root walk\declarations
             @@: cells (cast: (@@) root\storage)
@@ -1731,6 +2212,8 @@ Binding:
                 return: 0
             @lmx: tail Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) + from length(name) - from)
             if: tail = 0
+                if: walk\lookup_failed != 0
+                    \walk\lookup_failed := 1
                 return: 0
             return: Binding\walk_name\record(walk tail)
     ---
@@ -2306,6 +2789,9 @@ Binding:
             Memory\address\free(walk\contracts)
             Memory\address\free(walk\fields)
             Memory\address\free(walk\lists)
+            Memory\address\free(walk\deferred)
+            Memory\address\free(walk\addresses)
+            Memory\address\free(walk\exit_sources)
             Memory\address\free(walk)
             return: 0
     ---
@@ -2440,13 +2926,39 @@ Binding:
         @lmx: word
         int: coded
         return: @@
+        # Preserve the original five-input API. Its temporary status is always
+        # supplied to the separate checked DATA, never inherited from a caller.
+        find:
+            int: ignored 0
+            return: Binding\walk_level_limit_word_coded_checked\find(walk level limit word coded @ignored)
+        ---
+    ---
+    walk_level_limit_word_coded_checked:
+        @BindingWalk: walk
+        @lmx: level
+        size_t: limit
+        @lmx: word
+        int: coded
+        @int: failed 0
+        return: @@
         # the slot of the first declaration of word among the first limit fields of level, those of the modifiers among
         # them; 0 where there is none. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
         find:
             @KernelArena: arena walk\arena
+            # Checked calls always supply this argument. Do not retain their
+            # possibly stack-owned status address in the active DATA record.
+            @int: failure_out failed
+            failed := 0
+            # The checked contract requires a status destination. A caller
+            # without one is refused before the scan or any allocation.
+            if: failure_out = 0
+                return: 0
+            \failure_out := 0
             size_t: room 8U
             @BindingScan: stack (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
             if: stack = 0
+                if: failure_out != 0
+                    \failure_out := 1
                 return: 0
             stack\parent := level
             size_t: depth 0U
@@ -2478,9 +2990,15 @@ Binding:
                     if: inside = 0
                         continue
                     if: depth + 1U = room
+                        if: room > (cast: (size_t) -1) / 2U || 2U * room > (cast: (size_t) -1) / sizeof(BindingScan)
+                            if: failure_out != 0
+                                \failure_out := 1
+                            break
                         room := 2U * room
                         @BindingScan: grown (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
                         if: grown = 0
+                            if: failure_out != 0
+                                \failure_out := 1
                             break
                         Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
                         Memory\address\free(stack)

@@ -1,0 +1,106 @@
+include: "<stddef.h>"
+
+# Standalone OS-thread entry for a separately installed test-only calloc
+# interposer. Its getenv arm markers identify the immediately following find
+# operation; no production allocation hook or Thread state is changed here.
+# The interposer must refuse the first allocation for INITIAL/DECLARE/LOOKUP
+# and the second allocation for GROW. Without that interposer this test fails.
+BindingFindFaultCheck:
+    return: int
+    run:
+        if: Platform\name\environment("LMX_BIND_FIND_FAULT") = 0 || Thread\ref_lmx\current() != 0
+            return: 1
+        @KernelArena: arena Message\chunk_size\open(8192U)
+        if: arena = 0
+            return: 2
+        int: result BindingFindFaultCheck\arena_to_int\prepare(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 3
+        if: result = 0
+            Platform\text\line("binding find injected allocation failures: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        prepare:
+            @char: deep_source "const:\n    const:\n        const:\n            const:\n                const:\n                    const:\n                        const:\n                            const:\n                                const:\n                                    int: leaf 0\n"
+            @char: simple_source "int: target 0\n"
+            @P0Document: deep Parser\arena_source_count\parse(arena deep_source Memory\text\measure(deep_source))
+            @P0Document: simple Parser\arena_source_count\parse(arena simple_source Memory\text\measure(simple_source))
+            int: result 4
+            if: deep != 0 && simple != 0
+                if: deep\code = 0 && simple\code = 0 && Builder\arena_root\graph(arena deep\root) = 0 && Builder\arena_root\graph(arena simple\root) = 0
+                    result := BindingFindFaultCheck\arena_deep_simple_to_int\prepare(arena deep\root simple\root)
+            if: deep != 0
+                Parser\document\close(deep)
+            if: simple != 0
+                Parser\document\close(simple)
+            return: result
+    ---
+    arena_deep_simple_to_int:
+        @KernelArena: arena
+        @lmx: deep
+        @lmx: simple
+        return: int
+        prepare:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: absent Names\arena_bytes_count\intern(arena "no_such_name_for_find_fault" 27U)
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: roots = 0 || absent = 0 || refusal = 0
+                Memory\address\free(refusal)
+                return: 5
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) simple)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: walk = 0
+                Memory\address\free(refusal)
+                return: 6
+            walk\code := simple,
+            walk\coded := 1,
+            walk\refusal := refusal
+            # Initialize the TLS path before the interposer is armed. The
+            # count is a count of attempts, not evidence of the failure site.
+            size_t: warm Memory\statistics\unattributed()
+            int: result BindingFindFaultCheck\walk_deep_simple_name_to_int\measure(walk deep simple absent)
+            Binding\walk_to_int\release(walk)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: result
+    ---
+    walk_deep_simple_name_to_int:
+        @BindingWalk: walk
+        @lmx: deep
+        @lmx: simple
+        @lmx: absent
+        return: int
+        measure:
+            size_t: before Memory\statistics\unattributed()
+            Platform\name\environment("LMX_BIND_FIND_ARM_INITIAL")
+            int: failed 0
+            @@: found Binding\walk_level_limit_word_coded_checked\find(walk deep length(deep) absent 0 @failed)
+            size_t: after Memory\statistics\unattributed()
+            if: found != 0 || failed != 1 || after - before != 1U
+                return: 10
+            before := Memory\statistics\unattributed()
+            Platform\name\environment("LMX_BIND_FIND_ARM_DECLARE")
+            int: declared Binding\walk_container_at_to_int\declare(walk simple 0U)
+            after := Memory\statistics\unattributed()
+            if: declared != -1 || after - before != 1U
+                return: 11
+            before := Memory\statistics\unattributed()
+            Platform\name\environment("LMX_BIND_FIND_ARM_LOOKUP")
+            int: looked Binding\walk_word_container_first\lookup(walk absent simple (cast: (@@) simple\storage))
+            after := Memory\statistics\unattributed()
+            if: looked != -1 || after - before != 1U
+                return: 12
+            before := Memory\statistics\unattributed()
+            Platform\name\environment("LMX_BIND_FIND_ARM_GROW")
+            failed := 0
+            found := Binding\walk_level_limit_word_coded_checked\find(walk deep length(deep) absent 0 @failed)
+            after := Memory\statistics\unattributed()
+            if: found != 0 || failed != 1 || after - before != 2U
+                return: 13
+            return: 0
+        ---
+    ---

@@ -1,0 +1,85 @@
+P5NamedExitContract:
+    int: order 0
+    int: inner_cleanup 0
+    int: outer_cleanup 0
+    int: calls 0
+    int: first_calls 0
+    int: later_calls 0
+    int: target_calls 0
+    int: actual_order 0
+    int: actual_order_after 0
+    int: after_hits 0
+    int: before_hits 0
+    int: skipped_after 0
+    int: skipped_before 0
+    int: unreachable 0
+    int: continued_after 0
+    int: continued_before 0
+    int: trace_after 0
+    int: trace_before 0
+    return: int
+    firstActual:
+        first_calls := first_calls + 1
+        actual_order := actual_order * 10 + 1
+        return: 10
+    laterActual:
+        later_calls := later_calls + 1
+        return: 30
+    signal:
+        throws: ProbeFailure
+        calls := calls + 1
+        actual_order := actual_order * 10 + 2
+        if: 1
+            finally:
+                outer_cleanup := outer_cleanup + 1
+                order := order * 10 + 1
+            if: 1
+                finally:
+                    inner_cleanup := inner_cleanup + 1
+                    order := order * 10 + 2
+                throw: ProbeFailure()
+                unreachable := unreachable + 1
+        return: 90
+    ---
+    run:
+        if: 1
+            Target\accept(firstActual(), signal(), laterActual())
+            skipped_after := skipped_after + 1
+            catch:
+                ProbeFailure:
+                    after_hits := after_hits + 1
+                    order := order * 10 + 3
+            continued_after := continued_after + 1
+        trace_after := order
+        actual_order_after := actual_order
+        if: first_calls != 1 || calls != 1 || later_calls != 0 || target_calls != 0 || actual_order_after != 12
+            return: 4
+        order := 0
+        actual_order := 0
+        if: 1
+            catch:
+                ProbeFailure:
+                    before_hits := before_hits + 1
+                    order := order * 10 + 3
+            if: before_hits = 0
+                Target\accept(firstActual(), signal(), laterActual())
+                skipped_before := skipped_before + 1
+            continued_before := continued_before + 1
+        trace_before := order
+        if: calls != 2 || inner_cleanup != 2 || outer_cleanup != 2
+            return: 1
+        if: first_calls != 2 || later_calls != 0 || target_calls != 0 || actual_order != 12
+            return: 5
+        if: after_hits != 1 || before_hits != 1 || skipped_after != 0 || skipped_before != 0 || unreachable != 0
+            return: 2
+        if: continued_after != 1 || continued_before != 1 || trace_after != 213 || trace_before != 213
+            return: 3
+        return: 0
+Target:
+    int: first
+    int: second
+    int: third
+    return: int
+    accept:
+        P5NamedExitContract\target_calls := P5NamedExitContract\target_calls + 1
+        return: first + second + third

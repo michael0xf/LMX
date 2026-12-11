@@ -851,6 +851,9 @@ _KINDS: dict[str, Callable] = {
     "index": _index, "unary": _unary, "postfix": _postfix, "binary": _binary, "conditional": _conditional,
     "name": lambda env, node: env.name(node),
     "path": lambda env, node: env.path(node, lambda: analyse(env, node.args[0])),
+    # Syntax retains the selected occurrence separately; neither lookup nor native lowering implements it yet.
+    "occurrence": lambda env, node: refused("occurrence-indexed paths are outside the bootstrap subset", node.token),
+    "reference_index": lambda env, node: refused("reference-indexed paths are outside the bootstrap subset", node.token),
     "call": _call,
 }
 

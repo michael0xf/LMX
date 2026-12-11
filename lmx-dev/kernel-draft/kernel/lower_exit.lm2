@@ -1,0 +1,14 @@
+# P5's no-payload named-exit operations. Names are immutable, normalized product-owned strings; the execution keeps
+# the product alive. This is the L1 emission, not Binding of throw/catch or the general payload/Thread adapter.
+LowerExit:
+    unit_to_int:
+        @LowerUnit: unit
+        return: int
+        methods:
+            if: unit = 0
+                return: 1
+            if: unit\exit_needed = 0
+                return: 0
+            # The common state is supplied by the execution. Ordinary nested calls receive the same Ctx; a cleanup
+            # suspends its pending name in a caller-owned local. A new name supersedes the suspended one.
+            return: LowerOut\text_word_to_int\add(unit\methods_text "LmExitOps:\n    @LmExit: state\n    @char: name\n    return: int\n    raise:\n        if: state = 0 || name = 0 || state\\name != 0\n            return: 1\n        state\\name := name,\n        return: 0\n    matches:\n        if: state = 0 || name = 0 || state\\name = 0\n            return: 0\n        return: c.strcmp(state\\name name) = 0\n    clear:\n        if: state = 0 || state\\name = 0\n            return: 1\n        state\\name := 0,\n        return: 0\n    resume:\n        if: state = 0\n            return: 1\n        if: state\\name = 0\n            state\\name := name,\n        return: 0\nLmExitSave:\n    @LmExit: state\n    return: @char\n    suspend:\n        if: state = 0\n            return: 0\n        @char: name state\\name\n        state\\name := 0,\n        return: name\n")

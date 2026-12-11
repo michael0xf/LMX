@@ -1,0 +1,252 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# Only a private outer walk over actual source is checked. No handler or
+# cleanup body is bound and no work, L1, or executable is published.
+P5BindingExitCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            result := P5BindingExitCheck\arena_to_int\checks(arena)
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("p5 binding exit outer: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        checks:
+            @char: source "Target:\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        Target\\run()\n        if: 1\n            catch:\n                First:\n                    never_bound_handler()\n            finally:\n                never_bound_cleanup()\n            if: 1\n                finally:\n                    never_bound_inner()\n                throw: First()\n        if: 1\n            throw: Second()\n            catch:\n                Second:\n                    never_bound_after()\n        throws: First Second\n        return: 0\n"
+            @P0Document: doc Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: doc = 0
+                return: 3
+            int: result 4
+            if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                result := P5BindingExitCheck\arena_root_to_int\check(arena doc\root)
+            Parser\document\close(doc)
+            if: result != 0
+                return: result
+            @char: invalid "Target:\n    run:\n        return\nprobe:\n    run:\n        Target\\run(throw: First())\n"
+            doc := Parser\arena_source_count\parse(arena invalid Memory\text\measure(invalid))
+            if: doc = 0
+                return: 5
+            result := 6
+            if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                result := P5BindingExitCheck\arena_root_to_int\invalid(arena doc\root)
+            Parser\document\close(doc)
+            return: result
+        ---
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 7
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 8
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) root)
+            int: ordinary P5BindingExitCheck\arena_roots_group_code_mode_to_int\walk(arena roots group code 0)
+            if: ordinary != 0
+                return: ordinary
+            return: P5BindingExitCheck\arena_roots_group_code_mode_to_int\walk(arena roots group code 1)
+        invalid:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 9
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 10
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) root)
+            return: P5BindingExitCheck\arena_roots_group_code_mode_to_int\walk(arena roots group code 2)
+        ---
+    ---
+    arena_roots_group_code_mode_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: group
+        @lmx: code
+        int: mode
+        return: int
+        walk:
+            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 11
+            if: binding != 0 && work != 0 && refusal != 0
+                int: bound 0
+                if: mode = 0
+                    bound := Binding\walk_group_code_refusal_work_to_int\bind(binding group code refusal work)
+                    if: bound = 1 && refusal\rule != 0 && c.strcmp(refusal\rule "B9") = 0 && binding\exit_count = 0U
+                        result := 0
+                else:
+                    bound := Binding\walk_group_code_refusal_work_to_int\exit_outer(binding group code refusal work)
+                    if: mode = 1 && bound = 0
+                        result := P5BindingExitCheck\binding_work_refusal_to_int\assert_outer(binding work refusal)
+                    if: mode = 2 && bound = 1 && refusal\rule != 0 && c.strcmp(refusal\rule "exit_role_unsupported") = 0 && binding\exit_failed != 0
+                        result := 0
+            if: binding != 0
+                Binding\walk_to_int\release(binding)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+        ---
+    ---
+    binding_work_refusal_to_int:
+        @BindingWalk: binding
+        @BindingWork: work
+        @BindingRefusal: refusal
+        return: int
+        assert_outer:
+            if: binding\exit_provisional = 0 || binding\exit_failed != 0 || binding\exit_count != 7U || work\count != 1U
+                return: 12
+            size_t: handlers 0U
+            size_t: cleanups 0U
+            size_t: throws_count 0U
+            size_t: declared 0U
+            size_t: i 0U
+            while: i < binding\exit_count
+                @BindingExitSource: item binding\exit_sources + i
+                if: item\container = 0 || item\index >= length(item\container) || item\slot != (cast: (@@) item\container\storage) + item\index || item\list >= binding\list_count || binding\lists[item\list]\list != item\container || item\state != BindingExit\states\pending
+                    return: 13
+                if: Binding\walk_slot_to_ref_result\result(binding item\slot) != 0
+                    return: 14
+                size_t: j 0U
+                while: j < binding\list_count
+                    if: binding\lists[j]\opener = item\slot
+                        return: 15
+                    j := j + 1U
+                if: item\role = BindingExit\roles\handler
+                    handlers := handlers + 1U
+                if: item\role = BindingExit\roles\cleanup
+                    cleanups := cleanups + 1U
+                if: item\role = BindingExit\roles\thrown
+                    throws_count := throws_count + 1U
+                if: item\role = BindingExit\roles\declared
+                    declared := declared + 1U
+                i := i + 1U
+            if: handlers != 2U || cleanups != 2U || throws_count != 2U || declared != 1U
+                return: 16
+            int: grouped P5BindingExitCheck\binding_work_refusal_to_int\group(binding work refusal)
+            if: grouped != 0
+                return: grouped
+            if: Binding\walk_refusal_to_int\ready(binding refusal) != 1 || refusal\rule = 0 || c.strcmp(refusal\rule "exit_role_unsupported") != 0 || refusal\slot != binding\exit_sources[0]\slot
+                return: 17
+            return: 0
+        group:
+            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(binding)
+            if: expression = 0
+                return: 18
+            int: result 19
+            int: priority Expression\walk_words_to_int\priorities(expression refusal)
+            int: outer 1
+            if: priority = 0
+                outer := Expression\walk_refusal_to_int\provisional_outer(expression refusal)
+            if: priority = 0 && outer = 0
+                result := P5BindingExitCheck\binding_expression_work_to_int\catalogue(binding expression work)
+            else:
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+            Expression\walk_to_int\release(expression)
+            return: result
+        ---
+    ---
+    binding_expression_work_to_int:
+        @BindingWalk: binding
+        @ExpressionWalk: expression
+        @BindingWork: work
+        return: int
+        catalogue:
+            @BindingExitBoundary: boundaries 0
+            @size_t: heads 0
+            size_t: count 0U
+            int: provided Expression\walk_rows_count_heads_to_int\boundaries(expression @boundaries @count @heads)
+            if: provided != 0
+                return: 20
+            @BindingExitCatalog: catalog BindingExit\arena_boundaries_count_to_ref_catalog\open(binding\arena boundaries count)
+            int: result 21
+            if: catalog != 0
+                result := P5BindingExitCheck\catalog_to_int\assert(catalog)
+                BindingExit\catalog_to_int\close(catalog)
+            Memory\address\free(heads)
+            Memory\address\free(boundaries)
+            if: work\count != 1U
+                return: 22
+            return: result
+        ---
+    ---
+    catalog_to_int:
+        @BindingExitCatalog: catalog
+        return: int
+        assert:
+            if: catalog\count != 8U
+                return: 23
+            @lmx: first_name Names\arena_bytes_count\intern(catalog\arena "First" 5U)
+            @lmx: second_name Names\arena_bytes_count\intern(catalog\arena "Second" 6U)
+            if: first_name = 0 || second_name = 0
+                return: 24
+            size_t: none (cast: (size_t) -1)
+            size_t: first_handler none
+            size_t: first_throw none
+            size_t: second_handler none
+            size_t: second_throw none
+            size_t: handlers 0U
+            size_t: cleanups 0U
+            size_t: throws_count 0U
+            size_t: declared 0U
+            size_t: i 0U
+            while: i < catalog\count
+                @BindingExitEvent: event catalog\events + i
+                if: event\role = BindingExit\roles\handler
+                    handlers := handlers + 1U
+                    if: BindingExit\left_right_to_int\same(event\name first_name) != 0
+                        first_handler := i
+                    if: BindingExit\left_right_to_int\same(event\name second_name) != 0
+                        second_handler := i
+                if: event\role = BindingExit\roles\thrown
+                    throws_count := throws_count + 1U
+                    if: BindingExit\left_right_to_int\same(event\name first_name) != 0
+                        first_throw := i
+                    if: BindingExit\left_right_to_int\same(event\name second_name) != 0
+                        second_throw := i
+                if: event\role = BindingExit\roles\declared
+                    declared := declared + 1U
+                if: event\role = BindingExit\roles\cleanup
+                    cleanups := cleanups + 1U
+                i := i + 1U
+            if: handlers != 2U || cleanups != 2U || throws_count != 2U || declared != 2U || first_handler = none || first_throw = none || second_handler = none || second_throw = none
+                return: 25
+            # Second's catch is after its throw in the same CODE block.
+            if: catalog\events[second_handler]\block != catalog\events[second_throw]\block || catalog\events[second_handler]\position <= catalog\events[second_throw]\position
+                return: 26
+            # First's catch belongs to an ancestor of the nested throw.
+            size_t: wanted catalog\events[first_handler]\block
+            size_t: block catalog\events[first_throw]\block
+            size_t: steps 0U
+            while: block != wanted && steps < catalog\block_count
+                size_t: parent catalog\boundaries[block]\parent
+                if: parent = 0U
+                    return: 27
+                block := parent - 1U,
+                steps := steps + 1U
+            if: block != wanted || steps = 0U
+                return: 28
+            return: 0
+        ---
+    ---

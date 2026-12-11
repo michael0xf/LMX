@@ -33,6 +33,12 @@ L1EmitStmt:
     @lmx: tls_registry 0
     @L1CUses: c_uses 0
     @lmx: callee_root 0
+    # Explicit internal L1 label/jump records of this one function. Both arrays
+    # are released before returning, including on a malformed or missing label.
+    @@lmx: control_names 0
+    @byte: control_kinds 0
+    size_t: control_count 0U
+    size_t: control_room 0U
     return: @char
     rule:
         return: @char
@@ -62,6 +68,24 @@ L1EmitStmt:
         ---
         memory:
             return: "out of memory for a statement text"
+        ---
+        control_form:
+            return: "an L1 label or jump needs exactly one bare ASCII identifier"
+        ---
+        control_duplicate:
+            return: "an L1 label is declared twice in one function"
+        ---
+        control_missing:
+            return: "an L1 jump target is not declared in its function"
+        ---
+        control_binding:
+            return: "L1 control statements in a unit need its L1 binding context"
+        ---
+        control_context:
+            return: "the L1 control statement has no reconstructible lexical context"
+        ---
+        control_reserved:
+            return: "an L1 control head collides with a visible ordinary name"
         ---
     ---
     # a refusal: the rule and the graph name of the node are written into the caller's records while they are empty
@@ -551,6 +575,124 @@ L1EmitStmt:
                 return: 1
             return: L1Graph\slots\count(value) = 0U
     ---
+    # The form is deliberately reserved to internal L1. The argument is one
+    # identifier, not an expression or a CODE receiver to be evaluated.
+    control_target:
+        @@: cell
+        return: @lmx
+        read:
+            @lmx: args \cell
+            if: args = 0 || Records\value\type_of((cast: (@byte) args)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(args) != 1U
+                return: 0
+            @@: target_cell L1Graph\slot_at\address(args 0U)
+            @lmx: target L1Graph\cell_name\lookup(arena target_cell)
+            if: target = 0 || composite\check(target) != 0 || bare_word\check(target_cell) = 0 || length(target) = 0U
+                return: 0
+            @byte: letters (cast: (@byte) target\storage)
+            size_t: i 0U
+            while: i < length(target)
+                int: c (cast: (int) letters[i])
+                if: (c < 65 || c > 90) && (c < 97 || c > 122) && c != 95 && (i = 0U || c < 48 || c > 57)
+                    return: 0
+                i := i + 1U
+            return: target
+    ---
+    control_equal:
+        @lmx: left
+        @lmx: right
+        return: int
+        test:
+            if: length(left) != length(right)
+                return: 0
+            return: Memory\left_right_count\compare(left\storage right\storage length(left)) = 0
+    ---
+    control_context_check:
+        @lmx: source
+        @@: slot
+        @lmx: name
+        return: int
+        run:
+            # Unitless block_text remains a low-level statement-printer API.
+            if: callee_root = 0
+                return: 0
+            if: calls = 0 || calls\arena != arena || calls\roots = 0 || calls\declarations != unit_declarations
+                return: refusal\refuse(rule\control_binding(), name)
+            if: Records\value\type_of((cast: (@byte) calls\roots)) != Types\arena_to_ref_lmx\structure(arena)
+                return: refusal\refuse(rule\control_binding(), name)
+            @@: roots (cast: (@@) calls\roots\storage)
+            size_t: i 0U
+            int: held 0
+            while: i < length(calls\roots)
+                if: (cast: (@lmx) roots[i]) = callee_root
+                    held := 1
+                    break
+                i := i + 1U
+            if: held = 0
+                return: refusal\refuse(rule\control_binding(), name)
+            int: collision BindingControl\walk_code_list_slot_name_live_to_int\visible(calls list source slot name 0)
+            if: collision = -1
+                return: refusal\refuse(rule\memory(), 0)
+            if: collision < 0
+                return: refusal\refuse(rule\control_context(), name)
+            if: collision != 0
+                return: refusal\refuse(rule\control_reserved(), name)
+            return: 0
+    ---
+    control_record:
+        @lmx: target
+        int: is_label
+        return: int
+        add:
+            if: is_label != 0
+                size_t: i 0U
+                while: i < control_count
+                    if: control_kinds[i] != 0 && control_equal\test(control_names[i] target) != 0
+                        return: refusal\refuse(rule\control_duplicate(), target)
+                    i := i + 1U
+            if: control_count = control_room
+                size_t: max (cast: (size_t) -1)
+                if: control_room > (max - 16U) / 2U
+                    return: refusal\refuse(rule\memory(), 0)
+                size_t: wider 2U * control_room + 16U
+                if: wider > max / sizeof(@)
+                    return: refusal\refuse(rule\memory(), 0)
+                @@lmx: names (cast: (@@lmx) Memory\count_size\allocate(wider sizeof(@)))
+                @byte: kinds (cast: (@byte) Memory\count_size\allocate(wider sizeof(byte)))
+                if: names = 0 || kinds = 0
+                    Memory\address\free(names)
+                    Memory\address\free(kinds)
+                    return: refusal\refuse(rule\memory(), 0)
+                if: control_count != 0U
+                    Memory\destination_source_count\copy(names control_names control_count * sizeof(@))
+                    Memory\destination_source_count\copy(kinds control_kinds control_count * sizeof(byte))
+                Memory\address\free(control_names)
+                Memory\address\free(control_kinds)
+                control_names := names
+                control_kinds := kinds
+                control_room := wider
+            control_names[control_count] := target
+            control_kinds[control_count] := (cast: (byte) is_label)
+            control_count := control_count + 1U
+            return: 0
+    ---
+    control_finish:
+        return: int
+        check:
+            size_t: at 0U
+            while: at < control_count
+                if: control_kinds[at] = 0
+                    size_t: i 0U
+                    int: found 0
+                    while: i < control_count
+                        if: control_kinds[i] != 0 && control_equal\test(control_names[at] control_names[i]) != 0
+                            found := 1
+                            break
+                        i := i + 1U
+                    if: found = 0
+                        return: refusal\refuse(rule\control_missing(), control_names[at])
+                at := at + 1U
+            return: 0
+    ---
     # one statement of the list from index at to end, written at the indentation; the index after it is returned
     statement_at:
         @lmx: source
@@ -569,6 +711,25 @@ L1EmitStmt:
                 refusal\refuse(rule\no_name(), 0)
                 return: end + 1U
             spaces\add()
+            if: name_is\check(name "l1_label") != 0 || name_is\check(name "l1_jump") != 0
+                if: control_context_check\run(source cell name) != 0
+                    return: end + 1U
+                @lmx: target control_target\read(cell)
+                if: target = 0
+                    refusal\refuse(rule\control_form(), name)
+                    return: end + 1U
+                int: is_label name_is\check(name "l1_label")
+                if: control_record\add(target is_label) != 0
+                    return: end + 1U
+                if: is_label = 0
+                    word\add("goto ")
+                word\add("lm_l1_label_")
+                bytes\add((cast: (@char) target\storage) length(target))
+                if: is_label != 0
+                    word\add(": ;\n")
+                else:
+                    word\add(";\n")
+                return: at + 1U
             if: name_is\check(name "return") != 0
                 @lmx: returned \cell
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
@@ -730,6 +891,10 @@ L1EmitStmt:
             return: 0
         failed := 0
         depth := 0U
+        control_names := 0
+        control_kinds := 0
+        control_count := 0U
+        control_room := 0U
         size_t: root_count last + 1U
         if: push_frame\body(source := list, at := first, count := root_count, closes := 0) != 0
             failed := 1
@@ -776,6 +941,14 @@ L1EmitStmt:
         frames := 0
         capacity := 0U
         depth := 0U
+        if: failed = 0
+            control_finish\check()
+        Memory\address\free(control_names)
+        Memory\address\free(control_kinds)
+        control_names := 0
+        control_kinds := 0
+        control_count := 0U
+        control_room := 0U
         if: failed != 0
             Memory\address\free(out)
             out := 0

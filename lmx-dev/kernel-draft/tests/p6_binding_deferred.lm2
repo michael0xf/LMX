@@ -1,0 +1,109 @@
+include: "<stddef.h>"
+
+# Component test only: no role provider or child walk is installed here.
+P6BindingDeferredCheck:
+    return: int
+    run:
+        @char: source "probe:\n    return: int\n    run:\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n"
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document != 0
+                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                    result := P6BindingDeferredCheck\arena_root_to_int\check(arena document\root)
+                Parser\document\close(document)
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("binding deferred refusal: PASS")
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 3
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0 || length(code) < 11U
+                return: 4
+            @@: slots (cast: (@@) roots\storage)
+            slots[0] := (cast: (@) root)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 5
+            if: walk != 0 && work != 0 && refusal != 0
+                walk\work := work,
+                walk\code := code,
+                walk\group := group,
+                walk\coded := 1
+                @BindingFrame: frame walk\frames
+                frame\list := code,
+                frame\class := Binding\classes\plain
+                Binding\walk_frame_to_int\clear(frame)
+                if: Binding\walk_row_to_int\reserved(walk frame) = 0
+                    result := P6BindingDeferredCheck\walk_work_refusal_to_int\exercise(walk work refusal)
+            if: walk != 0
+                Binding\walk_to_int\release(walk)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+    ---
+    walk_work_refusal_to_int:
+        @BindingWalk: walk
+        @BindingWork: work
+        @BindingRefusal: refusal
+        return: int
+        exercise:
+            size_t: first walk\frames[0]\first
+            size_t: row walk\frames[0]\row
+            @lmx: code walk\code
+            size_t: fields walk\field_count
+            size_t: i 0U
+            while: i < 10U
+                if: Binding\walk_frame_index_to_int\defer(walk 0U i) != 0
+                    return: 6
+                i := i + 1U
+            if: walk\deferred_count != 10U || walk\deferred_room < 10U || walk\list_count != 1U || walk\field_count != fields || walk\result_count != 0U || work\count != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U
+                return: 7
+            i := 0U
+            while: i < 10U
+                @@: original (cast: (@@) code\storage) + i
+                @BindingDeferred: item walk\deferred + i
+                if: item\slot != original || item\container != code || item\lexical_code != code || item\list != row || item\coded != 1 || item\state != Binding\deferred_state\pending || item\role != Binding\deferred_role\unknown || item\address_use != Binding\deferred_address\unknown || walk\fields[first + i]\deferred != i + 1U
+                    return: 8
+                i := i + 1U
+            if: Binding\walk_frame_index_to_int\defer(walk 0U 0U) != 1 || Binding\walk_frame_index_to_int\defer(walk 0U length(code)) != 1
+                return: 9
+            # An artificial maximum count exercises overflow rollback, not allocator failure.
+            size_t: old_count walk\deferred_count
+            size_t: old_room walk\deferred_room
+            walk\deferred_count := (cast: (size_t) -1),
+            walk\deferred_room := (cast: (size_t) -1)
+            int: overflow Binding\walk_frame_index_to_int\defer(walk 0U 10U)
+            walk\deferred_count := old_count,
+            walk\deferred_room := old_room
+            if: overflow != -1 || walk\fields[first + 10U]\deferred != 0U || work\count != 0U || walk\result_count != 0U
+                return: 10
+            @@: expected (cast: (@@) code\storage)
+            if: Binding\walk_refusal_to_int\ready(walk refusal) != 1 || refusal\slot != expected || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0
+                return: 11
+            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(walk)
+            if: expression = 0
+                return: 12
+            int: grouped Expression\walk_refusal_to_int\group(expression refusal)
+            int: result 0
+            if: grouped != 1 || refusal\slot != expected || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0 || expression\nodes != 0 || expression\lists != 0 || expression\node_count != 0U || expression\root_count != 0U || walk\result_count != 0U || work\count != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U || walk\deferred_count != old_count
+                result := 13
+            Expression\walk_to_int\release(expression)
+            return: result

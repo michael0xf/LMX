@@ -1,0 +1,84 @@
+include: "<stddef.h>"
+
+# A lexical collision probe for reserved internal L1 control heads. This does
+# not bind a result, visit CODE, add work, or mutate the supplied walk. The
+# scratch walk owns its arrays and copies live frames only at the Binding seam.
+BindingControl:
+    walk_code_list_slot_name_live_to_int:
+        @BindingWalk: original
+        @lmx: code
+        @lmx: list
+        @@: slot
+        @lmx: name
+        int: live
+        return: int
+        # 1 visible, 0 absent, -1 allocation refusal, -2 invalid or a lexical
+        # context that cannot be reconstructed without a live head bridge.
+        visible:
+            if: original = 0 || original\arena = 0 || original\roots = 0 || original\layout = 0 || code = 0 || code\parent = 0 || list = 0 || slot = 0 || name = 0 || (live != 0 && live != 1)
+                return: -2
+            if: live != 0
+                if: original\code != code || original\group != code\parent || original\frames = 0 || original\depth >= original\room
+                    return: -2
+            else:
+                # A finished BindingWalk's frames belong to its last method.
+                # Do not borrow them for a different method being printed.
+                if: BindingControl\code_list_to_int\rooted(code list) = 0
+                    return: -2
+            @BindingWalk: probe Binding\arena_roots_target_to_ref_walk\make(original\arena original\roots original\target)
+            if: probe = 0
+                return: -1
+            probe\group := code\parent
+            probe\code := code
+            probe\layout := original\layout
+            probe\declarations := original\declarations
+            int: lookup_failed 0
+            probe\lookup_failed := @lookup_failed
+            probe\coded := 1
+            if: live != 0
+                probe\coded := original\coded
+                probe\typing := original\typing
+                probe\guarded := original\guarded
+                size_t: need original\depth + 1U
+                if: need > probe\room
+                    if: need > (cast: (size_t) -1) / sizeof(BindingFrame)
+                        Binding\walk_to_int\release(probe)
+                        return: -1
+                    @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(need sizeof(BindingFrame)))
+                    if: grown = 0
+                        Binding\walk_to_int\release(probe)
+                        return: -1
+                    Memory\address\free(probe\frames)
+                    probe\frames := grown
+                    probe\room := need
+                Memory\destination_source_count\copy(probe\frames original\frames need * sizeof(BindingFrame))
+                probe\depth := original\depth
+            int: found Binding\walk_word_container_first\lookup(probe name list slot)
+            Binding\walk_to_int\release(probe)
+            if: lookup_failed != 0
+                return: -1
+            return: found
+        ---
+    ---
+    code_list_to_int:
+        @lmx: code
+        @lmx: list
+        return: int
+        # P2 accepts an ordinary parent chain only. A cycle or broken chain
+        # must not be mistaken for proof that a reserved name is absent.
+        rooted:
+            @lmx: slow list
+            @lmx: fast list
+            while: slow != code
+                if: slow = 0
+                    return: 0
+                slow := slow\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: slow != 0 && slow = fast && slow != code
+                    return: 0
+            return: 1
+        ---
+    ---

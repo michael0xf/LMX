@@ -1,0 +1,53 @@
+include: "<string.h>"
+
+# Component check: generated no-payload name operations are staged with the same unit, not a language catch test.
+LowerExitOpsCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result LowerExitOpsCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 0U)
+            if: roots = 0
+                return: 3
+            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
+            if: unit = 0
+                return: 4
+            int: result LowerExitOpsCheck\arena_unit_to_int\inspect(arena unit)
+            if: LowerPlan\unit_to_int\release(unit) != 0
+                return: 5
+            return: result
+    ---
+    arena_unit_to_int:
+        @KernelArena: arena
+        @LowerUnit: unit
+        return: int
+        inspect:
+            @KernelArena: owner arena
+            @LowerUnit: selected unit
+            if: LowerExit\unit_to_int\methods(selected) != 0 || selected\methods_text\used != 0U
+                return: 10
+            selected\exit_needed := 1
+            if: LowerExit\unit_to_int\methods(selected) != 0 || selected\methods_text\used = 0U
+                return: 11
+            @char: text selected\methods_text\bytes
+            if: c.strstr(text "c.strcmp(state\\name name)") = 0 || c.strstr(text "state\\name := name") = 0 || c.strstr(text "state\\name := 0") = 0
+                return: 12
+            @P0Document: document Parser\arena_source_count\parse(owner text selected\methods_text\used)
+            if: document = 0
+                return: 13
+            int: code document\code
+            Parser\document\close(document)
+            if: code != 0
+                return: 14
+            Platform\text\line("lower exit operations: PASS")
+            return: 0

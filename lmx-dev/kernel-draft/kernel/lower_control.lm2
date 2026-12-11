@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+
+# P5's textual internal L1 control forms. IDs belong to the producing method;
+# P2 validates their definitions and references within each function. This
+# writes neither a source-language goto nor any P5-only side table for P2.
+LowerControl:
+    text_number_indent_to_int:
+        @LowerText: out
+        size_t: number
+        size_t: indent
+        return: int
+        label:
+            return: LowerControl\text_number_indent_kind_to_int\emit(out number indent 1)
+        ---
+        jump:
+            return: LowerControl\text_number_indent_kind_to_int\emit(out number indent 0)
+        ---
+    ---
+    text_number_indent_kind_to_int:
+        @LowerText: out
+        size_t: number
+        size_t: indent
+        int: label
+        return: int
+        emit:
+            if: out = 0 || (label != 0 && label != 1)
+                return: 1
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 1
+            if: label != 0
+                if: LowerOut\text_word_to_int\add(out "l1_label(lm_cf_") != 0
+                    return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(out "l1_jump(lm_cf_") != 0
+                    return: 1
+            if: LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                return: 1
+            return: 0
+        ---
+    ---

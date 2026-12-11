@@ -1,0 +1,222 @@
+include: "<stddef.h>"
+
+# Private address-only grouping. This is not public sys translation or native Array materialization.
+P6SquareProvisionalCheck:
+    return: int
+    run:
+        @char: good "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run([@A, @B])\n"
+        @char: bad "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    int: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run([@A, @B])\n"
+        @char: index_source "Target:\n    int: value\n    return: int\n    run:\n        return: 0\nprobe:\n    @int: a\n    return: int\n    run:\n        return: Target\\run(a[1])\n"
+        if: P6SquareProvisionalCheck\source_mode_to_int\case(good 1) != 0
+            return: 1
+        if: P6SquareProvisionalCheck\source_mode_to_int\case(bad 0) != 0
+            return: 2
+        if: P6SquareProvisionalCheck\source_mode_to_int\case(index_source 2) != 0
+            return: 3
+        Platform\text\line("square provisional: PASS")
+        return: 0
+    ---
+    source_mode_to_int:
+        @char: source
+        int: mode
+        return: int
+        case:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 1
+            int: result 2
+            if: Types\arena_to_int\start(arena) = 0
+                @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+                if: document != 0
+                    if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                        result := P6SquareProvisionalCheck\arena_root_mode_to_int\check(arena document\root mode)
+                    Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: result
+    ---
+    arena_root_mode_to_int:
+        @KernelArena: arena
+        @lmx: root
+        int: mode
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            @lmx: target TranslationCheck\arena_owner_word\field(arena root "Target")
+            if: group = 0 || target = 0
+                return: 3
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: target_run TranslationCheck\arena_owner_word\field(arena target "run")
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || target_run = 0 || roots = 0
+                return: 4
+            @@: entries (cast: (@@) roots\storage)
+            entries[0] := (cast: (@) root)
+            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 5
+            if: binding != 0 && work != 0 && refusal != 0
+                int: bound Binding\walk_group_code_refusal_work_to_int\provisional(binding group code refusal work)
+                if: bound = 0 && work\count = 1U && (cast: (@lmx) work\items[0]) = target_run && binding\deferred_count = 0U
+                    result := P6SquareProvisionalCheck\binding_root_target_refusal_mode_to_int\grouped(binding root target_run refusal mode)
+                    if: result = 0 && mode = 1
+                        result := P6SquareProvisionalCheck\arena_roots_code_to_int\translation(arena roots code)
+                else:
+                    Platform\text_code\line("square binding outcome" bound)
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+            if: binding != 0
+                Binding\walk_to_int\release(binding)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+    ---
+    arena_roots_code_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: code
+        return: int
+        translation:
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @code) 1U)
+            if: job = 0
+                return: 19
+            int: outcome Translation\job_to_int\calls(job)
+            int: result 0
+            if: outcome != 1 || job\failed = 0 || job\work\count != 1U || job\unit\method_count != 0U || job\unit\methods_text\used != 0U || job\refusal\rule = 0
+                result := 20
+            else:
+                if: Memory\text\measure(job\refusal\rule) != 22U || Memory\left_right_count\compare(job\refusal\rule "array_address_lowering" 22U) != 0
+                    result := 21
+            if: result != 0
+                Platform\text_code\line("square translation outcome" outcome)
+                if: job\refusal\rule != 0
+                    Platform\text\line(job\refusal\rule)
+            else:
+                Platform\text\line("square translation: expected P5 refusal")
+            Translation\job\release(job)
+            return: result
+    ---
+    binding_root_target_refusal_mode_to_int:
+        @BindingWalk: binding
+        @lmx: root
+        @lmx: target
+        @BindingRefusal: refusal
+        int: mode
+        return: int
+        grouped:
+            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(binding)
+            if: expression = 0
+                return: 6
+            int: result 7
+            int: priority_status Expression\walk_words_to_int\priorities(expression refusal)
+            if: priority_status = 0
+                if: mode = 2
+                    # No ledger means this private-only entry refuses, then ordinary grouping must work.
+                    int: empty Expression\walk_refusal_to_int\provisional_outer(expression refusal)
+                    # Deliberately malformed metadata must be refused before any collection/allocation.
+                    binding\address_count := 1U,
+                    binding\address_room := 1U
+                    int: missing_address Expression\walk_refusal_to_int\provisional_outer(expression refusal)
+                    binding\address_count := 0U,
+                    binding\address_room := 0U,
+                    binding\deferred_count := 1U,
+                    binding\deferred_room := 1U
+                    int: missing_deferred Expression\walk_refusal_to_int\provisional_outer(expression refusal)
+                    binding\deferred_count := 0U,
+                    binding\deferred_room := 0U
+                    if: empty = 1 && missing_address = 1 && missing_deferred = 1 && expression\nodes = 0 && expression\lists = 0
+                        if: Expression\walk_refusal_to_int\group(expression refusal) = 0
+                            result := P6SquareProvisionalCheck\expression_to_int\typed_index(expression)
+                else:
+                    if: binding\address_count = 2U && binding\addresses != 0 && Expression\walk_refusal_to_int\provisional_outer(expression refusal) = 0
+                        result := P6SquareProvisionalCheck\binding_expression_root_target_refusal_mode_to_int\verify(binding expression root target refusal mode)
+            if: result != 0 && refusal\rule != 0
+                Platform\text\line(refusal\rule)
+            Expression\walk_to_int\release(expression)
+            return: result
+    ---
+    binding_expression_root_target_refusal_mode_to_int:
+        @BindingWalk: binding
+        @ExpressionWalk: expression
+        @lmx: root
+        @lmx: target
+        @BindingRefusal: refusal
+        int: mode
+        return: int
+        verify:
+            @lmx: a TranslationCheck\arena_owner_word\field(binding\arena root "A")
+            @lmx: b TranslationCheck\arena_owner_word\field(binding\arena root "B")
+            if: a = 0 || b = 0 || a = b || binding\addresses[0]\source = binding\addresses[1]\source || binding\addresses[0]\target = 0 || binding\addresses[1]\target = 0
+                return: 8
+            @@: target_a binding\addresses[0]\target
+            @@: target_b binding\addresses[1]\target
+            if: (cast: (@lmx) \target_a) != a || (cast: (@lmx) \target_b) != b || binding\addresses[0]\state != Binding\address_state\pending || binding\addresses[1]\state != Binding\address_state\pending
+                return: 9
+            @@: first Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[0]\source)
+            @@: second Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[1]\source)
+            if: first = 0 || first != second
+                return: 10
+            @BindingResult: target_result 0
+            size_t: i 0U
+            while: i < binding\result_count
+                @@: item_target binding\results[i]\target
+                if: binding\results[i]\kind = Binding\denotes\method && binding\results[i]\noun = Binding\nouns\call && item_target != 0
+                    if: (cast: (@lmx) \item_target) = target
+                        target_result := binding\results + i
+                i := i + 1U
+            if: target_result = 0 || Binding\walk_result_size_t_to_ref\formal(binding target_result 0U) != first
+                return: 11
+            int: is_array LowerSynth\arena_slot_to_int\array(binding\arena first)
+            if: Binding\walk_refusal_to_int\ready(binding refusal) != 1 || refusal\slot != binding\addresses[0]\source
+                return: 12
+            if: mode = 0
+                if: is_array != 0 || Expression\walk_refusal_to_int\group(expression refusal) != 1
+                    return: 13
+                return: 0
+            if: is_array = 0
+                return: 14
+            if: Binding\walk_index_formal_to_int\confirm_square(binding 0U first) != 0 || Binding\walk_index_formal_to_int\confirm_square(binding 1U second) != 0 || Binding\walk_refusal_to_int\ready(binding refusal) != 0
+                return: 15
+            if: binding\work\count != 1U || (cast: (@lmx) binding\work\items[0]) != target
+                return: 16
+            return: P6SquareProvisionalCheck\binding_refusal_to_int\final(binding refusal)
+    ---
+    binding_refusal_to_int:
+        @BindingWalk: binding
+        @BindingRefusal: refusal
+        return: int
+        final:
+            refusal\rule := 0,
+            refusal\slot := 0
+            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(binding)
+            if: expression = 0
+                return: 17
+            int: outcome Expression\walk_words_to_int\priorities(expression refusal)
+            if: outcome = 0
+                outcome := Expression\walk_refusal_to_int\group(expression refusal)
+            if: outcome = 0
+                outcome := Typing\walk_to_int\analyse(expression)
+            if: outcome != 0
+                Platform\text_code\line("square final outcome" outcome)
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+            Expression\walk_to_int\release(expression)
+            return: (cast: (int) (outcome != 0))
+    ---
+    expression_to_int:
+        @ExpressionWalk: expression
+        return: int
+        typed_index:
+            size_t: i 0U
+            int: indexed 0
+            while: i < expression\binding\list_count
+                if: expression\binding\lists[i]\squared = 2
+                    indexed := 1
+                i := i + 1U
+            if: indexed = 0
+                return: 18
+            return: (cast: (int) (Typing\walk_to_int\analyse(expression) != 0))

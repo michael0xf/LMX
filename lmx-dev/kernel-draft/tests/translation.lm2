@@ -31,6 +31,8 @@ TranslationCheck:
                 result := TranslationResultInvalidCheck\run()
             if: result = 0
                 result := TranslationServiceStartCheck\run()
+            if: result = 0
+                result := TranslationPacketSmokeCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

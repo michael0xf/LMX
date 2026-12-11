@@ -45,6 +45,9 @@ TranslationServiceStartCheck:
             if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 32U, 1) != 0
                 Platform\text\line("translation service: refusal request failed")
                 return: 7
+            if: TranslationServiceStartCheck\arena_asker_service\packets(arena, parent, service) != 0
+                Platform\text\line("translation service: owner packet failed")
+                return: 8
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
             Memory\flag_value\store(fields\success 1)
             return: 0
@@ -107,4 +110,80 @@ TranslationServiceStartCheck:
             if: unknown = 0
                 return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, 0) = 0))
             return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, "entry_unknown") = 0))
+        ---
+    arena_asker_service:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        return: int
+        packets:
+            @char: source "Program:\n    return: int\n    good:\n        return: 7\n    bad:\n        return: Missing\n"
+            @P0Document: document Parser\arena_source_count\parse(arena, source, Memory\text\measure(source))
+            if: document = 0
+                return: 1
+            if: document\code != 0 || Builder\arena_root\graph(arena, document\root) != 0
+                Parser\document\close(document)
+                return: 1
+            @lmx: program document\root
+            @lmx: group TranslationCheck\arena_owner_word\field(arena, program, "Program")
+            @lmx: good TranslationCheck\arena_owner_word\field(arena, group, "good")
+            @lmx: bad TranslationCheck\arena_owner_word\field(arena, group, "bad")
+            @lmx: returned TranslationCheck\arena_owner_word\field(arena, bad, "return")
+            Parser\document\close(document)
+            @lmx: roots Graph\arena_parent_count\create(arena, 0, 1U)
+            @lmx: entries Graph\arena_parent_count\create(arena, 0, 1U)
+            if: good = 0 || bad = 0 || returned = 0 || roots = 0 || entries = 0
+                return: 2
+            @@: root_slots (cast: (@@) roots\storage)
+            @@: entry_slots (cast: (@@) entries\storage)
+            root_slots[0] := program,
+            entry_slots[0] := good
+            if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, 0, 41U) != 0
+                return: 3
+            entry_slots[0] := bad
+            if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, returned, 42U) != 0
+                return: 4
+            return: 0
+        ---
+    arena_asker_service_roots_entries_returned_number:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        @lmx: roots
+        @lmx: entries
+        @lmx: returned
+        size_t: number
+        return: int
+        packet:
+            @TranslationPacketState: packet TranslationPacket\arena_roots_entries_number\prepare(arena, roots, entries, number)
+            if: packet = 0
+                return: 1
+            int: outcome 1
+            if: TranslationPacket\packet_asker_service\send(packet, asker, service) = Post\status\ok
+                @lmx: reply 0
+                if: TranslationService\arena_asker_service_number_result\awaited(arena, asker, service, number, (cast: (@@) @reply)) = Post\status\ok && reply != 0
+                    @@: response (cast: (@@) reply\storage)
+                    @lmx: value (cast: (@lmx) response[TranslationService\reply_fields\result])
+                    if: returned = 0
+                        if: TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, value, 0) != 0
+                            outcome := 0
+                    else:
+                        if: TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, value, "B1") != 0
+                            @@: fields (cast: (@@) value\storage)
+                            @lmx: errors (cast: (@lmx) fields[1])
+                            @@: rows (cast: (@@) errors\storage)
+                            @lmx: diagnostic (cast: (@lmx) rows[0])
+                            @@: details (cast: (@@) diagnostic\storage)
+                            size_t: container \(cast: (@size_t) details[1])
+                            size_t: index \(cast: (@size_t) details[2])
+                            int: occurrence \(cast: (@int) details[3])
+                            if: occurrence != 0 && index = 0U && TranslationMap\map_id_to_ref_lmx\resolve(packet\map, container) = returned
+                                outcome := 0
+                            ---
+                        ---
+                    ---
+                ---
+            if: TranslationPacket\packet\close(packet) != 0
+                return: 1
+            return: outcome
         ---

@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# Small control for a bounded packet. The full source-map cases have a separate test.
+TranslationPacketSmokeCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result TranslationPacketSmokeCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        if: result = 0
+            Platform\text\line("translation packet smoke: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: program Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: child Graph\arena_parent_count\create(arena program 0U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0 || program = 0 || child = 0 || entries = 0
+                return: 3
+            @@: root_slots (cast: (@@) roots\storage)
+            @@: program_slots (cast: (@@) program\storage)
+            @@: entry_slots (cast: (@@) entries\storage)
+            root_slots[0] := program,
+            program_slots[0] := child,
+            entry_slots[0] := child,
+            entry_slots[1] := child
+            @TranslationPacketState: packet TranslationPacket\arena_roots_entries_number\prepare(arena roots entries 17U)
+            if: packet = 0
+                return: 4
+            int: result 0
+            if: packet\map = 0 || packet\donor = 0 || packet\payload = 0
+                result := 5
+            else:
+                @@: payload (cast: (@@) packet\payload\storage)
+                @lmx: ids (cast: (@lmx) payload[TranslationService\request_fields\entries])
+                if: ids = 0 || length(ids) != 2U || ids\storage = 0
+                    result := 6
+                else:
+                    @@: written (cast: (@@) ids\storage)
+                    if: written[0] = 0 || written[1] = 0
+                        result := 7
+                    else:
+                        size_t: first \(cast: (@size_t) written[0])
+                        size_t: second \(cast: (@size_t) written[1])
+                        if: first = 0U || first != second || TranslationMap\map_id_to_ref_lmx\resolve(packet\map first) != child
+                            result := 8
+            if: TranslationPacket\packet\close(packet) != 0
+                return: 9
+            return: result
+        ---

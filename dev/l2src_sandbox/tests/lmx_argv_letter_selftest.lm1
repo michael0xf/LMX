@@ -13,7 +13,7 @@ include: "<stdio.h>" "<stdlib.h>" "<string.h>"
 # and posted to R0 by the ordinary mail pair before R0's turn.  The letter is (sender; payload) like
 # every letter (K3 = a; FABLE-OPUS-MAINARGS-SENDER-20260925-173): an anonymous root Structure whose
 # field 0 is the sender's Message and whose field 1 is the payload, a Structure whose one field,
-# mainArgs, is an Array of references to char Arrays, argv[i] at exact strlen, no NUL.  This selftest builds
+# mainArgs, is an Array of references to char Arrays, argv[i] with its NUL.  This selftest builds
 # the same letter by the same acts (al_make) and witnesses both ends of it:
 #   A. untaken: R0's turn takes nothing; close releases the donor arena (P5), so that arena is
 #      empty afterwards, and R0 never owned the letter;
@@ -51,28 +51,27 @@ fn: al_make (@: LmxArena arena; @: void sender; int: argc; @@: char argv) @: Lmx
     @: LmxMsg letter
     @: Lmx graph
     @: Lmx payload
-    @: LmxArray args
-    @: LmxArray arg
+    @: LmxArrayDesc args
+    @: LmxArrayDesc arg
     @@: void slots
     @: void cell
     size_t: len
     int: i 0
     letter: (cast: (@: LmxMsg) lmx_arena_take(arena, c.sizeof(c.LmxMsg), c.LMX_DOMAIN_KIND_MSG_RECORD, c.LMX_DOMAIN_MSG_RECORD))
     graph: lmx_node_new_owned(arena)
-    payload: lmx_struct_new_owned(graph, arena)
-    args: lmx_array_ref_new_child_profiled(payload, c.LMX_TYPE_ARRAY_OF_DESC, (cast: (size_t) argc), arena, 0)
+    payload: lmx_node_new_owned(arena)
+    args: lmx_array_ref_new_owned(c.LMX_TYPE_ARRAY_OF_DESC, (cast: (size_t) argc), arena)
     if: letter = 0 || graph = 0 || payload = 0 || args = 0
         return: 0
     if: lmx_arena_refs_open_owned(arena, graph, 2U) != 0 || lmx_arena_refs_open_owned(arena, payload, 1U) != 0
         return: 0
-    slots: (cast: (@@: void) (args\array.data))
+    slots: (cast: (@@: void) args\data)
     while: i < argc
-        len: strlen(argv[i])
-        arg: lmx_array_new_child_profiled(args, c.LMX_TYPE_ARRAY_OF_CHAR, len, arena, 0)
+        len: strlen(argv[i]) + 1U
+        arg: lmx_array_new_owned(c.LMX_TYPE_ARRAY_OF_CHAR, len, arena)
         if: arg = 0
             return: 0
-        if: len != 0U
-            memcpy((arg\array.data), (cast: (@: void) argv[i]), len)
+        memcpy(arg\data, (cast: (@: void) argv[i]), len)
         slots[i]: (cast: (@: void) arg)
         i: i + 1
     ---
@@ -83,7 +82,7 @@ fn: al_make (@: LmxArena arena; @: void sender; int: argc; @@: char argv) @: Lmx
     # lmx_root_launch now builds for the real mainArgs letter (author's Q26.2 ruling), so scenario C
     # below (al_holds against the host's own letter) and A/B (against this synthetic one) exercise
     # one shape.
-    cell: lmx_pointer_new_owned(c.LMX_TYPE_MSG_REF, arena)
+    cell: lmx_pointer_new_owned(c.LMX_TYPE_POINTER_BASE + 29, arena)
     if: cell = 0 || lmx_pointer_store_known(cell, sender) != 0
         return: 0
     if: lmx_arena_ref_store(graph, 0U, cell) != 0 || lmx_arena_ref_store(graph, 1U, (cast: (@: void) payload)) != 0
@@ -95,16 +94,16 @@ fn: al_make (@: LmxArena arena; @: void sender; int: argc; @@: char argv) @: Lmx
 return: letter
 
 # The letter's graph is an independent Structure with two fields: `sender`, then the payload -- an
-# inline child Structure of `arena` with one field: an Array of references to char Arrays,
-# classified as such in `arena`, holding exactly these words at strlen, with no NUL.
+# independent Structure of `arena` with one field: an Array of references to char Arrays,
+# classified as such in `arena`, holding exactly these words with their NUL.
 fn: al_holds (@: LmxArena arena; @: Lmx graph; @: void sender; int: argc; @@: char argv) int
     @: Lmx payload
-    @: LmxArray args
-    @: LmxArray arg
+    @: LmxArrayDesc args
+    @: LmxArrayDesc arg
     @@: void slots
     @: void cell
     int: i 0
-    if: graph = 0 || graph\parent != 0 || graph\array.size != 2U
+    if: graph = 0 || graph\parent != 0 || graph\len != 2
         return: 0
     # FABLE-SONNET-SEND-REF-20260925-172 commit 4 (edited under fable's authorization): the sender
     # slot is a pointer cell now, classified before it is read through (a raw address there is a
@@ -115,24 +114,19 @@ fn: al_holds (@: LmxArena arena; @: Lmx graph; @: void sender; int: argc; @@: ch
     if: sender = 0 || lmx_pointer_value_known(cell) != sender
         return: 0
     payload: (cast: (@: Lmx) lmx_arena_ref_value(graph, 1U))
-    if: payload = 0 || lmx_range_classify(arena, (cast: (@: void) payload)) != c.LMX_KIND_STRUCT || payload\parent != graph || payload\array.size != 1U
+    if: payload = 0 || lmx_range_classify(arena, (cast: (@: void) payload)) != c.LMX_KIND_STRUCT || payload\parent != 0 || payload\len != 1
         return: 0
-    args: (cast: (@: LmxArray) lmx_arena_ref_value(payload, 0U))
-    if: args = 0 || args\parent != payload || (args\array.size) != (cast: (size_t) argc)
+    args: (cast: (@: LmxArrayDesc) lmx_arena_ref_value(payload, 0U))
+    if: args = 0 || args\len != (cast: (size_t) argc)
         return: 0
     if: lmx_domain_kind(arena, (cast: (@: void) args)) != c.LMX_KIND_ARRAY || lmx_domain_type(arena, (cast: (@: void) args)) != c.LMX_TYPE_ARRAY_OF_DESC
         return: 0
-    slots: (cast: (@@: void) (args\array.data))
+    slots: (cast: (@@: void) args\data)
     while: i < argc
-        arg: (cast: (@: LmxArray) slots[i])
+        arg: (cast: (@: LmxArrayDesc) slots[i])
         if: arg = 0 || lmx_domain_type(arena, (cast: (@: void) arg)) != c.LMX_TYPE_ARRAY_OF_CHAR
             return: 0
-        if: arg\parent != args || (arg\array.size) != strlen(argv[i])
-            return: 0
-        if: (arg\array.size) != 0U && memcmp((arg\array.data), (cast: (@: void) argv[i]), (arg\array.size)) != 0
-            return: 0
-        # "ok" is len 2 and data[1] is 'k'. A copy that keeps the C NUL (len + 1) fails here.
-        if: (arg\array.size) = 2U && argv[i][0] = 111 && (cast: (@: char) (arg\array.data))[1] != 107
+        if: arg\len != strlen(argv[i]) + 1U || memcmp(arg\data, (cast: (@: void) argv[i]), arg\len) != 0
             return: 0
         i: i + 1
     ---
@@ -156,7 +150,7 @@ return: 0
 
 # C: R0's body under the host's launch.  It takes the host's letter and reads it with al_holds, the
 # sender being its parent's Message -- the host's.
-fn: al_r0_body (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+fn: al_r0_body (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out) int
     @: LmxThread t
     @: LmxThread host
     @: LmxMsg message
@@ -175,12 +169,29 @@ fn: al_r0_body (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: v
     message\success: 1
 return: 0
 
-# C: R0's executable has an empty source body and no hidden runtime fields.
-# Its real native body still consumes/checks the posted args and sender.
+# C: R0's program: its body and its children list.
 fn: al_program (@: LmxArena arena; @: Lmx graph; @: Lmx settings) int
-    if: arena = 0 || graph = 0 || graph\array.size != 0U || graph\array.data != 0
+    @: LmxPool methods
+    @: LmxMethod method
+    @: LmxCallable info
+    @: LmxArrayDesc children
+    if: arena = 0 || graph = 0 || graph\len < 2
         return: 1
-    graph\native: (cast: (LmxEntry) al_r0_body)
+    ---
+    methods: lmx_pool_make(arena, 2U * c.sizeof(c.LmxMethod), c.sizeof(c.LmxMethod), c.LMX_KIND_METHOD, c.LMX_TYPE_METHOD)
+    info: lmx_callable_new_owned(arena)
+    children: lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, arena)
+    if: methods = 0 || info = 0 || children = 0
+        return: 1
+    ---
+    method: lmx_method_intern(arena, methods, (cast: (LmxEntry) al_r0_body), 1U)
+    if: method = 0
+        return: 1
+    ---
+    info\method: method
+    if: lmx_arena_ref_store(graph, 0U, (cast: (@: void) info)) != 0 || lmx_arena_ref_store(graph, 1U, (cast: (@: void) children)) != 0
+        return: 1
+    ---
 return: 0
 
 fn: main () int
@@ -214,7 +225,7 @@ fn: main () int
     al_check(counts, lmx_arena_open(@ untaken_arena) = 0, "A: the letter's own full arena opened")
     al_sender: (cast: (@: void) lmx_root_message(@ root))
     letter: al_make(@ untaken_arena, al_sender, 3, words)
-    al_check(counts, letter != 0 && al_holds(@ untaken_arena, letter\graph, al_sender, 3, words) != 0, "A: the letter is (sender; payload) and its payload carries char Arrays of exact len, no NUL (mutant: al_make flat)")
+    al_check(counts, letter != 0 && al_holds(@ untaken_arena, letter\graph, al_sender, 3, words) != 0, "A: the letter is (sender; payload) and its payload carries an Array of char Arrays, NUL kept (mutant: al_make flat)")
     al_check(counts, letter != 0 && lmx_service_post(lmx_root_service(@ root), (cast: (@: void) lmx_root_thread(@ root)), letter, @ untaken_arena) = c.LMX_SERVICE_OK, "A: posted to R0")
     al_check(counts, lmx_thread_mail_count(lmx_root_thread(@ root), c.LMX_POST_INBOX) = 1U, "A: R0's inbox holds the letter")
     al_check(counts, lmx_arena_index_len(untaken_at) != 0U && untaken_at\blocks != 0, "A: the producer owns the letter's arena before any take")
@@ -241,7 +252,7 @@ fn: main () int
     al_check(counts, lmx_root_close(@ taker) = c.LMX_ROOT_OK, "B: root close")
 
     # C. The mirror: the letter the host's launch builds has al_make's shape.
-    code: lmx_root_launch(@ launcher, 3, words, al_program, 0U, 0, 5000U, 0, (cast: (@: void) c.stderr))
+    code: lmx_root_launch(@ launcher, 3, words, al_program, 2U, 0, 5000U, 0, (cast: (@: void) c.stderr))
     al_check(counts, code = 0 && al_host_calls = 1, "C: the host launched R0, whose one turn succeeded")
     al_check(counts, al_host_shape = 1, "C: the host's mainArgs letter holds by al_holds, as al_make's does: (sender = the host's Message; payload whose one field is mainArgs) (mutants: a bare letter, a flat one)")
     failures: counts[1]

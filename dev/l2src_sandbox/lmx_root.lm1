@@ -25,12 +25,12 @@ predef: "l2src/lmx_service.lm1"
 predef: "l2src/lmx_thread.lm1"
 predef: "l2src/lmx_turn.lm1"
 predef: "l2src/lmx_value_owned.lm1"
-# The host's launch builds the mainArgs letter (char Arrays of exact len, no NUL, in an Array
-# of descriptors) and its exit slot admits by the runtime `implements`.
+# The host's launch builds the mainArgs letter (char Arrays in an Array of descriptors) and its
+# exit slot admits by the runtime `implements`.
 predef: "l2src/lmx_array_owned.lm1"
 predef: "l2src/lmx_array_ref_owned.lm1"
 predef: "l2src/lmx_implements.lm1"
-include: "<stdio.h>" "<string.h>" "<stdlib.h>" "<errno.h>"
+include: "<stdio.h>" "<string.h>"
 
 # lmx_root.lm1 - creating the runtime's root, running its turns, its cycle and its teardown.
 #
@@ -71,14 +71,14 @@ return: c.LMX_ROOT_INVALID
 fn: lmx_root_open (@: LmxRoot root; LmxCallEntry: entry; ulong: limit) int
 return: lmx_root_open_graph(root, entry, limit, 0U)
 
-# The opened graph contains exactly `fields` empty fields. Child membership is
-# held by Thread.children; the launch puts its explicit host data in the stub.
+# The root's graph is its children list and `fields` empty fields after it (the host's launch keeps
+# R0's result cell, its settings and its own record there).
 fn: lmx_root_open_graph (@: LmxRoot root; LmxCallEntry: entry; ulong: limit; size_t: fields) int
     @: LmxArena arena
     @: Lmx parent_graph
     @: Lmx graph
-    @: VoidArray parent_children
-    @: VoidArray children
+    @: LmxArrayDesc parent_children
+    @: LmxArrayDesc children
     @: LmxThread parent
     @: LmxThread thread
     @: LmxSchedule parent_slot
@@ -106,10 +106,6 @@ fn: lmx_root_open_graph (@: LmxRoot root; LmxCallEntry: entry; ulong: limit; siz
     lmx_arena_index_set_len(arena, 0U)
     lmx_arena_index_set_cap(arena, 0U)
     arena\generation: 0U
-    # D-105: the arena's `implements` table of correspondences is one of its fields too.
-    arena\impl: 0
-    arena\impl_len: 0U
-    arena\impl_cap: 0U
     # THE SERVICE IS THE ONE HANDLE THAT REFUSES INSTEAD OF CLEARING ITSELF, so its three fields
     # are cleared here, by the owner.  lmx_service_open allocates nothing and refuses a handle that
     # did not arrive zeroed; that refusal is a real detector for a standalone service that is
@@ -140,21 +136,26 @@ fn: lmx_root_open_graph (@: LmxRoot root; LmxCallEntry: entry; ulong: limit; siz
     if: lmx_arena_open(@ root\arena) != 0
         return: c.LMX_ROOT_INVALID
     ---
-    # Supervision lives in the Thread records. Neither the parent stub's
-    # membership List nor R0's List inserts a field into executable source.
+    # The parent frame and R0 use the same ordinary graph shape: one typed field that references
+    # their growable Array<@LmxThread>. The numeric position is not an ABI and is never exposed or
+    # rediscovered; construction passes the physical descriptor directly to Thread.
     parent_graph: lmx_node_new_owned(@ root\arena)
     graph: lmx_node_new_owned(@ root\arena)
     if: parent_graph = 0 || graph = 0
         lmx_arena_release(@ root\arena)
         return: c.LMX_ROOT_INVALID
     ---
-    if: fields != 0U && lmx_arena_refs_open_owned(@ root\arena, graph, fields) != 0
+    if: lmx_arena_refs_open_owned(@ root\arena, parent_graph, 1U) != 0 || lmx_arena_refs_open_owned(@ root\arena, graph, 1U + fields) != 0
         lmx_arena_release(@ root\arena)
         return: c.LMX_ROOT_INVALID
     ---
     parent_children: lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, @ root\arena)
     children: lmx_list_new_owned(c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, @ root\arena)
     if: parent_children = 0 || children = 0
+        lmx_arena_release(@ root\arena)
+        return: c.LMX_ROOT_INVALID
+    ---
+    if: lmx_arena_ref_store(parent_graph, 0U, (cast: (@: void) parent_children)) != 0 || lmx_arena_ref_store(graph, 0U, (cast: (@: void) children)) != 0
         lmx_arena_release(@ root\arena)
         return: c.LMX_ROOT_INVALID
     ---
@@ -266,7 +267,7 @@ fn: lmx_root_cycle_at (@: LmxRoot root; unsigned: ticks; ulong: now) int
         return: c.LMX_ROOT_INVALID
     root\now: now
     # The structural parent stub performs the same liveness answer as every parent. It owns no
-    # second registry: it reaches R0 through its sole Thread.children List.
+    # second registry: it reaches R0 through its sole graph children Array.
     if: lmx_poll_answer_children(root\parent, now) != c.LMX_THREAD_OK
         return: c.LMX_ROOT_INVALID
     ---
@@ -688,7 +689,7 @@ return: 0
 # One cell of `pool`.
 fn: lmx_root_report_cell (@: LmxArena arena; @: void stream; @: LmxPool pool; @: char cell) int
     @: Lmx header
-    @: LmxArray desc
+    @: LmxArrayDesc desc
     @: LmxMsg message
     @: char text
     size_t: i 0U
@@ -698,9 +699,9 @@ fn: lmx_root_report_cell (@: LmxArena arena; @: void stream; @: LmxPool pool; @:
         header: (cast: (@: Lmx) cell)
         c.fprintf(stream, " struct parent")
         lmx_root_report_ref(arena, stream, (cast: (@: void) header\parent))
-        c.fprintf(stream, " fields %d:", (cast: (int) header\array.size))
-        if: header\array.size > 0U && header\array.data != 0 && lmx_range_classify(arena, (header\array.data)) = c.LMX_KIND_CHILDREN
-            while: i < header\array.size
+        c.fprintf(stream, " fields %d:", (cast: (int) header\len))
+        if: header\len > 0 && header\data != 0 && lmx_range_classify(arena, header\data) = c.LMX_KIND_CHILDREN
+            while: i < (cast: (size_t) header\len)
                 lmx_root_report_ref(arena, stream, lmx_arena_ref_value(header, i))
                 i: i + 1U
             ---
@@ -711,11 +712,11 @@ fn: lmx_root_report_cell (@: LmxArena arena; @: void stream; @: LmxPool pool; @:
         c.fprintf(stream, " message running %d success %d graph", (cast: (int) message\running), (cast: (int) message\success))
         return: lmx_root_report_ref(arena, stream, (cast: (@: void) message\graph))
     if: pool\kind = c.LMX_KIND_ARRAY
-        desc: (cast: (@: LmxArray) cell)
-        c.fprintf(stream, " array len %u", (cast: (unsigned) desc\array.size))
-        if: pool\type = c.LMX_TYPE_ARRAY_OF_CHAR && desc\array.data != 0 && lmx_range_pool(arena, (desc\array.data)) != 0
-            text: (cast: (@: char) desc\array.data)
-            n: desc\array.size
+        desc: (cast: (@: LmxArrayDesc) cell)
+        c.fprintf(stream, " array len %u", (cast: (unsigned) desc\len))
+        if: pool\type = c.LMX_TYPE_ARRAY_OF_CHAR && desc\data != 0 && lmx_range_pool(arena, desc\data) != 0
+            text: (cast: (@: char) desc\data)
+            n: desc\len
             if: n > 64U
                 n: 64U
             ---
@@ -733,7 +734,7 @@ fn: lmx_root_report_cell (@: LmxArena arena; @: void stream; @: LmxPool pool; @:
             return: c.fputc(34, stream)
         ---
         c.fprintf(stream, " data")
-        return: lmx_root_report_ref(arena, stream, (desc\array.data))
+        return: lmx_root_report_ref(arena, stream, desc\data)
     if: pool\type = c.LMX_TYPE_INT
         return: c.fprintf(stream, " int %d", lmx_int_value_known((cast: (@: void) cell)))
     if: pool\type = c.LMX_TYPE_SIZE_T
@@ -804,8 +805,6 @@ fn: lmx_root_exit_set (@: LmxRootExit done; int: code; @: char why) int
     if: why != 0
         done\err.len: strlen(why)
     ---
-    # D-66: why is a static string, never this struct's to free.
-    done\owns_text: 0
 return: code
 
 # The exit's texts, written: stdout's to `out`, stderr's to `err`.
@@ -824,15 +823,6 @@ fn: lmx_root_exit_write (@: LmxRootExit done; @: void out; @: void err) int
     if: err != 0 && text != 0 && n != 0U
         c.fwrite((cast: (@: void) text), 1U, n, err)
     ---
-    # D-66: written -- lmx_root_exit_admit's own host-seam copies are this struct's alone to
-    # free, and only ever this struct's (never lmx_root_exit_set's static "why" strings).
-    if: done\owns_text != 0
-        free((cast: (@: void) done\out.data))
-        free((cast: (@: void) done\err.data))
-        done\out.data: 0
-        done\err.data: 0
-        done\owns_text: 0
-    ---
 return: 0
 
 # A launch that could not decide R0's exit: what was made is let go, and the exit is 1 with `why`.
@@ -848,11 +838,11 @@ fn: lmx_root_launch_refuse (@: LmxRoot root; @: LmxArena letter; @: char why; @:
     lmx_root_exit_write(@ done, out, err)
 return: 1
 
-# The host stub's explicit graph: R0's result cell, the settings
+# The host's graph after its children list (lmx_root_open_graph): R0's result cell, the settings
 # branch, the launch's own record.  Positions of the host's own graph, built by the launch alone.
-define: LMX_ROOT_HOST_R0 0
-define: LMX_ROOT_HOST_SETTINGS 1
-define: LMX_ROOT_HOST_LAUNCH 2
+define: LMX_ROOT_HOST_R0 1
+define: LMX_ROOT_HOST_SETTINGS 2
+define: LMX_ROOT_HOST_LAUNCH 3
 define: LMX_ROOT_HOST_FIELDS 3
 
 # THE HOST'S FIRST TURN: R0 is reserved as the host's ordinary child (lmx_child_reserve_profiled) --
@@ -874,7 +864,7 @@ fn: lmx_root_host_make (@: LmxThread host; @: Lmx graph; @: LmxRootLaunch launch
     @: LmxPost r0_mail 0
     @: LmxSchedule r0_slot 0
     @: LmxPool pool 0
-    if: host = 0 || graph = 0 || launch = 0 || host\slot = 0 || launch\program = 0
+    if: host = 0 || graph = 0 || launch = 0 || host\slot = 0 || launch\program = 0 || launch\fields < 2U
         return: 1
     ---
     arena: host\slot\arena
@@ -894,7 +884,7 @@ fn: lmx_root_host_make (@: LmxThread host; @: Lmx graph; @: LmxRootLaunch launch
         launch\branch: branch
     ---
     source: lmx_node_new_owned(arena)
-    if: source = 0 || (launch\fields != 0U && lmx_arena_refs_open_owned(arena, source, launch\fields) != 0)
+    if: source = 0 || lmx_arena_refs_open_owned(arena, source, launch\fields) != 0
         return: 1
     ---
     r0_arena: @ launch\arena
@@ -978,7 +968,7 @@ fn: lmx_root_host_entry (@: Lmx node) int
         return: 0
     ---
     graph: message\graph
-    if: graph\array.size <= c.LMX_ROOT_HOST_LAUNCH
+    if: graph\len <= c.LMX_ROOT_HOST_LAUNCH
         return: 0
     ---
     launch: (cast: (@: LmxRootLaunch) lmx_arena_ref_value(graph, c.LMX_ROOT_HOST_LAUNCH))
@@ -1007,8 +997,8 @@ fn: lmx_root_launch_tapped (@: LmxRoot root; int: argc; @@: char argv; LmxRootPr
     @: LmxMsg letter 0
     @: Lmx letter_graph 0
     @: Lmx letter_payload 0
-    @: LmxArray main_args 0
-    @: LmxArray main_arg 0
+    @: LmxArrayDesc main_args 0
+    @: LmxArrayDesc main_arg 0
     @@: void slots 0
     @: LmxMsg message 0
     @: Lmx graph 0
@@ -1025,7 +1015,7 @@ fn: lmx_root_launch_tapped (@: LmxRoot root; int: argc; @@: char argv; LmxRootPr
     memset((cast: (@: void) (@ launch)), 0, c.sizeof(c.LmxRootLaunch))
     memset((cast: (@: void) (@ letter_arena)), 0, c.sizeof(c.LmxArena))
     at: @ launch
-    if: root = 0 || argc < 1 || argv = 0 || program = 0
+    if: root = 0 || argc < 1 || argv = 0 || program = 0 || fields < 2U
         return: lmx_root_launch_refuse(0, 0, (cast: (@: char) "lmx: the host was given no root storage, no program name or no program\n"), out, err)
     ---
     at\program: program
@@ -1055,9 +1045,8 @@ fn: lmx_root_launch_tapped (@: LmxRoot root; int: argc; @@: char argv; LmxRootPr
     # like every other (K3 = a; FABLE-OPUS-MAINARGS-SENDER-20260925-173): its graph is an anonymous
     # Structure whose field 0 is the sender's reference -- the host's Message, which is the host
     # Thread's address, so R0 can post back to it -- and whose field 1 is the payload, a Structure
-    # whose one field, mainArgs, is an Array of references to char Arrays -- each argv[i] copied
-    # with len = strlen and no terminating NUL (author, 2026-09-24).  The letter goes to R0 by the
-    # ordinary mail pair; R0 takes it, and an
+    # whose one field, mainArgs, is an Array of references to char Arrays -- argv[i] with its NUL,
+    # exactly as C passed them.  The letter goes to R0 by the ordinary mail pair; R0 takes it, and an
     # untaken one is released at close.  A full arena: a simple one seats one chunk per array, so its
     # char Array pool could not hold a second argument.
     #
@@ -1066,7 +1055,7 @@ fn: lmx_root_launch_tapped (@: LmxRoot root; int: argc; @@: char argv; LmxRootPr
     # directly -- a direct address would make the host's own Message a CHILD of this letter's graph
     # (the copier would descend into it); a reference is a reference TO a reference. Same shape
     # l2trans.lm1's own kind-10/11 prototype cells and its sendMessage letter emission use:
-    # LMX_TYPE_MSG_REF (lmx.h.lm1: the Message reference, LMX_TYPE_POINTER_BASE + 29).
+    # LMX_TYPE_POINTER_BASE + 29 (LmxMsg).
     if: lmx_arena_open(@ letter_arena) != 0
         return: lmx_root_launch_refuse(root, 0, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
     ---
@@ -1074,32 +1063,28 @@ fn: lmx_root_launch_tapped (@: LmxRoot root; int: argc; @@: char argv; LmxRootPr
     letter: (cast: (@: LmxMsg) lmx_arena_take(letter_at, c.sizeof(c.LmxMsg), c.LMX_DOMAIN_KIND_MSG_RECORD, c.LMX_DOMAIN_MSG_RECORD))
     letter_graph: lmx_node_new_owned(letter_at)
     letter_payload: lmx_node_new_owned(letter_at)
-    main_args: lmx_array_ref_new_child_profiled(letter_payload, c.LMX_TYPE_ARRAY_OF_DESC, (cast: (size_t) argc), letter_at, 0)
+    main_args: lmx_array_ref_new_owned(c.LMX_TYPE_ARRAY_OF_DESC, (cast: (size_t) argc), letter_at)
     if: letter = 0 || letter_graph = 0 || letter_payload = 0 || main_args = 0
         return: lmx_root_launch_refuse(root, letter_at, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
     ---
     if: lmx_arena_refs_open_owned(letter_at, letter_graph, 2U) != 0 || lmx_arena_refs_open_owned(letter_at, letter_payload, 1U) != 0
         return: lmx_root_launch_refuse(root, letter_at, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
     ---
-    # These are new inline values of the letter, not aliases being rebound.
-    letter_payload\parent: letter_graph
-    slots: (cast: (@@: void) main_args\array.data)
+    slots: (cast: (@@: void) main_args\data)
     while: ai < argc
-        alen: strlen(argv[ai])
-        main_arg: lmx_array_new_child_profiled(main_args, c.LMX_TYPE_ARRAY_OF_CHAR, alen, letter_at, 0)
+        alen: strlen(argv[ai]) + 1U
+        main_arg: lmx_array_new_owned(c.LMX_TYPE_ARRAY_OF_CHAR, alen, letter_at)
         if: main_arg = 0
             return: lmx_root_launch_refuse(root, letter_at, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
         ---
-        if: alen != 0U
-            memcpy((main_arg\array.data), (cast: (@: void) argv[ai]), alen)
-        ---
+        memcpy(main_arg\data, (cast: (@: void) argv[ai]), alen)
         slots[ai]: (cast: (@: void) main_arg)
         ai: ai + 1
     ---
     if: lmx_arena_ref_store(letter_payload, 0U, (cast: (@: void) main_args)) != 0
         return: lmx_root_launch_refuse(root, letter_at, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
     ---
-    cell: lmx_pointer_new_owned(c.LMX_TYPE_MSG_REF, letter_at)
+    cell: lmx_pointer_new_owned(c.LMX_TYPE_POINTER_BASE + 29, letter_at)
     if: cell = 0 || lmx_pointer_store_known(cell, (cast: (@: void) message)) != 0 || lmx_arena_ref_store(letter_graph, 0U, cell) != 0 || lmx_arena_ref_store(letter_graph, 1U, (cast: (@: void) letter_payload)) != 0
         return: lmx_root_launch_refuse(root, letter_at, (cast: (@: char) "lmx: the host could not build the mainArgs letter\n"), out, err)
     ---
@@ -1163,14 +1148,14 @@ return: lmx_root_launch_tapped(root, argc, argv, program, fields, settings, limi
 fn: lmx_root_exit_model (@: LmxArena arena) @: Lmx
     @: Lmx model 0
     @: void code 0
-    @: LmxArray out 0
-    @: LmxArray err 0
+    @: LmxArrayDesc out 0
+    @: LmxArrayDesc err 0
     if: arena = 0
         return: 0
     model: lmx_node_new_owned(arena)
     code: lmx_int_new_owned(arena)
-    out: lmx_array_new_child_profiled(model, c.LMX_TYPE_ARRAY_OF_CHAR, 1U, arena, 0)
-    err: lmx_array_new_child_profiled(model, c.LMX_TYPE_ARRAY_OF_CHAR, 1U, arena, 0)
+    out: lmx_array_new_owned(c.LMX_TYPE_ARRAY_OF_CHAR, 1U, arena)
+    err: lmx_array_new_owned(c.LMX_TYPE_ARRAY_OF_CHAR, 1U, arena)
     if: model = 0 || code = 0 || out = 0 || err = 0 || lmx_arena_refs_open_owned(arena, model, 3U) != 0
         return: 0
     ---
@@ -1184,51 +1169,25 @@ return: model
 # same domain and type -- and read.
 fn: lmx_root_exit_admit (@: LmxArena arena; @: Lmx model; @: Lmx letter; @: LmxRootExit done) int
     @: Lmx payload 0
-    @: LmxArray out 0
-    @: LmxArray err 0
+    @: LmxArrayDesc out 0
+    @: LmxArrayDesc err 0
     @: void sender_cell 0
     if: arena = 0 || model = 0 || letter = 0 || done = 0
         return: c.LMX_ROOT_INVALID
-    if: letter\array.size < 2U || lmx_range_classify(arena, lmx_arena_ref_value(letter, 1U)) != c.LMX_KIND_STRUCT
+    if: letter\len < 2 || lmx_range_classify(arena, lmx_arena_ref_value(letter, 1U)) != c.LMX_KIND_STRUCT
         return: c.LMX_ROOT_INVALID
     ---
     payload: lmx_arena_ref_struct(letter, 1U)
-    if: lmx_implements_receiver_view(arena, payload, model, model, 0) != c.LMX_IMPLEMENTS_YES
+    if: lmx_runtime_implements(arena, payload, model, model) != c.LMX_IMPLEMENTS_YES
         return: c.LMX_ROOT_INVALID
     ---
-    out: (cast: (@: LmxArray) lmx_arena_ref_value(payload, 1U))
-    err: (cast: (@: LmxArray) lmx_arena_ref_value(payload, 2U))
+    out: (cast: (@: LmxArrayDesc) lmx_arena_ref_value(payload, 1U))
+    err: (cast: (@: LmxArrayDesc) lmx_arena_ref_value(payload, 2U))
     done\exit_code: lmx_int_value_known(lmx_arena_ref_value(payload, 0U))
-    # D-66: out/err\array.data point into the letter's own arena, unreachable to the collector the
-    # instant this call returns (the taken letter is held only by lmx_root_host_take's own
-    # locals, not any graph root the collector's mark walk reaches) -- copy the bytes into
-    # host memory now.  Explicit host-seam ownership (lmx_root_exit_write frees it once
-    # written), not a new reference keeping the letter's arena alive.
-    done\out.len: 0U
-    done\out.data: 0
-    done\err.len: 0U
-    done\err.data: 0
-    done\owns_text: 0
-    if: out\array.size != 0U && out\array.data != 0
-        done\out.data: (cast: (@: char) calloc((out\array.size), 1U))
-        if: done\out.data = 0
-            return: c.LMX_ROOT_INVALID
-        ---
-        memcpy((cast: (@: void) done\out.data), (out\array.data), (out\array.size))
-        done\out.len: out\array.size
-    ---
-    if: err\array.size != 0U && err\array.data != 0
-        done\err.data: (cast: (@: char) calloc((err\array.size), 1U))
-        if: done\err.data = 0
-            free((cast: (@: void) done\out.data))
-            done\out.data: 0
-            done\out.len: 0U
-            return: c.LMX_ROOT_INVALID
-        ---
-        memcpy((cast: (@: void) done\err.data), (err\array.data), (err\array.size))
-        done\err.len: err\array.size
-    ---
-    done\owns_text: 1
+    done\out.len: out\len
+    done\out.data: (cast: (@: char) out\data)
+    done\err.len: err\len
+    done\err.data: (cast: (@: char) err\data)
     # FABLE-SONNET-SEND-REF-20260925-172 commit 4 (lines edited under fable's authorization;
     # author's Q26.2 ruling): the sender slot is a pointer CELL, not the Message's address
     # directly -- classified before reading through it, so a raw address left there (the old
@@ -1251,30 +1210,18 @@ os:
         include: "<direct.h>"
         fn: lmx_root_os_cwd (@: char buffer; size_t: size) @: char
         return: c._getcwd(buffer, (cast: (int) size))
-        fn: lmx_root_os_mkdir (const: @: char path) int
-            int: rc
-            rc: c._mkdir(path)
-            if: rc = 0 || c.errno = c.EEXIST
-                return: 0
-            ---
-        return: rc
     default:
-        include: "<unistd.h>" "<sys/stat.h>"
+        include: "<unistd.h>"
         fn: lmx_root_os_cwd (@: char buffer; size_t: size) @: char
         return: c.getcwd(buffer, size)
-        fn: lmx_root_os_mkdir (const: @: char path) int
-            int: rc
-            rc: c.mkdir(path, 493)
-            if: rc = 0 || c.errno = c.EEXIST
-                return: 0
-            ---
-        return: rc
 end: os
 
 fn: lmx_root_settings (@: LmxArena arena; @: Lmx profile) @: Lmx
-    []: char cwd 4096
+    c.array: [4096]: char cwd
     @: Lmx branch 0
-    @: LmxArray text 0
+    @@: void refs 0
+    @: LmxArrayDesc text 0
+    @: char data 0
     @: LmxPool pool 0
     size_t: n 0U
     if: arena = 0 || profile = 0
@@ -1284,16 +1231,24 @@ fn: lmx_root_settings (@: LmxArena arena; @: Lmx profile) @: Lmx
     ---
     n: strlen(cwd)
     branch: lmx_node_new_profiled(arena, profile)
-    if: branch = 0 || lmx_arena_refs_open_profiled(arena, branch, 1U, profile) != 0
+    refs: (cast: (@@: void) lmx_arena_take_n_profiled(arena, c.sizeof(@: void), c.LMX_KIND_CHILDREN, c.LMX_TYPE_REFS, profile, 1U))
+    text: (cast: (@: LmxArrayDesc) lmx_arena_take_profiled(arena, c.sizeof(c.LmxArrayDesc), c.LMX_KIND_ARRAY, c.LMX_TYPE_ARRAY_OF_CHAR, profile))
+    if: branch = 0 || refs = 0 || text = 0
         return: 0
     ---
-    text: lmx_array_new_child_profiled(branch, c.LMX_TYPE_ARRAY_OF_CHAR, n, arena, profile)
-    if: text = 0 || lmx_arena_ref_store(branch, 0U, (cast: (@: void) text)) != 0
-        return: 0
-    ---
+    text\len: n
+    text\data: 0
     if: n != 0U
-        memcpy((text\array.data), (cast: (@: void) cwd), n)
+        data: (cast: (@: char) lmx_arena_take_n_profiled(arena, c.sizeof(c.char), c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR, profile, n))
+        if: data = 0
+            return: 0
+        ---
+        memcpy((cast: (@: void) data), (cast: (@: void) cwd), n)
+        text\data: (cast: (@: void) data)
     ---
+    refs[0]: (cast: (@: void) text)
+    branch\data: (cast: (@: void) refs)
+    branch\len: 1
     pool: lmx_arena_find_profiled(arena, c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, profile)
     if: pool = 0 || lmx_pool_seal(pool) != 0
         return: 0

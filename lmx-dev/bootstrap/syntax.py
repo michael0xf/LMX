@@ -451,7 +451,7 @@ def _statement_head(statement: Statement) -> list[str] | None:
     return None if colon is None else [token.text for token in statement.tokens[:colon]]
 
 
-def parse_source(text: str, source: str = "<input>") -> list[Statement]:
+def parse_source(text: str, source: str = "<input>", *, comments: list[SourceComment] | None = None) -> list[Statement]:
     """Build the written indentation tree without interpreting closing words.
 
     Blank physical lines reset the document level even when later text retains
@@ -460,7 +460,8 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
     return/end are ordinary names here. An optional end handler is semantic;
     no word is required for indentation to end a body.
     """
-    tokens = lex(text, source)
+    # the comments of the same reading (the graph keeps them): `comments` is filled by this scan, not by a second one
+    tokens = lex(text, source, comments=comments)
     lines = text.splitlines(keepends=True)
     by_line: dict[int, list[Token]] = {}
     for token in tokens:

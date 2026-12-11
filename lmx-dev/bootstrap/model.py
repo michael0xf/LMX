@@ -129,6 +129,12 @@ class Program:
     fields_by_node: dict[int, Field] = field(default_factory=dict)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
+    # the comments of each source, collected by the scan that parsed it (syntax.parse_source), in source order
+    source_comments: dict[str, list] = field(default_factory=dict)
+    # the items the graph emitter reads from each statement (graph._items), by the statement; kept for the next entry of a batch
+    statement_items: dict[int, list] = field(default_factory=dict, repr=False)
+    # where the comments stand in the retained statements (graph.GraphEmitter._anchor_comments): (by statement, of the document)
+    comment_anchors: Any = field(default=None, repr=False)
     c_layouts: dict[str, CLayout] = field(default_factory=dict)
     c_tls: dict[str, Field] = field(default_factory=dict)
     c_registry_scopes: set[Scope] = field(default_factory=set)
@@ -154,6 +160,8 @@ class Program:
     # so that the methods an entry reaches are a closure over it, not a second analysis; `all_methods` is every block
     # with the method role, in program order
     record: Any = field(default=None, repr=False)
+    # the batch: what the flow analyses of this program keep for the next entry (flow.FlowMemory), set by batch.py
+    flow_memory: Any = field(default=None, repr=False)
     all_methods: list[Scope] = field(default_factory=list, repr=False)
 
     def expression(self, tokens: list[Token]) -> Expr:
@@ -1036,7 +1044,9 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
             raise BootstrapError(f"duplicate source input {path!r}", source=path)
         program.files.append(path)
         program.source_texts[path] = text
-        statements = expand_const(select_os(parse_source(text, path), target_os, path))
+        comments: list = []
+        statements = expand_const(select_os(parse_source(text, path, comments=comments), target_os, path))
+        program.source_comments[path] = comments
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
         tls_receivers = [stmt for stmt in statements if _c_tls_receiver(stmt)]

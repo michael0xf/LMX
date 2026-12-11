@@ -12,19 +12,24 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from dataclasses import dataclass, field
+from functools import lru_cache
 import re
 
 from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
-                    bare, closing, head_end, region_segments, short_body, source_comments)
+                    bare, closing, head_end, region_segments, short_body)
 
 
+# the C spelling of each byte of a quoted text
+_QUOTED = tuple('\\' + chr(byte) if byte in (34, 92) else chr(byte) if 32 <= byte < 127 else '\\%03o' % byte
+                for byte in range(256))
+
+
+@lru_cache(maxsize=1 << 16)
 def _quote(text: str) -> str:
-    return '"' + ''.join(
-        '\\' + chr(byte) if byte in (34, 92) else chr(byte) if 32 <= byte < 127
-        else '\\%03o' % byte for byte in text.encode('utf-8')) + '"'
+    return '"' + ''.join(map(_QUOTED.__getitem__, text.encode('utf-8'))) + '"'
 
 
 _NATIVE_NAME = {'int': 'int', 'uint': 'unsigned int', 'long': 'long', 'ulong': 'unsigned long',
@@ -268,7 +273,8 @@ def _deepest(operations: list[tuple]) -> int:
             open_slots[-1] -= 1
         if operation[0] == 'structure' and operation[2]:
             open_slots.append(operation[2])
-            deepest = max(deepest, len(open_slots))
+            if len(open_slots) > deepest:
+                deepest = len(open_slots)
         else:
             while open_slots and not open_slots[-1]:
                 open_slots.pop()
@@ -284,9 +290,16 @@ def _rows(declaration: str, rows: list[str], empty: str) -> str:
 _WORDS_PER_LINE = 24
 
 
+_CODES = {name: code for code, name in enumerate(_OPERATIONS)}
+
+
 def _encoded(operations: list[tuple]) -> list[int]:
     """The operations as the table's words: each operation's code, then its operands."""
-    return [number for operation in operations for number in (_OPERATIONS.index(operation[0]), *operation[1:])]
+    words: list[int] = []
+    for operation in operations:
+        words.append(_CODES[operation[0]])
+        words.extend(operation[1:])
+    return words
 
 
 def _words(name: str, operations: list[tuple]) -> str:
@@ -324,9 +337,16 @@ class GraphEmitter:
         self.data: dict[tuple[str, str], str] = {}        # (C type, initializer) of the elements of Arrays
         self.arrays: dict[tuple, int] = {}                # (data, C type, count, flexible)
         self.comment_rows: list[str] = []
+        self.structure_types: dict[str, str] = {}         # the TYPE of a kind of Structure, once registered
         self.comments: dict[int, list[tuple[SourceComment, int, int]]] = {}
         self.document_comments: list[tuple[SourceComment, int, int]] = []
-        self._anchor_comments()
+        # where each comment of the sources stands in the retained statements is the program's, not the entry's
+        anchors = program.comment_anchors
+        if anchors is None:
+            self._anchor_comments()
+            program.comment_anchors = (self.comments, self.document_comments)
+        else:
+            self.comments, self.document_comments = anchors
 
     def _anchor_comments(self) -> None:
         """Tie annotations to retained occurrences without adding DATA fields.
@@ -356,7 +376,7 @@ class GraphEmitter:
                 for token in node.trailers:
                     if token.line not in statement_lines:
                         trailer_owners[token.line] = node
-            for comment in source_comments(self.program.source_texts[filename], filename):
+            for comment in self.program.source_comments[filename]:
                 node = trailer_owners.get(comment.line)
                 placement = 2
                 if node is None:
@@ -411,8 +431,10 @@ class GraphEmitter:
 
     def structure(self, count: int, kind: str = 'Structure') -> None:
         """A Structure of `count` slots, filled by the operations that follow."""
-        descriptor = 'e->structure_type' if kind == 'Structure' else (
-            self.backend.static_type(f'lm_type(e, {_quote(kind)}, sizeof(Lmx), LM_ALIGN(Lmx))'))
+        descriptor = self.structure_types.get(kind)
+        if descriptor is None:
+            descriptor = self.structure_types[kind] = 'e->structure_type' if kind == 'Structure' else (
+                self.backend.static_type(f'lm_type(e, {_quote(kind)}, sizeof(Lmx), LM_ALIGN(Lmx))'))
         self.operations.append(('structure', self.type_index(descriptor), count))
 
     def word(self, token: Token) -> None:
@@ -560,7 +582,10 @@ class GraphEmitter:
         field = self.program.fields_by_node.get(id(stmt))
         if field is not None and self.terminal(field):
             return
-        fields = _items(stmt.tokens)
+        # the items of a statement are read from its tokens alone: once for the program, not for each translation of it
+        fields = self.program.statement_items.get(id(stmt))
+        if fields is None:
+            fields = self.program.statement_items[id(stmt)] = _items(stmt.tokens)
         children = written_body(stmt)
         if not children:
             self.item(statement_item(stmt, fields))

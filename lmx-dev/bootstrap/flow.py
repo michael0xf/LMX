@@ -278,19 +278,41 @@ def _c_name(expr: Expr) -> str | None:
     return None
 
 
+class FlowMemory:
+    """What the flow analyses of one program may keep for the next entry of a batch (batch.py).
+
+    Each of these facts is a property of a callee region or of a method, not of the entry that reached it: the recorded
+    regions (memo, free, and the symbols and bits they are written in), the proof that a native leaf is cacheable and its
+    summary, and the callbacks already checked in isolation (check_callback gives each its own empty call stack and state). A
+    recorded region replays only where the state it read is the same, whichever entry is running.
+    """
+
+    def __init__(self):
+        self.memo: dict = {}
+        self.free: dict = {}
+        self.symbols: dict = {}
+        self.target_bits: dict = {}
+        self.shape_bits: dict = {}
+        self.leaf_inputs: dict = {}
+        self.leaf_owners: dict = {}
+        self.leaf_summaries: dict = {}
+        self.callback_complete: set = set()
+
+
 class _Analysis:
-    def __init__(self, program: Program, diagnostics: bool = False):
+    def __init__(self, program: Program, diagnostics: bool = False, memory: FlowMemory | None = None):
         ensure_typed(program)
+        memory = FlowMemory() if memory is None else memory
         self.program = program
         self.serial = 0
         self.calls: list[tuple] = []
         self.call_positions: dict[tuple, list[int]] = {}
         self.contexts: list[Context] = []
         self.initializing: set[Place] = set()
-        self.leaf_inputs: dict[Scope, set[Field] | None] = {}
-        self.leaf_owners: dict[Scope, set[Scope]] = {}
-        self.leaf_summaries: dict[Scope, Value] = {}
-        self.callback_complete: set[tuple[Scope, Type | None]] = set()
+        self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
+        self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
+        self.leaf_summaries: dict[Scope, Value] = memory.leaf_summaries
+        self.callback_complete: set[tuple[Scope, Type | None]] = memory.callback_complete
         self.callback_pending: set[tuple[Scope, Type | None]] = set()
         self.diagnostics = diagnostics
         self.call_count = self.leaf_cache_hits = self.callback_hits = 0
@@ -298,12 +320,12 @@ class _Analysis:
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
         self.recorders: list[_Recorder] = []
-        self.memo: dict[Scope, dict[tuple, list[_Memo]]] = {}
+        self.memo: dict[Scope, dict[tuple, list[_Memo]]] = memory.memo
         # the regions that met no call on the stack, by target and binding shape, then by the places they read
-        self.free: dict[tuple, dict] = {}
+        self.free: dict[tuple, dict] = memory.free
         # the targets on the call stack, one bit each; of the open region, the targets it has called and those the
         # memos it replayed need off the stack; and the recursive calls counted so far
-        self.target_bits: dict[Scope, int] = {}
+        self.target_bits: dict[Scope, int] = memory.target_bits
         self.stack_counts: dict[Scope, int] = {}
         self.stack_targets = 0
         self.collected = 0
@@ -311,8 +333,8 @@ class _Analysis:
         self.recursions = 0
         # A large entry stores millions of references to a few thousand memo symbols and cell shapes: equal symbols are
         # one object, and each distinct shape of a call state is one bit of its set
-        self.symbols: dict = {}
-        self.shape_bits: dict[tuple, int] = {}
+        self.symbols: dict = memory.symbols
+        self.shape_bits: dict[tuple, int] = memory.shape_bits
         self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
@@ -1394,7 +1416,7 @@ class _Analysis:
         target.active, target.cells = source.active, source.cells
 
 
-def validate_entry(program: Program, entry: Scope) -> None:
+def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = None) -> None:
     """Reject a provably absent scalar/pointer read in the selected call closure.
 
     C memory writes and values are opaque. Array element initialization and
@@ -1402,7 +1424,7 @@ def validate_entry(program: Program, entry: Scope) -> None:
     no language-level interpreter or accepting-test phase is implemented here.
     """
     diagnostics = os.environ.get("LMX_BOOTSTRAP_FLOW_DIAGNOSTICS") == "1"
-    analysis = _Analysis(program, diagnostics=diagnostics)
+    analysis = _Analysis(program, diagnostics=diagnostics, memory=memory)
     state = State()
     complete = False
     try:

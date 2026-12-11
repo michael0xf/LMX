@@ -23,11 +23,25 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 from compiler import Backend, ensure_typed
 from model import BatchUnsupported, Program, Scope, analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError
+
+
+class Laps:
+    """Seconds per phase, added to the dict it is given (None: only measured)."""
+
+    def __init__(self, seconds: dict | None):
+        self.seconds = {} if seconds is None else seconds
+        self._mark = time.perf_counter()
+
+    def lap(self, name: str) -> None:
+        now = time.perf_counter()
+        self.seconds[name] = self.seconds.get(name, 0.0) + (now - self._mark)
+        self._mark = now
 
 
 class Record:
@@ -129,14 +143,28 @@ def closure_manifest(program: Program, abi: NumericABI, target_os: str | None, s
 
 
 def translate(program: Program, abi: NumericABI, target_os: str | None, source_hashes: list[dict], name: str,
-              observe: list[str]) -> tuple[Scope, str, dict]:
-    """One entry of the analysed program: the entry, its C and its closure manifest."""
-    from flow import validate_entry
+              observe: list[str], seconds: dict | None = None) -> tuple[Scope, str, dict]:
+    """One entry of the analysed program: the entry, its C and its closure manifest. `seconds`, where given, receives the seconds of
+    each phase under the keys of bootstrap.py --timings (resolve, validateEntry, compile, manifest)."""
+    from flow import FlowMemory, validate_entry
+    phases = Laps(seconds)
     entry = find_entry(program, name)
     select(program, entry)
-    validate_entry(program, entry)
+    phases.lap("resolve")
+    if program.flow_memory is None:
+        program.flow_memory = FlowMemory()
+    try:
+        validate_entry(program, entry, program.flow_memory)
+    except BaseException:
+        # a refusal leaves facts of a region half walked (a leaf proof in progress): the next entry starts with none
+        program.flow_memory = FlowMemory()
+        raise
+    phases.lap("validateEntry")
     result = Backend(program, abi).compile(entry, observe)
-    return entry, result, closure_manifest(program, abi, target_os, source_hashes, entry, result)
+    phases.lap("compile")
+    manifest = closure_manifest(program, abi, target_os, source_hashes, entry, result)
+    phases.lap("manifest")
+    return entry, result, manifest
 
 
 def read_items(path: Path) -> list[dict]:
@@ -190,15 +218,17 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
     failed = 0
     for number, item in enumerate(items):
         case = item.get("case", item["entry"])
-        phases = Phases()
+        seconds: dict = {}
+        started = time.perf_counter()
         line = {"event": "case", "case": case, "entry": item["entry"]}
         try:
-            entry, result, manifest = translate(program, abi, args.target_os, source_hashes, item["entry"], item.get("observe", []))
-            phases.lap("compile")
+            entry, result, manifest = translate(program, abi, args.target_os, source_hashes, item["entry"], item.get("observe", []),
+                                                seconds)
+            written = time.perf_counter()
             publish(Path(item["output"]), result)
             if item.get("manifest"):
                 publish(Path(item["manifest"]), json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-            phases.lap("write")
+            seconds["write"] = time.perf_counter() - written
             line.update(ok=True, outputBytes=len(result.encode("utf-8")))
             if args.verify_single and number < args.verify_single:
                 line["verified"] = verify_single(sources, abi, args.target_os, source_hashes, item, result, manifest)
@@ -209,7 +239,8 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
             program.typed = False
             program.results.clear()
         peak, _ = peak_rss()
-        line.update(seconds={name: round(value, 6) for name, value in phases.seconds.items()}, peakRssBytes=peak)
+        seconds["total"] = time.perf_counter() - started
+        line.update(seconds={name: round(value, 6) for name, value in seconds.items()}, peakRssBytes=peak)
         print(json.dumps(line), flush=True)
         if line.get("verified") is False:
             return 1

@@ -12,6 +12,7 @@ from compiler import Backend
 from flow import validate_entry
 from model import BatchUnsupported, analyze
 from numeric import NumericABI
+from syntax import BootstrapError
 
 ABI = NumericABI.for_model("lp64")
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -55,6 +56,34 @@ QUIET = """Q:
     run:
         Quiet\\step()
         return: 0
+"""
+
+
+# one callee that reads an uninitialized field, and entries that reach it and entries that do not
+SHARED = """Probe:
+    cell:
+        int: value 3
+        int: bare
+        return: int
+        good:
+            return: value
+        bad:
+            return: bare
+        both:
+            return: good() + bad()
+        twice:
+            return: good() + good()
+    return: int
+    runGood:
+        return: cell\\twice()
+    runBoth:
+        return: cell\\both()
+    runBad:
+        return: cell\\bad()
+    runOther:
+        int: x cell\\good()
+        int: y cell\\twice()
+        return: x + y
 """
 
 
@@ -107,6 +136,30 @@ class BatchTests(unittest.TestCase):
         self.assertIn("Q\\Quiet\\step", ["\\".join(m.path) for m in program.methods])
         with self.assertRaises(BatchUnsupported):
             batch.analyse_once(given, ABI, "linux")
+
+    def test_the_flow_verdict_of_an_entry_is_the_single_entry_verdict_in_any_order(self):
+        # the regions the flow analysis recorded for one entry serve the next one: a refusal stays a refusal with its message,
+        # a passing entry stays passing after a refused one, whichever order they come in
+        given = sources(SHARED)
+        entries = ["Probe\\runGood", "Probe\\runBoth", "Probe\\runBad", "Probe\\runOther"]
+        expected = {}
+        for entry in entries:
+            try:
+                single(given, entry)
+                expected[entry] = None
+            except BootstrapError as error:
+                expected[entry] = error.message
+        self.assertEqual({entry for entry, message in expected.items() if message}, {"Probe\\runBoth", "Probe\\runBad"})
+        for order in (entries, list(reversed(entries)), [entries[0], entries[3], entries[1], entries[0], entries[2], entries[3]]):
+            program = batch.analyse_once(given, ABI, "linux")
+            batch.prepare(program)
+            for entry in order:
+                try:
+                    batch.translate(program, ABI, "linux", [], entry, [])
+                    got = None
+                except BootstrapError as error:
+                    got = error.message
+                self.assertEqual(got, expected[entry], (order, entry))
 
     def test_an_unknown_entry_is_refused_and_the_next_entry_is_translated(self):
         given = sources(COUNTER, HELPER)

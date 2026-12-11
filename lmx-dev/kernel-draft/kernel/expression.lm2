@@ -277,16 +277,25 @@ Expression:
             if: Expression\walk_queries_to_int\queried(walk refusal) != 0
                 return: 1
             @BindingWalk: binding walk\binding
+            walk\word_count := 0U
+            size_t: candidates 0U
+            size_t: i 0U
+            while: i < binding\result_count
+                @BindingResult: result binding\results + i
+                if: result\kind = Binding\denotes\operator && result\target != 0
+                    candidates := candidates + 1U
+                i := i + 1U
+            if: candidates = 0U
+                return: 0
             @KernelArena: arena binding\arena
-            walk\words := (cast: (@ExpressionSign) Memory\count_size\allocate(binding\result_count + 1U sizeof(ExpressionSign)))
-            walk\word_keys := (cast: (@@) Memory\count_size\allocate(binding\result_count + 1U sizeof(@)))
+            walk\words := (cast: (@ExpressionSign) Memory\count_size\allocate(candidates sizeof(ExpressionSign)))
+            walk\word_keys := (cast: (@@) Memory\count_size\allocate(candidates sizeof(@)))
             @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
             @lmx: named Names\arena_bytes_count\intern(arena "PRIORITY" 8U)
             if: walk\words = 0 || walk\word_keys = 0 || found = 0 || named = 0
                 Memory\address\free(found)
                 return: -1
-            walk\word_count := 0U
-            size_t: i 0U
+            i := 0U
             while: i < binding\result_count
                 @BindingResult: result binding\results + i
                 i := i + 1U

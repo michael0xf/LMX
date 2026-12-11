@@ -1,0 +1,18 @@
+# Lowering-only input. The entry's uninitialized Array is not executed: it
+# isolates the generated binding of an Array value and a pointer to an Array.
+ArrayValue:
+    []int: values
+    return: int
+    read:
+        return: values[0]
+ArrayPointer:
+    @[]int: values
+    return: int
+    read:
+        return: values[0]
+ArrayBinding:
+    []int: original
+    return: int
+    run:
+        int: value ArrayValue\read(original)
+        return: value + ArrayPointer\read(@original)

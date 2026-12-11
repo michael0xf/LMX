@@ -121,11 +121,19 @@ class SpecIndex:
             self.refresh()
         except (OSError, ValueError) as error:
             return {"status": "indexError", "message": str(error)}
-        query = topic.strip().casefold()
+        requested = topic.strip()
+        query = requested.casefold()
         visible = lambda e: include_history or e["authority"] not in ("historical", "open_question")
-        hits = [self.entries[topic]] if topic in self.entries else self.aliases.get(query, [])
+        source_path, separator, source_anchor = requested.partition("#")
+        explicit_source = bool(separator and source_path.casefold().endswith(".md"))
+        if explicit_source:
+            entry = self.entries.get(requested)
+            hits = ([entry] if entry and entry["source"]["file"] == source_path
+                    and entry["source"]["anchor"] == source_anchor else [])
+        else:
+            hits = [self.entries[topic]] if topic in self.entries else self.aliases.get(query, [])
         hits = [e for e in hits if visible(e)]
-        if not hits:
+        if not hits and not explicit_source:
             ranked = []
             for entry in {e["ruleId"]: e for e in self.entries.values()}.values():
                 if not visible(entry):

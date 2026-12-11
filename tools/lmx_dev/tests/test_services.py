@@ -76,6 +76,73 @@ class SpecTests(unittest.TestCase):
             source.write_text("# Removed\n", encoding="utf-8")
             self.assertEqual(index.search("term")["status"], "indexError")
 
+    def test_explicit_markdown_references_are_exact_but_free_search_remains(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = root / "work_plan.md"
+            plan.write_text(
+                "# Coordination\n"
+                "References: `design/stage-3-translator/DESIGN.md#selected-call-translation`, "
+                "`design/stage-3-translator/DESIGN.md#missing-anchor`, and "
+                "`lmx-dev/kernel-draft/VERIFICATION.md#selected-calls-20261211`.\n"
+                "plan-only free lookup phrase\n"
+                + ("padding " * 400),
+                encoding="utf-8",
+            )
+            design = root / "design" / "stage-3-translator" / "DESIGN.md"
+            design.parent.mkdir(parents=True)
+            design.write_text(
+                "# Translator\n"
+                '<a id="selected-call-translation"></a>\n'
+                "Exact selected-call translation rule.\n",
+                encoding="utf-8",
+            )
+            alias = root / "design" / "alias.md"
+            alias.write_text(
+                "# Alias target\n"
+                '<a id="requested-section"></a>\n'
+                "This path is indexed under a conflicting rule id.\n",
+                encoding="utf-8",
+            )
+            other = root / "other.md"
+            other.write_text(
+                "# Other source\n"
+                '<a id="actual-section"></a>\n'
+                "This is the rule id's actual source.\n",
+                encoding="utf-8",
+            )
+            catalogue = root / "catalog.json"
+            write_json(catalogue, {"documents": {
+                "work_plan.md": "implementation",
+                "design/stage-3-translator/DESIGN.md": "normative",
+                "design/alias.md": "normative",
+                "other.md": "normative",
+            }, "rules": [{
+                "id": "design/alias.md#requested-section",
+                "source": "other.md#actual-section",
+            }]})
+            index = SpecIndex(root, catalogue)
+
+            with self.subTest(query="unindexed referenced path"):
+                answer = index.search(
+                    "lmx-dev/kernel-draft/VERIFICATION.md#selected-calls-20261211", 1000)
+                self.assertEqual(answer["status"], "notFound", answer)
+            with self.subTest(query="indexed path and anchor"):
+                answer = index.search("design/stage-3-translator/DESIGN.md#selected-call-translation", 1000)
+                self.assertEqual(answer["status"], "found", answer)
+                self.assertEqual(answer["source"]["file"], "design/stage-3-translator/DESIGN.md")
+                self.assertEqual(answer["source"]["anchor"], "selected-call-translation")
+            with self.subTest(query="missing anchor in indexed path"):
+                answer = index.search("design/stage-3-translator/DESIGN.md#missing-anchor", 1000)
+                self.assertEqual(answer["status"], "notFound", answer)
+            with self.subTest(query="path key points to a different source"):
+                answer = index.search("design/alias.md#requested-section", 1000)
+                self.assertEqual(answer["status"], "notFound", answer)
+            with self.subTest(query="free word search"):
+                answer = index.search("plan-only free lookup phrase", 80000)
+                self.assertEqual(answer["status"], "found", answer)
+                self.assertEqual(answer["source"]["file"], "work_plan.md")
+
 
 class RunnerTests(unittest.TestCase):
     def setUp(self):
@@ -248,6 +315,14 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result.data["ruleId"], "program.root_startup")
             result = await client.call_tool("get_spec_rule", {"topic": "[5]type"})
             self.assertEqual(result.data["ruleId"], "types.prefix")
+            result = await client.call_tool("get_spec_rule", {
+                "topic": "work_plan.md#not-a-real-anchor", "max_chars": 1000})
+            self.assertEqual(result.data["status"], "notFound", result.data)
+            result = await client.call_tool("get_spec_rule", {"topic": "work_plan.md#coordination-20261211"})
+            self.assertEqual(result.data["status"], "found", result.data)
+            self.assertEqual(result.data["source"]["file"], "work_plan.md")
+            result = await client.call_tool("get_spec_rule", {"topic": "then"})
+            self.assertEqual(result.data["status"], "ambiguous", result.data)
             result = await client.call_tool("check_file", {"file": "missing.lm2", "phase": "static"})
             self.assertEqual(result.data["execution"], "unavailable")
 

@@ -20,7 +20,7 @@ class WorkerTreeTests(unittest.IsolatedAsyncioTestCase):
     """A temporary copy of tools/lmx_dev: the worker and the shell both run on that copy, never on the checkout."""
 
     def setUp(self):
-        area = ROOT / "build2/lmx_dev/test-trees"
+        area = ROOT / "build/lmx_dev/test-trees"
         area.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(prefix="worker-", dir=area)
         self.addCleanup(self.temp.cleanup)
@@ -35,7 +35,7 @@ class WorkerTreeTests(unittest.IsolatedAsyncioTestCase):
         (self.root / "rule.md").write_text('<a id="rule"></a>\n# Rule\n\nExact rule.\n')
         (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
                  "rules": [{"id": "rule", "source": "rule.md#rule"}]}))
-        self.config = self.root / "build2/lmx_dev/config.json"
+        self.config = self.root / "build/lmx_dev/config.json"
         self.test_ops = os.environ.get("LMX_DEV_TEST_OPS")
         os.environ["LMX_DEV_TEST_OPS"] = "1"
         self.addCleanup(self.restore_env)

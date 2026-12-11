@@ -111,8 +111,8 @@ def settings(runner) -> dict:
         if keep is not None and (type(keep) is not int or keep < 1):
             raise ValueError("bootstrapSourceChecks.keepRuns must be a positive integer or null (unlimited)")
         return dict(config, _bootstrap_timeout=options.get("timeout", 300), _keep_runs=keep)
-    return {"lock": str(runner.root / "build2/lmx_dev/machine.lock.d"),
-            "runs": str(runner.root / "build2/lmx_dev/runs"), "busy_markers": [],
+    return {"lock": str(runner.root / "build/lmx_dev/machine.lock.d"),
+            "runs": str(runner.root / "build/lmx_dev/runs"), "busy_markers": [],
             "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": 3}
 
 

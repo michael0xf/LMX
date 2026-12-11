@@ -24,7 +24,7 @@ SOURCE='''P:
 
 class GraphToolsTests(unittest.TestCase):
     def setUp(self):
-        folder=ROOT/'build2/lmx_dev/test_graph_tools';folder.mkdir(parents=True,exist_ok=True)
+        folder=ROOT/'build/lmx_dev/test_graph_tools';folder.mkdir(parents=True,exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(dir=folder);self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
         shutil.copytree(ROOT/'lmx-dev/bootstrap',self.root/'lmx-dev/bootstrap',ignore=shutil.ignore_patterns('__pycache__'))
@@ -160,7 +160,7 @@ P: ) item.length
         self.assertNotEqual(moved[0]['oldParent'],moved[0]['newParent'])
 
     def test_shared_lock_and_path_boundary(self):
-        lock=self.root/'build2/lmx_dev/machine.lock.d';lock.mkdir(parents=True)
+        lock=self.root/'build/lmx_dev/machine.lock.d';lock.mkdir(parents=True)
         result=self.tools.catalogue_build('lmx-dev/sample')
         self.assertEqual(result['result'],'notRun');self.assertTrue(lock.is_dir())
         lock.rmdir()

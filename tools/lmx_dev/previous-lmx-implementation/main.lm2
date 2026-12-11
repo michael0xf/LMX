@@ -343,7 +343,7 @@ fn: dev_main (int: argc; char@@: argv) int
     i := i + 1
     repo := dev_absolute(@ heap, repo)
     if: config = 0
-        config := dev_cat(@ heap, repo, "/build2/lmx_dev/config.json")
+        config := dev_cat(@ heap, repo, "/build/lmx_dev/config.json")
     config := dev_absolute(@ heap, config)
     if: txt_eq(command, "serve") && i = argc
         rc := dev_serve(repo, config)

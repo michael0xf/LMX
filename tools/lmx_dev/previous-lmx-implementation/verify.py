@@ -13,7 +13,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[3]
 CATALOGUE = ROOT / "tools/lmx_dev/catalogue.json"
-CONFIG = ROOT / "build2/lmx_dev/config.json"
+CONFIG = ROOT / "build/lmx_dev/config.json"
 TOOLS = {"get_spec_rule", "service_status", "check_file", "bootstrap"}
 
 
@@ -73,7 +73,7 @@ async def compare(left, right, name, arguments=None):
     expected = await left("tools/call", params)
     observed = native_payload(await right("tools/call", params))
     if observed != expected:
-        out_path = ROOT / "build2/lmx_dev/previous-lmx-implementation/last-parity-mismatch.json"
+        out_path = ROOT / "build/lmx_dev/previous-lmx-implementation/last-parity-mismatch.json"
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps({
             "tool": name, "arguments": arguments, "python": expected, "l2": observed,

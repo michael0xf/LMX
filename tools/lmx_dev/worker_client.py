@@ -65,7 +65,7 @@ async def call_worker(root: Path, config: Path, tool: str, args: dict) -> dict:
 
     Cancelling the awaiting task asks the worker to stop (its receipt and child cleanup run) and waits for it.
     """
-    stop_dir = root / "build2/lmx_dev/worker-stop"
+    stop_dir = root / "build/lmx_dev/worker-stop"
     stop_dir.mkdir(parents=True, exist_ok=True)
     stop_file = stop_dir / f"{uuid.uuid4().hex}.stop"
     request = json.dumps({"tool": tool, "args": args, "root": str(root), "config": str(config),

@@ -20,17 +20,22 @@ Python. Прежняя LMX-реализация сохранена в
 На Linux:
 
 ```sh
-python3 -m venv build2/lmx_dev/venv
-build2/lmx_dev/venv/bin/python -m pip install -r tools/lmx_dev/requirements.txt
-build2/lmx_dev/venv/bin/python -B tools/lmx_dev/entry.py status
+python3 -m venv .venv/lmx-dev
+.venv/lmx-dev/bin/python -m pip install -r tools/lmx_dev/requirements.txt
+.venv/lmx-dev/bin/python -B tools/lmx_dev/entry.py status
 ```
 
-Команды CLI ниже предполагают Python с установленными зависимостями сервера.
-Из корня проекта:
+На Windows `tools/lmx_dev/install.ps1` устанавливает зависимости в
+`.venv/lmx-dev`. Команды CLI из корня проекта используют это окружение:
 
 ```powershell
-python -B tools/lmx_dev/entry.py status
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py status
 ```
+
+Долгоживущий Python службы находится в `.venv/lmx-dev`; её отчёты, конфигурация,
+каталог и временные файлы находятся в `build/lmx_dev`. В `build` не хранятся
+исходники или пользовательские сценарии. Запускатели уважают `LMX_DEV_PYTHON`,
+если переменная задана.
 
 Для клиента MCP (например, Claude Code) добавьте запись в его конфигурацию:
 
@@ -38,7 +43,7 @@ python -B tools/lmx_dev/entry.py status
 {
   "mcpServers": {
     "lmx-dev": {
-      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe",
+      "command": "C:/Nyasha_Planet/LMX/.venv/lmx-dev/Scripts/python.exe",
       "args": ["-B", "C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "--root", "C:/Nyasha_Planet/LMX", "serve"]
     }
   }
@@ -49,7 +54,7 @@ python -B tools/lmx_dev/entry.py status
 
 ```toml
 [mcp_servers.lmx-dev]
-command = "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe"
+command = "C:/Nyasha_Planet/LMX/.venv/lmx-dev/Scripts/python.exe"
 args = ["-B", "C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "--root", "C:/Nyasha_Planet/LMX", "serve"]
 startup_timeout_sec = 30
 tool_timeout_sec = 90000
@@ -92,7 +97,7 @@ tool_timeout_sec = 90000
 Пять новых инструментов доступны в CLI также под именами с подчёркиванием,
 совпадающими с MCP. Ответы содержат английские сообщения и пути относительно
 корня репозитория. `offset`, `limit`, `truncated` и `nextOffset` задают явное
-продолжение длинных списков. Все их выходы находятся в `build2/lmx_dev/`.
+продолжение длинных списков. Все их выходы находятся в `build/lmx_dev/`.
 
 <a id="document-edit-checks"></a>
 ## Проверка правок документов
@@ -120,7 +125,7 @@ Git и validator-процессы получают `GIT_NO_LAZY_FETCH=1` и `GIT
 фактический результат обычного `get_spec_rule` с бюджетом 2600: большой раздел
 по-прежнему требует явного большего `max_chars`; текст не обрезается молча.
 
-Полный отчёт и журналы находятся в `build2/lmx_dev/docs-checks/<id>/`.
+Полный отчёт и журналы находятся в `build/lmx_dev/docs-checks/<id>/`.
 При `truncated=true` повторите запрос с выданными `report_id` и `nextOffset`:
 это продолжение того же сохранённого отчёта. `revisionBefore/revisionAfter`
 и `stale` показывают, менялись ли наблюдаемые входы во время проверки.
@@ -137,7 +142,7 @@ Git и validator-процессы получают `GIT_NO_LAZY_FETCH=1` и `GIT
 содержит pid и `codeSha256` воркера этого вызова. `stale=true` дают изменение оболочки и `mcp.json`;
 `action` говорит, достаточно ли Reconnect или нужен перезапуск сессии. Тест
 `test_shell_snapshot_covers_every_module_the_server_can_import` проверяет, что оболочка не импортирует модули
-реализации. Runtime-конфигурация (`build2/lmx_dev/config.json`) и затравка (`lmx-dev/bootstrap`) читаются на каждый
+реализации. Runtime-конфигурация (`build/lmx_dev/config.json`) и затравка (`lmx-dev/bootstrap`) читаются на каждый
 вызов или работают дочерними процессами: их хеши и флаги `runtimeConfigChangedSinceStart` и
 `bootstrapChangedSinceStart` только информируют, переподключение для них не нужно.
 Остальные ответы MCP получают `_meta.serverStale=true` и тот же `action`.
@@ -155,7 +160,7 @@ CLI `status` описывает собственный короткоживущ�
 <a id="source-catalogue"></a>
 ## Каталог исходников и примеров
 
-База `build2/lmx_dev/catalogue/catalogue.sqlite` использует WAL. В неё входят
+База `build/lmx_dev/catalogue/catalogue.sqlite` использует WAL. В неё входят
 Structure и листья `{type value}`, родитель, индекс, исходные координаты,
 а также производные объявления, ссылки, диагностика и фактические символы C.
 `check_file` публикует факты выполненной фазы после сверки всех входов;
@@ -248,7 +253,7 @@ SQLite authorizer разрешает чтение, progress handler ограни
 прежнего producer. Она захватывает **тот же machine lock**, уважает маркеры
 занятости и ограничения памяти из существующей конфигурации. Permit не
 открывается и не изменяется. При отсутствии конфигурации прежней линии берётся
-`build2/lmx_dev/machine.lock.d`; старые проверки и сборки остаются недоступными.
+`build/lmx_dev/machine.lock.d`; старые проверки и сборки остаются недоступными.
 `sourceChecks` в `service_status` показывает этот маршрут отдельно от
 `compilerWindow` старой линии. Администратор может выключить его через
 `"bootstrapSourceChecks": {"enabled": false}` в конфигурации.
@@ -258,7 +263,7 @@ SQLite authorizer разрешает чтение, progress handler ограни
 состав замыкания: изменение во время проверки даёт `stale/indeterminate`.
 
 После записи итоговой квитанции сервис автоматически обслуживает только
-каталоги build2/lmx_dev/runs. По умолчанию bootstrapSourceChecks.keepRuns равен
+каталоги build/lmx_dev/runs. По умолчанию bootstrapSourceChecks.keepRuns равен
 3: по завершении запроса старые завершённые каталоги удаляются, последние три,
 текущий запуск, состояния running и папки без читаемой квитанции сохраняются.
 Незавершённая параллельная попытка без квитанции остаётся до завершения.
@@ -269,7 +274,7 @@ acceptance и каталоги kernel-draft/verification этим правило
 ## Прежние producers и общий конвейер
 
 `configure-w3` создаёт **локальный, игнорируемый Git** файл
-`build2/lmx_dev/config.json` из принятого комплекта W3 (`cb7a8798a…`). Команда
+`build/lmx_dev/config.json` из принятого комплекта W3 (`cb7a8798a…`). Команда
 сверяет наличие файлов, записывает SHA-256 producer binaries и списка smoke;
 имеющуюся конфигурацию не перезаписывает. Наличие комплекта проверяется на конкретной машине.
 Исполняемые команды описаны массивами argv, `shell=False`; произвольной команды
@@ -286,9 +291,9 @@ Compiler permit по умолчанию **закрыт**. Поиск прави�
 занимают конвейер LMX. После освобождения окна ведущий выполняет:
 
 ```powershell
-python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "Свободное окно конвейера"
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py permit --seconds 300 --reason "Свободное окно конвейера"
 # После адресной работы:
-python -B tools/lmx_dev/entry.py close-window
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py close-window
 ```
 
 Permit связан с хешем конфигурации и сроком начала запуска. Он не доступен как
@@ -340,9 +345,9 @@ Permit открывает ведущий. С `--closure` он допускает
 
 ```powershell
 # только кандидат: проверка без closure (accepted) в этом окне закрыта
-python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure return-at-graph05
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure return-at-graph05
 # приняты оба, каждый назван явно
-python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
 ```
 
 Такой permit содержит `scopedConfigHash`, `closures` и `effectiveHashes` и **не
@@ -492,7 +497,7 @@ PDF, XLS, статистика, task-пакеты и архивы не чита�
 
 ## Логи, отмена и достоверность результата
 
-Каждый запуск получает новый `build2/lmx_dev/runs/<id>/`: `receipt.json`, полный
+Каждый запуск получает новый `build/lmx_dev/runs/<id>/`: `receipt.json`, полный
 `output.log`, снимки хешей входов до/после и артефакты. В receipt — argv, cwd,
 producer pins через снимок входов, параметры окружения и его общий hash (остальные
 значения окружения, включая секреты, не выводятся). Изменение наблюдаемых входов
@@ -539,7 +544,7 @@ tokens и единицы координат не додумываются. По�
 контрольные результаты прежних producers; они не являются приёмкой нового ядра.
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe -m unittest tools.lmx_dev.tests.test_services tools.lmx_dev.tests.test_closures tools.lmx_dev.tests.test_static -v
+.\.venv\lmx-dev\Scripts\python.exe -m unittest tools.lmx_dev.tests.test_services tools.lmx_dev.tests.test_closures tools.lmx_dev.tests.test_static -v
 ```
 
 Тесты не запускают LMX: используют управляемый Python subprocess для timeout,
@@ -569,6 +574,9 @@ build2/lmx_dev/venv/Scripts/python.exe -m unittest tools.lmx_dev.tests.test_serv
 
 Hosted frontend `lmx-static-fe02` собран с Runtime G2 компонента 21.7, сверены 135 хешей.
 Шесть прямых проб проверили machine export, аргументы режима и отказ от генерации файлов.
+Ссылки на квитанции ниже относятся к историческим прогонам 2026-11-24 из прежнего
+results tree; они не используются текущей службой и не создаются повторно. Новые
+квитанции и журналы сохраняются под `build/lmx_dev/`.
 Через сервис прошли [корректный исходник](../../build2/lmx_dev/runs/20261124-151759-ae640d655779/receipt.json)
 и [программа с меткой](../../build2/lmx_dev/runs/20261124-151807-0e6d35341996/receipt.json), которая осталась
 неисполненной. Исходники с ошибками типа, имени и разбора получили отказы с диагностикой.

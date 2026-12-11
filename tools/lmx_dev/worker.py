@@ -106,7 +106,7 @@ if TEST_OPERATIONS:
 
 def handle(request: dict) -> dict:
     root = Path(request.get("root") or ROOT).resolve()
-    config = Path(request["config"]) if request.get("config") else root / "build2/lmx_dev/config.json"
+    config = Path(request["config"]) if request.get("config") else root / "build/lmx_dev/config.json"
     operation = OPERATIONS[request["tool"]]
     payload = operation(root, config, request.get("args", {}))
     if isinstance(payload, dict) and request["tool"] == "status":

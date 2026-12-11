@@ -115,7 +115,7 @@ def create_server(runner) -> FastMCP:
         """Check document edits, canonical renderings, archive hashes, rule budgets and bytes.
 
         Empty files checks the documentation working tree. Existing validators run without LMX or the
-        compiler lock. Reports and logs go only to build2/lmx_dev. Each check reports its own result;
+        compiler lock. Reports and logs go only to build/lmx_dev. Each check reports its own result;
         findings include the source to edit. Use report_id and nextOffset to continue the saved report.
         """
         return await worker("docs_check", {"files": files, "budget": budget, "offset": offset, "limit": limit,
@@ -129,7 +129,7 @@ def create_server(runner) -> FastMCP:
                               entry: str = "", offset: int = 0, limit: int = 100) -> dict:
         """Index a source manifest, source tree or files using the existing bootstrap parser and analysis.
 
-        Saves a derived SQLite catalogue under build2/lmx_dev; never edits sources or executes LMX.
+        Saves a derived SQLite catalogue under build/lmx_dev; never edits sources or executes LMX.
         Uses the shared machine lock. Rejected files retain located diagnostics. Rows are tied to
         source and producer SHA-256 hashes; stale rows are never returned as current.
         """

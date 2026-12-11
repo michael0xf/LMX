@@ -92,7 +92,7 @@ def main() -> int:
     args = parser.parse_args()
     args.command = args.command.replace("_", "-")
     root = args.root.resolve()
-    config = (args.config or root / "build2/lmx_dev/config.json").resolve()
+    config = (args.config or root / "build/lmx_dev/config.json").resolve()
     runner = Runner(root, config)
     index = SpecIndex(root, Path(__file__).with_name("catalogue.json"))
     try:

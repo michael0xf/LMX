@@ -36,7 +36,7 @@ def package_closure() -> set[str]:
 
 class ServerIdentity(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
-        area = ROOT / "build2/lmx_dev/test-trees"
+        area = ROOT / "build/lmx_dev/test-trees"
         area.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(prefix="identity-", dir=area)
         self.addCleanup(self.temp.cleanup)
@@ -48,7 +48,7 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         (target / "mcp.json").write_text('{}\n')
         (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
         (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
-        self.runtime = self.root / "build2/lmx_dev/config.json"
+        self.runtime = self.root / "build/lmx_dev/config.json"
         (self.root / "rule.md").write_text('<a id="rule"></a>\n# Rule\n\nExact rule.\n')
         (target / "catalogue.json").write_text(json.dumps({"documents": {"rule.md": "normative"},
                  "rules": [{"id": "rule", "source": "rule.md#rule"}]}))

@@ -19,7 +19,7 @@ from .source_catalogue import SourceCatalogue,producer_hash,page
 class GraphTools:
     def __init__(self,root:Path,config:Path|None=None,cancel=None):
         self.root=Path(root).resolve()
-        self.runner=Runner(self.root,config or self.root/'build2/lmx_dev/config.json')
+        self.runner=Runner(self.root,config or self.root/'build/lmx_dev/config.json')
         self.catalogue=SourceCatalogue(self.root)
         self.cancel=cancel or threading.Event()
 
@@ -87,7 +87,7 @@ class GraphTools:
                 watched+=list((self.root/'lmx-dev/bootstrap').glob('*.py'))+list((self.root/'tools/lmx_dev').glob('*.py'))+list(watch_extra)
                 if self.runner.config.is_file():watched.append(self.runner.config)
                 before=snapshot(watched)
-                run_dir=self.root/'build2/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
+                run_dir=self.root/'build/lmx_dev/graph_runs'/(time.strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:12])
                 run_dir.mkdir(parents=True)
                 request={'root':str(self.root),'operation':operation,'sources':sources,'producer':producer,
                          'sourceHashes':{name:sha(self.root/name) for name in sources} if operation!='graph_diff' else {},

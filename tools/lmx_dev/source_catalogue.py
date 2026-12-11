@@ -74,7 +74,7 @@ def public_tables_only(sql):
 class SourceCatalogue:
     def __init__(self, root: Path):
         self.root=root.resolve()
-        self.path=self.root/'build2/lmx_dev/catalogue/catalogue.sqlite'
+        self.path=self.root/'build/lmx_dev/catalogue/catalogue.sqlite'
 
     def ingest(self, export: dict, mapping: dict, hashes: dict, producer: str, phase: str, context=None):
         if export.get('format')!='lmx-source-graph-1' or phase not in PHASES:

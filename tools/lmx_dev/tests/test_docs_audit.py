@@ -34,7 +34,7 @@ def load(path, name):
 
 class DocumentFixture(unittest.TestCase):
     def setUp(self):
-        area = ROOT / "build2/lmx_dev/test-trees"
+        area = ROOT / "build/lmx_dev/test-trees"
         area.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(prefix="docs-", dir=area)
         self.addCleanup(self.temp.cleanup)
@@ -93,7 +93,7 @@ class DocumentFixture(unittest.TestCase):
     def test_current_inputs_pass_without_lock_or_document_writes(self):
         before = {p.relative_to(self.root).as_posix(): p.read_bytes()
                   for p in self.root.rglob("*") if p.is_file()}
-        (self.root / "build2/lmx_dev/machine.lock.d").mkdir(parents=True)
+        (self.root / "build/lmx_dev/machine.lock.d").mkdir(parents=True)
         result = self.audit.run()
         self.assertEqual(result["result"], "passed", result)
         self.assertFalse(result["takesMachineLock"])

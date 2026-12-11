@@ -68,7 +68,7 @@ async def same(left, right, tool, arguments, expected=None, kind=None):
     old, _ = await observe(left, tool, arguments)
     new, envelope = await observe(right, tool, arguments, native=True)
     if old != new:
-        mismatch = ROOT / "build2/lmx_dev/previous-lmx-implementation/last-run-mismatch.json"
+        mismatch = ROOT / "build/lmx_dev/previous-lmx-implementation/last-run-mismatch.json"
         save(mismatch, {"old": old, "new": new})
         raise AssertionError(f"{tool} {arguments} differs: {mismatch}")
     if expected:
@@ -338,7 +338,7 @@ async def run(binary):
                 await same(left, right, "bootstrap", {"profile": profile}, ("unavailable", "notRun"), "notRun")
         print("Deployed configuration: both tools observe the closed compiler window.")
 
-    where = ROOT / "build2/lmx_dev/native"
+    where = ROOT / "build/lmx_dev/native"
     with tempfile.TemporaryDirectory(dir=where, prefix="run-parity-") as temp:
         folder = Path(temp)
         path = folder / "config.json"

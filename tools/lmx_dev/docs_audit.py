@@ -38,9 +38,9 @@ class DocsAudit:
     def __init__(self, root: Path, catalogue: Path | None = None):
         self.root = root.resolve()
         self.catalogue = catalogue or self.root / "tools/lmx_dev/catalogue.json"
-        self.output = self.root / "build2/lmx_dev/docs-checks"
-        if not self.output.resolve().is_relative_to(self.root / "build2/lmx_dev"):
-            raise ValueError("Document reports must stay under build2/lmx_dev")
+        self.output = self.root / "build/lmx_dev/docs-checks"
+        if not self.output.resolve().is_relative_to(self.root / "build/lmx_dev"):
+            raise ValueError("Document reports must stay under build/lmx_dev")
 
     @staticmethod
     def environment() -> dict:
@@ -49,8 +49,8 @@ class DocsAudit:
 
     def path(self, value: str) -> Path:
         path = (self.root / value).resolve()
-        if not path.is_relative_to(self.root) or path.is_relative_to(self.root / "build2"):
-            raise ValueError("Document inputs must be repository files outside build2")
+        if not path.is_relative_to(self.root) or path.is_relative_to(self.root / "build"):
+            raise ValueError("Document inputs must be repository files outside build")
         if not path.is_file():
             raise ValueError("Document input does not exist: " + value)
         return path
@@ -69,7 +69,7 @@ class DocsAudit:
             candidates = [os.fsdecode(part) for part in result.stdout.split(b"\0") if part]
         else:
             candidates = [path.relative_to(self.root).as_posix() for path in self.root.rglob("*")
-                          if path.is_file() and not set(path.relative_to(self.root).parts) & {".git", "build2"}]
+                          if path.is_file() and not set(path.relative_to(self.root).parts) & {".git", "build"}]
         names = sorted({name for name in candidates
                         if Path(name).suffix.lower() in DOC_SUFFIXES
                         and (name.startswith(DOC_ROOTS) or "/" not in name)})

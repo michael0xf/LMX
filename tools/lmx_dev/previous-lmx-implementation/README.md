@@ -5,7 +5,7 @@
 Через MCP stdio доступны `get_spec_rule`, `service_status`, `check_file`
 и `bootstrap`. Поиск и статус также доступны из CLI как `spec` и `status`.
 Приложение читает `tools/lmx_dev/catalogue.json`, рабочие документы,
-`build2/lmx_dev/config.json` и указанные в нём манифесты, permit и lock.
+`build/lmx_dev/config.json` и указанные в нём манифесты, permit и lock.
 
 [Расширение для чтения каталога штатной сборки](../../../docs/runtime_server/MCP.md#development-build-catalogue)
 запланировано после приёмки первой публикации в SQLite.
@@ -16,9 +16,9 @@
 backend и их стадии. Пример для текущей связки под PowerShell.
 
 ```powershell
-$stage = "build2/coder-grammar-20261127/stage-p0a2-fu-02"
+$stage = "build/coder-grammar-20261127/stage-p0a2-fu-02"
 $fe = "$stage/coder-p0a2f02-feh01"
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/build.py --stage $stage --frontend "$fe/l2trans.exe" --backend "$fe/l1trans.exe" --cc gcc --cxx g++
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/previous-lmx-implementation/build.py --stage $stage --frontend "$fe/l2trans.exe" --backend "$fe/l1trans.exe" --cc gcc --cxx g++
 ```
 
 Скрипт собирает L2 через L1 и C, используя общие модули самосборки.
@@ -28,12 +28,12 @@ build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementat
 генерируются при сборке и встраиваются в бинарник. Бинарник запускается
 без Python и FastMCP.
 
-Результат по умолчанию — `build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe`.
+Результат по умолчанию — `build/lmx_dev/previous-lmx-implementation/lmx-dev.exe`.
 
 ```powershell
-build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe spec syntax.names
-build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe status
-build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe --root C:/Nyasha_Planet/LMX serve
+build/lmx_dev/previous-lmx-implementation/lmx-dev.exe spec syntax.names
+build/lmx_dev/previous-lmx-implementation/lmx-dev.exe status
+build/lmx_dev/previous-lmx-implementation/lmx-dev.exe --root C:/Nyasha_Planet/LMX serve
 ```
 
 При запуске из другого каталога укажите `--root`. Дополнительный
@@ -51,8 +51,8 @@ parity-скрипты не являются воротами текущего с
 ревизию Python-прототипа.
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/verify.py build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/previous-lmx-implementation/verify_runs.py build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/previous-lmx-implementation/verify.py build/lmx_dev/previous-lmx-implementation/lmx-dev.exe
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/previous-lmx-implementation/verify_runs.py build/lmx_dev/previous-lmx-implementation/lmx-dev.exe
 ```
 
 Проверки вызывают оба сервера по MCP stdio. Сверяются схемы четырёх
@@ -87,8 +87,8 @@ Permit — файл допуска. Lock — общий каталог блок�
 новые запуски, а уже запущенные продолжаются под своим lock.
 
 ```powershell
-build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe permit --seconds 300 --reason "Проверка синтаксиса" --closure prefix-step-p0a2f02
-build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe close-window
+build/lmx_dev/previous-lmx-implementation/lmx-dev.exe permit --seconds 300 --reason "Проверка синтаксиса" --closure prefix-step-p0a2f02
+build/lmx_dev/previous-lmx-implementation/lmx-dev.exe close-window
 ```
 
 ## Прикладные сборки

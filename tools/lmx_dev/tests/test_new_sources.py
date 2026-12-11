@@ -33,7 +33,7 @@ class NewSourceTests(unittest.TestCase):
         self.manifest = self.area / MANIFEST
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["check.lm2"],
                                    "entry": r"Check\run", "data_model": "lp64", "targetOs": "linux"})
-        self.config = self.root / "build2/lmx_dev/config.json"
+        self.config = self.root / "build/lmx_dev/config.json"
         self.runner = Runner(self.root, self.config)
 
     def check(self, phase, **kwargs):
@@ -165,7 +165,7 @@ class NewSourceTests(unittest.TestCase):
         self.assertNotIn("runDirectory", refused)
 
     def test_keep_runs_cleanup_runs_after_a_completed_request(self):
-        runs = self.root / "build2/lmx_dev/runs"
+        runs = self.root / "build/lmx_dev/runs"
         runs.mkdir(parents=True)
         old_names = []
         for index in range(1, 5):
@@ -257,7 +257,7 @@ class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(answer.data["result"], "passed", answer)
                     self.assertEqual(answer.data["catalogue"]["filesUpdated"], 1)
                     self.assertEqual(answer.data["catalogue"]["producer"], answer.data["bootstrapProducerSha256"])
-                    self.assertEqual(answer.data["catalogue"]["path"], "build2/lmx_dev/catalogue/catalogue.sqlite")
+                    self.assertEqual(answer.data["catalogue"]["path"], "build/lmx_dev/catalogue/catalogue.sqlite")
                 fixture.source.write_text("Check:\n    return: int\n    run:\n        return: missing()\n")
                 answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"})
                 self.assertEqual(answer.data["result"], "rejected")

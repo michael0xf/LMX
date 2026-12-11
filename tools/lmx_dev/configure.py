@@ -5,7 +5,7 @@ from .runner import sha, write_json
 
 
 def accepted_w3(root: Path, output: Path) -> dict:
-    chain = root / "build2/codex_fix250generationchain01"
+    chain = root / "build/codex_fix250generationchain01"
     stage = chain / "sol-m14-field-values-01"
     t = chain / "runs/fable-m10-call-forms-20261116-01/fable/tz-20261121"
     baseline = t / "w4-accept-20261124/root01/baseline-w3-immutable-stage"
@@ -26,8 +26,8 @@ def accepted_w3(root: Path, output: Path) -> dict:
         "version": 1,
         "acceptedRevision": "cb7a8798a1c9a271ec7cb544db335f1f908563e9",
         "description": "W3 accepted producers. Bootstrap uses a private copy of the accepted W3 stage, not mutable W4 S.",
-        "runs": str(root / "build2/lmx_dev/runs"),
-        "permit": str(root / "build2/lmx_dev/compiler-permit.json"),
+        "runs": str(root / "build/lmx_dev/runs"),
+        "permit": str(root / "build/lmx_dev/compiler-permit.json"),
         "lock": str(t / "machine.lock.d"),
         "busy_markers": [str(t / "docs-check.running"), str(t / "quiet.running")],
         "stage": str(baseline),

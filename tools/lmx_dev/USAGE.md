@@ -136,11 +136,11 @@ closure manifest. C-компилятор и программы не запуск
 `bash dev/leaf_writer/opus/l1/start_pf_s5.sh NEW_LABEL --quick FULL_BASE`.
 `NEW_LABEL` — новая метка, `FULL_BASE` — метка завершённой полной сборки s5 на этой машине.
 [Пример PowerShell, выбор базы и журналы](../../to_fable2_fast_build.md#s5-quick)
-Если `build2/` нет, например в чистом клоне, первую полную сборку (на WSL Ubuntu) начинает отслеживаемый Си-отпечаток
+Если `build/` нет, например в чистом клоне, первую полную сборку (на WSL Ubuntu) начинает отслеживаемый Си-отпечаток
 [`seed/`](../../seed/README.md): `bash tools/build_from_seed.sh`, затем `LW_SEED_ONLY=1` перед `start_pf_s5.sh`.
 [Чистый клон и отпечаток](../../to_fable2_fast_build.md#s5-seed)
 
-Окно прежних producers открывает ведущий командой `python tools/lmx_dev/entry.py permit` на нужное время с указанием причины
+Окно прежних producers открывает ведущий командой `.\.venv\lmx-dev\Scripts\python.exe tools/lmx_dev/entry.py permit` на нужное время с указанием причины
 и после проверки закрывает ([правило автора](../../AGENT_RULES.md#compiler-window)). При legacy `check_file` и
 `bootstrap` сервис проверяет срок и допуск связки, затем захватывает общую
 блокировку. Закрывает окно команда `lmx-dev close-window`. При закрытом окне эти операции возвращают `unavailable/notRun`.
@@ -193,7 +193,7 @@ producers, stage и pins. Нельзя смешивать W3 runtime с W4 heade
 
 ```powershell
 $lmxDevRoot = 'C:/Nyasha_Planet/LMX'
-$lmxDevPython = "$lmxDevRoot/build2/lmx_dev/venv/Scripts/python.exe"
+$lmxDevPython = "$lmxDevRoot/.venv/lmx-dev/Scripts/python.exe"
 $lmxDevEntry = "$lmxDevRoot/tools/lmx_dev/entry.py"
 & $lmxDevPython $lmxDevEntry --root $lmxDevRoot spec R0
 & $lmxDevPython $lmxDevEntry --root $lmxDevRoot status
@@ -223,7 +223,7 @@ CLI применяет ту же блокировку, permit и адаптер�
 ## Проверка после правок документации
 
 Сначала выполните `check_docs_edit` со списком правленных документов либо
-`python -B tools/lmx_dev/entry.py check-docs-edit FILES...`. Инструмент проверяет
+`.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/entry.py check-docs-edit FILES...`. Инструмент проверяет
 общие validators, отрисовку источников, manifest, байты и каталожные бюджеты.
 При расхождении сгенерированного документа ответ указывает канонический
 источник. Каждый check имеет собственный итог; общий `rejected` не скрывает
@@ -235,5 +235,5 @@ Git lazy fetch и optional locks отключены внутри аудита; �
 Запросите `service_status` у работающего MCP. Для изменённых разделов каталога запросите `get_spec_rule` по ID. Сверьте путь, якорь, полный текст и SHA-256 раздела (`sectionHash`) с текущим файлом. Если правка затронула только файл вне каталога, проверьте одно действующее правило. Команда ниже проверяет действующий Python-сервер через настоящий stdio MCP и сверяет каждый ID с файлом по пути, якорю, строкам, тексту и SHA-256. Для адресной сверки укажите повторяемый `--rule ID`.
 
 ```powershell
-build2/lmx_dev/venv/Scripts/python.exe -B tools/lmx_dev/verify.py
+.\.venv\lmx-dev\Scripts\python.exe -B tools/lmx_dev/verify.py
 ```

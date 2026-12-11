@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $lmxDevRepo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$lmxDevVenv = Join-Path $lmxDevRepo 'build2/lmx_dev/venv'
+$lmxDevVenv = Join-Path $lmxDevRepo '.venv/lmx-dev'
 $lmxDevPython = Join-Path $lmxDevVenv 'Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $lmxDevPython)) {
     python -m venv $lmxDevVenv

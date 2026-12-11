@@ -49,8 +49,8 @@ def render(root: Path, kind: str) -> dict:
 
 def main() -> int:
     root, kind, output = Path(sys.argv[1]).resolve(), sys.argv[2], Path(sys.argv[3]).resolve()
-    if not output.is_relative_to(root / "build2/lmx_dev"):
-        raise ValueError("Document render output must be under build2/lmx_dev")
+    if not output.is_relative_to(root / "build/lmx_dev"):
+        raise ValueError("Document render output must be under build/lmx_dev")
     try:
         result = {"result": "passed", "outputs": render(root, kind)}
     except Exception as error:

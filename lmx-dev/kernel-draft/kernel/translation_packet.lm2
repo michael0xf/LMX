@@ -87,17 +87,17 @@ TranslationPacket:
             @@: written (cast: (@@) ids\storage)
             i := 0U
             while: i < length(entries)
-                size_t: node_id 0U
+                size_t: node 0U
                 size_t: j 0U
                 while: j < packet\map\node_count
                     if: packet\map\nodes[j]\original = (cast: (@lmx) requested[i])
-                        node_id := j + 1U
+                        node := j + 1U
                         break
                     j += 1U
-                if: node_id = 0U
+                if: node = 0U
                     TranslationPacket\packet\close(packet)
                     return: 0
-                written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node_id)
+                written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node)
                 if: written[i] = 0
                     TranslationPacket\packet\close(packet)
                     return: 0

@@ -13,89 +13,6 @@ TranslationService:
         size_t: number 1U
         size_t: result 2U
         size_t: count 3U
-    match_fields:
-        size_t: asker 0U
-        size_t: service 1U
-        size_t: number 2U
-        size_t: count 3U
-    arena_asker_service_number:
-        @KernelArena: arena
-        @lmx: asker
-        @lmx: service
-        size_t: number
-        return: @lmx
-        model:
-            if: arena = 0 || asker = 0 || service = 0 || number = 0U
-                return: 0
-            @lmx: result Graph\arena_parent_count\create(arena 0 TranslationService\match_fields\count)
-            if: result = 0
-                return: 0
-            @@: slots (cast: (@@) result\storage)
-            slots[TranslationService\match_fields\asker] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @asker)
-            slots[TranslationService\match_fields\service] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @service)
-            slots[TranslationService\match_fields\number] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @number)
-            if: slots[TranslationService\match_fields\asker] = 0 || slots[TranslationService\match_fields\service] = 0 || slots[TranslationService\match_fields\number] = 0
-                return: 0
-            return: result
-        ---
-    owned_reply:
-        @KernelArena: home
-        @lmx: letter
-        @KernelArena: receiver
-        @lmx: model
-        return: int
-        # Called only by Post.select_owned while the mailbox owns and guards home. Nothing borrowed escapes.
-        match:
-            if: receiver = 0 || model = 0 || Arena\arena_address\held_value(receiver (cast: (@byte) model)) = 0 || Retention\owner_value\read(receiver (cast: (@byte) model)) != Types\arena_to_ref_lmx\structure(receiver) || length(model) != TranslationService\match_fields\count || Arena\arena_address_count\held(receiver (cast: (@byte) model\storage) TranslationService\match_fields\count * sizeof(@)) = 0
-                return: 0
-            @@: slots (cast: (@@) model\storage)
-            @byte: asker_record (cast: (@byte) slots[TranslationService\match_fields\asker])
-            @byte: service_record (cast: (@byte) slots[TranslationService\match_fields\service])
-            @byte: number_record (cast: (@byte) slots[TranslationService\match_fields\number])
-            if: asker_record = 0 || service_record = 0 || number_record = 0 || Retention\owner_value\read(receiver asker_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver service_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver number_record) != Types\arena_to_ref_lmx\size(receiver)
-                return: 0
-            @lmx: asker Deliver\record_to_ref_lmx\thread(asker_record)
-            @lmx: service Deliver\record_to_ref_lmx\thread(service_record)
-            size_t: number \(cast: (@size_t) number_record)
-            return: (cast: (int) (TranslationService\arena_letter_asker_service_number\payload(home letter asker service number) != 0))
-        ---
-    arena_asker_service_number_result:
-        @KernelArena: arena
-        @lmx: asker
-        @lmx: service
-        size_t: number
-        @@: result
-        return: int
-        # Wait for this reply only. An attach refusal is returned distinctly from a timeout or unmatched mailbox.
-        awaited:
-            if: result = 0
-                return: Post\status\invalid
-            \result := 0
-            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Thread\ref_lmx\current() != asker || Thread\item_to_ref_KernelArena\arena(asker) != arena
-                return: Post\status\invalid
-            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
-            @ScheduleFields: schedule Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(asker))
-            @lmx: model TranslationService\arena_asker_service_number\model(arena, asker, service, number)
-            if: fields = 0 || \fields\mail = 0 || schedule = 0 || model = 0
-                return: Post\status\invalid
-            @lmx: box (cast: (@lmx) \fields\mail)
-            ulong: started Clock\ulong\now()
-            while: 1
-                @lmx: letter 0
-                int: status Post\arena_box_model_match_result\select_owned(arena, box, model, @TranslationService\owned_reply\match, (cast: (@@) @letter))
-                if: status = Post\status\ok
-                    @lmx: payload TranslationService\arena_letter_asker_service_number\payload(arena, letter, asker, service, number)
-                    if: payload = 0
-                        return: Post\status\invalid
-                    \result := payload
-                    return: Post\status\ok
-                if: status != Post\status\empty
-                    return: status
-                if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= \schedule\limit
-                    return: Post\status\empty
-                Platform\ms\milliseconds(1U)
-            return: Post\status\invalid
-        ---
     start_status:
         int: ok 0
         int: refused 1
@@ -257,17 +174,12 @@ TranslationService:
         size_t: number
         return: @lmx
         payload:
-            if: arena = 0 || asker = 0 || service = 0 || number = 0U || letter = 0 || Arena\arena_address\held_value(arena (cast: (@byte) letter)) = 0 || Retention\owner_value\read(arena (cast: (@byte) letter)) != Types\arena_to_ref_lmx\message(arena)
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Deliver\letter\read(letter) != asker
                 return: 0
             @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
             if: message = 0
                 return: 0
             @lmx: envelope (cast: (@lmx) \message\graph)
-            if: envelope = 0 || Arena\arena_address\held_value(arena (cast: (@byte) envelope)) = 0 || Retention\owner_value\read(arena (cast: (@byte) envelope)) != Types\arena_to_ref_lmx\structure(arena) || length(envelope) != Deliver\envelope_fields\count || Arena\arena_address_count\held(arena (cast: (@byte) envelope\storage) Deliver\envelope_fields\count * sizeof(@)) = 0
-                return: 0
-            @byte: address (cast: (@byte) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\address))
-            if: address = 0 || Retention\owner_value\read(arena address) != Types\arena_to_ref_lmx\thread_pointer(arena) || Deliver\record_to_ref_lmx\thread(address) != asker
-                return: 0
             @lmx: payload (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
             if: payload = 0 || Arena\arena_address\held_value(arena (cast: (@byte) payload)) = 0 || Retention\owner_value\read(arena (cast: (@byte) payload)) != Types\arena_to_ref_lmx\structure(arena) || length(payload) != TranslationService\reply_fields\count
                 return: 0

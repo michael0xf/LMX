@@ -22,6 +22,14 @@ TABLE = ROOT / 'docs/core_catalog/types/type_table.lmx'
 BEGIN = '<!-- BEGIN SHARED TYPE TABLE -->'
 END = '<!-- END SHARED TYPE TABLE -->'
 GITHUB = 'https://github.com/michael0xf/LMX/blob/main/'
+# Mirror sync rewrites GitHub blob URLs inside html/; validation must treat
+# the Bitbucket/GitLab equivalents as the same generated catalogue.
+MIRROR_BLOB_BASES = (
+    GITHUB,
+    'https://github.com/michael0xf/lmx/blob/main/',
+    'https://gitlab.com/michael0xf/lmx/-/blob/main/',
+    'https://bitbucket.org/mtkravchenko/lmx/src/main/',
+)
 CATALOGUE_PAGES = tuple(Path(pattern.format(lang=lang))
                         for lang in ('en', 'ru')
                         for pattern in ('html/operators/types.{lang}.md',
@@ -34,6 +42,13 @@ def code(value):
 
 def source_link(path, label=None):
     return '[' + (label or Path(path).name) + '](' + GITHUB + path + ')'
+
+
+def canonicalize_repo_blob_urls(text):
+    """Collapse host-specific repo blob prefixes used by LMX mirrors."""
+    for base in MIRROR_BLOB_BASES:
+        text = text.replace(base, '\0REPO_BLOB/')
+    return text
 
 
 def viewer_link(location, lang, output, label=None):
@@ -326,12 +341,17 @@ def expected_catalogue_sections(root=ROOT):
 
 
 def validated_catalogue_span(content, expected, page):
-    """Authorize only the exact generated block, never filename-based labels."""
+    """Authorize only the exact generated block, never filename-based labels.
+
+    Host blob URLs may differ after mirror localization (GitHub → GitLab /
+    Bitbucket); everything else in the marked block must match byte-for-byte.
+    """
     if content.count(BEGIN) != 1 or content.count(END) != 1:
         raise ValueError(f'{page}: shared type catalogue needs one BEGIN/END marker pair')
     start = content.index(BEGIN)
     end = content.index(END) + len(END)
-    if end < start or content[start:end] != expected:
+    actual = content[start:end]
+    if end < start or canonicalize_repo_blob_urls(actual) != canonicalize_repo_blob_urls(expected):
         raise ValueError(f'{page}: stale generated type catalogue; run '
                          'python docs/core_catalog/tools/render_type_table.py --generate')
     return start, end

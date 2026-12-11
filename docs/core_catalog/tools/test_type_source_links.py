@@ -237,6 +237,18 @@ class TypeSourceLinksTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'one BEGIN/END marker pair'):
                 render.validated_catalogue_span(broken, expected, page)
 
+    def test_catalogue_validation_accepts_mirror_localized_blob_urls(self):
+        page = Path('html/operators/types.en.md')
+        content = self.pages[self.root / page]
+        expected = content[content.index(render.BEGIN):content.index(render.END) + len(render.END)]
+        self.assertIn(render.GITHUB, expected)
+        localized = content.replace(
+            render.GITHUB, 'https://bitbucket.org/mtkravchenko/lmx/src/main/')
+        start, end = render.validated_catalogue_span(localized, expected, page)
+        self.assertEqual(localized[start:end],
+                         expected.replace(render.GITHUB,
+                                          'https://bitbucket.org/mtkravchenko/lmx/src/main/'))
+
     def test_site_accepts_verified_catalogue_labels_and_still_checks_other_links(self):
         spec = importlib.util.spec_from_file_location('type_catalogue_site_fixture',
                                                       self.root / 'tools/build_site_index.py')

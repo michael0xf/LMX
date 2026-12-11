@@ -70,7 +70,6 @@
     {"id":"expression.power", "source":"docs/spec/EXPRESSION_ALGORITHM.md#power-priority", "aliases":["power priority","приоритет степени","**"]},
     {"id":"tensor.brackets", "budget":3000, "source":"docs/spec/BRACKET_SUBPARSER.en.md#3-interface-and-cursor-ownership", "aliases":["квадратный подпарсер","bracket subparser","square subparser"], "related":["tensor.square_receiver","plan.brackets"]},
     {"id":"tensor.square_receiver", "source":"docs/spec/BRACKET_SUBPARSER.en.md#square-receiver", "aliases":["ресивер []","square bracket receiver"], "related":["tensor.brackets","syntax.names","plan.brackets"]},
-    {"id":"syntax.square_occurrence_graph", "source":"docs/spec/BRACKET_SUBPARSER.en.md#square-occurrence-graph", "aliases":["граф выбора вхождения","square occurrence graph"], "related":["tensor.brackets","plan.brackets"]},
     {"id":"tensor.depth", "source":"docs/spec/TENSOR_EXPRESSIONS.md#operator-depth", "aliases":["глубина операции","tensor depth",".(E)op"]},
     {"id":"tensor.assignment", "source":"docs/spec/TENSOR_EXPRESSIONS.md#assignment-contract", "aliases":["broadcast assignment","широковещательная запись","запись в массив",".:"]},
     {"id":"tensor.inventory", "budget":5000, "source":"docs/spec/TENSOR_EXPRESSIONS.md#operator-inventory", "aliases":["529 операций","tensor inventory"]},

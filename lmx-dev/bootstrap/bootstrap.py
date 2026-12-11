@@ -109,6 +109,9 @@ def main(argv=None) -> int:
     parser.add_argument("--batch", type=Path, metavar="FILE",
                         help="instead of --entry/-o/--manifest: a JSON list of {case, entry, output, manifest}; the sources are "
                              "analysed once and each entry is translated in turn (batch.py), one JSON line per event on stdout")
+    parser.add_argument("--flow-memory", choices=("on", "off"),
+                        help="with --batch: whether the flow analysis keeps its callee regions from entry to entry (default on); "
+                             "off gives each entry the analysis of a single-entry run. The report names the one used")
     parser.add_argument("--verify-single", type=int, default=0, metavar="N",
                         help="with --batch: translate the first N items again the single-entry way and require equal C and manifest")
     parser.add_argument("--jobs", type=int, default=1, metavar="N",
@@ -123,7 +126,10 @@ def main(argv=None) -> int:
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="target platform for os: branches, always explicit; the translator host never decides it")
     args = parser.parse_args(argv)
+    if args.flow_memory is not None and args.batch is None:
+        parser.error("--flow-memory belongs to --batch")
     if args.batch is not None:
+        args.flow_memory = args.flow_memory or "on"
         if args.entry or args.output or args.manifest or args.catalogue_output or args.timings or args.observe:
             parser.error("--batch takes the entries, outputs and manifests from its file")
         if args.jobs < 1:

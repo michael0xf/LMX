@@ -145,7 +145,9 @@ def closure_manifest(program: Program, abi: NumericABI, target_os: str | None, s
 def translate(program: Program, abi: NumericABI, target_os: str | None, source_hashes: list[dict], name: str,
               observe: list[str], seconds: dict | None = None) -> tuple[Scope, str, dict]:
     """One entry of the analysed program: the entry, its C and its closure manifest. `seconds`, where given, receives the seconds of
-    each phase under the keys of bootstrap.py --timings (resolve, validateEntry, compile, manifest)."""
+    each phase under the keys of bootstrap.py --timings (resolve, validateEntry, compile, manifest). The flow analysis keeps its callee
+    facts from entry to entry (flow.FlowMemory) unless `program.flow_memory` is False (--flow-memory off): then each entry starts
+    with none, as a single-entry run does."""
     from flow import FlowMemory, validate_entry
     phases = Laps(seconds)
     entry = find_entry(program, name)
@@ -154,10 +156,11 @@ def translate(program: Program, abi: NumericABI, target_os: str | None, source_h
     if program.flow_memory is None:
         program.flow_memory = FlowMemory()
     try:
-        validate_entry(program, entry, program.flow_memory)
+        validate_entry(program, entry, program.flow_memory or None)
     except BaseException:
         # a refusal leaves facts of a region half walked (a leaf proof in progress): the next entry starts with none
-        program.flow_memory = FlowMemory()
+        if program.flow_memory:
+            program.flow_memory = FlowMemory()
         raise
     phases.lap("validateEntry")
     result = Backend(program, abi).compile(entry, observe)
@@ -207,10 +210,12 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
             print(json.dumps({"event": "unsupported", "message": str(error)}), flush=True)
             return 3
         phases.lap("analyze")
+        if args.flow_memory == "off":
+            program.flow_memory = False
         prepare(program)
         phases.lap("typing")
         peak, method = peak_rss()
-        print(json.dumps({"event": "analysis", "sourceFiles": len(files), "seconds": {name: round(value, 6) for name, value in phases.seconds.items()},
+        print(json.dumps({"event": "analysis", "flowMemory": args.flow_memory, "sourceFiles": len(files), "seconds": {name: round(value, 6) for name, value in phases.seconds.items()},
                           "peakRssBytes": peak, "peakRssMethod": method}), flush=True)
     except (BootstrapError, ValueError, OSError) as error:
         print(f"bootstrap: {error}", file=sys.stderr)
@@ -220,7 +225,7 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
         case = item.get("case", item["entry"])
         seconds: dict = {}
         started = time.perf_counter()
-        line = {"event": "case", "case": case, "entry": item["entry"]}
+        line = {"event": "case", "case": case, "entry": item["entry"], "flowMemory": args.flow_memory}
         try:
             entry, result, manifest = translate(program, abi, args.target_os, source_hashes, item["entry"], item.get("observe", []),
                                                 seconds)
@@ -244,7 +249,7 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
         print(json.dumps(line), flush=True)
         if line.get("verified") is False:
             return 1
-    print(json.dumps({"event": "done", "cases": len(items), "failed": failed}), flush=True)
+    print(json.dumps({"event": "done", "cases": len(items), "failed": failed, "flowMemory": args.flow_memory}), flush=True)
     return 1 if failed else 0
 
 

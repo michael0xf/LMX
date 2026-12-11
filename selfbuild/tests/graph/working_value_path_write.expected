@@ -1,0 +1,11 @@
+sub: main () (
+    int: i 1
+    Pair: i
+    int: seen 0
+)
+    :=: ((data \ [0]Pair) \ i) 9
+    :=: seen i
+end: main
+main:
+int: r_seen 1
+int: r_i 9

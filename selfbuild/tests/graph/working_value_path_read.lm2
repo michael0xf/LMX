@@ -1,0 +1,13 @@
+# The working state of a launch (the book, #dynamic, section 12): a path neither publishes the dirty working value of
+# the field it addresses nor reads it. `i := 5` changes main's working value of i; `data\i` reads the cell of the graph,
+# still 1 until the publication at the exit of the launch (seen is 1; main\data\i is 5 after the call). fable2's answer
+# R26, item 4 (2026-11-11).
+sub: main () (
+    int: i 1
+    int: seen 0
+)
+    i := 5
+    seen := data\i
+main()
+int: r_seen main\data\seen
+int: r_i main\data\i

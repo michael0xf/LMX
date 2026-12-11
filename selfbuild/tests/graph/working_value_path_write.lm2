@@ -1,0 +1,14 @@
+# The working state of a launch (the book, #dynamic, section 12): an explicit path write changes the cell of the graph,
+# and the bare name keeps reading its working value until its own write. main runs over its own data part: the atom i of
+# Pair names the place i, so `data\[0]Pair\i := 9` writes that cell (main\data\i is 9 after the call), while the bare i
+# of main still reads the working value 1 loaded at entry (seen is 1). fable2's answer R26, item 4 (2026-11-11).
+sub: main () (
+    int: i 1
+    Pair: i
+    int: seen 0
+)
+    data\[0]Pair\i := 9
+    seen := i
+main()
+int: r_seen main\data\seen
+int: r_i main\data\i

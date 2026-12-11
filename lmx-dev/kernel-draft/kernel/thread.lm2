@@ -597,7 +597,14 @@ Thread:
                 return: 1
             context\item := item
             @Enter: target @payload\run
-            context\packet := sys\c\callback(target context)
+            @lmx: previous ref_lmx\current()
+            Thread\item\make_current(item)
+            @: packet sys\c\callback(target context)
+            Thread\item\make_current(previous)
+            if: packet = 0
+                Memory\address\free(context)
+                return: 1
+            context\packet := packet
             arena\context := context
             return: 0
         ---

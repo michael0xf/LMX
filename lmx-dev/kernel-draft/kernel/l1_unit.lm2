@@ -45,6 +45,34 @@ L1Unit:
             Memory\address\free(places)
         return: unit_out
     ---
+    # C doors can enter any export. Seed the ordinary binding work with all
+    # the exported CODE methods so that their callees are present too.
+    arena_methods_work_to_int:
+        @KernelArena: arena
+        @lmx: methods
+        @BindingWork: work
+        return: int
+        exports:
+            size_t: count L1Graph\slots\count(methods)
+            size_t: at 0U
+            while: at < count
+                @@: cell L1Graph\slot_at\address(methods at)
+                at := at + 1U
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena cell) "external" 8U) = 0
+                    continue
+                @lmx: group (cast: (@lmx) \cell)
+                if: group = 0 || Records\value\type_of((cast: (@byte) group)) != Types\arena_to_ref_lmx\structure(arena)
+                    continue
+                size_t: members L1Graph\slots\count(group)
+                size_t: which 0U
+                while: which < members
+                    @@: member L1Graph\slot_at\address(group which)
+                    which := which + 1U
+                    if: L1EmitDecl\code_child\check(arena member) != 0 && Binding\work_method\add(work (cast: (@lmx) \member)) < 0
+                        return: -1
+            return: 0
+        ---
+    ---
     # the four texts in one new text: the head, the places (0 without tls), the statics, a blank line, and the functions (0 when the memory is out)
     join:
         @char: head

@@ -32,6 +32,23 @@
   build/kernel-draft/verification-20261211-103551-877b7a085d06/report.json
 ```
 
+### Повтор с выводом правила по его длине
+
+На коммите `dac30d815abf2c8f158221b7a90cb9080534937d` в WSL Ubuntu `lower`
+и `lower_run` прошли на `linux/lp64` с GCC, ASan и UBSan. У обоих код сборки
+и запуска `0`, `stale=false`. Сошлись все 21 контрольная C-проба.
+
+Мутант с отключённым сравнением сигнатур завершился кодом `3`. Зарегистрировано
+ровно восемь отказов `refuse_reference_signature_*`
+(`count`, `type`, `result`, `default`, `write`, `actual`, `array_extent`, `nested`).
+ASan и UBSan ошибок не обнаружили. Отчёт находится в
+`/opt/apps/LMX/build/kernel-draft/verification-20261211-105921-19d0ac5743ee/report.json`,
+журнал мутанта — в
+`/opt/apps/LMX/build/reference-signature-mutation-oh3r0pel/mutated-lower.log`.
+
+При повторе использованы `--case lower --case lower_run` с тем же конфигом.
+Путь к новому `report.json` передан в `verify_signature_mutation.py`.
+
 <a id="part-b-native-runs"></a>
 ## Прогоны после правок части Б
 

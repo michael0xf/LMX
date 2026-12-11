@@ -292,7 +292,10 @@ Types:
             roots\pointer_array := Types\arena_element_axes\intern(arena pointer axes)
             if: roots\pointer_array = 0
                 return: 1
-            return: system()
+            if: system() != 0
+                return: 1
+            sys\bindNatives(arena)
+            return: 0
         # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
         # profiles and aliases; and lmx), each description named by its slot's row in one namespace Structure
         system:
@@ -907,6 +910,7 @@ Types:
                 return: 1
             arena\root := root
             arena\ready := 1
+            sys\bindNatives(arena)
             return: 0
         ---
     arena_to_ref_KernelArena:

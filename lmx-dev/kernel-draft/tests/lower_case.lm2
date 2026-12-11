@@ -237,15 +237,7 @@ LowerCaseCheck:
                 return: 0
             walk\declarations := declarations_graph
             L1EmitFn\unit_begin()
-            # the exported main is the entry of the call tree
-            @lmx: external Names\arena_bytes_count\intern(arena "external" 8U)
-            @lmx: exported Names\arena_bytes_count\intern(arena "main" 4U)
-            @@: group Names\arena_structure_name_index\field(arena methods_graph external 0U)
-            if: group = 0
-                Platform\text\line("no external group")
-                return: 0
-            @@: entry Names\arena_structure_name_index\field(arena (cast: (@lmx) \group) exported 0U)
-            if: entry = 0 || Binding\work_method\add(work (cast: (@lmx) \entry)) < 0
+            if: L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0 || work\count = 0U
                 return: 0
             size_t: at 0U
             while: at < work\count

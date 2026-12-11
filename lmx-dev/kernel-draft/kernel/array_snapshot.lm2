@@ -8,34 +8,48 @@ ArraySnapshot:
         @@lmx: token
         return: int
         capture:
-            if: snapshot = 0 || token = 0 || snapshot = token
+            # The caller keeps the source live and supplies distinct output cells.
+            @KernelArena: owner arena
+            @lmx: original source
+            @@lmx: snapshot_out snapshot
+            @@lmx: token_out token
+            if: snapshot_out != 0
+                \snapshot_out := 0
+            if: token_out != 0
+                \token_out := 0
+            if: snapshot_out = 0 || token_out = 0 || snapshot_out = token_out
                 return: 1
-            \snapshot := 0,
-            \token := 0
-            if: arena = 0 || arena\root = 0 || arena\ready = 0 || source = 0
+            if: owner = 0 || owner\root = 0 || owner\ready = 0 || original = 0
                 return: 1
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
             if: roots = 0
                 return: 1
             if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
                 return: 1
             # Retain the source before any allocation which could run collection.
-            @lmx: held ExecutionRoots\arena_value\retain(arena (cast: (@byte) source))
+            @lmx: held ExecutionRoots\arena_value\retain(owner (cast: (@byte) original))
             if: held = 0
                 return: 1
-            @lmx: description Records\value\type_of((cast: (@byte) source))
-            if: description = 0 || Arrays\arena_description_count\admits(arena description length(source)) = 0 || (length(source) != 0U && source\storage = 0)
-                ExecutionRoots\arena_token\release(arena held)
+            @lmx: description Records\value\type_of((cast: (@byte) original))
+            if: description = 0 || Records\arena_item\valid(owner description) = 0 || Arena\arena_address_count\held(owner (cast: (@byte) original) sizeof(lmx)) = 0
+                ExecutionRoots\arena_token\release(owner held)
                 return: 1
-            @lmx: made Arrays\arena_description_parent_count_source\create(arena description 0 length(source) source\storage)
+            @KernelTypeFields: kind (cast: (@KernelTypeFields) description\storage)
+            if: kind\family != Types\arena_to_ref_lmx\characters(owner)
+                ExecutionRoots\arena_token\release(owner held)
+                return: 1
+            if: Arrays\arena_description_count\admits(owner description length(original)) = 0 || (length(original) != 0U && original\storage = 0)
+                ExecutionRoots\arena_token\release(owner held)
+                return: 1
+            @lmx: made Arrays\arena_description_parent_count_source\create(owner description 0 length(original) original\storage)
             if: made = 0
-                ExecutionRoots\arena_token\release(arena held)
+                ExecutionRoots\arena_token\release(owner held)
                 return: 1
             # No allocation occurs between construction and rooting the copy.
             @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
             link\value := made
-            \snapshot := made,
-            \token := held
+            \snapshot_out := made,
+            \token_out := held
             return: 0
     ---
     arena_token_to_int:
@@ -43,4 +57,6 @@ ArraySnapshot:
         @lmx: token
         return: int
         release:
-            return: ExecutionRoots\arena_token\release(arena token)
+            @KernelArena: owner arena
+            @lmx: held token
+            return: ExecutionRoots\arena_token\release(owner held)

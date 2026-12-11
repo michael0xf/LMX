@@ -1,0 +1,46 @@
+# An owner-local, temporary snapshot of a typed Array. The returned token keeps
+# the snapshot and its pointer elements live until the caller releases it.
+ArraySnapshot:
+    arena_source_snapshot_token_to_int:
+        @KernelArena: arena
+        @lmx: source
+        @@lmx: snapshot
+        @@lmx: token
+        return: int
+        capture:
+            if: snapshot = 0 || token = 0 || snapshot = token
+                return: 1
+            \snapshot := 0,
+            \token := 0
+            if: arena = 0 || arena\root = 0 || arena\ready = 0 || source = 0
+                return: 1
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: roots = 0
+                return: 1
+            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
+                return: 1
+            # Retain the source before any allocation which could run collection.
+            @lmx: held ExecutionRoots\arena_value\retain(arena (cast: (@byte) source))
+            if: held = 0
+                return: 1
+            @lmx: description Records\value\type_of((cast: (@byte) source))
+            if: description = 0 || Arrays\arena_description_count\admits(arena description length(source)) = 0 || (length(source) != 0U && source\storage = 0)
+                ExecutionRoots\arena_token\release(arena held)
+                return: 1
+            @lmx: made Arrays\arena_description_parent_count_source\create(arena description 0 length(source) source\storage)
+            if: made = 0
+                ExecutionRoots\arena_token\release(arena held)
+                return: 1
+            # No allocation occurs between construction and rooting the copy.
+            @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
+            link\value := made
+            \snapshot := made,
+            \token := held
+            return: 0
+    ---
+    arena_token_to_int:
+        @KernelArena: arena
+        @lmx: token
+        return: int
+        release:
+            return: ExecutionRoots\arena_token\release(arena token)

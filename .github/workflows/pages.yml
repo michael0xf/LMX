@@ -1,6 +1,7 @@
 # Curated GitHub Pages deploy. Legacy Jekyll on main:/ published ~800MB / 14k
-# files (third_party, seed, lmx-dev, …) and deploy timed out while syncing.
-# Stage the same site-only tree Bitbucket uses (docs/ + html/ + reader modules).
+# files and timed out. Workflow staging still left ~540MB (bindings/source+native
+# bulk + full-repo search-index); deploy-pages caps poll at 10m and flaked.
+# Stage a leaner site: skip unlinked source/native bulk, rebuild site-scoped search.
 name: Deploy GitHub Pages
 
 on:
@@ -23,6 +24,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Stage committed site tree
         run: python3 tools/build_site_index.py --publish-to _site --publish-committed
       - name: Report staged size
@@ -31,7 +35,13 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           files = [p for p in root.rglob("*") if p.is_file()]
-          print(f"files={len(files)} bytes={sum(p.stat().st_size for p in files)}")
+          total = sum(p.stat().st_size for p in files)
+          print(f"files={len(files)} bytes={total}")
+          # Hard budget: deploy-pages aborts after 10m stuck in syncing_files.
+          # Keep well under the ~540MB tree that flaked after the first curated fix.
+          limit = 400 * 1024 * 1024
+          if total > limit:
+              raise SystemExit(f"staged site {total} bytes exceeds {limit} budget")
           for child in sorted(root.iterdir(), key=lambda p: (-sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else -p.stat().st_size, p.name)):
               if child.is_dir():
                   size = sum(f.stat().st_size for f in child.rglob("*") if f.is_file())
@@ -55,5 +65,5 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
-          # Large curated trees can exceed the default 10m poll window under load.
-          timeout: 900000
+          # Max allowed by the action is 600000ms; larger values are clamped.
+          timeout: 600000

@@ -1109,6 +1109,63 @@ def sitemap_document(base):
     return ET.tostring(tree, encoding="utf-8", xml_declaration=True) + b"\n", docs
 
 
+def staged_search_inputs(target):
+    """Index only the staged site tree (not the full Jekyll-reachable repo)."""
+    target = Path(target)
+    paths, exclusions = [], []
+    binary = IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES | {
+        ".gz", ".zip", ".7z", ".bz2", ".xz", ".woff", ".woff2", ".ttf", ".ico",
+        ".mp3", ".mp4", ".wav", ".ogg", ".webm", ".exe", ".dll", ".so", ".a", ".o", ".wasm", ".bin",
+    }
+    for path in target.rglob("*"):
+        if not path.is_file():
+            continue
+        name = path.relative_to(target)
+        if name.is_relative_to(SEARCH_INDEX) or name.as_posix() in {
+                "sitemap.xml", "index.html", "404.html", "robots.txt", ".nojekyll"}:
+            continue
+        if name == SOURCE_FILES_MANIFEST:
+            reason = "generated_navigation_or_source_provenance"
+        elif name.suffix.lower() in binary:
+            reason = "binary_download_or_image"
+        else:
+            with path.open("rb") as stream:
+                reason = "binary_content" if b"\0" in stream.read(8192) else None
+        if reason:
+            exclusions.append({"path": name.as_posix(), "bytes": path.stat().st_size, "reason": reason})
+        else:
+            paths.append(name.as_posix())
+    return {"paths": sorted(paths), "exclusions": exclusions,
+            "controls": ["_config.yml", "tools/build_site_index.py", "html/source-links.mjs",
+                         "docs/core_catalog/bindings/help/implementations.json.gz"]}
+
+
+def rebuild_staged_search_index(target):
+    """Replace the fat full-repo search index with a site-scoped one.
+
+    Document paths come from the staged tree; --root stays the repository so
+    control files (_config.yml, build tools) remain readable.
+    """
+    target = Path(target)
+    output = target / SEARCH_INDEX
+    if output.exists():
+        shutil.rmtree(output)
+    output.mkdir(parents=True, exist_ok=True)
+    inputs = staged_search_inputs(target)
+    with tempfile.TemporaryDirectory(prefix="lmx-pages-search-") as temporary:
+        path = Path(temporary) / "inputs.json"
+        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
+        command = ["node", str(ROOT / "tools/build_site_search.mjs"),
+                   "--root", str(ROOT), "--output", str(output), "--inputs", str(path)]
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+        if result.returncode:
+            raise ValueError(result.stderr.strip() or result.stdout.strip())
+        report = json.loads(result.stdout)
+    files = [path for path in output.rglob("*") if path.is_file()]
+    return {"search_documents": report.get("documents"), "search_files": len(files),
+            "search_bytes": sum(path.stat().st_size for path in files)}
+
+
 def stage_site(target, docs, search_inputs):
     """Copy the site-only tree (docs/ + html/ + reader modules) for public Pages."""
     target = Path(target)
@@ -1119,6 +1176,10 @@ def stage_site(target, docs, search_inputs):
     # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
     # sync verify rejects non-site top-level paths under public lmx/.
     site_roots = {"docs", "html"}
+    # Adapter plan/catalog and native bodies are huge and rarely linked from the
+    # reader. linked_documents() still copies the few that operator pages need.
+    # Bulk-copying them previously left Pages syncing ~540MB and timing out.
+    bindings_bulk_skip = {"source", "native"}
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
@@ -1138,6 +1199,8 @@ def stage_site(target, docs, search_inputs):
             if not path.is_file() or path.suffix.lower() not in BINDING_SUFFIXES:
                 continue
             name = path.relative_to(ROOT)
+            if (len(name.parts) >= 4 and name.parts[3] in bindings_bulk_skip):
+                continue
             if name in published or jekyll_blocked_at(name, filters) is not None:
                 continue
             dest = target / name
@@ -1155,16 +1218,22 @@ def stage_site(target, docs, search_inputs):
         name = Path(value)
         if name.parts[0] not in site_roots or name.parts[0] == "html" or name in published:
             continue
+        if (len(name.parts) >= 4 and name.parts[0] == "docs" and name.parts[1] == "core_catalog"
+                and name.parts[2] == "bindings" and name.parts[3] in bindings_bulk_skip):
+            continue
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, dest)
     for name in ("index.html", "404.html", "robots.txt"):
         shutil.copy2(ROOT / name, target / name)
-    shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
+    # Omit the committed full-repo search-index; rebuild a site-scoped one below.
+    shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns(".DS_Store", "search-index"))
+    search_report = rebuild_staged_search_index(target)
     # Actions Pages deploys the artifact as static files; keep Jekyll off.
     (target / ".nojekyll").write_text("", encoding="utf-8")
     files = [path for path in target.rglob("*") if path.is_file()]
-    return {"files": len(files), "bytes": sum(path.stat().st_size for path in files)}
+    return {"files": len(files), "bytes": sum(path.stat().st_size for path in files), **search_report}
 
 
 def main():

@@ -118,6 +118,10 @@ def probe(body, run_return="int"):
 
 
 PROBES = {
+    # Named actuals execute in written order, while their resulting values fill the named places.
+    # The fixture's active Counter frame verifies both Target's 21 and the two counter effects.
+    "named_actual_effect_order": (0, (pathlib.Path(__file__).resolve().parents[3] /
+                                     "kernel-draft/tests/lower-call-order.txt").read_text(encoding="utf-8")),
     # the actuals are evaluated into variables, then the places take them: 1 + 2
     "sum_literals": (3, PAIR + "probe:\n    return: int\n    run:\n        return: pair\\sum(1 2)\n"),
     # the second actual is a call of the same method: it finds the frame of the outer call, binds its places there and gives nothing back; the outer call then

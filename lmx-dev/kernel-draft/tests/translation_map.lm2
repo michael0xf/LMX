@@ -199,4 +199,5 @@ TranslationMapCheck:
                 TranslationMap\map\close(failed)
                 if: Ownership\arena\releasable(source) != 0
                     return: 49
+                Platform\text\line("translation map: allocation refusal checked")
             return: 0

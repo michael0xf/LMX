@@ -11,7 +11,7 @@
 <a id="coordination-20261211"></a>
 ## Параллельная работа с 11 декабря 2026 года
 
-Полная приёмка на WSL Ubuntu и этап 3 в `lmx-dev/kernel-draft/` идут параллельно. На этапе 3 следующий срез проверяет приём адреса метода `@M` местом с описанием сигнатуры. По общему парсеру остаются две отдельные проверки. [Дизайн ускорения](design/acceptance-speed/PROJECT.md) · [Этап 3, ссылки на методы](design/stage-3-translator/P5-LOWERING.md) · [Два входа парсера](lmx-dev/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md)
+Полная приёмка на WSL Ubuntu и этап 3 в `lmx-dev/kernel-draft/` идут параллельно. Для `@M` проверены 21 исходная проба и восемь отказов при отключённом сравнении сигнатур. Дальше P6 принимает адрес входа и обходит достигнутые методы. По общему парсеру остаются две отдельные проверки. [Дизайн ускорения](design/acceptance-speed/PROJECT.md) · [Результаты WSL по `@M`](lmx-dev/kernel-draft/VERIFICATION.md) · [Обход от выбранного адреса](design/stage-3-translator/DESIGN.md#selected-call-translation) · [Два входа парсера](lmx-dev/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md)
 
 Для обратных вызовов этапа 3 определены владелец пакета, его удержание при сборке мусора и вход в Thread из C. Приёмка включает передачу донорской арены и повтор после ошибки `join`. [Решение и критерии приёмки](design/stage-3-translator/P2-CALLBACK-CARRIER.md#callback-owner-lifetime).
 

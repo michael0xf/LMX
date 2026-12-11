@@ -314,6 +314,15 @@ ParserSetCheck:
             return: 0
         # the comma rule and the depth modifier .(E) (PORT; the author, 8 December)
         rules:
+            # External call fields retain their boundaries: a parenthesized group is one field even when empty.
+            if: text_expected\differs("f(a b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n") != 0
+                return: 69
+            if: text_expected\differs("f((a b))\n" "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n") != 0
+                return: 70
+            if: text_expected\differs("f()\n" "structure fields=1\n  frame head=\"f\" body=structure fields=0\n") != 0
+                return: 71
+            if: text_expected\differs("f(())\n" "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=0\n") != 0
+                return: 72
             if: text_expected\differs("f(a, -b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
                 return: 30
             if: text_expected\differs("f(a (-b))\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
